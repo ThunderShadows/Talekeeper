@@ -78,7 +78,7 @@ async function takeAnswer(): Promise<boolean> {
     let granted = 0;
     // Another server may change the count first. Then this runs again with the new count.
     await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
-      const used = usage.answers ?? 0;
+      const used = usage.answers === undefined ? 0 : usage.answers;
       if (!Number.isInteger(used) || used < 0) throw new Error("The saved answer count is damaged");
       granted = Math.max(0, Math.min(ANSWERS_AT_ONCE, ANSWERS_PER_DAY - used));
       return { ...usage, answers: used + granted };

@@ -76,7 +76,7 @@ test("a damaged count allows no answers and isn't overwritten", async (t) => {
   const { countAnswer, countStep } = server();
   await countStep("story", "phone");
   const [file] = await readdir(".data/usage");
-  for (const answers of [-5, 1.5, "10", {}]) {
+  for (const answers of [-5, 1.5, "10", {}, null]) {
     const damaged = { ...(await saved()), answers };
     await writeFile(`.data/usage/${file}`, JSON.stringify(damaged));
     await assert.rejects(countAnswer());
