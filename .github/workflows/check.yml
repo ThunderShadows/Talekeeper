@@ -1,0 +1,35 @@
+# Required before anything merges to main. Free for public repos, and uses no Vercel deployments or Sarvam credits.
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check:stories
+      - run: npm test
+      - run: npm run build
+      # The dev server keeps stories in a local folder, so every smoke check can run without a Blob store.
+      - name: Smoke checks
+        run: |
+          npm run dev > dev.log 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3000 && break; sleep 1; done
+          node tests/smoke.mjs http://localhost:3000 || { cat dev.log; exit 1; }

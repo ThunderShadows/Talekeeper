@@ -26,11 +26,11 @@ const messages = {
   silent: { hi: "आवाज़ साफ़ सुनाई नहीं दी। दोबारा रिकॉर्ड करें।", en: "We couldn't hear any words. Please record again." },
   short: { hi: "यह कहानी बहुत छोटी है। थोड़ी लंबी कहानी सुनाइए।", en: "That was too short to make a book. Please tell a longer story." },
   busy: { hi: "अभी बहुत लोग इस्तेमाल कर रहे हैं। एक मिनट बाद कोशिश करें।", en: "It's busy right now. Please try again in a minute." },
-  paused: { hi: "अभी नई किताबें नहीं बन सकतीं। आपकी रिकॉर्डिंग सेव है। थोड़ी देर बाद कोशिश करें।", en: "We can't make new books right now. Your recording is saved. Please try again later." },
-  offline: { hi: "इंटरनेट नहीं चल रहा। आपकी रिकॉर्डिंग सेव है। इंटरनेट आने पर फिर कोशिश करें।", en: "There's no internet. Your recording is saved. Try again when you're back online." },
-  slow: { hi: "इसमें ज़्यादा समय लग रहा है। आपकी रिकॉर्डिंग सेव है। थोड़ी देर बाद फिर कोशिश करें।", en: "This is taking longer than usual. Your recording is saved. Please try again in a little while." },
-  makeFailed: { hi: "कहानी की किताब नहीं बन सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't make your storybook. Your recording is saved, so please try again." },
-  narrateFailed: { hi: "किताब की आवाज़ नहीं बन सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't add the narration. Your recording is saved, so please try again." },
+  paused: { hi: "अभी नई किताबें नहीं बन सकतीं। आपकी कहानी सेव है। थोड़ी देर बाद कोशिश करें।", en: "We can't make new books right now. Your story is saved. Please try again later." },
+  offline: { hi: "इंटरनेट नहीं चल रहा। आपकी कहानी सेव है। इंटरनेट आने पर फिर कोशिश करें।", en: "There's no internet. Your story is saved. Try again when you're back online." },
+  slow: { hi: "इसमें ज़्यादा समय लग रहा है। आपकी कहानी सेव है। थोड़ी देर बाद फिर कोशिश करें।", en: "This is taking longer than usual. Your story is saved. Please try again in a little while." },
+  makeFailed: { hi: "कहानी की किताब नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't make your storybook. Your story is saved, so please try again." },
+  narrateFailed: { hi: "किताब की आवाज़ नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't add the narration. Your story is saved, so please try again." },
   writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
 } satisfies Record<string, Message>;
 
@@ -58,7 +58,7 @@ function Both({ hi, en }: Message) {
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limit | null }) {
+export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; limit: Limit | null; sampleId?: string }) {
   const router = useRouter();
   const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
@@ -68,6 +68,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
   const [saved, setSaved] = useState<{ recording: string; seconds: number | null } | null>(null);
   const [story, setStory] = useState<Book | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
+  const micRequest = useRef(0);
   const stream = useRef<MediaStream | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const mounted = useRef(true);
@@ -119,10 +120,11 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
     setProblem(null);
     const format = typeof MediaRecorder === "undefined" ? undefined : FORMATS.find((f) => MediaRecorder.isTypeSupported(f.mime));
     if (!format || !navigator.mediaDevices?.getUserMedia) return setProblem(messages.unsupported);
+    const request = ++micRequest.current;
     setStep("asking");
     try {
       const media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
-      if (!mounted.current) return media.getTracks().forEach((track) => track.stop());
+      if (!mounted.current || request !== micRequest.current) return media.getTracks().forEach((track) => track.stop());
       stream.current = media;
       const chunks: Blob[] = [];
       const next = new MediaRecorder(media, { mimeType: format.mime, audioBitsPerSecond: format.bitrate });
@@ -140,9 +142,11 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
       setSeconds(0);
       setStep("recording");
       // Keeps the screen on, because a locked phone can stop the recording.
-      wakeLock.current = (await navigator.wakeLock?.request("screen").catch(() => null)) ?? null;
-      if (next.state !== "recording") releaseMic();
+      const lock = await navigator.wakeLock?.request("screen").catch(() => null);
+      if (next.state === "recording") wakeLock.current = lock ?? null;
+      else await lock?.release().catch(() => {});
     } catch (error) {
+      if (!mounted.current || request !== micRequest.current) return;
       releaseMic();
       const name = error instanceof DOMException ? error.name : "";
       setProblem(name === "NotAllowedError" ? messages.blocked : name === "NotFoundError" ? messages.noMic : messages.micFailed);
@@ -150,8 +154,16 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
     }
   }
 
+  function cancelPendingMic() {
+    // Permission can arrive while the file picker is open, even if the user cancels it.
+    if (step !== "asking") return;
+    micRequest.current++;
+    setStep("ready");
+  }
+
   function chooseFile(file: File | undefined) {
     if (!file) return;
+    cancelPendingMic();
     if (!EXTENSIONS[baseType(file.type)] || file.size === 0) return setProblem(messages.wrongFile);
     if (file.size > MAX_BYTES) return setProblem(messages.tooBig);
     review(file, false);
@@ -248,6 +260,11 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
     router.refresh(); // Checks the daily limit again before the next story.
   }
 
+  const sample = sampleId && (
+    <Link className="button quiet" href={`/read/${sampleId}`}>
+      <Both hi="Sarvam से बनी नमूना किताब खोलें" en="Open a sample book generated with Sarvam" />
+    </Link>
+  );
   const full = reached ?? (step === "ready" ? limit : null);
   if (full) {
     return (
@@ -255,6 +272,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
         <p className="done" role="status"><Both {...limits[full]} /></p>
         <p className="hint"><Both hi="तब तक कहानियाँ पढ़िए और सुनिए।" en="Until then, you can read and listen to stories." /></p>
         <Link className="button" href="/"><Both hi="कहानियाँ पढ़िए" en="Read stories" /></Link>
+        {sample}
       </div>
     );
   }
@@ -265,6 +283,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
 
       {(step === "ready" || step === "asking") && (
         <>
+          {problem && sample}
           <button className="record" onClick={start} disabled={step === "asking"}>
             <span className="dot" aria-hidden="true" />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
@@ -272,8 +291,10 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
           <label className="button quiet">
             <Both hi="ऑडियो फ़ाइल चुनें" en="Choose an audio file" />
-            <input type="file" accept="audio/*" onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
+            <input type="file" accept="audio/*" onClick={cancelPendingMic}
+              onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
           </label>
+          {!problem && sample}
         </>
       )}
 
