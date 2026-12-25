@@ -21,10 +21,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const clip = await request.blob();
     if (clip.size === 0 || clip.size > MAX_ANSWER_BYTES) return failed("failed", clip.size ? 413 : 400);
     if (!countAnswer(await deviceId())) return failed("limit", 429);
-    const { text, transcript } = await dictate(clip, type, story.language);
-    return Response.json({ heard: text, option: spokenOption(text, question) ?? spokenOption(transcript, question) });
+    const heard = await dictate(clip, type, story.language);
+    return Response.json({ heard, option: spokenOption(heard, question) });
   } catch (error) {
-    console.error("Spoken answer not understood:", error);
-    return failed(error instanceof SarvamError ? error.problem : "failed", 502);
+    // Sarvam's reply could hold a child's words, so only the kind of error is logged.
+    const problem = error instanceof SarvamError ? error.problem : "failed";
+    console.error("Spoken answer not checked:", error instanceof SarvamError ? error.status : (error as Error)?.name, problem);
+    return failed(problem, 502);
   }
 }

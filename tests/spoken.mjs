@@ -15,6 +15,8 @@ const { ANSWERS_PER_DEVICE, countAnswer, dictate } = await import("../lib/dictat
 const { quiz } = JSON.parse(await readFile(new URL("../seed/storybooks/sher-aur-khargosh/story.json", import.meta.url), "utf8"));
 
 const goat = { question: "What did the goat eat?", options: ["Green grass", "A red apple", "The farmer's hat"], answerIndex: 0, acceptedAnswers: ["some grass"] };
+const count = { question: "कितने हाथी आए?", options: ["दो हाथी", "तीन हाथी", "पाँच हाथी"], answerIndex: 1, acceptedAnswers: [] };
+const swim = { question: "Why did the monkey stay?", options: ["He could not swim", "He was asleep", "He was hungry"], answerIndex: 0, acceptedAnswers: [] };
 const boat = { question: "What crossed the river?", options: ["Boat", "Goat", "Horse"], answerIndex: 0, acceptedAnswers: [] };
 
 for (const [question, said, expected] of [
@@ -32,6 +34,9 @@ for (const [question, said, expected] of [
   [goat, "an apple", 1],
   [goat, "the farmers hat", 2],
   [boat, "goat", 1],
+  [count, "3।", 1],
+  [count, "5 हाथी आए", 2],
+  [swim, "He could not swim.", 0],
 ]) test(`"${said}" is option ${expected + 1}`, () => assert.equal(spokenOption(said, question), expected));
 
 for (const [question, said] of [
@@ -41,14 +46,24 @@ for (const [question, said] of [
   [quiz[0], "शेर को बुलाया था"],
   [quiz[0], "कुएँ के पास या पहाड़ पर"],
   [quiz[1], "चेहरा"],
+  [quiz[0], "कुएँ या पहाड़"],
+  [quiz[0], "कुएँ के पास नहीं"],
+  [count, "2 या 3"],
+  [swim, "he was"],
+  [quiz[1], "का"],
+  [quiz[2], "दयालु नहीं"],
+  [quiz[2], "और भी"],
+  [goat, "grass or apple"],
+  [goat, "not the grass"],
+  [goat, "it didn't eat grass"],
   [goat, "the goat"],
   [goat, "glass"],
   [goat, "the"],
 ]) test(`"${said}" is unclear, so it is never marked wrong`, () => assert.equal(spokenOption(said, question), null));
 
 test("the clip goes to Dictate once, as form fields", async (t) => {
-  const mock = t.mock.method(globalThis, "fetch", async () => Response.json({ text: "ଦୟାଳୁ", transcript: "ଦୟାଳୁ" }));
-  await dictate(new Blob(["clip"]), "audio/webm", "od-IN");
+  const mock = t.mock.method(globalThis, "fetch", async () => Response.json({ text: "cleaned", transcript: "raw" }));
+  assert.equal(await dictate(new Blob(["clip"]), "audio/webm", "od-IN"), "cleaned"); // Never the raw transcript.
   assert.equal(mock.mock.callCount(), 1);
   const [url, { body }] = mock.mock.calls[0].arguments;
   assert.equal(url, "https://api.sarvam.ai/v2/dictate");
