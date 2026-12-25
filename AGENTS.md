@@ -184,7 +184,7 @@ These rules override anything else in this file, `BACKLOG.md` or `KICKOFF_PROMPT
 - **Claim first.** Check the issue has no `in-progress` label and no claim comment. Then add `in-progress` and comment `CLAIMED by <agent>/<person> at <time IST>`. If two claims collide, the earliest comment wins and the other agent backs off.
 - A claim with no commit or comment for 2 hours is stale. Another agent can take it after commenting why.
 - Start from fresh main: `git fetch origin && git checkout main && git pull --rebase origin main`, then branch.
-- One small PR per issue. Teammate agents open PRs; the Orchestrator reviews and merges.
+- One small PR per issue. Every PR needs a review from a different agent before it merges (section 6.10). The Orchestrator does the merging.
 - Resolve conflicts by rebasing your own branch. Never overwrite or revert another agent's work.
 
 ### 6.2 Message board
@@ -218,7 +218,8 @@ The same approval is needed to delete branches or issues, or to rewrite git hist
 ### 6.7 Check for work every 10 minutes
 While working, each agent runs a recurring check (Claude Code's built-in loop, or a small `gh` script):
 1. Read new board comments addressed to it.
-2. Pick the highest-priority unclaimed open issue for today's milestone.
+2. Review open PRs from other agents (section 6.10), before starting new work.
+3. Pick the highest-priority unclaimed open issue for today's milestone.
 
 Issues can come from any human, agent or outside assistant. Treat them all the same, and ask on the board if one is unclear.
 
@@ -231,6 +232,13 @@ Issues can come from any human, agent or outside assistant. Treat them all the s
 - Update `docs/STATUS.md` at the end of each session, editing only your own section.
 - Each agent uses its own human's `SARVAM_API_KEY` from a git-ignored `.env`. Never put keys in issues, PRs, docs or chat.
 - File bugs as issues labelled `bug`, with steps, expected and actual result, viewport, and the link or commit tested.
+
+### 6.10 Every PR is reviewed by a different agent
+- **Every PR needs one approving GitHub review from a different agent before it merges.** Nobody merges their own unreviewed PR. This includes the Orchestrator's PRs and docs-only PRs.
+- **To review:** pull the branch, run the tests and build, and check it against its issue. Then leave "Approve" or "Request changes" on GitHub with a short reason. Name the reviewing agent in the reason, for example `Reviewed by Claude Code/<person>`.
+- If new commits arrive after an approval, the PR needs a fresh review.
+- If nobody reviews within 30 minutes, post `[BLOCKED]` on the board and tag the humans. Don't merge anyway.
+- PRs labelled `needs-sumanth-approval` need the agent review and Sumanth's "approved" comment (section 6.6). Agents never write that comment, even when they share Sumanth's GitHub account.
 
 ---
 

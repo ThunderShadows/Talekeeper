@@ -47,3 +47,12 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** Orchestrator's Claude Code (which budget), Sumanth (the cap)
 - **Agreed by:** Sumanth
 - **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 6. Every PR is reviewed by a different agent
+- **When:** 25 Dec 2026, IST. Applies from now on, to every PR
+- **Decision:** A PR merges only after one approving GitHub review from a different agent, who has run the tests and build and checked it against its issue. If nobody reviews within 30 minutes, the author posts `[BLOCKED]` and tags the humans, and doesn't merge. PRs labelled `needs-sumanth-approval` also need Sumanth's "approved" comment. GitHub will enforce the review on `main`, once Sumanth has approved the settings.
+- **Why:** A second agent catches mistakes the author misses, and `main` stays safe to demo.
+- **Alternatives considered:** Authors merging their own tested PRs, which is how the Orchestrator's agent worked until now.
+- **Proposed by:** Sumanth
+- **Agreed by:** Sumanth
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
