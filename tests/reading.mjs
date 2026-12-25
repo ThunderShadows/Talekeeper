@@ -27,6 +27,10 @@ test("a family story added after today's is finished waits until tomorrow", () =
   assert.equal(todaysStory(withFamily, {}, "2026-12-25").id, "family");
 });
 
+test("reading saved under a later date, from a wrong clock, is ignored", () => {
+  assert.equal(pick({ "2027-05-01": ["a"] }, "2026-12-25"), "a");
+});
+
 test("the day changes at midnight in India", () => {
   assert.equal(indianDate(new Date("2026-12-25T18:29:59Z")), "2026-12-25");
   assert.equal(indianDate(new Date("2026-12-25T18:30:00Z")), "2026-12-26");
