@@ -30,7 +30,7 @@ To make new stories, copy `.env.example` to `.env` and add your own `SARVAM_API_
 
 1. Import this repo at https://vercel.com/new, on the free Hobby plan.
 2. Add `SARVAM_API_KEY` under Environment Variables, then deploy.
-3. Under Storage, create a **public** Blob store and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+3. Under Storage, create a **public** Blob store and connect it to the project. This adds `BLOB_STORE_ID` and `BLOB_WEBHOOK_PUBLIC_KEY`.
 4. Redeploy so the app can use the store.
 
 After that, every merge to `main` deploys by itself. Without a Blob store, sample stories still work, but new stories can't be saved.
