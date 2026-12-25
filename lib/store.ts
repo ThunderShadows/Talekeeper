@@ -1,5 +1,5 @@
 import "server-only";
-import { BlobPreconditionFailedError, del, get, put } from "@vercel/blob";
+import { BlobNotFoundError, BlobPreconditionFailedError, del, get, head, put } from "@vercel/blob";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { storageMode } from "./storage-mode";
@@ -22,6 +22,28 @@ export async function readStored(name: string): Promise<{ bytes: Buffer<ArrayBuf
 export async function readJson<T>(name: string): Promise<T | null> {
   const found = await readStored(name);
   return found ? (JSON.parse(found.bytes.toString("utf8")) as T) : null;
+}
+
+/**
+ * Reads a file the last step should have just saved. Slower than readJson, so use it to start a step, not to check on one.
+ * Public files always come through Vercel's cache, even with `useCache: false`, and it can say "not found" for a
+ * few seconds after a file is saved. So if a file seems missing, this asks the store itself, then waits for the cache.
+ */
+export async function readJustSaved<T>(name: string): Promise<T | null> {
+  let found = await readJson<T>(name);
+  if (found || storageMode() !== "blob") return found;
+  try {
+    await head(name);
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return null;
+    throw error;
+  }
+  for (let attempt = 1; !found && attempt <= 10; attempt++) {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    found = await readJson<T>(name);
+  }
+  console.warn(found ? "Read after an old \"not found\":" : "Saved, but still \"not found\":", name);
+  return found;
 }
 
 export async function writeJson(name: string, value: unknown) {
