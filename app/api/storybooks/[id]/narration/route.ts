@@ -16,10 +16,14 @@ export async function POST(request: Request, { params }: Context) {
   if (storageMode() === "none") return Response.json({ status: "failed", problem: "setup" }, { status: 503 });
   try {
     const started = await startNarration(id, new URL(request.url).searchParams.get("retry") === "true");
-    if (!started) return missing();
+    if (!started) {
+      console.warn("Narration did not start, no finished book:", id);
+      return missing();
+    }
     if (started.run) after(started.run);
     return Response.json(started.state);
-  } catch {
+  } catch (error) {
+    console.error("Narration did not start:", id, error);
     return failed();
   }
 }

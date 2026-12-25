@@ -116,7 +116,7 @@ function currentState(state: State | null): State | null {
 export async function startNarration(id: string, retry: boolean): Promise<Job | null> {
   const previous = await checkNarration(id);
   if (previous && !(retry && previous.status === "failed")) return { state: previous };
-  const book = await checkStorybook(id);
+  const book = await checkStorybook(id, true);
   if (book?.status !== "done" || book.draft.id !== id) return null;
   const draft = book.draft;
   const state = { status: "working", at: Date.now(), completed: 0, total: draft.pages.length } as const;
