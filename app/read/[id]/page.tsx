@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSavedStory, isStoryId } from "@/lib/saved";
+import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
-import { storageMode } from "@/lib/storage-mode";
 import { shelfItem } from "@/lib/shelf";
 import { KeepOnShelf } from "./keep";
 import { Reader } from "./reader";
@@ -14,19 +13,13 @@ export async function generateStaticParams() {
   return (await getSeedStories()).map(({ id }) => ({ id }));
 }
 
-async function findStory({ params }: Props) {
-  const { id } = await params;
-  if (isStoryId(id)) return storageMode() === "none" ? null : getSavedStory(id);
-  return (await getSeedStories()).find((story) => story.id === id);
-}
-
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const story = await findStory(props);
+  const story = await findStory((await props.params).id);
   return { title: story ? `${story.title} · TaleKeeper` : "TaleKeeper" };
 }
 
 export default async function ReadPage(props: Props) {
-  const story = await findStory(props);
+  const story = await findStory((await props.params).id);
   if (!story) notFound();
   return (
     <main className="reading">

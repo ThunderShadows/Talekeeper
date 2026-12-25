@@ -12,4 +12,5 @@
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
 - **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
 - **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
+- **Added:** children can say their quiz answers, heard by Sarvam Dictate. An unclear answer is asked again, never marked wrong (#13).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.
