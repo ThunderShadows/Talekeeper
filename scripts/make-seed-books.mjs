@@ -9,7 +9,7 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 const app = "http://localhost:3000";
 const args = process.argv.slice(2);
 const input = args.find((arg) => arg.startsWith("--seed="))?.slice(7) ?? "seed";
-const ids = args.filter((arg) => !arg.startsWith("--"));
+const ids = [...new Set(args.filter((arg) => !arg.startsWith("--")))]; // A repeated name would be paid for twice.
 if (!ids.length) throw new Error("Name at least one story, for example neela-siyar");
 const { recordings } = JSON.parse(await readFile(`${input}/recordings/manifest.json`, "utf8"));
 
