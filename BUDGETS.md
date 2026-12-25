@@ -37,7 +37,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 | Date | Stored | Downloaded | Advanced operations | Notes |
 |---|---|---|---|---|
 | 25 Dec | 0 MB | 0 GB | 0 | Blob store not created yet |
-| 25 Dec, 15:25 IST | about 2 MB (estimate) | under 0.1 GB (estimate) | about 20 (estimate) | First real story on the live site. Check the Usage page in Vercel for exact numbers |
+| 25 Dec, about 15:20 IST | about 2 MB (estimate) | under 0.1 GB (estimate) | about 20 (estimate) | First real story on the live site. Check the Usage page in Vercel for exact numbers |
 
 ## Daily limit in the live app
 

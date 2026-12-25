@@ -3,7 +3,7 @@
 Update your own section at the end of each session: time (IST), issues claimed, PRs, blockers, and what others need to know.
 
 ## Orchestrator (Sumanth) and Claude Code
-- **25 Dec, 15:25 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
+- **25 Dec, about 15:20 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
 - **Next:** turn the sample recordings into books (#24) once their text is checked, then load them into the app (#28).
 - **Needs a person:** test on a real phone (#8), and check the sample stories in Tamil, Kannada, Telugu, Bengali, Marathi and English.
 
