@@ -51,7 +51,7 @@ const checks = {
   "a sample book opens without recording": async () => {
     const html = await page("/record");
     const sample = stories.find((story) => story.sample && html.includes(`href="/read/${story.id}"`));
-    need(sample && html.includes("Open a sample book"), "the recorder needs a link to a finished sample");
+    need(sample && html.includes("Open a sample book generated with Sarvam"), "the recorder needs a labelled sample link");
     if (stories.some((story) => story.sample && story.transcript?.trim())) {
       need(sample.transcript?.trim(), "the recorder should open a book made from a simulated recording");
     }

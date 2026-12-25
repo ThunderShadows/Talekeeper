@@ -250,7 +250,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
 
   const sample = sampleId && (
     <Link className="button quiet" href={`/read/${sampleId}`}>
-      <Both hi="नमूना किताब खोलें" en="Open a sample book" />
+      <Both hi="Sarvam से बनी नमूना किताब खोलें" en="Open a sample book generated with Sarvam" />
     </Link>
   );
   const full = reached ?? (step === "ready" ? limit : null);
