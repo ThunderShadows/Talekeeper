@@ -78,7 +78,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 - **There are no accounts.** The streak, quiz scores and family shelf stay in the phone's browser. Clearing the browser removes them.
 - **The recording is deleted** when the family saves or discards the book. If they leave before choosing, it stays in storage. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
-- **The Sarvam key stays on the server.** New stories are limited each day, so a public link can't use up the credits.
+- **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.
 
 ## Decisions
 
