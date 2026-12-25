@@ -1,6 +1,6 @@
 "use client";
 
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -166,7 +166,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
     try {
       let recording: string;
       if (storage === "blob") {
-        const result = await upload(`recordings/recording.${EXTENSIONS[type]}`, clip.blob, { access: "public", contentType: type, handleUploadUrl: "/api/recordings/upload" });
+        const result = await uploadPresigned(`recordings/recording.${EXTENSIONS[type]}`, clip.blob, { access: "public", contentType: type, handleUploadUrl: "/api/recordings/upload" });
         recording = result.url;
       } else {
         const response = await fetch("/api/recordings/local", { method: "POST", headers: { "Content-Type": type }, body: clip.blob });

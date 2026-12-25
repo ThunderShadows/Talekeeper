@@ -1,5 +1,5 @@
-import { list } from "@vercel/blob";
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { issueSignedToken, list } from "@vercel/blob";
+import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
 import { currentLimit } from "@/lib/limits";
 import { EXTENSIONS, MAX_BYTES } from "@/lib/recording";
 
@@ -20,20 +20,22 @@ async function storeIsFull() {
 /** Gives the phone a short-lived permission to upload one recording straight to Vercel Blob. */
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as HandleUploadBody;
-    const result = await handleUpload({
+    const body = (await request.json()) as HandleUploadPresignedBody;
+    const result = await handleUploadPresigned({
       request,
       body,
-      onBeforeGenerateToken: async (pathname) => {
+      getSignedToken: async (pathname) => {
         if (!/^recordings\/recording\.[a-z0-9]{2,4}$/.test(pathname)) throw new Error("Unexpected file name");
         if (await currentLimit()) throw new Error("Daily limit reached");
         if (await storeIsFull()) throw new Error("Storage is nearly full");
-        return {
+        const token = await issueSignedToken({
+          pathname,
+          operations: ["put"],
           allowedContentTypes: Object.keys(EXTENSIONS),
           maximumSizeInBytes: MAX_BYTES,
-          addRandomSuffix: true,
           validUntil: Date.now() + 10 * 60 * 1000,
-        };
+        });
+        return { token, urlOptions: { addRandomSuffix: true } };
       },
     });
     return Response.json(result);
