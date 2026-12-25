@@ -1,6 +1,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FORMATS, MAX_ANSWER_SECONDS, baseType } from "@/lib/recording";
+import { silentClip } from "@/lib/silence";
 import styles from "./quiz.module.css";
 
 type Message = { hi: string; en: string };
@@ -40,6 +41,9 @@ export function Speak({ question, over, onOver, onAnswer }: { question: number; 
   async function check(clip: Blob, signal: AbortSignal) {
     setStep("checking");
     try {
+      const silent = await silentClip(clip);
+      if (signal.aborted) return;
+      if (silent) return stuck(messages.unclear);
       const response = await fetch(`/api/stories/${id}/answer?question=${question}`, { method: "POST", headers: { "Content-Type": clip.type }, body: clip, signal });
       if (response.status === 429 && !signal.aborted) return onOver();
       if (!response.ok) throw new Error(`Answer check failed: ${response.status}`);
