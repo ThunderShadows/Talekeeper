@@ -15,5 +15,5 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - Can start once the bootstrap PR is merged.
 
 ## anshu2k24 and Codex
-- **25 Dec, 15:59 IST** — The narration fix (#84) and story continuity prompt (#89) merged. Sumanth verified Kannada recording on a phone in #8. An iPhone test is still pending.
-- For #35, the recording screen opens a sample without microphone access. Local checks passed with the current book and with the two additional Hindi books from #88. The latter still need human review before release.
+- **25 Dec, 16:30 IST** — Verified #102 on the live recording screen after microphone denial. All 11 live smoke checks passed. [Regression results for #33](../tests/LIVE_MOBILE.md) include offline recovery and a six-day reading simulation.
+- The end-to-end retest after #106 is tracked in #21. Physical iPhone installation and launch are still unverified.
