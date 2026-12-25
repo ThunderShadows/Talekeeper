@@ -64,6 +64,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
 | 25 Dec | Codex (anshu2k24) | 105B story continuity checks on simulated transcripts (#87) | 5 | 0.836 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Sample book shortcut and playback checks (#35) | 0 | 0 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
