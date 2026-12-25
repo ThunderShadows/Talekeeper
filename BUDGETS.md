@@ -50,3 +50,4 @@ Update at the end of every session. Credits are estimates from list prices, assu
 | Date | Agent | Feature | Calls | Credits used (estimate) | Remaining (estimate) |
 |---|---|---|---|---|---|
 | 25 Dec | Orchestrator's Claude Code | Key check, storybook prompt tests, one sample story | 11 | 2 | 998 |
+| 25 Dec | Orchestrator's Claude Code | Transcription tests, about 95 seconds of audio (#5) | 4 | 1 | 997 |
