@@ -75,3 +75,13 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** Orchestrator's Claude Code (private shelf), Sumanth (samples and sharing)
 - **Agreed by:** Sumanth
 - **Link:** [issue #72](https://github.com/ThunderShadows/Talekeeper/issues/72)
+
+## 9. Sample stories ship in Hindi, Kannada and English
+- **When:** 25 Dec 2026, IST
+- **Decision:** Sample books go into the app only after a person who reads the language has checked them. We plan to ship Hindi, Kannada and English. The Tamil, Telugu, Bengali and Marathi stories are held until someone checks them.
+- **Why:** The stories are written by a model, and mistakes in a children's story would hurt trust. These three languages meet our goal of at least three.
+- **Alternatives considered:** Shipping all seven languages with unchecked text.
+- **Known limit:** This is only about the samples. Families can still record stories in any language the app supports.
+- **Proposed by:** gourav-banerjee7 (ship only checked languages)
+- **Agreed by:** Sumanth, who chose the three languages
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)

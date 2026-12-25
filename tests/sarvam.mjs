@@ -30,6 +30,37 @@ test("a second 429 stops, so there is no loop", async (t) => {
   assert.deepEqual([problem, calls], ["busy", 2]);
 });
 
+test("a slow 429 and its wait leave only the rest of the page timeout for the retry", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  // Native AbortSignal.timeout uses an internal clock, so drive it with the same fake timers.
+  t.mock.method(AbortSignal, "timeout", (ms) => {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), ms);
+    return controller.signal;
+  });
+  const send = t.mock.method(globalThis, "fetch", async (_, { signal }) => {
+    if (send.mock.callCount() === 0) {
+      t.mock.timers.tick(16_000);
+      return new Response(null, { status: 429, headers: { "Retry-After": "20" } });
+    }
+    t.mock.timers.tick(24_000);
+    signal.throwIfAborted();
+    return new Response("{}");
+  });
+  const result = sarvam("/test");
+  await new Promise(setImmediate);
+  t.mock.timers.tick(20_000);
+  await assert.rejects(result, { name: "AbortError" });
+  assert.equal(send.mock.callCount(), 2);
+});
+
+test("a caller timeout during Retry-After stops before a second request", async (t) => {
+  const send = t.mock.method(globalThis, "fetch", async () =>
+    new Response(null, { status: 429, headers: { "Retry-After": "1" } }));
+  await assert.rejects(sarvam("/test", {}, 20), { name: "AbortError" });
+  assert.equal(send.mock.callCount(), 1);
+});
+
 for (const [name, reply, expected] of [
   ["a 429 with a long wait", [429, "120"], "busy"],
   ["a 429 without Retry-After", [429], "busy"],

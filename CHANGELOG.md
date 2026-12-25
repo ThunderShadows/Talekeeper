@@ -16,4 +16,5 @@
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
 - **Added:** two Hindi sample books, "नीला सियार" and "जामुन का पेड़", made by putting simulated recordings through the app's real flow (#24).
 - **Live:** https://talekeeper-theta.vercel.app works end to end, tagged `demo-safe-v1` (#8, #80).
-- **Blocked:** nothing. Real phones are still untested.
+- **Tested:** the first story recorded on a real phone, in Kannada, worked from start to finish on the live site (#8).
+- **Blocked:** nothing. iPhones are not confirmed yet.
