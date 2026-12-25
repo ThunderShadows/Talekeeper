@@ -9,4 +9,5 @@
 - **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Added:** a page-by-page reading screen with narration (#8).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
+- **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.

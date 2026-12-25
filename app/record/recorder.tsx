@@ -26,7 +26,11 @@ const messages = {
   silent: { hi: "आवाज़ साफ़ सुनाई नहीं दी। दोबारा रिकॉर्ड करें।", en: "We couldn't hear any words. Please record again." },
   short: { hi: "यह कहानी बहुत छोटी है। थोड़ी लंबी कहानी सुनाइए।", en: "That was too short to make a book. Please tell a longer story." },
   busy: { hi: "अभी बहुत लोग इस्तेमाल कर रहे हैं। एक मिनट बाद कोशिश करें।", en: "It's busy right now. Please try again in a minute." },
-  paused: { hi: "अभी कहानी लिखी नहीं जा सकती। आपकी रिकॉर्डिंग सेव है।", en: "We can't write down stories right now. Your recording is saved." },
+  paused: { hi: "अभी नई किताबें नहीं बन सकतीं। आपकी रिकॉर्डिंग सेव है। थोड़ी देर बाद कोशिश करें।", en: "We can't make new books right now. Your recording is saved. Please try again later." },
+  offline: { hi: "इंटरनेट नहीं चल रहा। आपकी रिकॉर्डिंग सेव है। इंटरनेट आने पर फिर कोशिश करें।", en: "There's no internet. Your recording is saved. Try again when you're back online." },
+  slow: { hi: "इसमें ज़्यादा समय लग रहा है। आपकी रिकॉर्डिंग सेव है। थोड़ी देर बाद फिर कोशिश करें।", en: "This is taking longer than usual. Your recording is saved. Please try again in a little while." },
+  makeFailed: { hi: "कहानी की किताब नहीं बन सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't make your storybook. Your recording is saved, so please try again." },
+  narrateFailed: { hi: "किताब की आवाज़ नहीं बन सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't add the narration. Your recording is saved, so please try again." },
   writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
 } satisfies Record<string, Message>;
 
@@ -199,6 +203,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
 
   /** Writes down the recording, turns it into a storybook, then reads it aloud. Finished steps are saved on the server and reused. */
   async function write(from: { recording: string; seconds: number | null }, retry: boolean) {
+    let failed: Message = messages.writeFailed;
     setProblem(null);
     setStep("writing");
     try {
@@ -206,11 +211,13 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
       if (!mounted.current) return;
       if (reply.status === "done") {
         setStep("making");
+        failed = messages.makeFailed;
         reply = await runJob("/api/storybooks", { id: reply.id, retry });
         if (!mounted.current) return;
         if (reply.status === "done" && reply.draft) {
           const { id, draft } = reply;
           setStep("narrating");
+          failed = messages.narrateFailed;
           const narration = `/api/storybooks/${id}/narration`;
           reply = await runJob(retry ? `${narration}?retry=true` : narration, {}, () => narration);
           if (!mounted.current) return;
@@ -222,11 +229,11 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
       }
       const why = reply.problem;
       if (why === "day-limit" || why === "device-limit") return setReached(why);
-      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : messages.writeFailed);
+      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : reply.status === "working" ? messages.slow : failed);
     } catch (error) {
       console.error(error);
       if (!mounted.current) return;
-      setProblem(messages.writeFailed);
+      setProblem(navigator.onLine ? failed : messages.offline);
     }
     setStep("stuck");
   }
