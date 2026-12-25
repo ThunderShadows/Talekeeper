@@ -15,16 +15,38 @@ export class SarvamError extends Error {
   }
 }
 
-/** Calls Sarvam from the server. Never retries by itself. */
-export async function sarvam(path: string, init: RequestInit = {}, timeout = 60_000) {
-  const response = await fetch(API + path, {
+const MAX_WAIT_SECONDS = 20;
+
+/** How long Sarvam asked us to wait, in seconds, or null if it didn't say. */
+function retryAfter(response: Response) {
+  const value = response.headers.get("retry-after");
+  if (!value) return null;
+  const seconds = /^\d+$/.test(value) ? Number(value) : (Date.parse(value) - Date.now()) / 1000;
+  return Number.isFinite(seconds) ? Math.max(0, seconds) : null;
+}
+
+/**
+ * Calls Sarvam from the server. Only a 429 with a short Retry-After is tried again, and only once.
+ * Everything else, including 402 (no credits), fails straight away.
+ */
+export async function request(path: string, init: RequestInit = {}, timeout = 60_000): Promise<Response> {
+  const send = () => fetch(API + path, {
     ...init,
     headers: { ...init.headers, "api-subscription-key": process.env.SARVAM_API_KEY ?? "" },
     signal: AbortSignal.timeout(timeout),
   });
+  let response = await send();
+  const wait = response.status === 429 ? retryAfter(response) : null;
+  if (wait !== null && wait <= MAX_WAIT_SECONDS) {
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    response = await send();
+  }
   if (!response.ok) throw new SarvamError(response.status, (await response.text()).slice(0, 300));
-  return response.json();
+  return response;
 }
+
+export const sarvam = async (path: string, init?: RequestInit, timeout?: number) => (await request(path, init, timeout)).json();
 
 export const post = (path: string, body: unknown, timeout?: number) =>
   sarvam(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }, timeout);
