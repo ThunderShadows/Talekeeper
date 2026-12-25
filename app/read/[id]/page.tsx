@@ -34,7 +34,7 @@ export default async function ReadPage(props: Props) {
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <p className="label">Sample story generated with Sarvam</p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
-      <Reader pages={story.pages} language={story.language} />
+      <Reader pages={story.pages} language={story.language} quiz={story.quiz} />
     </main>
   );
 }
