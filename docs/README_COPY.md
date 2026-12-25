@@ -33,8 +33,9 @@ The child gets one story to read each day, with the text on screen while it is r
 1. Open https://talekeeper-theta.vercel.app on a phone.
 2. Open today's story and press **Listen**. Turn the pages, then play the quiz.
 3. Go back to the home screen to see the streak.
-4. To make a book, press **Tell a story** and talk for about 45 seconds in any of the 11 languages below. In our three timed runs that finished, it was ready 62 to 79 seconds after saving.
-5. Can't record? The recording screen links to a sample book.
+4. Press **Tell a story**, then open the sample book there. It works without a microphone.
+
+**Have a few more minutes?** On the same screen, press **Start recording** and talk for about 45 seconds in any of the languages below. In our three timed runs that finished, the book was ready 62 to 79 seconds after saving.
 
 **Languages:** Hindi, English, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi and Odia. We have made full books on the live site in Hindi and Kannada.
 

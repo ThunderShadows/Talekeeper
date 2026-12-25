@@ -1,0 +1,63 @@
+# Demo script (2 minutes 30 seconds)
+
+A phone recording of the live site, with a voice-over. A person records it.
+
+**The rule for this video:** everything on screen is the real app. The story is simulated, and the video says so.
+
+## Script
+
+| Time | On screen | Voice-over |
+|---|---|---|
+| 0:00–0:14 | Title card, then the home screen | "Many family stories are only ever told aloud. TaleKeeper turns them into books a child can open every day." |
+| 0:14–0:32 | Tap **Tell a story**, then **Start recording**. The timer runs. Caption: *Simulated recording, made with Sarvam* | "A grandparent presses one button and talks, in their own language. Here, a Sarvam voice is telling a Hindi folk tale." |
+| 0:32–0:38 | Tap **Stop**, then **Save this story** | "No typing, and no login." |
+| 0:38–0:52 | The three waiting screens, sped up. Caption: *Sped up. This took __ seconds* | "Saaras writes the story down. Sarvam 105B turns it into short pages and a quiz. Bulbul reads it aloud." |
+| 0:52–1:08 | The finished book. Play a few seconds of page 1, choose who told it, then tap **Save this book** | "The family checks the book, says who told it, and saves it." |
+| 1:08–1:18 | Home screen. The new book is today's story | "Now it's today's story." |
+| 1:18–1:42 | Tap **Read and listen**, then **Listen**. Let one full page play, then turn to the next | "The child reads along while each page is read aloud." Then let the narration play. |
+| 1:42–2:00 | The quiz. Tap one wrong answer and two right ones | "Three easy questions help them remember it. After a wrong answer, they see the right one." |
+| 2:00–2:12 | Home screen: day of reading, stories finished, quiz answers and family shelf | "Every day of reading grows the streak, and every story stays on the family shelf." |
+| 2:12–2:22 | Open a sample book, with its label clear on screen | "No story yet? Start with a sample, generated with Sarvam and labelled that way." |
+| 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
+
+**Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B and Bulbul · Sample stories generated with Sarvam · Read More Books
+
+## Storyboard
+
+| Shot | What to frame |
+|---|---|
+| 1. Hook | The title on a plain background, then the phone |
+| 2. Record | The big record button and the timer, with the caption readable |
+| 3. Waiting | All three step names, so each Sarvam product matches a screen |
+| 4. Review | The title and first page, then who told it |
+| 5. Read | The whole page of text. Don't talk over the narration |
+| 6. Quiz | The question, all three choices and the mark |
+| 7. Home | Today's story ticked, the three numbers, then the shelf |
+| 8. Close | The link, large enough to type |
+
+## Before recording
+
+- [ ] Run `node tests/smoke.mjs https://talekeeper-theta.vercel.app` from the commit that is live. Every check should pass.
+- [ ] Use a private window, so the shelf, streak and quiz start empty. Turn on Do Not Disturb.
+- [ ] Choose the story. Either play the simulated monkey and crocodile recording (`bandar-aur-magarmachh`, 46 seconds, in #66), or have a teammate tell one. If a teammate tells it, change the caption to *Told by a team member*, and change the voice-over at 0:14 to match.
+- [ ] Do one practice run. Each book uses about 2 credits, and a phone can make 5 stories a day.
+- [ ] Record the whole story, and cut most of it in the edit.
+- [ ] Watch the finished book before using that take. The app writes a new version each time, so check that the plot makes sense.
+- [ ] Put the real waiting time in the caption at 0:38. The three live runs that finished took 62 to 79 seconds.
+
+## If something goes wrong
+
+- **A step fails:** tap **Try again**. Finished steps are kept, so it carries on from there. Record again if the take looks untidy.
+- **The daily limit is reached, or the site is slow:** use an earlier complete take.
+- **Never** fake a screen, or join two different stories as if they were one.
+
+## What not to say or show
+
+- Don't call the simulated recording a real grandparent, or the person tapping a real child.
+- Don't claim users, reviews or reading results. We have none yet.
+- Don't show a longer streak than the days really read.
+- Don't show any keys, dashboards or private messages.
+
+## When spoken answers are live (#76)
+
+At 1:42, answer one question aloud with **Say your answer**, and add: "They can also say the answer, and Dictate understands it." Add Dictate to the closing card.
