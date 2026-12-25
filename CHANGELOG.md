@@ -4,6 +4,7 @@
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
 - **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
 - **Added:** record or upload a story by voice at `/record` (#4).
+- **Added:** open a sample book from the recording screen without using the microphone or uploading a file (#35).
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
 - **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
