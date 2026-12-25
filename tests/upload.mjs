@@ -121,12 +121,13 @@ test("a full store refuses the upload, but still clears what was abandoned", asy
   assert.deepEqual([status, asked.length, deleted], [400, 0, ["recordings/recording-old.webm"]]);
 });
 
-test("a book can't be saved once the clean-up may be deleting it", async (t) => {
+test("a book can't be saved or narrated once the clean-up may be deleting it", async (t) => {
   for (const name of NAMES) delete process.env[name];
   Object.assign(process.env, { NODE_ENV: "development" });
   t.mock.method(console, "log", () => {});
   const { saveStory } = await import("../lib/saved.ts");
   const { cleanUp } = await import("../lib/clean-up.ts");
+  const { startNarration } = await import("../lib/narrate.ts");
   const start = process.cwd();
   const folder = await mkdtemp(join(tmpdir(), "talekeeper-saved-"));
   process.chdir(folder);
@@ -154,14 +155,26 @@ test("a book can't be saved once the clean-up may be deleting it", async (t) => 
       if (order === "together") [story] = await Promise.all(steps.map((step) => step()));
       else for (const step of order === "save first" ? steps : steps.toReversed()) story = (await step()) ?? story;
       const label = `${hours} hours, ${order}`;
-      assert.equal(!!story, hours < 24, label);
+      assert.equal(story === "expired" ? story : !!story, hours < 24 ? true : "expired", label);
       assert.equal(has(`stories/${left}.json`), hours < 24, label);
       assert.equal(has(audio), hours < 25, label);
     }
   }
+  // An expired book must not pay for narration, on the first try or a retry. One that is still in time may.
+  const paid = t.mock.method(globalThis, "fetch", async () => { throw new Error("no network"); });
+  for (const [hours, runs] of [[24.5, false], [23.5, true]]) for (const failedBefore of [false, true]) {
+    await make(hours);
+    const state = join(".data", names[2]);
+    if (failedBefore) await writeFile(state, JSON.stringify({ status: "failed", problem: "failed" }));
+    else await rm(state);
+    const job = await startNarration(left, failedBefore);
+    assert.equal(!!job.run, runs, `${hours} hours`);
+    if (!runs) assert.deepEqual(job.state, { status: "failed", problem: "expired" });
+  }
+  assert.equal(paid.mock.callCount(), 0);
   // Saving twice still works later, because the story is already safe.
   await make(1);
   await saveStory(left, { name: "x" });
   t.mock.timers.enable({ apis: ["Date"], now: Date.now() + 90 * 3_600_000 });
-  assert.ok(await saveStory(left, { name: "x" }));
+  assert.equal((await saveStory(left, { name: "x" })).id, left);
 });

@@ -1,5 +1,5 @@
 import "server-only";
-import { SAVE_WITHIN_MS } from "./clean-up";
+import { expired } from "./clean-up";
 import { checkNarration } from "./narrate";
 import { deleteStored, readJson, writeJson } from "./store";
 import type { Story } from "./story";
@@ -13,15 +13,15 @@ const storyFile = (id: string) => `stories/${id}.json`;
 /** A finished family story, or null if it was never saved. Makes no Sarvam calls. */
 export const getSavedStory = (id: string) => readJson<Story>(storyFile(id));
 
-/** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording. */
-export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | null> {
+/** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording. Returns null if it isn't ready. */
+export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | "expired" | null> {
   const earlier = await getSavedStory(id);
   if (earlier) return earlier;
   const [book, narration, source] = await Promise.all([checkStorybook(id), checkNarration(id), readJson<Transcript>(transcriptFile(id))]);
-  if (book?.status !== "done" || narration?.status !== "done" || !source) return null;
+  // The clean-up may be about to delete an old book, or already has. Saving it then would lose the narration.
+  if (!book || !source || (book.status === "done" && expired(book.draft))) return "expired";
+  if (book.status !== "done" || narration?.status !== "done") return null;
   const { title, language, createdAt, transcript, quiz } = book.draft;
-  // The clean-up may be about to delete an older book, and saving it then would lose the narration.
-  if (!(Date.now() - Date.parse(createdAt) < SAVE_WITHIN_MS)) return null;
   const story: Story = { contractVersion: 1, id, title, language, teller, createdAt, sample: false, transcript, pages: narration.pages, quiz };
   await writeJson(storyFile(id), story);
   // The book is safe now, so a failed clean-up must not look like a failed save.

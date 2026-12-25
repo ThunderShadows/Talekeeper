@@ -13,6 +13,7 @@ export async function POST(request: Request) {
   if (!isStoryId(body?.id) || !name) return Response.json({ error: "Not saved" }, { status: 400 });
   try {
     const story = await saveStory(body.id, relation ? { name, relation } : { name });
+    if (story === "expired") return Response.json({ error: "Book expired" }, { status: 410 });
     if (!story) return Response.json({ error: "Book not ready" }, { status: 409 });
     revalidatePath(`/read/${story.id}`);
     return Response.json({ id: story.id });

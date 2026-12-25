@@ -2,6 +2,7 @@ import "server-only";
 import { BlobNotFoundError, head, put } from "@vercel/blob";
 import { rename, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
+import { expired } from "./clean-up";
 import { SarvamError, request, type Problem } from "./sarvam";
 import { storageMode } from "./storage-mode";
 import { readJson, readStored, updateJson, writeJson } from "./store";
@@ -119,6 +120,7 @@ export async function startNarration(id: string, retry: boolean): Promise<Job | 
   const book = await checkStorybook(id);
   if (book?.status !== "done" || book.draft.id !== id) return null;
   const draft = book.draft;
+  if (expired(draft)) return { state: { status: "failed", problem: "expired" } };
   const state = { status: "working", at: Date.now(), completed: 0, total: draft.pages.length } as const;
   // Claim once even when two devices start the same story at the same time.
   const alreadyStarted = new Error("Narration already started");

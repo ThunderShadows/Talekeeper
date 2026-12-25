@@ -6,9 +6,11 @@ type StoredFile = { pathname: string; uploadedAt: Date };
 
 const HOUR_MS = 60 * 60 * 1000;
 /** How long an unsaved book can still be saved. */
-export const SAVE_WITHIN_MS = 24 * HOUR_MS;
+const SAVE_WITHIN_MS = 24 * HOUR_MS;
 /** Deleting starts an hour after saving stops. A request lasts minutes, so a save and a clean-up can never overlap. */
 const DELETE_AFTER_MS = SAVE_WITHIN_MS + HOUR_MS;
+/** Whether an unsaved book is too old to save. Such a book must not be narrated either, because nobody could keep it. */
+export const expired = (book: { createdAt: string }) => !(Date.now() - Date.parse(book.createdAt) < SAVE_WITHIN_MS);
 /** Keeps one clean-up short. Anything left waits for the next one. */
 const MOST_AT_ONCE = 50;
 
