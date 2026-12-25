@@ -12,7 +12,7 @@ const storyFile = (id: string) => `stories/${id}.json`;
 /** A finished family story, or null if it was never saved. Makes no Sarvam calls. */
 export const getSavedStory = (id: string) => readJson<Story>(storyFile(id));
 
-/** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording. */
+/** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording if it is still there. */
 export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | null> {
   const earlier = await getSavedStory(id);
   if (earlier) return earlier;
