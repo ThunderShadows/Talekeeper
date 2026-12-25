@@ -29,7 +29,7 @@ const signIn = `${part({ alg: "none" })}.${part({ exp: Date.now() / 1000 + 36_00
 const NAMES = ["BLOB_STORE_ID", "BLOB_READ_WRITE_TOKEN", "BLOB_WEBHOOK_PUBLIC_KEY", "VERCEL_OIDC_TOKEN"];
 
 /** Asks for an upload with these settings, and records what the app asks Vercel for. */
-async function ask(settings, pathname = "recordings/recording.webm", { blobs = [], savedLate = [], broken = false } = {}) {
+async function ask(settings, pathname = "recordings/recording.webm", { blobs = [], savedLate = [], broken = false, unsure = false } = {}) {
   globalThis.later = [];
   for (const name of NAMES) delete process.env[name];
   Object.assign(process.env, { NODE_ENV: "production" }, settings);
@@ -37,13 +37,18 @@ async function ask(settings, pathname = "recordings/recording.webm", { blobs = [
   const agent = new MockAgent();
   agent.disableNetConnect();
   setGlobalDispatcher(agent);
-  const files = agent.get(/blob\.vercel-storage\.com/);
-  for (const id of savedLate) files.intercept({ path: (path) => path.startsWith(`/stories/${id}.json`) }).reply(200, "{}", { headers: { "content-type": "application/json" } }).persist();
-  files.intercept({ path: () => true }).reply(404, "").persist();
+  // Reads go through a cache, which here always has an old "not found".
+  agent.get(/blob\.vercel-storage\.com/).intercept({ path: () => true }).reply(404, "").persist();
   const api = agent.get("https://vercel.com");
   const deleted = [];
+  api.intercept({ path: (path) => path.startsWith("/api/blob") && path.includes("url=") }).reply(({ path }) => {
+    if (unsure) return { statusCode: 403, data: { error: { code: "forbidden" } } };
+    const name = new URL(path, "https://x").searchParams.get("url");
+    return savedLate.some((id) => name === `stories/${id}.json`) ? { statusCode: 200, data: { url: "", pathname: name, size: 1, uploadedAt: new Date().toISOString() } }
+      : { statusCode: 404, data: { error: { code: "not_found" } } };
+  }).persist();
   api.intercept({ path: (path) => path.startsWith("/api/blob/delete"), method: "POST" }).reply(broken ? 403 : 200, ({ body }) => { deleted.push(...JSON.parse(body).urls); return broken ? { error: { code: "forbidden" } } : {}; }).persist();
-  api.intercept({ path: (path) => path.startsWith("/api/blob") && !path.includes("signed-token") && !path.includes("delete") }).reply(200, { blobs, hasMore: false }).persist();
+  api.intercept({ path: (path) => path.startsWith("/api/blob") && !path.includes("signed-token") && !path.includes("delete") && !path.includes("url=") }).reply(200, { blobs, hasMore: false }).persist();
   api.intercept({ path: "/api/blob/signed-token", method: "POST" }).reply(200, ({ body }) => {
     const limits = JSON.parse(body);
     asked.push(limits);
@@ -113,6 +118,12 @@ test("a failed clean-up doesn't stop the upload", async (t) => {
   const errors = t.mock.method(console, "error", () => {});
   assert.equal((await ask(store, undefined, { blobs, broken: true })).status, 200);
   assert.equal(errors.mock.callCount(), 1);
+});
+
+test("nothing from a book is deleted if the store can't say whether it was saved", async (t) => {
+  const errors = t.mock.method(console, "error", () => {});
+  const { status, deleted } = await ask(store, undefined, { blobs: [file(`storybooks/${left}/${mp3}`, 50)], unsure: true });
+  assert.deepEqual([status, deleted, errors.mock.callCount()], [200, [], 1]);
 });
 
 test("a full store refuses the upload, but still clears what was abandoned", async (t) => {

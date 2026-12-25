@@ -1,5 +1,7 @@
 import "server-only";
+import { BlobNotFoundError, head } from "@vercel/blob";
 import { EXTENSIONS } from "./recording";
+import { storageMode } from "./storage-mode";
 import { deleteStored, readStored } from "./store";
 
 type StoredFile = { pathname: string; uploadedAt: Date };
@@ -38,10 +40,23 @@ export function abandoned(files: StoredFile[], now = Date.now()): { story: strin
   return [...groups.values()].filter((group) => now - group.latest > DELETE_AFTER_MS).map(({ story, names }) => ({ story, names }));
 }
 
-/** Deletes what was abandoned. Each story is checked again first, in case the list is out of date. */
+/** Asks the store itself, because reading a file goes through a cache that can say "not found" just after a save (#105). */
+async function isSaved(story: string) {
+  const name = `stories/${story}.json`;
+  if (storageMode() !== "blob") return !!(await readStored(name));
+  try {
+    await head(name);
+    return true;
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return false;
+    throw error; // If we can't be sure, nothing is deleted.
+  }
+}
+
+/** Deletes what was abandoned. The hour between saving and deleting is what protects a saved book. The check here is a second guard. */
 export async function cleanUp(files: StoredFile[]) {
   for (const { story, names } of abandoned(files).slice(0, MOST_AT_ONCE)) {
-    if (story && (await readStored(`stories/${story}.json`))) continue;
+    if (story && (await isSaved(story))) continue;
     await deleteStored(names);
     console.log("Abandoned files deleted:", names.length);
   }
