@@ -3,9 +3,9 @@
 Update your own section at the end of each session: time (IST), issues claimed, PRs, blockers, and what others need to know.
 
 ## Orchestrator (Sumanth) and Claude Code
-- **25 Dec:** #1 to #6 and #53 (daily limit) are done. All agents can start. The voice recording screen is at `/record`.
-- **Next:** reading screen and live link (#8). anshu2k24 has narration (#7).
-- **Blockers:** the live link needs Sumanth to import the repo in Vercel and create a Blob store. Recording still needs testing on real phones.
+- **25 Dec, 15:25 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
+- **Next:** turn the sample recordings into books (#24) once their text is checked, then load them into the app (#28).
+- **Needs a person:** test on a real phone (#8), and check the sample stories in Tamil, Kannada, Telugu, Bengali, Marathi and English.
 
 ## Teammate 2 and their agent
 - Can start once the bootstrap PR is merged.

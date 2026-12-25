@@ -6,6 +6,8 @@ Built for the Sarvam Year-End Hackathon, Read More Books track.
 
 **Status:** Day 1. The app skeleton shows one sample story with narration. Stories can be recorded at `/record`, written down and turned into a storybook. Narration for new stories, daily reading, the quiz and the streak are being built this week.
 
+**Try it:** https://talekeeper-theta.vercel.app (no login needed)
+
 ## Run it
 
 You need Node.js 20.9 or newer.
