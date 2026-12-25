@@ -4,7 +4,7 @@ TaleKeeper helps children read more and remember it, using their own family's st
 
 Built for the Sarvam Year-End Hackathon, Read More Books track.
 
-**Status:** Day 1. The app skeleton shows one sample story with narration. Stories can be recorded at `/record`, written down and turned into a storybook. Narration for new stories, daily reading, the quiz and the streak are being built this week.
+**Status:** The core loop works on the live link. Record a story, check the narrated book, save it, read it, take the quiz and keep a streak. More sample stories and spoken quiz answers are being added this week.
 
 **Try it:** https://talekeeper-theta.vercel.app (no login needed)
 
