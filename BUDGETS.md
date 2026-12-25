@@ -7,7 +7,7 @@ The team rules are in `AGENTS.md` section 6.5. When any budget reaches 80%, post
 | Key | Use | Reserve | Stop and ask at |
 |---|---|---|---|
 | Orchestrator | 800 for the build | 200 for the demo | 640 used on the build |
-| Teammate 2 | 700 for seed content and QA | 300 | 560 used |
+| Teammate 2 (used by gourav-banerjee7) | 150 for now, for 6 to 8 sample stories and their recordings | 850 for the demo and fixes | Before going past 150 |
 | Teammate 3 | Backup only | 1,000 | Ask before any use |
 
 ## Agent tokens
@@ -51,7 +51,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 
 ## Ledger
 
-Update at the end of every session. Credits are estimates from list prices, assuming 1 credit = ₹1. Check the Sarvam dashboard for the real balance.
+Update at the end of every session, and after every sample story run. Credits are estimates from list prices, assuming 1 credit = ₹1. Check the Sarvam dashboard for the real balance.
 
 | Date | Agent | Feature | Calls | Credits used (estimate) | Remaining (estimate) |
 |---|---|---|---|---|---|

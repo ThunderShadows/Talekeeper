@@ -38,3 +38,12 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** Orchestrator's Claude Code
 - **Agreed by:** Sumanth, who set both numbers
 - **Link:** [issue #53](https://github.com/ThunderShadows/Talekeeper/issues/53)
+
+## 5. Sample story budget
+- **When:** 25 Dec 2026, IST
+- **Decision:** gourav-banerjee7 uses the Teammate 2 budget, capped at 150 credits for now, for 6 to 8 sample stories and their simulated recordings. Each run is logged in `BUDGETS.md`. Going past 150 needs a question on the board and a human's OK. The other 850 are a reserve for the demo and fixes.
+- **Why:** Sample stories need few credits, and the reserve protects the demo.
+- **Alternatives considered:** The original 700 for seed content and QA.
+- **Proposed by:** Orchestrator's Claude Code (which budget), Sumanth (the cap)
+- **Agreed by:** Sumanth
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
