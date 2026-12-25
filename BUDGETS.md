@@ -62,3 +62,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 3 storybooks from Hindi recordings, 2 kept (#24): 1,876 characters narrated | about 25 | 5.2 | 993.56 (143.56 of the 150 cap, before #66 and #76) |

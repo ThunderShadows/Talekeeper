@@ -14,4 +14,5 @@
 - **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
 - **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
+- **Added:** two Hindi sample books, "नीला सियार" and "जामुन का पेड़", made by putting simulated recordings through the app's real flow (#24).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.
