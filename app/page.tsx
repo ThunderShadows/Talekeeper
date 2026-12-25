@@ -14,8 +14,7 @@ export default async function Home() {
         <article key={story.id} lang={story.language}>
           <h2>{story.title}</h2>
           {story.sample && <p className="label" lang="en">Sample story generated with Sarvam</p>}
-          <p>{story.pages[0].text}</p>
-          <audio controls preload="none" src={story.pages[0].audio} />
+          <Link className="button quiet" href={`/read/${story.id}`}><span lang="hi">पढ़िए और सुनिए</span><small>Read and listen</small></Link>
         </article>
       ))}
     </main>
