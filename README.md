@@ -31,6 +31,32 @@ No one to record with you? Open a sample story from the home screen. Samples are
 
 The sample stories were made with the same models, using the files in [`scripts/`](scripts).
 
+## Architecture
+
+The phone starts each step and checks its progress. Next.js keeps the Sarvam key on the server and reuses completed work if the family needs to retry.
+
+```mermaid
+flowchart TB
+    App["Phone browser<br/>Record, review and read"]
+    App -->|"Save locally"| Local[("Shelf links, streak<br/>and quiz scores")]
+    App <-->|"Authorize upload<br/>Start and poll jobs"| Server["Next.js on Vercel<br/>Server routes"]
+    App -->|"Upload recording"| Blob[("Vercel Blob<br/>Books and audio")]
+    Server <-->|"Read and save"| Blob
+
+    subgraph Sarvam["Sarvam AI"]
+        STT["1 · Saaras v4<br/>Transcribe"]
+        LLM["2 · Sarvam 105B<br/>Write pages and quiz"]
+        TTS["3 · Bulbul v4 Flash<br/>Narrate each page"]
+    end
+    Server --> STT
+    Server --> LLM
+    Server --> TTS
+```
+
+[Saaras](lib/transcribe.ts) uses the Batch API for recordings over 28 seconds or of unknown length. The family checks the [narrated pages](lib/narrate.ts) before saving the book. Anyone with its link can read it, but each browser keeps its own reading progress.
+
+Children answer by tapping. [Spoken answers with Dictate](https://github.com/ThunderShadows/Talekeeper/pull/76) are under review.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) 20.9 or newer.
