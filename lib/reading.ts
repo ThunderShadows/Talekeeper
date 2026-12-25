@@ -29,11 +29,13 @@ export function markRead(id: string) {
 }
 
 /**
- * Picks a story never read before, or else the one read longest ago.
- * Only looks at earlier days, so the choice stays the same after today's story is finished.
+ * The first story finished today stays until midnight, even if new stories are added.
+ * Before that, picks a story never read before, or else the one read longest ago.
  */
 export function todaysStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string): T | undefined {
-  const lastRead = (id: string) => Object.keys(days).filter((day) => day < today && days[day].includes(id)).sort().at(-1) ?? "";
+  const finished = days[today]?.map((id) => stories.find((story) => story.id === id)).find((story) => !!story);
+  if (finished) return finished;
+  const lastRead = (id: string) => Object.keys(days).filter((day) => days[day].includes(id)).sort().at(-1) ?? "";
   return stories.reduce<T | undefined>((best, next) => (!best || lastRead(next.id) < lastRead(best.id) ? next : best), undefined);
 }
 
