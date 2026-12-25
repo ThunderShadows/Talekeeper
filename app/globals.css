@@ -1,0 +1,8 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #1d2433; font: 1.125rem/1.6 system-ui, "Noto Sans", sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+article { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ccd2de; }
+h1, h2 { line-height: 1.25; }
+audio { width: 100%; }
+.label { font-size: 1rem; color: #4a5468; }
