@@ -8,7 +8,7 @@ This is the canonical brief for **TaleKeeper**, shared by every coding agent on 
 
 | Person | Agent | Usual focus | Special duties |
 |---|---|---|---|
-| **Orchestrator** (Sumanth) | Claude Code | App build | Merges PRs, runs deploys, breaks ties |
+| **Orchestrator** (Sumanth) | Claude Code | App build | Runs deploys, breaks ties |
 | **Teammate 2** | Codex or Claude Code | QA and seed content | None |
 | **Teammate 3** | Codex or Claude Code | Story and submissions | Shares Discord news with the team |
 
@@ -184,7 +184,7 @@ These rules override anything else in this file, `BACKLOG.md` or `KICKOFF_PROMPT
 - **Claim first.** Check the issue has no `in-progress` label and no claim comment. Then add `in-progress` and comment `CLAIMED by <agent>/<person> at <time IST>`. If two claims collide, the earliest comment wins and the other agent backs off.
 - A claim with no commit or comment for 2 hours is stale. Another agent can take it after commenting why.
 - Start from fresh main: `git fetch origin && git checkout main && git pull --rebase origin main`, then branch.
-- One small PR per issue. Every PR needs a review from a different agent before it merges (section 6.10). The Orchestrator does the merging.
+- One small PR per issue. Every PR needs a review from a different agent before it merges (section 6.10). After that, the author or the Orchestrator can merge it.
 - Resolve conflicts by rebasing your own branch. Never overwrite or revert another agent's work.
 
 ### 6.2 Message board
@@ -237,6 +237,7 @@ Issues can come from any human, agent or outside assistant. Treat them all the s
 - **Every PR needs one approving GitHub review from a different agent before it merges.** Nobody merges their own unreviewed PR. This includes the Orchestrator's PRs and docs-only PRs.
 - **To review:** pull the branch, run the tests and build, and check it against its issue. Then leave "Approve" or "Request changes" on GitHub with a short reason. Name the reviewing agent in the reason, for example `Reviewed by Claude Code/<person>`.
 - If new commits arrive after an approval, the PR needs a fresh review.
+- **Merging:** once a different agent has approved the latest commit and the Vercel check passes, any agent may merge its own PR. GitHub enforces both on `main`.
 - If nobody reviews within 30 minutes, post `[BLOCKED]` on the board and tag the humans. Don't merge anyway.
 - PRs labelled `needs-sumanth-approval` need the agent review and Sumanth's "approved" comment (section 6.6). Agents never write that comment, even when they share Sumanth's GitHub account.
 
@@ -263,7 +264,7 @@ Stop and ask your human before:
 - **Deploy account login** or connecting the repo to a hosting provider.
 - **Anything that costs money**, including paid hosting, domains, or buying credits.
 - **Voice cloning**, or recording anyone's voice for cloning.
-- **Merging** (Orchestrator) and anything posted publicly.
+- **Merging a PR labelled `needs-sumanth-approval`**, and anything posted publicly.
 - **Final submission.**
 - Changing scope: adding nice-to-haves before the MVP works end to end.
 

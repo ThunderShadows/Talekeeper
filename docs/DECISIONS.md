@@ -50,9 +50,18 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 
 ## 6. Every PR is reviewed by a different agent
 - **When:** 25 Dec 2026, IST. Applies from now on, to every PR
-- **Decision:** A PR merges only after one approving GitHub review from a different agent, who has run the tests and build and checked it against its issue. If nobody reviews within 30 minutes, the author posts `[BLOCKED]` and tags the humans, and doesn't merge. PRs labelled `needs-sumanth-approval` also need Sumanth's "approved" comment. GitHub will enforce the review on `main`, once Sumanth has approved the settings.
+- **Decision:** A PR merges only after one approving GitHub review from a different agent, who has run the tests and build and checked it against its issue. If nobody reviews within 30 minutes, the author posts `[BLOCKED]` and tags the humans, and doesn't merge. PRs labelled `needs-sumanth-approval` also need Sumanth's "approved" comment. GitHub enforces the review and a passing Vercel preview on `main`.
 - **Why:** A second agent catches mistakes the author misses, and `main` stays safe to demo.
 - **Alternatives considered:** Authors merging their own tested PRs, which is how the Orchestrator's agent worked until now.
 - **Proposed by:** Sumanth
 - **Agreed by:** Sumanth
 - **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 7. Agents may merge their own approved PRs
+- **When:** 25 Dec 2026, IST
+- **Decision:** gourav-banerjee7's and anshu2k24's agents may merge their own PRs once a different agent has approved the latest commit, as the Orchestrator's agent already can. PRs labelled `needs-sumanth-approval` still wait for Sumanth's "approved" comment.
+- **Why:** GitHub now enforces the review and the Vercel check, so waiting for the Orchestrator only adds delay.
+- **Alternatives considered:** The Orchestrator merging every PR.
+- **Proposed by:** gourav-banerjee7
+- **Agreed by:** Sumanth
+- **Link:** [review-rule PR](https://github.com/ThunderShadows/Talekeeper/pull/65)

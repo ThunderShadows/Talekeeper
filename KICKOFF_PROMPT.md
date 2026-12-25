@@ -35,7 +35,7 @@ You are the Orchestrator's Claude Code on TaleKeeper (https://github.com/Thunder
 5. Open the bootstrap PR covering the bootstrap, stack and story contract issues (Closes #N for each). Merge it once the Orchestrator is happy, then tell the Orchestrator it is merged so the teammates' agents can start. The story contract must be on main today.
 6. Then build the Day 1 side:app issues: record a story by voice (with audio upload for simulated recordings), transcribe with saaras:v4 (Batch API for recordings over 30 seconds), storybook with sarvam-105b, narration with bulbul:v4-flash, and the reading screen with the sample story plus a first live link. Ask before any deploy account login.
    Work through them in sequence, or split them across sessions, but keep one issue per branch: claim it (in-progress label plus a claim comment), pull latest main, branch app/<issue#>-slug, small commits, small PR with Closes #<n>, test on a phone-sized viewport.
-7. Review any PRs opened by the teammates' agents; they can touch any part of the repo. Check the needs-sumanth-approval rule, then merge them with the Orchestrator's OK.
+7. Review any PRs opened by the teammates' agents; they can touch any part of the repo. Check the needs-sumanth-approval rule, then approve or request changes (AGENTS.md section 6.10).
 8. Be frugal with Sarvam credits: short test clips, cache every generated output, no retry loops.
 9. At the end of the session, update docs/STATUS.md, CHANGELOG.md and DAILY_CHECKLIST.md, and give the Orchestrator a short status: issues closed, open, blockers, live link if any, and today's human tasks (a commit today, leaderboard update with the repo link, Post 1 once drafted).
 ```
@@ -45,7 +45,7 @@ You are the Orchestrator's Claude Code on TaleKeeper (https://github.com/Thunder
 ```
 Day 2, Orchestrator's Claude Code. Read AGENTS.md, docs/STATUS.md and CHANGELOG.md. Pull latest main. List open side:app issues for "Day 2 - Dec 26" and unfinished earlier side:app issues.
 Finish leftovers first, then: connect recording, storybook and narration into one flow; today's story; the quiz written by sarvam-105b; spoken answers through Dictate; friendly error handling.
-Claim each issue, branch app/<issue#>-slug, small PRs with Closes #<n>, test on a phone-sized viewport. Review and merge PRs from Teammate 2's and Teammate 3's agents with the Orchestrator's OK.
+Claim each issue, branch app/<issue#>-slug, small PRs with Closes #<n>, test on a phone-sized viewport. Review PRs from Teammate 2's and Teammate 3's agents (AGENTS.md section 6.10).
 Update docs/STATUS.md, CHANGELOG.md and DAILY_CHECKLIST.md, and remind the Orchestrator of today's human tasks: a commit today, Post 2, the day's checkpoint if the team wants to do it.
 ```
 
@@ -100,7 +100,7 @@ You are Teammate 2's coding agent on TaleKeeper (https://github.com/ThunderShado
 3. Check GitHub access. Check that SARVAM_API_KEY is Teammate 2's own key in the environment or a git-ignored .env; if missing, ask Teammate 2 to add it. Never ask for it in chat.
 4. Work on any open issue, usually starting with side:qa. If a change touches the story contract, the stack, shared files or another agent's work, post a [PROPOSAL] on the Agent Message Board (issue #46) first. If you are unsure, ask there before assuming.
 5. Start your Day 1 or Day 2 side:qa issues: generate 5 to 6 short grandparent-style stories with sarvam-105b in at least 3 Indian languages (ideally public-domain folk tale retellings such as the Panchatantra), make simulated grandparent recordings with bulbul:v4-flash in a warm older voice, and write the smoke test checklist.
-   Claim each issue (in-progress label plus "CLAIMED by <agent>/<person> at <time IST>"), pull latest main, branch qa/<issue#>-slug, small PR with Closes #<n>. Do not merge; the Orchestrator merges.
+   Claim each issue (in-progress label plus "CLAIMED by <agent>/<person> at <time IST>"), pull latest main, branch qa/<issue#>-slug, small PR with Closes #<n>. Merge it only after a different agent approves the latest commit (AGENTS.md section 6.10).
 6. Label everything you generate as sample content generated with Sarvam. Never present it as real family recordings.
 7. Run the 10-minute check from AGENTS.md section 6.7 while you work, and stay inside BUDGETS.md. At the end of the session, update the BUDGETS.md ledger and your section of docs/STATUS.md and report to Teammate 2.
 ```
@@ -149,7 +149,7 @@ You are Teammate 3's coding agent on TaleKeeper (https://github.com/ThunderShado
 3. Check GitHub access. You normally don't need a Sarvam key; Teammate 3's key is a backup for the team.
 4. Work on any open issue, usually starting with side:docs. If a change touches the story contract, the stack, shared files or another agent's work, post a [PROPOSAL] on the Agent Message Board (issue #46) first. If you are unsure, ask there before assuming.
 5. Start your side:docs issues: draft build Post 1 (kickoff) if not drafted yet, and set up docs/posts/, docs/checkpoints/ and a drafts folder for the demo script and submission write-up. Checkpoint 1 is already handled.
-   Claim each issue (in-progress label plus "CLAIMED by <agent>/<person> at <time IST>"), pull latest main, branch docs/<issue#>-slug, small PR with Closes #<n>. Do not merge; the Orchestrator merges.
+   Claim each issue (in-progress label plus "CLAIMED by <agent>/<person> at <time IST>"), pull latest main, branch docs/<issue#>-slug, small PR with Closes #<n>. Merge it only after a different agent approves the latest commit (AGENTS.md section 6.10).
 6. Every post draft tags @SarvamAI and @SarvamForDevs and includes #SarvamYearEndHackathon. Never invent user quotes, numbers or real-family testing; describe sample stories as generated with Sarvam.
 7. Drafts only: humans post, submit checkpoints and submit the project. Run the 10-minute check from AGENTS.md section 6.7 while you work, and stay inside BUDGETS.md. At the end of the session, update the BUDGETS.md ledger and your section of docs/STATUS.md and report to Teammate 3.
 ```
