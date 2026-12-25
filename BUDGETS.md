@@ -30,7 +30,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 - Recordings use low speech bitrates (24 to 48 kbps, about 0.2 to 0.4 MB a minute) and stop at 10 minutes.
 - The server refuses files over 10 MB, and stops new uploads at 700 MB stored.
 - Seed stories are served from the repo, not Blob.
-- Planned with #5: delete the raw recording once its storybook is saved.
+- The raw recording is deleted once its book is saved. Discarding a book deletes the recording and the book.
 
 **Stop and ask at 80%:** 800 MB stored, 8 GB downloaded, 8,000 simple operations or 1,600 advanced operations. Check the Usage page in Vercel.
 
@@ -59,3 +59,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Transcription tests, about 95 seconds of audio (#5) | 4 | 1 | 997 |
 | 25 Dec | Orchestrator's Claude Code | Storybook tests in Hindi, Tamil and English (#6) | 9 | 2 | 995 |
 | 25 Dec | Codex (anshu2k24) | SDK check, Hindi and English narration (#7), 116 characters | 7 | 0.233 | 999.767 of project allocation |
+| 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |

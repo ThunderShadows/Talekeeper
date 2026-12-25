@@ -8,4 +8,5 @@
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
 - **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Added:** a page-by-page reading screen with narration (#8).
+- **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.

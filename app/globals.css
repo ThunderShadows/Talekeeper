@@ -43,3 +43,13 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .controls { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 0.6rem; padding: 0.75rem 0; background: #fff; }
 .controls .button { padding: 0.6rem 0.3rem; }
 .controls .button:disabled { opacity: 0.4; cursor: default; }
+.book li audio { display: block; margin-top: 0.5rem; }
+.tellers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; width: 100%; margin: 0; padding: 0; border: 0; }
+.tellers legend, .name { font-weight: 700; }
+.tellers legend { margin-bottom: 0.6rem; }
+.tellers .button { position: relative; padding: 0.6rem 0.3rem; }
+.tellers .button:has(:checked) { background: #0b5d4e; color: #fff; }
+.name { display: block; width: 100%; }
+.name input { width: 100%; min-height: 3.5rem; margin-top: 0.4rem; padding: 0 0.9rem; border: 2px solid #6b768c; border-radius: 0.9rem; font: inherit; }
+.name input:focus-visible { outline: 4px solid #f2a900; outline-offset: 2px; }
+.button.danger { background: #b3172b; }
