@@ -5,4 +5,5 @@
 - **Added:** record or upload a story by voice at `/record` (#4).
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
 - **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
+- **Added:** a daily limit of 30 new stories, and 5 per device (#53).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.
