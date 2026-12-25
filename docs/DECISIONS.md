@@ -28,3 +28,13 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** Sumanth
 - **Agreed by:** Sumanth
 - **Link:** the bootstrap PR for issue #2
+
+## 4. Daily limit on new stories
+- **When:** 25 Dec 2026, IST
+- **Decision:** At most 30 new stories a day across everyone, and 5 a day per device, counted by Indian date. The count is kept in Vercel Blob. At the limit, people see a friendly message in Hindi and English. Sample stories, and reading or listening to saved books, never count.
+- **Why:** The app has no login, so anyone with the link could use up the Sarvam credits before the demo.
+- **Alternatives considered:** No limit (risky for the demo); logins (judges must be able to open the app without one); limits by internet address (families and mobile networks share addresses).
+- **Known limit:** Clearing cookies resets the per-device count. The daily total still holds.
+- **Proposed by:** Orchestrator's Claude Code
+- **Agreed by:** Sumanth, who set both numbers
+- **Link:** [issue #53](https://github.com/ThunderShadows/Talekeeper/issues/53)
