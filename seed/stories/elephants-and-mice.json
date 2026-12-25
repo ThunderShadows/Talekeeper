@@ -1,0 +1,16 @@
+{
+  "id": "elephants-and-mice",
+  "title": "The Elephants and the Mice",
+  "language": "en-IN",
+  "sample": true,
+  "label": "Sample story generated with Sarvam. Not a real family story.",
+  "teller": "Grandfather",
+  "source": {
+    "tale": "The Elephants and the Mice (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b"
+    ]
+  },
+  "createdAt": "2026-12-25T09:15:03.348Z",
+  "text": "Come closer, my dears, and listen to a gentle tale. Once upon a time, a big herd of elephants was walking through a ruined town to reach a cool lake. The tiny mice who lived there were very frightened and did not know what to do.\n\nThe mouse chief stepped forward and politely asked the elephant king to use another path instead. He also promised that his friends would help the elephants one day if ever they were in trouble.\n\nThe elephants smiled kindly, but they agreed to take the other way so the little mice would feel safe.\n\nLater, the elephants were caught in hunters' nets while they drank water. The mice heard their call and came quickly to chew through the ropes with their sharp teeth.\n\nThe elephants were free and nobody was hurt at all. The two groups stayed good friends forever. Always remember that even the smallest friend can be of great help."
+}
