@@ -71,3 +71,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |
 | 25 Dec | Orchestrator's Claude Code | First full story on the live link (#80) | 10 | 2 | 991 |
 | 25 Dec | Orchestrator's Claude Code | One full story on the live link, to check #98 and #99 | 10 | 2 (estimate) | 989 |
+| 25 Dec | Orchestrator's Claude Code | Two silent clips and one 12-second story on the live link, stopped before narration (#107) | 4 | under 1 (estimate) | about 986, counting the live runs for #21 above |
