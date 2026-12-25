@@ -27,3 +27,9 @@ a { color: #0b5d4e; }
 .done { font-size: 1.35rem; font-weight: 700; text-align: center; }
 button:disabled { opacity: 0.65; cursor: wait; }
 button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid #f2a900; outline-offset: 3px; }
+.working { display: grid; justify-items: center; gap: 1rem; padding: 2rem 0; }
+.pulse { width: 4rem; height: 4rem; border-radius: 50%; background: #0b5d4e; animation: pulse 1.4s ease-in-out infinite alternate; }
+.transcript { width: 100%; padding: 1rem; border-radius: 0.9rem; background: #f1f4f8; overflow-wrap: anywhere; }
+.transcript h2 { margin: 0 0 0.6rem; font-size: 1.2rem; }
+@keyframes pulse { from { transform: scale(0.7); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }

@@ -4,7 +4,8 @@ import { upload } from "@vercel/blob/client";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 
-type Step = "ready" | "asking" | "recording" | "review" | "saving" | "saved";
+type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "stuck" | "done";
+type Reply = { id?: string; status: "working" | "done" | "failed"; transcript?: string; language?: string; problem?: "credits" | "setup" | "busy" | "silent" | "failed" };
 type Message = { hi: string; en: string };
 
 const messages = {
@@ -17,7 +18,24 @@ const messages = {
   tooBig: { hi: "यह फ़ाइल बहुत बड़ी है। 10 MB से छोटी फ़ाइल चुनें।", en: "That file is too big. Choose one under 10 MB." },
   saveFailed: { hi: "कहानी सेव नहीं हुई। इंटरनेट देखकर दोबारा कोशिश करें।", en: "Your story wasn't saved. Check the internet and try again." },
   noStorage: { hi: "अभी कहानी सेव नहीं हो सकती। रिकॉर्डिंग इसी पेज पर सुन सकते हैं।", en: "Stories can't be saved yet. You can listen to your recording on this page." },
+  silent: { hi: "आवाज़ साफ़ सुनाई नहीं दी। दोबारा रिकॉर्ड करें।", en: "We couldn't hear any words. Please record again." },
+  busy: { hi: "अभी बहुत लोग इस्तेमाल कर रहे हैं। एक मिनट बाद कोशिश करें।", en: "It's busy right now. Please try again in a minute." },
+  paused: { hi: "अभी कहानी लिखी नहीं जा सकती। आपकी रिकॉर्डिंग सेव है।", en: "We can't write down stories right now. Your recording is saved." },
+  writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
 } satisfies Record<string, Message>;
+
+/** How long a chosen file lasts, or null if the browser can't tell. */
+function fileSeconds(url: string) {
+  return new Promise<number | null>((resolve) => {
+    const audio = new Audio();
+    const finish = (value: number | null) => { clearTimeout(timer); resolve(value); };
+    const timer = setTimeout(() => finish(null), 5000);
+    audio.onloadedmetadata = () => finish(Number.isFinite(audio.duration) ? audio.duration : null);
+    audio.onerror = () => finish(null);
+    audio.preload = "metadata";
+    audio.src = url;
+  });
+}
 
 function Both({ hi, en }: Message) {
   return (<><span lang="hi">{hi}</span><small>{en}</small></>);
@@ -29,7 +47,9 @@ export function Recorder({ storage }: { storage: StorageMode }) {
   const [step, setStep] = useState<Step>("ready");
   const [problem, setProblem] = useState<Message | null>(null);
   const [seconds, setSeconds] = useState(0);
-  const [clip, setClip] = useState<{ blob: Blob; url: string } | null>(null);
+  const [clip, setClip] = useState<{ blob: Blob; url: string; recorded: boolean } | null>(null);
+  const [saved, setSaved] = useState<{ recording: string; seconds: number | null } | null>(null);
+  const [story, setStory] = useState<{ text: string; language: string } | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
@@ -72,8 +92,8 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     return () => removeEventListener("beforeunload", warn);
   }, [step]);
 
-  function review(blob: Blob) {
-    setClip({ blob, url: URL.createObjectURL(blob) });
+  function review(blob: Blob, recorded: boolean) {
+    setClip({ blob, url: URL.createObjectURL(blob), recorded });
     setProblem(null);
     setStep("review");
   }
@@ -94,7 +114,7 @@ export function Recorder({ storage }: { storage: StorageMode }) {
         releaseMic();
         if (!mounted.current) return;
         const blob = new Blob(chunks, { type: baseType(next.mimeType || format.mime) });
-        if (blob.size > 0) return review(blob);
+        if (blob.size > 0) return review(blob, true);
         setProblem(messages.empty);
         setStep("ready");
       };
@@ -117,7 +137,7 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     if (!file) return;
     if (!EXTENSIONS[baseType(file.type)] || file.size === 0) return setProblem(messages.wrongFile);
     if (file.size > MAX_BYTES) return setProblem(messages.tooBig);
-    review(file);
+    review(file, false);
   }
 
   async function save() {
@@ -127,13 +147,18 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     setStep("saving");
     const type = baseType(clip.blob.type);
     try {
+      let recording: string;
       if (storage === "blob") {
-        await upload(`recordings/recording.${EXTENSIONS[type]}`, clip.blob, { access: "public", contentType: type, handleUploadUrl: "/api/recordings/upload" });
+        const result = await upload(`recordings/recording.${EXTENSIONS[type]}`, clip.blob, { access: "public", contentType: type, handleUploadUrl: "/api/recordings/upload" });
+        recording = result.url;
       } else {
         const response = await fetch("/api/recordings/local", { method: "POST", headers: { "Content-Type": type }, body: clip.blob });
         if (!response.ok) throw new Error(`Save failed: ${response.status}`);
+        recording = (await response.json()).url;
       }
-      setStep("saved");
+      const next = { recording, seconds: clip.recorded ? seconds + 1 : await fileSeconds(clip.url) };
+      setSaved(next);
+      void write(next, false);
     } catch (error) {
       console.error(error);
       setProblem(messages.saveFailed);
@@ -141,7 +166,42 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     }
   }
 
+  /** Starts the transcription, then checks on it until it is finished. */
+  async function write(from: { recording: string; seconds: number | null }, retry: boolean) {
+    setProblem(null);
+    setStep("writing");
+    const stop = (message: Message) => { setProblem(message); setStep("stuck"); };
+    try {
+      let reply = (await (await fetch("/api/transcripts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...from, retry }) })).json()) as Reply;
+      let missed = 0;
+      const giveUp = Date.now() + 10 * 60 * 1000;
+      while (reply.status === "working" && Date.now() < giveUp) {
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+        if (!mounted.current) return;
+        try {
+          reply = (await (await fetch(`/api/transcripts/${reply.id}`, { cache: "no-store" })).json()) as Reply;
+          missed = 0;
+        } catch (error) {
+          // One lost check on a weak connection shouldn't end the wait.
+          if (++missed >= 5) throw error;
+        }
+      }
+      if (!mounted.current) return;
+      if (reply.status === "done" && reply.transcript) {
+        setStory({ text: reply.transcript, language: reply.language ?? "" });
+        return setStep("done");
+      }
+      const { problem: why } = reply;
+      stop(why === "silent" ? messages.silent : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : messages.writeFailed);
+    } catch (error) {
+      console.error(error);
+      if (mounted.current) stop(messages.writeFailed);
+    }
+  }
+
   function startOver() {
+    setSaved(null);
+    setStory(null);
     setClip(null);
     setProblem(null);
     setSeconds(0);
@@ -192,9 +252,28 @@ export function Recorder({ storage }: { storage: StorageMode }) {
         </>
       )}
 
-      {step === "saved" && (
+      {step === "writing" && (
+        <div className="working" role="status">
+          <span className="pulse" aria-hidden="true" />
+          <p className="done"><Both hi="आपकी कहानी लिखी जा रही है…" en="Writing down your story…" /></p>
+          <p className="hint"><Both hi="लंबी कहानी में कुछ मिनट लग सकते हैं। यह पेज खुला रखें।" en="A long story can take a few minutes. Please keep this page open." /></p>
+        </div>
+      )}
+
+      {step === "stuck" && (
+        <>
+          {saved && problem !== messages.silent && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
+          <button className="button quiet" onClick={startOver}><Both hi="दोबारा रिकॉर्ड करें" en="Record again" /></button>
+        </>
+      )}
+
+      {step === "done" && story && (
         <>
           <p className="done" role="status"><Both hi="आपकी कहानी सेव हो गई। धन्यवाद!" en="Your story is saved. Thank you!" /></p>
+          <section className="transcript">
+            <h2><Both hi="हमने यह सुना" en="What we heard" /></h2>
+            <p lang={story.language || undefined}>{story.text}</p>
+          </section>
           <button className="button" onClick={startOver}><Both hi="एक और कहानी सुनाइए" en="Tell another story" /></button>
         </>
       )}
