@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "TaleKeeper", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d4e" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fffaf0" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

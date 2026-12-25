@@ -84,7 +84,7 @@ try {
   const home = async () => {
     await open("/");
     return until(`(() => {
-      const link = document.querySelector(".today a"); if (!link) return null;
+      const link = document.querySelector('main[aria-busy="false"] .today a'); if (!link) return null;
       const progress = [...document.querySelectorAll(".progress p")].map((p) => p.querySelector("strong")?.innerText ?? "");
       return { story: link.getAttribute("href").split("/").pop(), done: !!document.querySelector(".today .read"),
         streak: Number(progress[0] ?? 0), finished: Number(progress[1] ?? 0), score: document.querySelector(".progress .wide strong")?.innerText ?? "",

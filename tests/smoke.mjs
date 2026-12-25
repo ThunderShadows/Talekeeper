@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = "Sample story generated with Sarvam";
+const sampleLabel = (id) => id === "dadaji-ki-patang" ? "Sample story narrated with OpenAI Sound" : "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {
@@ -43,10 +43,10 @@ const checks = {
     for (const { id, title, sample } of stories) {
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
       need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);
-      need(card.includes(sampleLabel) === sample, `${id}: incorrect shelf label`);
+      need(card.includes(sampleLabel(id)) === sample, `${id}: incorrect shelf label`);
     }
   },
-  "recording screen opens and can save": async () => {
+  "recording screen opens with storage connected": async () => {
     const html = await page("/record");
     need(!html.includes("made all of today"), "today's limit for new stories is reached, so nobody can record until midnight IST");
     need(html.includes("Start recording"), "the record button is missing");
@@ -93,7 +93,7 @@ for (const story of stories) {
     const html = await page(`/read/${story.id}`);
     const reader = html.match(/<main\b[^>]*>.*?<\/main>/s)?.[0];
     need(reader?.includes(`>${escapeHtml(story.title)}<`), "wrong book title");
-    need(reader.includes(sampleLabel) === story.sample, "incorrect reader label");
+    need(reader.includes(sampleLabel(story.id)) === story.sample, "incorrect reader label");
     const first = story.pages[0];
     need(reader.includes(escapeHtml(first.text)), "wrong first page");
     need(reader.match(/<audio\b[^>]*>/)?.[0].includes(`src="${escapeHtml(first.audio)}"`), "wrong opening audio");

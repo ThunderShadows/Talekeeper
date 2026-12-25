@@ -1,6 +1,7 @@
 "use client";
 
 import { uploadPresigned } from "@vercel/blob/client";
+import { Icon } from "../art";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -58,7 +59,7 @@ function Both({ hi, en }: Message) {
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; limit: Limit | null; sampleId?: string }) {
+export function Recorder({ storage, limit, sampleId, canGenerate }: { storage: StorageMode; canGenerate: boolean; limit: Limit | null; sampleId?: string }) {
   const router = useRouter();
   const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
@@ -285,7 +286,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           {problem && sample}
           <button className="record" onClick={start} disabled={step === "asking"}>
-            <span className="dot" aria-hidden="true" />
+            <Icon name="mic" />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
           </button>
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
@@ -313,7 +314,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           <p className="hint"><Both hi="अपनी कहानी सुनकर देखिए।" en="Listen to your story." /></p>
           <audio controls src={clip.url} />
-          {storage === "none" ? (
+          {!canGenerate || storage === "none" ? (
             <p className="problem"><Both {...messages.noStorage} /></p>
           ) : (
             <button className="button" onClick={save} disabled={step === "saving"}>

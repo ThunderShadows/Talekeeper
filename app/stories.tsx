@@ -1,115 +1,165 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
-import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
-import { ShareShelf } from "./share-shelf";
-import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
+import { useState, useSyncExternalStore } from "react";
+import { indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { loadScores, parseScores, totalScore } from "@/lib/scores";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
+import { ShareShelf } from "./share-shelf";
+import { artwork, Brand, Icon, SampleLabel, Titles } from "./art";
+import "./shelf.css";
 
-const LANGUAGES: Record<string, string> = {
+type Book = ShelfItem & { pageCount?: number; hasQuiz?: boolean };
+const languages: Record<string, string> = {
   "hi-IN": "हिन्दी", "en-IN": "English", "ta-IN": "தமிழ்", "te-IN": "తెలుగు", "kn-IN": "ಕನ್ನಡ", "ml-IN": "മലയാളം",
   "mr-IN": "मराठी", "bn-IN": "বাংলা", "gu-IN": "ગુજરાતી", "pa-IN": "ਪੰਜਾਬੀ", "od-IN": "ଓଡ଼ିଆ",
 };
 
-/** Checks again when the page comes back into view, because the day may have changed. */
 function subscribe(update: () => void) {
   addEventListener("storage", update);
+  addEventListener("hashchange", update);
+  addEventListener("preferences", update);
   document.addEventListener("visibilitychange", update);
   return () => {
     removeEventListener("storage", update);
+    removeEventListener("hashchange", update);
+    removeEventListener("preferences", update);
     document.removeEventListener("visibilitychange", update);
   };
 }
-const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores()]);
+function preferences() {
+  try { return localStorage.getItem("talekeeper-preferences"); } catch { return null; }
+}
+function parsePreferences(value: string | null) {
+  let data;
+  try { data = JSON.parse(value ?? "{}"); } catch { /* Use defaults on damaged data. */ }
+  return { hindi: data?.hindi === true, saved: (Array.isArray(data?.saved) ? data.saved : []) as string[] };
+}
+const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), location.hash, preferences()]);
 
-function Title({ story }: { story: ShelfItem }) {
-  return (
-    <>
-      <h3 lang={story.language}>{story.title}</h3>
-      {story.sample && <p className="label">Sample story generated with Sarvam</p>}
-      <p className="label">{!story.sample && <><span lang="hi">{story.teller.name} की कहानी</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>
-    </>
-  );
+function Details({ book, hindi }: { book: Book; hindi: boolean }) {
+  return <div className="details">
+    <span>{languages[book.language] ?? book.language}</span>
+    {book.pageCount && <span>{book.pageCount} {hindi ? "पन्ने" : "pages"}</span>}
+    {book.sample ? <span className="sample">{hindi ? "नमूना" : "Sample"}</span> : <span>{book.teller.name}</span>}
+  </div>;
 }
 
-function Progress({ days, date, scores }: { days: ReadingDays; date: string; scores: Scores }) {
-  const finished = storiesFinished(days);
-  if (finished === 0) return null;
-  const streak = readingStreak(days, date);
-  const { right, questions } = totalScore(scores);
-  const readToday = !!days[date]?.length;
-  return (
-    <section className="progress" aria-label="Your reading">
-      <p><strong>{streak}</strong><span lang="hi">{streak === 1 ? "दिन पढ़ा" : "दिन लगातार पढ़ा"}</span><small>{streak === 1 ? "day of reading" : "days in a row"}</small></p>
-      <p><strong>{finished}</strong><span lang="hi">{finished === 1 ? "कहानी पूरी" : "कहानियाँ पूरी"}</span><small>{finished === 1 ? "story finished" : "stories finished"}</small></p>
-      {questions > 0 && <p className="wide"><strong>{right} / {questions}</strong><span lang="hi">सवालों के सही जवाब</span><small>quiz answers right</small></p>}
-      {!readToday && (
-        <p className="nudge">
-          {streak > 0
-            ? <><span lang="hi">आज भी पढ़िए और सिलसिला बनाए रखिए!</span><small>Read today to keep it going!</small></>
-            : <><span lang="hi">आज पढ़िए और नई शुरुआत कीजिए!</span><small>Read today to start again!</small></>}
-        </p>
-      )}
-    </section>
-  );
+function Featured({ book, done, hindi }: { book: Book; done: boolean; hindi: boolean }) {
+  const art = artwork(book.id);
+  const href = "/read/" + book.id;
+  return <article className="feature today" aria-labelledby="story-title">
+    <div className="scene"><img fetchPriority="high" src={`/art/${art.image}.webp`} alt={art.alt} /></div>
+    <div className="feature-copy">
+      <div className={done ? "eyebrow read" : "eyebrow"}><Icon name={done ? "check" : "sun"} />{done ? (hindi ? "आज की कहानी पूरी हुई" : "Today’s story finished") : (hindi ? "आज की कहानी" : "Today’s story")}</div>
+      <h1 id="story-title"><Titles story={book} hindi={hindi} /></h1>
+      <Details book={book} hindi={hindi} />
+      <div className="actions">
+        <Link href={href} className="pill"><Icon name="book" />{done ? (hindi ? "फिर से पढ़ें" : "Read again") : (hindi ? "पढ़ें" : "Read")}</Link>
+        <Link href={href+"#listen"} className="pill golden"><Icon name="listen" />{hindi ? "सुनें" : "Listen"}</Link>
+      </div>
+      {book.hasQuiz !== false && <Link href={href+"#quiz"} className="quiz-link"><Icon name="star" />{hindi ? "कहानी का खेल" : "Quick quiz"} <Icon name="arrow" /></Link>}
+      {book.sample && <SampleLabel id={book.id} />}
+    </div>
+  </article>;
 }
 
-function List({ hi, en, stories }: { hi: string; en: string; stories: ShelfItem[] }) {
-  if (stories.length === 0) return null;
-  return (
-    <section>
-      <h2><span lang="hi">{hi}</span><small>{en}</small></h2>
-      {stories.map((story) => (
-        <article key={story.id}>
-          <Title story={story} />
-          <Link className="button quiet" href={`/read/${story.id}`}><span lang="hi">पढ़िए और सुनिए</span><small>Read and listen</small></Link>
-        </article>
-      ))}
-    </section>
-  );
-}
+export function Stories({ stories }: { stories: Book[] }) {
+  const raw = useSyncExternalStore(subscribe, snapshot, () => null);
+  const [date, reading, shelf, quiz, hash, prefs] = raw ? JSON.parse(raw) : ["", "", "", "", "", ""];
+  const [temporary, setTemporary] = useState<string>();
+  const [filter, setFilter] = useState("all");
+  const { hindi, saved } = parsePreferences(temporary ?? prefs);
+  function remember(changes: { hindi?: boolean; saved?: string[] }) {
+    const next = JSON.stringify({ hindi, saved, ...changes });
+    try {
+      localStorage.setItem("talekeeper-preferences", next);
+      dispatchEvent(new Event("preferences"));
+    } catch { setTemporary(next); }
+  }
 
-export function Stories({ stories }: { stories: ShelfItem[] }) {
-  // The server doesn't know what this child has read, so today's story appears once the page has loaded.
-  const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const [date, reading, shelf, quiz]: string[] = saved === null ? ["", "", "", ""] : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
-  // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
-  const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date);
-  const done = !!today && !!days[date]?.includes(today.id);
+  const books = [...family, ...stories];
+  const today = todaysStory(books, days, date);
+  const streak = date ? readingStreak(days, date) : 0;
+  const finished = storiesFinished(days);
+  const { right, questions } = totalScore(parseScores(quiz));
+  const section = hash === "#library" ? "library" : hash === "#progress" ? "progress" : "home";
+  const t = (english: string, hi: string) => hindi ? hi : english;
+  const nav = [
+    ["home", "home", t("Home", "होम")], ["library", "library", t("My library", "मेरी किताबें")],
+    ["progress", "trophy", t("Progress", "मेरी प्रगति")],
+  ] as const;
+  const list = section === "home" ? books.filter(book => book !== today).slice(0, 3)
+    : filter === "family" ? family : filter === "saved" ? books.filter(book => saved.includes(book.id)) : books;
 
-  return (
-    <>
-      {stories.length > 0 && (
-        <section className="today" aria-labelledby="today">
-          <h2 id="today"><span lang="hi">आज की कहानी</span><small>Today's story</small></h2>
-          {today && (
-            <>
-              <Title story={today} />
-              {done && <p className="read"><span aria-hidden="true">✓ </span><span lang="hi">आज की कहानी पूरी हुई। शाबाश!</span><small>You finished today's story. Well done!</small></p>}
-              <Link className={done ? "button quiet" : "button"} href={`/read/${today.id}`}>
-                {done ? <><span lang="hi">फिर से पढ़ें</span><small>Read again</small></> : <><span lang="hi">पढ़िए और सुनिए</span><small>Read and listen</small></>}
-              </Link>
-            </>
-          )}
+  return <div className="shelf" lang={hindi ? "hi" : "en"}>
+    <header className="mast"><div className="wrap">
+      <Brand />
+      <nav aria-label={t("Main menu", "मेन्यू")}>
+        {nav.map(([key, icon, label]) => <a key={key} href={"#"+key} aria-current={section === key ? "page" : undefined}
+          onClick={() => { setFilter("all"); window.scrollTo(0, 0); }}><Icon name={icon} />{label}
+          {key === "progress" && streak > 0 && <span className="streak" aria-label={streak+t(" days in a row", " दिन लगातार")}><Icon name="fire" />{streak}</span>}
+        </a>)}
+      </nav>
+      <label className="locale">
+        <Icon name="globe" />{t("English", "हिन्दी")}<Icon name="down" />
+        <select value={hindi ? "hi" : "en"} aria-label={t("Menu language", "मेन्यू की भाषा")} onChange={e => remember({ hindi: e.target.value === "hi" })}>
+          <option value="en">English</option><option value="hi">हिन्दी</option>
+        </select>
+      </label>
+      <Link href="/record" className="pill tell"><Icon name="mic" />{t("Tell a story", "कहानी सुनाएँ")}</Link>
+    </div></header>
+    <main className="wrap" aria-busy={raw === null} key={section}>
+      {section === "home" && today && <Featured book={today} hindi={hindi} done={!!days[date]?.includes(today.id)} />}
+      {section === "home" && finished > 0 && (
+        <section className="progress" aria-label={t("Reading progress", "मेरी प्रगति")}>
+          <p><Icon name="fire" /><strong>{streak}</strong>{t(streak === 1 ? "day" : "days", "दिन")}</p>
+          <p><Icon name="book" /><strong>{finished}</strong>{t(finished === 1 ? "story" : "stories", "कहानियाँ")}</p>
+          {questions > 0 && <p className="wide"><Icon name="star" /><strong>{right} / {questions}</strong>{t("correct", "सही")}</p>}
+          {!days[date]?.length && <p className="nudge"><small>{streak ? t("Read today to keep it going!", "आज भी पढ़िए और सिलसिला बनाए रखिए!") : t("Read today to start again!", "आज पढ़िए और नई शुरुआत कीजिए!")}</small></p>}
         </section>
       )}
-      <Progress days={days} date={date} scores={parseScores(quiz)} />
-      <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
-      {family.length > 0 ? (
-        <>
-          <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={[...family].reverse()} />
-          <ShareShelf stories={family} />
-          <List hi="और कहानियाँ" en="More stories" stories={stories.filter((story) => story !== today)} />
-        </>
-      ) : (
-        <>
-          <List hi="नमूना कहानियाँ" en="Sample stories" stories={stories} />
-          <p className="hint"><span lang="hi">आपके परिवार की कहानियाँ भी यहीं दिखेंगी।</span><small>Your family&apos;s stories will appear here too.</small></p>
-        </>
-      )}
-    </>
-  );
+      {section === "progress" ? <>
+        <h1>{t("My progress", "मेरी प्रगति")}</h1>
+        <div className="stats">
+          <p><Icon name="fire" /><strong>{streak}</strong>{t(streak === 1 ? "day of reading" : "days in a row", "दिन लगातार पढ़ा")}</p>
+          <p><Icon name="book" /><strong>{finished}</strong>{t(finished === 1 ? "story finished" : "stories finished", "कहानियाँ पूरी")}</p>
+          <p><Icon name="star" /><strong>{right} / {questions}</strong>{t("quiz answers right", "सवालों के सही जवाब")}</p>
+        </div>
+        <p>{days[date]?.length ? t("You read today! Come back tomorrow to grow your streak.", "शाबाश! कल फिर पढ़ना।") : t("Finish a story today to grow your reading streak.", "आज एक कहानी पूरी करें।")}</p>
+        <a className="pill" href="#home">{t("Today’s story", "आज की कहानी")}<Icon name="arrow" /></a>
+      </> : <>
+        <div className="section-title">
+          {section === "home" ? <>
+            <h2>{t("More stories", "और कहानियाँ")}</h2>
+            <a href="#library" onClick={() => { setFilter("all"); window.scrollTo(0, 0); }}>{t("View library", "सभी देखें")} <Icon name="arrow" /></a>
+          </> : <h1>{t("My library", "मेरी किताबें")}</h1>}
+        </div>
+        {section === "library" && <div className="filters">
+          {Object.entries({ all: t("All stories", "सब कहानियाँ"), family: t("Family", "परिवार"), saved: t("Bookmarks", "बुकमार्क") }).map(([key,label]) =>
+            <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
+        </div>}
+        <div className="grid">
+          {list.map(book => {
+            const marked = saved.includes(book.id);
+            return <article className="cover" key={book.id}>
+              <Link href={"/read/"+book.id}>
+                <img src={`/art/${artwork(book.id).image}.webp`} alt="" />
+                <h3><Titles story={book} hindi={hindi} /></h3>
+                <Details book={book} hindi={hindi} />
+                {book.sample && <SampleLabel id={book.id} />}
+              </Link>
+              <button aria-pressed={marked} aria-label={t("Bookmark ", "बुकमार्क ")+book.title} onClick={() => remember({ saved: marked ? saved.filter(id => id !== book.id) : [...saved, book.id] })}>
+                <Icon name="save" />
+              </button>
+            </article>;
+          })}
+        </div>
+        {list.length === 0 && <p>{filter === "saved" ? t("Tap the bookmark on a book to keep it here.", "किताब पर बुकमार्क दबाएँ।") : t("Record a story to put it on your family shelf.", "अपनी कहानी रिकॉर्ड करें।")}</p>}
+        {section === "library" && family.length > 0 && <ShareShelf stories={family} />}
+      </>}
+    </main>
+  </div>;
 }

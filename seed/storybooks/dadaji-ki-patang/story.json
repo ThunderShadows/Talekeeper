@@ -1,0 +1,77 @@
+{
+  "contractVersion": 1,
+  "id": "dadaji-ki-patang",
+  "title": "Dadaji’s Kite",
+  "language": "en-IN",
+  "teller": {
+    "name": "Dadaji",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-25T18:13:23.000Z",
+  "sample": true,
+  "source": {
+    "tale": "Dadaji’s Kite (original story, fictional narrator)",
+    "generatedWith": [
+      "GPT-6",
+      "OpenAI Sound"
+    ]
+  },
+  "pages": [
+    {
+      "text": "That morning, the sky over Jaipur was full of kites. Up on our terrace, I gave my granddaughter Meera a red one. I had painted a golden flower on it, just like the flowers on her yellow dress.",
+      "audio": "/seed/storybooks/dadaji-ki-patang/page-1.mp3"
+    },
+    {
+      "text": "Together we sent the kite up, up, up! Then the wind turned, and down it swooped. Meera held the string tight. “When the wind pulls hard,” I told her, “let out a little string.”",
+      "audio": "/seed/storybooks/dadaji-ki-patang/page-2.mp3"
+    },
+    {
+      "text": "Meera let out a little string. The kite climbed. “Dadaji, you can let go now!” she cried. I held up both my hands and smiled. “Meera, who do you think has been flying it all this time?”",
+      "audio": "/seed/storybooks/dadaji-ki-patang/page-3.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What did Dadaji paint on the red kite?",
+      "options": [
+        "A blue bird",
+        "A golden flower",
+        "A white cloud"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "flower",
+        "golden flower",
+        "a flower"
+      ]
+    },
+    {
+      "question": "What helped the kite climb again?",
+      "options": [
+        "Pulling the string harder",
+        "Painting another flower",
+        "Letting out a little string"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "letting out the string",
+        "let out a little string",
+        "loosening the string"
+      ]
+    },
+    {
+      "question": "What did Meera discover when Dadaji held up both hands?",
+      "options": [
+        "She was flying the kite herself",
+        "The string had snapped",
+        "The wind had stopped"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "She was flying it",
+        "Meera was flying the kite",
+        "Dadaji had already let go"
+      ]
+    }
+  ]
+}

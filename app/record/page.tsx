@@ -22,10 +22,12 @@ export default async function RecordPage() {
   const samples = stories.filter((story) => story.sample);
   const sample = samples.find((story) => story.transcript?.trim()) ?? samples[0];
   return (
-    <main>
+    <main className="record-page">
       <Link className="back" href="/">← <span lang="hi">वापस</span> · Back</Link>
-      <h1><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></h1>
-      <Recorder storage={storage} limit={limit} sampleId={sample?.id} />
+      <div className="record-heading">
+        <h1><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></h1>
+      </div>
+      <Recorder canGenerate={Boolean(process.env.SARVAM_API_KEY)} storage={storage} limit={limit} sampleId={sample?.id} />
     </main>
   );
 }

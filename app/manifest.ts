@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Family stories, told by voice and read every day.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#0b5d4e",
+    background_color: "#fffaf0",
+    theme_color: "#fffaf0",
     icons: [icon(192, "any"), icon(512, "any"), icon(192, "maskable"), icon(512, "maskable")],
   };
 }
