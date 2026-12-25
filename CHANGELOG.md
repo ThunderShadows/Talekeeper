@@ -6,4 +6,5 @@
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
 - **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
+- **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.
