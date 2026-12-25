@@ -23,7 +23,9 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
       await audio.current?.play();
     } catch (error) {
       // Turning the page while sound is loading cancels the old page, which is not a problem.
-      if (!(error instanceof DOMException && error.name === "AbortError")) setProblem(true);
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setPlaying(false);
+      setProblem(true);
     }
   }
 
@@ -35,6 +37,8 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
     const player = audio.current;
     if (!player) return;
     player.pause();
+    // Changing the sound file drops the browser's own "paused" event, so the button must be reset here.
+    setPlaying(false);
     if (next >= pages.length) return;
     player.src = pages[next].audio;
     // Once a child has started listening, the next page reads itself.
@@ -68,12 +72,12 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
           <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
           {problem && <p className="problem" role="alert"><span lang="hi">आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।</span><small>The sound didn't play. Check the internet and press again.</small></p>}
           <div className="controls">
-            <button className="button quiet" onClick={() => goTo(index - 1)} disabled={index === 0}><span lang="hi">पीछे</span><small>Back</small></button>
-            <button className="button" onClick={() => (playing ? audio.current?.pause() : void play())}>
+            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><span lang="hi">पीछे</span><small>Back</small></button>}
+            <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
               {playing ? <><span lang="hi">रोकें</span><small>Pause</small></> : <><span lang="hi">सुनें</span><small>Listen</small></>}
             </button>
-            <button className="button quiet" onClick={() => goTo(index + 1)}>
-              <span lang="hi">{quizNext ? "खेलें" : "आगे"}</span><small>{quizNext ? "Quiz" : "Next"}</small>
+            <button className={quizNext ? "button quiet wide" : "button quiet"} onClick={() => goTo(index + 1)}>
+              <span lang="hi">{quizNext ? "क्विज़ शुरू करें" : "आगे"}</span><small>{quizNext ? "Start the quiz" : "Next"}</small>
             </button>
           </div>
         </>
