@@ -1,7 +1,7 @@
 // Node 22.18+  node --test tests/reading.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { indianDate, loadReading, markRead, parseReading, todaysStory } from "../lib/reading.ts";
+import { indianDate, loadReading, markRead, parseReading, readingStreak, storiesFinished, todaysStory } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const pick = (days, today) => todaysStory(stories, days, today)?.id;
@@ -36,4 +36,19 @@ test("finishing is saved once, and blocked storage is not an error", () => {
   globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
   assert.equal(loadReading(), "");
   markRead("a");
+});
+
+test("the streak grows each day, waits for today, and resets after a missed day", () => {
+  const days = { "2026-12-30": ["a"], "2026-12-31": ["b"], "2027-01-01": ["a", "c"] };
+  assert.equal(readingStreak({}, "2027-01-01"), 0);
+  assert.equal(readingStreak({ "2027-01-01": ["a"] }, "2027-01-01"), 1);
+  assert.equal(readingStreak(days, "2027-01-01"), 3);
+  assert.equal(readingStreak(days, "2027-01-02"), 3); // Not read yet today.
+  assert.equal(readingStreak(days, "2027-01-03"), 0); // Missed 2 January.
+  assert.equal(readingStreak({ ...days, "2027-01-03": ["a"] }, "2027-01-03"), 1);
+});
+
+test("a story read twice counts as one finished story", () => {
+  assert.equal(storiesFinished({}), 0);
+  assert.equal(storiesFinished({ "2026-12-24": ["a"], "2026-12-25": ["a", "b"] }), 2);
 });
