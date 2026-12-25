@@ -1,8 +1,11 @@
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { saveScore } from "@/lib/scores";
 import type { QuizQuestion } from "@/lib/story";
 import styles from "./quiz.module.css";
 
 export function Quiz({ questions, language }: { questions: QuizQuestion[]; language: string }) {
+  const { id } = useParams<{ id: string }>();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -16,6 +19,11 @@ export function Quiz({ questions, language }: { questions: QuizQuestion[]; langu
     if (answered) next.current?.focus();
     else heading.current?.focus();
   }, [index, answered]);
+
+  const finished = !question;
+  useEffect(() => {
+    if (finished) saveScore(id, score, questions.length);
+  }, [finished, id, score, questions.length]);
 
   if (!question) {
     const perfect = score === questions.length;

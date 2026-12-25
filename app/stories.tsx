@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { ShareShelf } from "./share-shelf";
+import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -20,7 +21,7 @@ function subscribe(update: () => void) {
     document.removeEventListener("visibilitychange", update);
   };
 }
-const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf()]);
+const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores()]);
 
 function Title({ story }: { story: ShelfItem }) {
   return (
@@ -32,15 +33,17 @@ function Title({ story }: { story: ShelfItem }) {
   );
 }
 
-function Progress({ days, date }: { days: ReadingDays; date: string }) {
+function Progress({ days, date, scores }: { days: ReadingDays; date: string; scores: Scores }) {
   const finished = storiesFinished(days);
   if (finished === 0) return null;
   const streak = readingStreak(days, date);
+  const { right, questions } = totalScore(scores);
   const readToday = !!days[date]?.length;
   return (
     <section className="progress" aria-label="Your reading">
       <p><strong>{streak}</strong><span lang="hi">{streak === 1 ? "दिन पढ़ा" : "दिन लगातार पढ़ा"}</span><small>{streak === 1 ? "day of reading" : "days in a row"}</small></p>
       <p><strong>{finished}</strong><span lang="hi">{finished === 1 ? "कहानी पूरी" : "कहानियाँ पूरी"}</span><small>{finished === 1 ? "story finished" : "stories finished"}</small></p>
+      {questions > 0 && <p className="wide"><strong>{right} / {questions}</strong><span lang="hi">सवालों के सही जवाब</span><small>quiz answers right</small></p>}
       {!readToday && (
         <p className="nudge">
           {streak > 0
@@ -70,7 +73,7 @@ function List({ hi, en, stories }: { hi: string; en: string; stories: ShelfItem[
 export function Stories({ stories }: { stories: ShelfItem[] }) {
   // The server doesn't know what this child has read, so today's story appears once the page has loaded.
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const [date, reading, shelf]: string[] = saved === null ? ["", "", ""] : JSON.parse(saved);
+  const [date, reading, shelf, quiz]: string[] = saved === null ? ["", "", "", ""] : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
@@ -93,7 +96,7 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
           )}
         </section>
       )}
-      <Progress days={days} date={date} />
+      <Progress days={days} date={date} scores={parseScores(quiz)} />
       <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
       {family.length > 0 ? (
         <>
