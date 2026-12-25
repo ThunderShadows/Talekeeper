@@ -1,11 +1,14 @@
 "use client";
 
 import { upload } from "@vercel/blob/client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "stuck" | "done";
-type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: Book; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "failed" };
+type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: Book; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed" };
+type Limit = "day-limit" | "device-limit";
 type Book = { title: string; language: string; pages: { text: string }[] };
 type Message = { hi: string; en: string };
 
@@ -39,13 +42,20 @@ function fileSeconds(url: string) {
   });
 }
 
+const limits: Record<Limit, Message> = {
+  "device-limit": { hi: "आज आपने 5 कहानियाँ सुना दीं, बहुत बढ़िया! अगली कहानी कल सुनाइए।", en: "You've told 5 stories today. Wonderful! Please come back tomorrow for the next one." },
+  "day-limit": { hi: "आज की सभी नई कहानियाँ पूरी हो गईं। कृपया कल फिर आइए।", en: "We've made all of today's new stories. Please come back tomorrow." },
+};
+
 function Both({ hi, en }: Message) {
   return (<><span lang="hi">{hi}</span><small>{en}</small></>);
 }
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage }: { storage: StorageMode }) {
+export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limit | null }) {
+  const router = useRouter();
+  const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
   const [problem, setProblem] = useState<Message | null>(null);
   const [seconds, setSeconds] = useState(0);
@@ -203,6 +213,7 @@ export function Recorder({ storage }: { storage: StorageMode }) {
         }
       }
       const why = reply.problem;
+      if (why === "day-limit" || why === "device-limit") return setReached(why);
       setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : messages.writeFailed);
     } catch (error) {
       console.error(error);
@@ -219,6 +230,18 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     setProblem(null);
     setSeconds(0);
     setStep("ready");
+    router.refresh(); // Checks the daily limit again before the next story.
+  }
+
+  const full = reached ?? (step === "ready" ? limit : null);
+  if (full) {
+    return (
+      <div className="recorder">
+        <p className="done" role="status"><Both {...limits[full]} /></p>
+        <p className="hint"><Both hi="तब तक कहानियाँ पढ़िए और सुनिए।" en="Until then, you can read and listen to stories." /></p>
+        <Link className="button" href="/"><Both hi="कहानियाँ पढ़िए" en="Read stories" /></Link>
+      </div>
+    );
   }
 
   return (

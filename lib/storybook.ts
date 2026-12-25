@@ -1,5 +1,6 @@
 import "server-only";
 import { randomInt } from "node:crypto";
+import { countStep } from "./limits";
 import { SarvamError, post, type Problem } from "./sarvam";
 import { readJson, writeJson } from "./store";
 import type { QuizQuestion } from "./story";
@@ -105,12 +106,13 @@ export function parseStorybook(reply: string, language: string): Pick<Draft, "ti
 }
 
 /** Starts a storybook, or returns the saved one. `run` is the slow part, to call after answering the phone. */
-export async function startStorybook(id: string, retry: boolean): Promise<{ state: StorybookState; run?: () => Promise<void> } | null> {
+export async function startStorybook(id: string, retry: boolean, device: string): Promise<{ state: StorybookState; run?: () => Promise<void> } | null> {
   const earlier = await checkStorybook(id);
   if (earlier && !(retry && earlier.status === "failed")) return { state: earlier };
   const source = await readJson<Transcript>(transcriptFile(id));
   if (!source) return null;
   if (source.transcript.trim().split(/\s+/).length < MIN_WORDS) return { state: { id, status: "failed", problem: "short" } };
+  await countStep(id, device);
   await writeJson(stateFile(id), { status: "working", at: Date.now() } satisfies Marker);
   return { state: { id, status: "working" }, run: () => write(id, source) };
 }

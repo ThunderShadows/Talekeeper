@@ -1,0 +1,65 @@
+import "server-only";
+import { createHash, randomUUID } from "node:crypto";
+import { cookies } from "next/headers";
+import type { Problem } from "./sarvam";
+import { readJson, updateJson } from "./store";
+
+export const STORIES_PER_DAY = 30;
+export const STORIES_PER_DEVICE = 5;
+/** One story needs 2 paid steps. This leaves room for retries before it counts as another story. */
+const STEPS_PER_STORY = 6;
+
+const COOKIE = "talekeeper-device";
+
+type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number> };
+const EMPTY: Usage = { total: 0, devices: {}, steps: {} };
+
+export type Limit = Extract<Problem, "day-limit" | "device-limit">;
+
+export class LimitError extends Error {
+  constructor(readonly problem: Limit) {
+    super(`Daily limit reached: ${problem}`);
+  }
+}
+
+/** The date in India, so the count starts again at midnight IST. */
+const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+const usageFile = () => `usage/${today()}.json`;
+
+function reached(usage: Usage, device: string | null): Limit | null {
+  if (usage.total >= STORIES_PER_DAY) return "day-limit";
+  return device && (usage.devices[device] ?? 0) >= STORIES_PER_DEVICE ? "device-limit" : null;
+}
+
+// Stored files have public addresses, so the counter keeps a hash and never the cookie itself.
+const hash = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 16);
+
+async function knownDevice() {
+  const value = (await cookies()).get(COOKIE)?.value;
+  return value ? hash(value) : null;
+}
+
+/** Remembers this phone with a random id. It holds no personal details. Call before the slow work starts. */
+export async function deviceId() {
+  const jar = await cookies();
+  const value = jar.get(COOKIE)?.value ?? randomUUID();
+  jar.set(COOKIE, value, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365, path: "/" });
+  return hash(value);
+}
+
+/** Whether this phone can start a new story now. Only reads the counter. */
+export async function currentLimit(): Promise<Limit | null> {
+  return reached((await readJson<Usage>(usageFile())) ?? EMPTY, await knownDevice());
+}
+
+/** Counts a paid step. Call just before spending credits. Throws LimitError if a new story is not allowed. */
+export async function countStep(story: string, device: string) {
+  await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
+    const steps = usage.steps[story] ?? 0;
+    const next = { ...usage, steps: { ...usage.steps, [story]: steps + 1 } };
+    if (steps % STEPS_PER_STORY !== 0) return next;
+    const limit = reached(usage, device);
+    if (limit) throw new LimitError(limit);
+    return { ...next, total: usage.total + 1, devices: { ...usage.devices, [device]: (usage.devices[device] ?? 0) + 1 } };
+  });
+}

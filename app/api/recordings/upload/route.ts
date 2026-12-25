@@ -1,5 +1,6 @@
 import { list } from "@vercel/blob";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { currentLimit } from "@/lib/limits";
 import { EXTENSIONS, MAX_BYTES } from "@/lib/recording";
 
 // Going over Vercel Blob's free 1 GB locks us out for 30 days, so new uploads stop well before that.
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
       body,
       onBeforeGenerateToken: async (pathname) => {
         if (!/^recordings\/recording\.[a-z0-9]{2,4}$/.test(pathname)) throw new Error("Unexpected file name");
+        if (await currentLimit()) throw new Error("Daily limit reached");
         if (await storeIsFull()) throw new Error("Storage is nearly full");
         return {
           allowedContentTypes: Object.keys(EXTENSIONS),
