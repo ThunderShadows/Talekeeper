@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- An open book with a voice rising from it. The drawing stays inside the middle 80%, so Android can crop it to any shape. -->
+  <rect width="512" height="512" fill="#0b5d4e"/>
+  <path d="M256 236c-34-26-82-34-136-30v150c54-4 102 4 136 30 34-26 82-34 136-30V206c-54-4-102 4-136 30Z" fill="#fff4d5"/>
+  <path d="M256 236v150" stroke="#0b5d4e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M156 252c24 0 46 4 66 13M156 294c24 0 46 4 66 13M356 252c-24 0-46 4-66 13M356 294c-24 0-46 4-66 13" fill="none" stroke="#c9a45c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 138v52M212 152v30M300 152v30M168 162v14M344 162v14" stroke="#f2a900" stroke-width="18" stroke-linecap="round"/>
+</svg>

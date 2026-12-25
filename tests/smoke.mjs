@@ -56,6 +56,18 @@ const checks = {
     const sources = await Promise.all(scripts.map(page));
     for (const source of [...pages, ...sources]) need(!/api-subscription-key|SARVAM_API_KEY|vercel_blob_rw_[a-z0-9]/i.test(source), "a key, or code that uses the Sarvam key, reached the browser");
   },
+  "can be added to the home screen": async () => {
+    const link = (await page("/")).match(/<link rel="manifest" href="([^"]+)"/)?.[1];
+    need(link, "the home page has no manifest link");
+    const manifest = JSON.parse(await page(link));
+    need(manifest.name && manifest.start_url && manifest.display === "standalone", "the manifest is incomplete");
+    for (const size of ["192x192", "512x512"]) need(manifest.icons?.some((icon) => icon.sizes === size), `the ${size} icon is missing`);
+    await Promise.all(manifest.icons.map(async ({ src }) => {
+      const response = await get(src);
+      await response.arrayBuffer();
+      need(response.status === 200 && response.headers.get("content-type") === "image/png", `${src} did not load as a PNG`);
+    }));
+  },
   "transcript route refuses bad input": () => refused("/api/transcripts", [400], {}),
   "storybook route refuses bad input": () => refused("/api/storybooks", [400], {}),
   "unknown transcript is not found": () => refused("/api/transcripts/not-an-id", [404]),
