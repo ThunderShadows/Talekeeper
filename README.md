@@ -46,7 +46,7 @@ Open http://localhost:3000. The sample stories work straight away, without a key
 
 To make new stories:
 
-1. Get an API key from [Sarvam](https://dashboard.sarvam.ai). Making stories uses your Sarvam credits.
+1. Get an API key from Sarvam. Their [quickstart](https://docs.sarvam.ai/api/getting-started/quickstart) shows how. Making stories uses your Sarvam credits.
 2. Copy `.env.example` to `.env` and add the key. Never commit `.env`.
 3. Restart the app, then open http://localhost:3000/record.
 
@@ -76,7 +76,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 ## Privacy
 
 - **There are no accounts.** The streak, quiz scores and family shelf stay in the phone's browser. Clearing the browser removes them.
-- **The recording is deleted** once it has been written down. The storybook and its narration are kept.
+- **The recording is deleted** when the family saves or discards the book. If they leave before choosing, it stays in storage. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
 - **The Sarvam key stays on the server.** New stories are limited each day, so a public link can't use up the credits.
 
