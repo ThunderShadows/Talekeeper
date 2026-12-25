@@ -6,6 +6,16 @@
 
 Built for the Sarvam Year-End Hackathon, **Read More Books** track.
 
+<p align="center">
+  <a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">
+    <img src="docs/trailer.jpg" width="600" alt="Watch the TaleKeeper trailer. What if your favourite book was told by your family?">
+  </a>
+  <br>
+  <strong><a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">▶ Watch the trailer</a></strong> · 52 seconds · <a href="public/talekeeper-trailer.mp4">MP4 on GitHub</a>
+</p>
+
+The trailer follows a simulated recording through the app and features a Hindi story with English captions. The illustrated scenes preview what we hope to build next.
+
 ## Why it fits Read More Books
 
 - **Read more:** there is one story to read each day, and a streak that grows with every day of reading.
