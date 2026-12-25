@@ -4,8 +4,9 @@ import { upload } from "@vercel/blob/client";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 
-type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "stuck" | "done";
-type Reply = { id?: string; status: "working" | "done" | "failed"; transcript?: string; language?: string; problem?: "credits" | "setup" | "busy" | "silent" | "failed" };
+type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "stuck" | "done";
+type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: Book; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "failed" };
+type Book = { title: string; language: string; pages: { text: string }[] };
 type Message = { hi: string; en: string };
 
 const messages = {
@@ -19,6 +20,7 @@ const messages = {
   saveFailed: { hi: "कहानी सेव नहीं हुई। इंटरनेट देखकर दोबारा कोशिश करें।", en: "Your story wasn't saved. Check the internet and try again." },
   noStorage: { hi: "अभी कहानी सेव नहीं हो सकती। रिकॉर्डिंग इसी पेज पर सुन सकते हैं।", en: "Stories can't be saved yet. You can listen to your recording on this page." },
   silent: { hi: "आवाज़ साफ़ सुनाई नहीं दी। दोबारा रिकॉर्ड करें।", en: "We couldn't hear any words. Please record again." },
+  short: { hi: "यह कहानी बहुत छोटी है। थोड़ी लंबी कहानी सुनाइए।", en: "That was too short to make a book. Please tell a longer story." },
   busy: { hi: "अभी बहुत लोग इस्तेमाल कर रहे हैं। एक मिनट बाद कोशिश करें।", en: "It's busy right now. Please try again in a minute." },
   paused: { hi: "अभी कहानी लिखी नहीं जा सकती। आपकी रिकॉर्डिंग सेव है।", en: "We can't write down stories right now. Your recording is saved." },
   writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
@@ -49,7 +51,7 @@ export function Recorder({ storage }: { storage: StorageMode }) {
   const [seconds, setSeconds] = useState(0);
   const [clip, setClip] = useState<{ blob: Blob; url: string; recorded: boolean } | null>(null);
   const [saved, setSaved] = useState<{ recording: string; seconds: number | null } | null>(null);
-  const [story, setStory] = useState<{ text: string; language: string } | null>(null);
+  const [story, setStory] = useState<Book | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
@@ -166,37 +168,48 @@ export function Recorder({ storage }: { storage: StorageMode }) {
     }
   }
 
-  /** Starts the transcription, then checks on it until it is finished. */
+  /** Starts a slow job on the server, then checks on it until it is finished. */
+  async function runJob(url: string, body: object): Promise<Reply> {
+    let reply = (await (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json()) as Reply;
+    let missed = 0;
+    const giveUp = Date.now() + 10 * 60 * 1000;
+    while (reply.status === "working" && mounted.current && Date.now() < giveUp) {
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      try {
+        reply = (await (await fetch(`${url}/${reply.id}`, { cache: "no-store" })).json()) as Reply;
+        missed = 0;
+      } catch (error) {
+        // One lost check on a weak connection shouldn't end the wait.
+        if (++missed >= 5) throw error;
+      }
+    }
+    return reply;
+  }
+
+  /** Writes down the recording, then turns it into a storybook. Finished steps are saved on the server and reused. */
   async function write(from: { recording: string; seconds: number | null }, retry: boolean) {
     setProblem(null);
     setStep("writing");
-    const stop = (message: Message) => { setProblem(message); setStep("stuck"); };
     try {
-      let reply = (await (await fetch("/api/transcripts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...from, retry }) })).json()) as Reply;
-      let missed = 0;
-      const giveUp = Date.now() + 10 * 60 * 1000;
-      while (reply.status === "working" && Date.now() < giveUp) {
-        await new Promise((resolve) => setTimeout(resolve, 4000));
+      let reply = await runJob("/api/transcripts", { ...from, retry });
+      if (!mounted.current) return;
+      if (reply.status === "done") {
+        setStep("making");
+        reply = await runJob("/api/storybooks", { id: reply.id, retry });
         if (!mounted.current) return;
-        try {
-          reply = (await (await fetch(`/api/transcripts/${reply.id}`, { cache: "no-store" })).json()) as Reply;
-          missed = 0;
-        } catch (error) {
-          // One lost check on a weak connection shouldn't end the wait.
-          if (++missed >= 5) throw error;
+        if (reply.status === "done" && reply.draft) {
+          setStory(reply.draft);
+          return setStep("done");
         }
       }
-      if (!mounted.current) return;
-      if (reply.status === "done" && reply.transcript) {
-        setStory({ text: reply.transcript, language: reply.language ?? "" });
-        return setStep("done");
-      }
-      const { problem: why } = reply;
-      stop(why === "silent" ? messages.silent : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : messages.writeFailed);
+      const why = reply.problem;
+      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : messages.writeFailed);
     } catch (error) {
       console.error(error);
-      if (mounted.current) stop(messages.writeFailed);
+      if (!mounted.current) return;
+      setProblem(messages.writeFailed);
     }
+    setStep("stuck");
   }
 
   function startOver() {
@@ -252,27 +265,27 @@ export function Recorder({ storage }: { storage: StorageMode }) {
         </>
       )}
 
-      {step === "writing" && (
+      {(step === "writing" || step === "making") && (
         <div className="working" role="status">
           <span className="pulse" aria-hidden="true" />
-          <p className="done"><Both hi="आपकी कहानी लिखी जा रही है…" en="Writing down your story…" /></p>
+          <p className="done">{step === "writing" ? <Both hi="आपकी कहानी लिखी जा रही है…" en="Writing down your story…" /> : <Both hi="कहानी की किताब बन रही है…" en="Making your storybook…" />}</p>
           <p className="hint"><Both hi="लंबी कहानी में कुछ मिनट लग सकते हैं। यह पेज खुला रखें।" en="A long story can take a few minutes. Please keep this page open." /></p>
         </div>
       )}
 
       {step === "stuck" && (
         <>
-          {saved && problem !== messages.silent && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
+          {saved && problem !== messages.silent && problem !== messages.short && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
           <button className="button quiet" onClick={startOver}><Both hi="दोबारा रिकॉर्ड करें" en="Record again" /></button>
         </>
       )}
 
       {step === "done" && story && (
         <>
-          <p className="done" role="status"><Both hi="आपकी कहानी सेव हो गई। धन्यवाद!" en="Your story is saved. Thank you!" /></p>
-          <section className="transcript">
-            <h2><Both hi="हमने यह सुना" en="What we heard" /></h2>
-            <p lang={story.language || undefined}>{story.text}</p>
+          <p className="done" role="status"><Both hi="आपकी कहानी की किताब तैयार है!" en="Your storybook is ready!" /></p>
+          <section className="book">
+            <h2 lang={story.language}>{story.title}</h2>
+            <ol lang={story.language}>{story.pages.map((page, i) => <li key={i}>{page.text}</li>)}</ol>
           </section>
           <button className="button" onClick={startOver}><Both hi="एक और कहानी सुनाइए" en="Tell another story" /></button>
         </>

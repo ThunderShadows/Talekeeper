@@ -1,5 +1,6 @@
 import { storageMode } from "@/lib/storage-mode";
-import { SarvamError, checkTranscript } from "@/lib/transcribe";
+import { SarvamError } from "@/lib/sarvam";
+import { checkTranscript } from "@/lib/transcribe";
 
 export const maxDuration = 60;
 
