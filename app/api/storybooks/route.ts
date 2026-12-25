@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { LimitError, deviceId } from "@/lib/limits";
 import { startStorybook } from "@/lib/storybook";
 import { storageMode } from "@/lib/storage-mode";
 
@@ -10,11 +11,12 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   if (typeof body?.id !== "string" || !/^[a-f0-9]{32}$/.test(body.id)) return Response.json({ status: "failed", problem: "failed" }, { status: 400 });
   try {
-    const started = await startStorybook(body.id, body.retry === true);
+    const started = await startStorybook(body.id, body.retry === true, await deviceId());
     if (!started) return Response.json({ status: "failed", problem: "failed" }, { status: 404 });
     if (started.run) after(started.run);
     return Response.json(started.state);
   } catch (error) {
+    if (error instanceof LimitError) return Response.json({ status: "failed", problem: error.problem }, { status: 429 });
     console.error("Storybook did not start:", error);
     return Response.json({ status: "failed", problem: "failed" }, { status: 502 });
   }

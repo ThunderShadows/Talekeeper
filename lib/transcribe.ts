@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { EXTENSIONS } from "./recording";
+import { countStep } from "./limits";
 import { SarvamError, post, sarvam, type Problem } from "./sarvam";
 import { readJson, readStored, writeJson } from "./store";
 
@@ -32,13 +33,14 @@ async function save(id: string, saved: Transcript): Promise<TranscriptState> {
 }
 
 /** Starts a transcription. The same recording always gets the same id, so it is not paid for twice. */
-export async function startTranscript(recording: string, seconds: number | null, retry: boolean): Promise<TranscriptState | null> {
+export async function startTranscript(recording: string, seconds: number | null, retry: boolean, device: string): Promise<TranscriptState | null> {
   const id = createHash("sha256").update(recording).digest("hex").slice(0, 32);
   const earlier = await checkTranscript(id);
   if (earlier && !(retry && earlier.status === "failed")) return earlier;
 
   const audio = await readStored(recording);
   if (!audio) return null;
+  await countStep(id, device);
   const extension = recording.split(".").pop()!;
   const type = Object.keys(EXTENSIONS).find((key) => EXTENSIONS[key] === extension) ?? "application/octet-stream";
 

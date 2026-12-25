@@ -2,7 +2,7 @@ import "server-only";
 
 const API = "https://api.sarvam.ai";
 
-export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "failed";
+export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed";
 
 export class SarvamError extends Error {
   constructor(readonly status: number, detail: string) {

@@ -1,5 +1,5 @@
 import "server-only";
-import { get, put } from "@vercel/blob";
+import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { storageMode } from "./storage-mode";
@@ -33,4 +33,34 @@ export async function writeJson(name: string, value: unknown) {
   const file = path.join(".data", name);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, text);
+}
+
+let localQueue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Changes a stored JSON file safely when several requests do it at once.
+ * With Blob, the write only succeeds if nobody changed the file since we read it. Otherwise we read again.
+ */
+export async function updateJson<T>(name: string, empty: T, change: (value: T) => T): Promise<void> {
+  if (storageMode() !== "blob") {
+    const turn = localQueue.then(async () => writeJson(name, change((await readJson<T>(name)) ?? empty)));
+    localQueue = turn.catch(() => {});
+    return turn;
+  }
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const found = await get(name, { access: "public", useCache: false });
+    const current = found?.stream ? ((await new Response(found.stream).json()) as T) : null;
+    const text = JSON.stringify(change(current ?? empty));
+    const options = { access: "public", contentType: "application/json", cacheControlMaxAge: 60 } as const;
+    try {
+      await put(name, text, found ? { ...options, ifMatch: found.blob.etag } : options);
+      return;
+    } catch (error) {
+      // A first write fails if another request created the file a moment earlier.
+      const lostRace = error instanceof BlobPreconditionFailedError || (!found && (await get(name, { access: "public", useCache: false })) !== null);
+      if (!lostRace) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 50 + Math.random() * 200 * (attempt + 1)));
+    }
+  }
+  throw new Error(`Could not update ${name}: too many requests at once`);
 }
