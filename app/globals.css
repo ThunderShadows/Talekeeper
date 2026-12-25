@@ -6,3 +6,24 @@ article { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ccd2de; 
 h1, h2 { line-height: 1.25; }
 audio { width: 100%; }
 .label { font-size: 1rem; color: #4a5468; }
+small { display: block; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+a { color: #0b5d4e; }
+.back { display: inline-block; padding: 0.6rem 0; }
+.recorder { display: grid; gap: 1.25rem; justify-items: center; margin-top: 1.5rem; }
+.recorder p { margin: 0; }
+.button, .record { border: 0; font: inherit; font-weight: 700; line-height: 1.35; text-align: center; cursor: pointer; }
+.button { display: block; width: 100%; min-height: 4.5rem; padding: 0.8rem 1rem; border-radius: 0.9rem; background: #0b5d4e; color: #fff; text-decoration: none; }
+.button.quiet { background: #e6efed; color: #0b463b; }
+.button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.record { display: grid; place-content: center; justify-items: center; gap: 0.5rem; width: 13.5rem; height: 13.5rem; padding: 1.25rem; border-radius: 50%; background: #b3172b; color: #fff; }
+.record.on { background: #1d2433; }
+.dot, .square { width: 2.25rem; height: 2.25rem; background: #fff; }
+.dot { border-radius: 50%; }
+.square { border-radius: 0.3rem; }
+.time { font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hint { text-align: center; }
+.hint small { color: #4a5468; }
+.problem { width: 100%; padding: 0.9rem 1rem; border-radius: 0.9rem; background: #fdecee; color: #7d1020; }
+.done { font-size: 1.35rem; font-weight: 700; text-align: center; }
+button:disabled { opacity: 0.65; cursor: wait; }
+button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid #f2a900; outline-offset: 3px; }
