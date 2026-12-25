@@ -2,7 +2,7 @@ import "server-only";
 import { randomInt } from "node:crypto";
 import { countStep } from "./limits";
 import { SarvamError, post, type Problem } from "./sarvam";
-import { readJson, writeJson } from "./store";
+import { readJson, readJustSaved, writeJson } from "./store";
 import type { QuizQuestion } from "./story";
 import { transcriptFile, type Transcript } from "./transcribe";
 
@@ -113,7 +113,7 @@ export function parseStorybook(reply: string, language: string): Pick<Draft, "ti
 export async function startStorybook(id: string, retry: boolean, device: string): Promise<{ state: StorybookState; run?: () => Promise<void> } | null> {
   const earlier = await checkStorybook(id);
   if (earlier && !(retry && earlier.status === "failed")) return { state: earlier };
-  const source = await readJson<Transcript>(transcriptFile(id));
+  const source = await readJustSaved<Transcript>(transcriptFile(id));
   if (!source) return null;
   if (source.transcript.trim().split(/\s+/).length < MIN_WORDS) return { state: { id, status: "failed", problem: "short" } };
   await countStep(id, device);
@@ -143,8 +143,9 @@ async function write(id: string, source: Transcript) {
   }
 }
 
-export async function checkStorybook(id: string): Promise<StorybookState | null> {
-  const draft = await readJson<Draft>(draftFile(id));
+/** `justSaved` is for the step after this one, which must not miss a draft that was saved a moment ago. */
+export async function checkStorybook(id: string, justSaved = false): Promise<StorybookState | null> {
+  const draft = await (justSaved ? readJustSaved : readJson)<Draft>(draftFile(id));
   if (draft) return { id, status: "done", draft };
   const marker = await readJson<Marker>(stateFile(id));
   if (!marker) return null;
