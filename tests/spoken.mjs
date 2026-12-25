@@ -17,6 +17,7 @@ const { quiz } = JSON.parse(await readFile(new URL("../seed/storybooks/sher-aur-
 const goat = { question: "What did the goat eat?", options: ["Green grass", "A red apple", "The farmer's hat"], answerIndex: 0, acceptedAnswers: ["some grass"] };
 const count = { question: "कितने हाथी आए?", options: ["दो हाथी", "तीन हाथी", "पाँच हाथी"], answerIndex: 1, acceptedAnswers: [] };
 const swim = { question: "Why did the monkey stay?", options: ["He could not swim", "He was asleep", "He was hungry"], answerIndex: 0, acceptedAnswers: [] };
+const fear = { question: "खरगोश कैसा था?", options: ["वह डरा नहीं", "वह सो गया", "वह रोया"], answerIndex: 0, acceptedAnswers: ["नहीं डरा"] };
 const boat = { question: "What crossed the river?", options: ["Boat", "Goat", "Horse"], answerIndex: 0, acceptedAnswers: [] };
 
 for (const [question, said, expected] of [
@@ -37,6 +38,7 @@ for (const [question, said, expected] of [
   [count, "3।", 1],
   [count, "5 हाथी आए", 2],
   [swim, "He could not swim.", 0],
+  [swim, "very hungry", 2],
 ]) test(`"${said}" is option ${expected + 1}`, () => assert.equal(spokenOption(said, question), expected));
 
 for (const [question, said] of [
@@ -50,6 +52,9 @@ for (const [question, said] of [
   [quiz[0], "कुएँ के पास नहीं"],
   [count, "2 या 3"],
   [swim, "he was"],
+  [swim, "He could swim"],
+  [swim, "he could swim, he was hungry"],
+  [fear, "वह डरा"],
   [quiz[1], "का"],
   [quiz[2], "दयालु नहीं"],
   [quiz[2], "और भी"],

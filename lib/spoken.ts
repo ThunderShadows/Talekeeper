@@ -53,11 +53,13 @@ export function spokenOption(said: string, question: QuizQuestion): number | nul
   const known = new Set([...asked, ...phrases.flat(2)]);
   const scores = phrases.map((options, i) => {
     const elsewhere = new Set([...asked, ...phrases.filter((_, other) => other !== i).flat(2)]);
-    return Math.max(...options.map((phrase) => {
-      const telling = phrase.filter((word) => !elsewhere.has(word) && !isFiller(word));
-      return telling.length ? telling.filter((word) => wasSaid(word, heard, known)).length / telling.length : 0;
-    }));
+    return options.map((phrase) => {
+      const telling = phrase.filter((word) => !elsewhere.has(word) && !isFiller(word) && !NEGATIVE.has(word));
+      const share = telling.length ? telling.filter((word) => wasSaid(word, heard, known)).length / telling.length : 0;
+      // "He could swim" mentions "He could not swim" but means the opposite, so it can't choose it.
+      return { mentioned: share > 0, chosen: share >= 0.5 && !phrase.some((word) => NEGATIVE.has(word)) };
+    });
   });
-  const mentioned = scores.flatMap((score, i) => (score > 0 ? [i] : []));
-  return mentioned.length === 1 && scores[mentioned[0]] >= 0.5 ? mentioned[0] : null;
+  const mentioned = scores.flatMap((options, i) => (options.some((phrase) => phrase.mentioned) ? [i] : []));
+  return mentioned.length === 1 && scores[mentioned[0]].some((phrase) => phrase.chosen) ? mentioned[0] : null;
 }
