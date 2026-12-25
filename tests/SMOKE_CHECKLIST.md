@@ -31,6 +31,7 @@ Use one clip of about 15 seconds, once per run.
 
 - [ ] The record button is easy to press with a thumb.
 - [ ] Refusing the microphone shows a clear message, and choosing a file still works.
+- [ ] If microphone permission is still pending, open the file picker. A late grant or denial must leave the microphone off and the chosen file playable and ready to save. Check that Record again still works.
 - [ ] Recording shows a running time, and Stop works.
 - [ ] The recording plays back before it is saved.
 - [ ] Saving shows "Writing down your story", then "Making your storybook", then the finished book.

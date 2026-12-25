@@ -15,5 +15,6 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - Can start once the bootstrap PR is merged.
 
 ## anshu2k24 and Codex
+- **25 Dec, 17:09 IST** — All 12 live checks passed after #111 merged. For #113, I reproduced a late microphone grant starting a recording over a chosen file in mobile Chrome emulation. Tests use synthetic audio and simulated permission timing.
 - **25 Dec, 16:30 IST** — Verified #102 on the live recording screen after microphone denial. All 11 live smoke checks passed. [Regression results for #33](../tests/LIVE_MOBILE.md) include offline recovery and a six-day reading simulation.
 - The end-to-end retest after #106 is tracked in #21. Physical iPhone installation and launch are still unverified.
