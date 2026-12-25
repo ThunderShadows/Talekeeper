@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { StoryPage } from "@/lib/story";
+import type { Story } from "@/lib/story";
+import { Quiz } from "./quiz";
 
-export function Reader({ pages, language }: { pages: StoryPage[]; language: string }) {
+export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "language" | "quiz">) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
+  const turnedPage = useRef(false);
   const finished = index === pages.length;
+  const quizNext = index === pages.length - 1 && quiz.length > 0;
 
   async function play() {
     setProblem(false);
@@ -23,7 +26,8 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
   }
 
   function goTo(next: number) {
-    const keepPlaying = playing || (audio.current?.ended ?? false);
+    turnedPage.current = true;
+    const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setIndex(next);
     const player = audio.current;
@@ -36,7 +40,7 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
   }
 
   useEffect(() => {
-    if (index > 0) text.current?.focus({ preventScroll: true });
+    if (turnedPage.current) text.current?.focus();
   }, [index]);
 
   return (
@@ -45,8 +49,10 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
 
       {finished ? (
         <>
-          <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
-          <button className="button" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
+          {quiz.length > 0 ? <Quiz questions={quiz} language={language} /> : (
+            <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
+          )}
+          <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
           <Link className="button quiet" href="/"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>
         </>
       ) : (
@@ -59,7 +65,9 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
             <button className="button" onClick={() => (playing ? audio.current?.pause() : void play())}>
               {playing ? <><span lang="hi">रोकें</span><small>Pause</small></> : <><span lang="hi">सुनें</span><small>Listen</small></>}
             </button>
-            <button className="button quiet" onClick={() => goTo(index + 1)}><span lang="hi">आगे</span><small>Next</small></button>
+            <button className="button quiet" onClick={() => goTo(index + 1)}>
+              <span lang="hi">{quizNext ? "खेलें" : "आगे"}</span><small>{quizNext ? "Quiz" : "Next"}</small>
+            </button>
           </div>
         </>
       )}

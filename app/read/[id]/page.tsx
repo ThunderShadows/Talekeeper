@@ -30,7 +30,7 @@ export default async function ReadPage(props: Props) {
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <p className="label">Sample story generated with Sarvam</p>}
-      <Reader pages={story.pages} language={story.language} />
+      <Reader pages={story.pages} language={story.language} quiz={story.quiz} />
     </main>
   );
 }
