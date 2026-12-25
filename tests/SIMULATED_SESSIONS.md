@@ -45,4 +45,4 @@ You need Node 22 or newer and Chrome. Run it from the commit that is deployed, b
 node scripts/simulate-days.mjs https://<live link>
 ```
 
-It saves nothing on the server. Tap answers use no credits. Add `--spoken=clip.wav` for one spoken answer, which uses under 0.1 credits.
+With tap answers it saves nothing on the server and uses no credits. A spoken answer adds to the daily count. Add `--spoken=clip.wav` for one spoken answer, which uses under 0.1 credits.
