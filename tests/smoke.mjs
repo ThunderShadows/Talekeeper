@@ -1,0 +1,83 @@
+// Quick checks against a running TaleKeeper site. Makes no Sarvam calls and saves nothing.
+//   node tests/smoke.mjs                       checks http://localhost:3000
+//   node tests/smoke.mjs https://<live link>   checks the live link
+import { readdirSync, readFileSync } from "node:fs";
+
+const base = new URL(process.argv[2] ?? "http://localhost:3000");
+const seedDir = new URL("../seed/storybooks/", import.meta.url);
+const stories = readdirSync(seedDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => JSON.parse(readFileSync(new URL(`${entry.name}/story.json`, seedDir), "utf8")));
+
+// A redirect fails the check: it usually means the link asks people to log in.
+const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
+const need = (ok, message) => { if (!ok) throw new Error(message); };
+const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+
+async function page(path) {
+  const response = await get(path);
+  need(response.status === 200, `expected 200, got ${response.status} ${response.headers.get("location") ?? ""}`);
+  return response.text();
+}
+
+/** Sends a request the server must refuse before it does any work. */
+async function refused(path, statuses, body) {
+  const init = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const { status } = await get(path, init);
+  need(statuses.includes(status), `expected ${statuses.join(" or ")}, got ${status}`);
+}
+
+const checks = {
+  "home page opens without a login": async () => {
+    const html = await page("/");
+    need(html.includes("TaleKeeper"), "the page does not mention TaleKeeper");
+    need(html.includes("width=device-width"), "the mobile viewport tag is missing");
+    need(html.includes('href="/record"'), "there is no link to the recording screen");
+  },
+  "home page shows and labels the sample stories": async () => {
+    const html = await page("/");
+    need(stories.length > 0, "there are no stories in seed/storybooks");
+    for (const story of stories) need(html.includes(escapeHtml(story.title)), `${story.id} is missing. Is the deploy up to date?`);
+    if (stories.some((story) => story.sample)) need(/sample stor(y|ies) generated with sarvam/i.test(html), "the sample label is missing");
+  },
+  "recording screen opens and can save": async () => {
+    const html = await page("/record");
+    need(!html.includes("made all of today"), "today's limit for new stories is reached, so nobody can record until midnight IST");
+    need(html.includes("Start recording"), "the record button is missing");
+    need(html.includes("Choose an audio file"), "the file button is missing");
+    // The screen gets its storage mode as a prop, which appears in the page data.
+    need(!/\\?"storage\\?":\\?"none\\?"/.test(html), "storage is not connected, so stories can't be saved");
+  },
+  "pages and scripts do not contain keys": async () => {
+    // Vercel's upload library contains the name BLOB_READ_WRITE_TOKEN, so look for a real token instead.
+    const pages = await Promise.all(["/", "/record"].map(page));
+    const scripts = [...new Set(pages.flatMap((html) => [...html.matchAll(/src="([^"]+\.js[^"]*)"/g)].map((match) => match[1].replaceAll("&amp;", "&"))))];
+    need(scripts.length > 0, "no scripts were found to check");
+    const sources = await Promise.all(scripts.map(page));
+    for (const source of [...pages, ...sources]) need(!/api-subscription-key|SARVAM_API_KEY|vercel_blob_rw_[a-z0-9]/i.test(source), "a key, or code that uses the Sarvam key, reached the browser");
+  },
+  "transcript route refuses bad input": () => refused("/api/transcripts", [400], {}),
+  "storybook route refuses bad input": () => refused("/api/storybooks", [400], {}),
+  "unknown transcript is not found": () => refused("/api/transcripts/not-an-id", [404]),
+  "unknown storybook is not found": () => refused("/api/storybooks/not-an-id", [404]),
+};
+
+for (const story of stories) {
+  checks[`narration plays: ${story.id}`] = () => Promise.all(story.pages.map(async ({ audio }, i) => {
+    // iPhones ask for audio in parts, so the server must answer 206.
+    const response = await get(audio, { headers: { Range: "bytes=0-1023" } });
+    const bytes = await response.arrayBuffer();
+    need(response.status === 206, `page ${i + 1}: expected 206, got ${response.status}`);
+    need(response.headers.get("content-type")?.startsWith("audio/"), `page ${i + 1}: not served as audio`);
+    need(bytes.byteLength === 1024, `page ${i + 1}: expected 1024 bytes, got ${bytes.byteLength}`);
+  }));
+}
+
+console.log(`Checking ${base.origin}`);
+const results = await Promise.all(Object.entries(checks).map(async ([name, check]) => {
+  try { await check(); return { name }; } catch (error) { return { name, problem: error.cause?.code ?? error.message }; }
+}));
+for (const { name, problem } of results) console.log(problem ? `FAIL ${name}\n  - ${problem}` : `ok   ${name}`);
+const failed = results.filter((result) => result.problem).length;
+console.log(failed ? `${failed} of ${results.length} checks failed` : `All ${results.length} checks passed`);
+process.exitCode = failed ? 1 : 0;
