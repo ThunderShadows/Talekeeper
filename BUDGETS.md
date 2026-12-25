@@ -62,3 +62,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 simulated recordings, about 9 minutes (#16), and transcribing parts of them to check | 24 | 16.8 | 981.9 (131.9 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 2 Hindi recordings made again after a text check (#16), and checking them | 6 | 3.4 | 978.5 (128.5 of the 150 cap) |
