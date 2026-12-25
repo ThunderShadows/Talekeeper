@@ -35,3 +35,11 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .book li + li { margin-top: 0.8rem; }
 @keyframes pulse { from { transform: scale(0.7); opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.reader { display: grid; gap: 1.25rem; margin-top: 1rem; }
+.reader p { margin: 0; }
+.reader p:focus { outline: none; }
+.count { text-align: center; color: #4a5468; font-variant-numeric: tabular-nums; }
+.page { min-height: 15rem; font-size: 1.6rem; line-height: 1.75; overflow-wrap: anywhere; }
+.controls { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 0.6rem; padding: 0.75rem 0; background: #fff; }
+.controls .button { padding: 0.6rem 0.3rem; }
+.controls .button:disabled { opacity: 0.4; cursor: default; }
