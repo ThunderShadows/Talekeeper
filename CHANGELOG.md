@@ -15,4 +15,5 @@
 - **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
 - **Live:** https://talekeeper-theta.vercel.app works end to end, tagged `demo-safe-v1` (#8, #80).
-- **Blocked:** nothing. Real phones are still untested.
+- **Tested:** the first story recorded on a real phone, in Kannada, worked from start to finish on the live site (#8).
+- **Blocked:** nothing. iPhones are not confirmed yet.
