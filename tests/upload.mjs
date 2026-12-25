@@ -11,6 +11,7 @@ registerHooks({
   resolve(name, context, next) {
     if (name === "server-only") return next("next/dist/compiled/server-only/empty.js", context);
     if (name === "next/headers") return { url: "data:text/javascript,export const cookies = async () => ({ get() {}, set() {} })", shortCircuit: true };
+    if (name === "next/server") return { url: "data:text/javascript,export const after = (task) => globalThis.later.push(task)", shortCircuit: true };
     if (name.startsWith("@/")) return next(new URL(`${name.slice(2)}.ts`, root).href, context);
     if (name.startsWith("./") && context.parentURL?.endsWith(".ts")) return next(`${name}.ts`, context);
     return next(name, context);
@@ -18,21 +19,27 @@ registerHooks({
 });
 const { POST } = await import("../app/api/recordings/upload/route.ts");
 
+process.env.VERCEL_BLOB_RETRIES = "0";
 const part = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const signIn = `${part({ alg: "none" })}.${part({ exp: Date.now() / 1000 + 36_000 })}.x`;
 const NAMES = ["BLOB_STORE_ID", "BLOB_READ_WRITE_TOKEN", "BLOB_WEBHOOK_PUBLIC_KEY", "VERCEL_OIDC_TOKEN"];
 
 /** Asks for an upload with these settings, and records what the app asks Vercel for. */
-async function ask(settings, pathname = "recordings/recording.webm") {
+async function ask(settings, pathname = "recordings/recording.webm", { blobs = [], savedLate = [], broken = false } = {}) {
+  globalThis.later = [];
   for (const name of NAMES) delete process.env[name];
   Object.assign(process.env, { NODE_ENV: "production" }, settings);
   const asked = [];
   const agent = new MockAgent();
   agent.disableNetConnect();
   setGlobalDispatcher(agent);
-  agent.get(/blob\.vercel-storage\.com/).intercept({ path: () => true }).reply(404, "").persist();
+  const files = agent.get(/blob\.vercel-storage\.com/);
+  for (const id of savedLate) files.intercept({ path: (path) => path.startsWith(`/stories/${id}.json`) }).reply(200, "{}", { headers: { "content-type": "application/json" } }).persist();
+  files.intercept({ path: () => true }).reply(404, "").persist();
   const api = agent.get("https://vercel.com");
-  api.intercept({ path: (path) => path.startsWith("/api/blob") && !path.includes("signed-token") }).reply(200, { blobs: [], hasMore: false }).persist();
+  const deleted = [];
+  api.intercept({ path: (path) => path.startsWith("/api/blob/delete"), method: "POST" }).reply(broken ? 403 : 200, ({ body }) => { deleted.push(...JSON.parse(body).urls); return broken ? { error: { code: "forbidden" } } : {}; }).persist();
+  api.intercept({ path: (path) => path.startsWith("/api/blob") && !path.includes("signed-token") && !path.includes("delete") }).reply(200, { blobs, hasMore: false }).persist();
   api.intercept({ path: "/api/blob/signed-token", method: "POST" }).reply(200, ({ body }) => {
     const limits = JSON.parse(body);
     asked.push(limits);
@@ -40,7 +47,9 @@ async function ask(settings, pathname = "recordings/recording.webm") {
   }).persist();
   const body = JSON.stringify({ type: "blob.generate-presigned-url", payload: { pathname, clientPayload: null, multipart: false } });
   const response = await POST(new Request("http://localhost/api/recordings/upload", { method: "POST", body }));
-  return { status: response.status, reply: await response.json(), asked };
+  const before = deleted.length;
+  for (const task of globalThis.later) await task();
+  return { status: response.status, reply: await response.json(), asked, before, deleted };
 }
 
 const store = { BLOB_STORE_ID: "store_test", VERCEL_OIDC_TOKEN: signIn };
@@ -66,4 +75,36 @@ test("missing settings and other file names are refused", async (t) => {
     const { status, asked } = await ask(settings, pathname);
     assert.deepEqual([status, asked.length], [400, 0]);
   }
+});
+
+const hoursAgo = (hours) => new Date(Date.now() - hours * 3_600_000).toISOString();
+const file = (pathname, hours, size = 10) => ({ pathname, url: `https://test.public.blob.vercel-storage.com/${pathname}`, downloadUrl: "", size, uploadedAt: hoursAgo(hours), etag: "x" });
+const [left, kept, busy, late] = ["a", "b", "c", "d"].map((letter) => letter.repeat(32));
+const blobs = [
+  file("recordings/recording-old.webm", 25), file("recordings/recording-new.webm", 23),
+  file(`transcripts/${left}/transcript.json`, 30), file(`storybooks/${left}/draft.json`, 29), file(`storybooks/${left}/page.mp3`, 25),
+  file(`stories/${kept}.json`, 90), file(`transcripts/${kept}/transcript.json`, 91), file(`storybooks/${kept}/page.mp3`, 91),
+  file(`transcripts/${busy}/transcript.json`, 40), file(`storybooks/${busy}/page.mp3`, 1),
+  file(`storybooks/${late}/page.mp3`, 50),
+  file("usage/2026-01-01.json", 900), file("recordings/notes.txt", 900), file("something-else.json", 900), file(`storybooks/${left}/more/deep.mp3`, 900),
+];
+
+test("asking to upload clears recordings and unsaved books left for a day, and nothing else", async (t) => {
+  t.mock.method(console, "log", () => {});
+  const { status, before, deleted } = await ask(store, undefined, { blobs, savedLate: [late] });
+  assert.equal(status, 200);
+  assert.equal(before, 0, "the reply doesn't wait for the clean-up");
+  assert.deepEqual(deleted.sort(), ["recordings/recording-old.webm", `storybooks/${left}/draft.json`, `storybooks/${left}/page.mp3`, `transcripts/${left}/transcript.json`]);
+});
+
+test("a failed clean-up doesn't stop the upload", async (t) => {
+  const errors = t.mock.method(console, "error", () => {});
+  assert.equal((await ask(store, undefined, { blobs, broken: true })).status, 200);
+  assert.equal(errors.mock.callCount(), 1);
+});
+
+test("a full store refuses the upload, but still clears what was abandoned", async (t) => {
+  for (const method of ["log", "error"]) t.mock.method(console, method, () => {});
+  const { status, asked, deleted } = await ask(store, undefined, { blobs: [file("recordings/recording-old.webm", 25, 701 * 1024 * 1024)] });
+  assert.deepEqual([status, asked.length, deleted], [400, 0, ["recordings/recording-old.webm"]]);
 });

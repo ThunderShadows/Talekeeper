@@ -1,20 +1,25 @@
-import { issueSignedToken, list } from "@vercel/blob";
+import { issueSignedToken, list, type ListBlobResultBlob } from "@vercel/blob";
 import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
+import { after } from "next/server";
+import { cleanUp } from "@/lib/clean-up";
 import { currentLimit } from "@/lib/limits";
 import { EXTENSIONS, MAX_BYTES } from "@/lib/recording";
 
 // Going over Vercel Blob's free 1 GB locks us out for 30 days, so new uploads stop well before that.
 const STORE_LIMIT_BYTES = 700 * 1024 * 1024;
 
+/** Lists the store to add up its size. The same list shows what was abandoned, so clearing that up needs no extra listing. */
 async function storeIsFull() {
-  let total = 0;
+  const files: ListBlobResultBlob[] = [];
   let cursor: string | undefined;
   do {
     const page = await list({ cursor, limit: 1000 });
-    total += page.blobs.reduce((sum, blob) => sum + blob.size, 0);
+    files.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
-  return total > STORE_LIMIT_BYTES;
+  // Runs after the reply, so nobody waits for it, and a failure can't stop their recording.
+  after(() => cleanUp(files).catch((error) => console.error("Clean-up failed:", error)));
+  return files.reduce((sum, file) => sum + file.size, 0) > STORE_LIMIT_BYTES;
 }
 
 /** Gives the phone a short-lived permission to upload one recording straight to Vercel Blob. */
