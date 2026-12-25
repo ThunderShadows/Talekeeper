@@ -9,6 +9,7 @@ export function Quiz({ questions, language }: { questions: QuizQuestion[]; langu
   const { id } = useParams<{ id: string }>();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
+  const [tapOnly, setTapOnly] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const question = questions[index];
@@ -69,7 +70,7 @@ export function Quiz({ questions, language }: { questions: QuizQuestion[]; langu
           </button>
         );
       })}
-      {!answered && <Speak key={index} question={index} onAnswer={choose} />}
+      {!answered && <Speak key={index} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
           ? <><span lang="hi">बिल्कुल सही!</span> Well done!</>

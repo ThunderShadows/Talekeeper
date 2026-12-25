@@ -11,7 +11,7 @@ registerHooks({
   },
 });
 const { spokenOption } = await import("../lib/spoken.ts");
-const { ANSWERS_PER_DEVICE, countAnswer, dictate } = await import("../lib/dictate.ts");
+const { dictate } = await import("../lib/dictate.ts");
 const { quiz } = JSON.parse(await readFile(new URL("../seed/storybooks/sher-aur-khargosh/story.json", import.meta.url), "utf8"));
 
 const goat = { question: "What did the goat eat?", options: ["Green grass", "A red apple", "The farmer's hat"], answerIndex: 0, acceptedAnswers: ["some grass"] };
@@ -73,10 +73,4 @@ test("the clip goes to Dictate once, as form fields", async (t) => {
   const [url, { body }] = mock.mock.calls[0].arguments;
   assert.equal(url, "https://api.sarvam.ai/v2/dictate");
   assert.deepEqual([body.get("model"), body.get("language_code"), body.get("file").name], ["dictate-v1-2026-11-05", "or-IN", "answer.webm"]);
-});
-
-test("one phone reaching its limit doesn't stop another", () => {
-  for (let i = 0; i < ANSWERS_PER_DEVICE; i++) assert.ok(countAnswer("one"));
-  assert.equal(countAnswer("one"), false);
-  assert.ok(countAnswer("two"));
 });

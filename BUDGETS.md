@@ -42,7 +42,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 
 - **30 new stories a day** across everyone, and **5 a day per device**, by Indian date. The numbers are in `lib/limits.ts`.
 - Sample stories, and reading or listening to saved books, never count.
-- **Spoken quiz answers** cost about 0.1 credits each. Someone misusing the route could send 30 seconds, which costs 0.25. They have their own daily limits: 60 per phone, and 400 per running server. The count is kept in memory to save Blob operations, so it is not a hard cap. The numbers are in `lib/dictate.ts`.
+- **Spoken quiz answers:** 150 a day for everyone together, saved in the same daily count as stories. An answer costs about 0.1 credits, or 0.25 if someone misuses the route by sending 30 seconds, so a day costs at most about 38. A server sets aside 10 answers per save, so a full day needs about 15 saves on one server. At the limit, or if the count can't be saved, children tap their answers instead.
 - **Blob operations are the tighter limit.** A story uses roughly 14 advanced operations once narration is added (estimate), so 30 stories a day would use about 420. Four full days would reach our 1,600 stop point. Check the Usage page in Vercel if the app gets busy.
 
 ## Saving credits
@@ -63,4 +63,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
-| 25 Dec | Claude Code (gourav-banerjee7) | Spoken quiz answer tests (#13): 9 short clips made, about 17 heard | 26 | 0.7 | 998.06 (148.06 of the 150 cap, before #66) |
+| 25 Dec | Claude Code (gourav-banerjee7) | Spoken quiz answer tests (#13): 9 short clips made, about 18 heard | 27 | 0.8 | 997.96 (147.96 of the 150 cap, before #66) |

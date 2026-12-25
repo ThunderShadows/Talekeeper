@@ -6,12 +6,16 @@ import { readJson, updateJson } from "./store";
 
 export const STORIES_PER_DAY = 30;
 export const STORIES_PER_DEVICE = 5;
+/** Spoken quiz answers, for everyone together. */
+export const ANSWERS_PER_DAY = 150;
+/** Each saved count uses up a Blob operation, so a server sets aside this many answers at a time. */
+const ANSWERS_AT_ONCE = 10;
 /** One story needs 2 paid steps. This leaves room for retries before it counts as another story. */
 const STEPS_PER_STORY = 6;
 
 const COOKIE = "talekeeper-device";
 
-type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number> };
+type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number };
 const EMPTY: Usage = { total: 0, devices: {}, steps: {} };
 
 export type Limit = Extract<Problem, "day-limit" | "device-limit">;
@@ -62,4 +66,35 @@ export async function countStep(story: string, device: string) {
     if (limit) throw new LimitError(limit);
     return { ...next, total: usage.total + 1, devices: { ...usage.devices, [device]: (usage.devices[device] ?? 0) + 1 } };
   });
+}
+
+let reserved = { day: "", left: 0, full: false };
+let turn: Promise<unknown> = Promise.resolve();
+
+async function takeAnswer(): Promise<boolean> {
+  const day = today();
+  if (reserved.day !== day) reserved = { day, left: 0, full: false };
+  if (reserved.left === 0 && !reserved.full) {
+    let granted = 0;
+    // Another server may change the count first. Then this runs again with the new count.
+    await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
+      const used = usage.answers ?? 0;
+      granted = Math.max(0, Math.min(ANSWERS_AT_ONCE, ANSWERS_PER_DAY - used));
+      return { ...usage, answers: used + granted };
+    });
+    reserved = { day, left: granted, full: granted === 0 };
+  }
+  if (reserved.full) return false;
+  reserved.left--;
+  return true;
+}
+
+/**
+ * Counts a spoken answer. Call just before paying for it. Returns false once today's answers are used up, and throws if
+ * the count can't be saved, so an error never allows uncounted spending. Answers set aside by a server that stops go unused.
+ */
+export function countAnswer(): Promise<boolean> {
+  const mine = turn.then(takeAnswer); // One at a time, so answers arriving together share one saved count.
+  turn = mine.catch(() => {});
+  return mine;
 }
