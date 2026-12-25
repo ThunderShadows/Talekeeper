@@ -138,7 +138,7 @@ export async function startNarration(id: string, retry: boolean): Promise<Job | 
       try {
         const pages: StoryPage[] = [];
         for (const index of draft.pages.keys()) {
-          if (Date.now() - state.at > 230_000) throw new Error("Resume narration in a new request");
+          if (Date.now() - state.at > 210_000) throw new Error("Resume narration in a new request");
           pages.push(await narratePage(draft, index));
           if (pages.length < state.total) await saveState(id, { ...state, completed: pages.length });
         }
