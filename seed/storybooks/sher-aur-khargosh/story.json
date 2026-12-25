@@ -1,0 +1,80 @@
+{
+  "contractVersion": 1,
+  "id": "sher-aur-khargosh",
+  "title": "प्यारा खरगोश और दयालु शेर",
+  "language": "hi-IN",
+  "teller": {
+    "name": "TaleKeeper sample"
+  },
+  "createdAt": "2026-12-25T08:24:41.329Z",
+  "sample": true,
+  "source": {
+    "tale": "The Lion and the Clever Rabbit (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash"
+    ]
+  },
+  "pages": [
+    {
+      "text": "एक बड़े जंगल में एक शेर रहता था। वह रोज़ जानवरों से अपना खाना माँगता था। सब जानवर बहुत दुखी थे।",
+      "audio": "/seed/storybooks/sher-aur-khargosh/page-1.mp3"
+    },
+    {
+      "text": "एक दिन एक छोटा खरगोश शेर के पास आया। उसने मन में सोचा कि मैं इसे समझदारी से हराऊँगा। वह धीरे-धीरे चलते हुए एक कुएँ के पास पहुँचा।",
+      "audio": "/seed/storybooks/sher-aur-khargosh/page-2.mp3"
+    },
+    {
+      "text": "खरगोश ने कुएँ में झाँका और शेर को आवाज़ दी। शेर ने भी कुएँ में देखा और अपना ही अक्स पाया। उसे लगा कि वहाँ एक और शेर है।",
+      "audio": "/seed/storybooks/sher-aur-khargosh/page-3.mp3"
+    },
+    {
+      "text": "शेर को अपनी भूल का पता चला और वह शर्मिंदा हुआ। उसने तय किया कि अब वह कभी किसी को परेशान नहीं करेगा। वह बहुत दयालु बन गया और सब खुश रहने लगे।",
+      "audio": "/seed/storybooks/sher-aur-khargosh/page-4.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "खरगोश ने शेर को कहाँ बुलाया था?",
+      "options": [
+        "एक गहरे कुएँ के पास",
+        "एक ऊँचे पहाड़ पर",
+        "एक घने पेड़ के नीचे"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "कुएँ के पास",
+        "कुएँ के पास बुलाया",
+        "कुएँ के पास था"
+      ]
+    },
+    {
+      "question": "शेर ने कुएँ में क्या देखा?",
+      "options": [
+        "पानी में मछली",
+        "अपना ही अक्स",
+        "खरगोश का चेहरा"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "अपना अक्स",
+        "खुद को देखा",
+        "अपना चेहरा"
+      ]
+    },
+    {
+      "question": "अंत में शेर कैसा बन गया?",
+      "options": [
+        "और भी डरावना",
+        "दुखी",
+        "दयालु"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "अच्छा बन गया",
+        "दयालु शेर",
+        "दयालु बना"
+      ]
+    }
+  ]
+}

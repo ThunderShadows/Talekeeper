@@ -1,0 +1,7 @@
+# Sarvam API feedback notes
+
+Rough edges found while building, for the product feedback form.
+
+- **25 Dec, `sarvam-105b` structured output:** with a strict `json_schema` and a prompt that did not describe the JSON layout, two requests failed in different ways. One returned HTTP 200 and `finish_reason: "stop"` with every text field set to the literal string `...`. The other ran to the `max_tokens` limit and returned broken JSON. Describing the layout in the prompt gave valid JSON in both follow-up requests. The docs could say this is needed.
+- **25 Dec, reasoning with structured output:** with `json_schema` and `reasoning_effort: "low"`, usage reported 0 reasoning tokens. Without `json_schema`, the same request used over 3,000. It isn't documented that structured output seems to skip reasoning.
+- **25 Dec, `reasoning_effort` docs:** the chat reference lists which models accept `none` to turn thinking off, and `sarvam-105b` is not in that list. It isn't clear from that field how to turn it off for this model.

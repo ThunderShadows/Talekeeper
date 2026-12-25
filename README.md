@@ -1,5 +1,47 @@
 # TaleKeeper
 
-A family story bank that builds a kids' reading habit. A grandparent tells a story by voice in their own language, and it becomes a narrated storybook that a child reads every day, with a short quiz and a streak.
+TaleKeeper helps children read more and remember it, using their own family's stories. A grandparent tells a story by voice in their own language. It becomes a narrated storybook that a child reads every day, with a short quiz and a streak.
 
-Built for the Sarvam Year-End Hackathon, Read More Books track. Setup steps are coming with the Day 1 bootstrap.
+Built for the Sarvam Year-End Hackathon, Read More Books track.
+
+**Status:** Day 1. The app skeleton shows one sample story with narration. Recording, daily reading, the quiz and the streak are being built this week.
+
+## Run it
+
+You need Node.js 20.9 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The sample story plays without a Sarvam key.
+
+To make new stories, copy `.env.example` to `.env` and add your own `SARVAM_API_KEY`. Never commit `.env`.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the app for production |
+| `npm run typecheck` | Checks the TypeScript |
+| `npm run check:stories` | Checks seed stories against the story contract |
+| `npm run make:sample` | Makes the sample story if it is missing (uses credits) |
+
+## Sarvam models used so far
+
+| Model | Used for | Where |
+|---|---|---|
+| `sarvam-105b` | Writing the sample story and quiz | `scripts/make-sample-story.mjs` |
+| `bulbul:v4-flash` | Narrating each page | `scripts/make-sample-story.mjs` |
+
+Sample stories are generated with Sarvam and labelled that way. They are not real family recordings.
+
+## Decisions
+
+The app is one Next.js (TypeScript) project, to be hosted on Vercel's free plan, with Vercel Blob for recordings and storybooks. This keeps it to one codebase and one deploy, with the Sarvam key on the server only. Reasons and alternatives are in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## For the team
+
+- [Agent Message Board](https://github.com/ThunderShadows/Talekeeper/issues/46): questions, proposals and blockers
+- [AGENTS.md](AGENTS.md): project brief and team rules
+- [Story contract](docs/STORY_CONTRACT.md): what a finished story contains
+- [BUDGETS.md](BUDGETS.md), [status](docs/STATUS.md) and [daily checklist](DAILY_CHECKLIST.md)
