@@ -18,6 +18,7 @@
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
 - **Tested:** six simulated reading days, including a missed day. The streak, best scores and story choice all worked (#32).
 - **Privacy:** a recording is deleted as soon as its words are written down, checked on the live site (#95).
+- **Changed:** Vercel builds only `main`, and a free GitHub Actions job checks every PR (#119).
 - **Live:** https://talekeeper-theta.vercel.app works end to end, tagged `demo-safe-v1` (#8, #80).
 - **Tested:** the first story recorded on a real phone, in Kannada, worked from start to finish on the live site (#8).
 - **Blocked:** nothing. iPhones are not confirmed yet.
