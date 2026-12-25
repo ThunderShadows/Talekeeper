@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import { markRead } from "@/lib/reading";
+import { useEffect, useRef, useState } from "react";
 import type { StoryPage } from "@/lib/story";
 
 export function Reader({ pages, language }: { pages: StoryPage[]; language: string }) {
