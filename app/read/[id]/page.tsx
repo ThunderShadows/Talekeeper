@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getSeedStories } from "@/lib/seed";
+import { Reader } from "./reader";
+
+export const dynamicParams = false;
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateStaticParams() {
+  return (await getSeedStories()).map(({ id }) => ({ id }));
+}
+
+async function findStory({ params }: Props) {
+  const { id } = await params;
+  return (await getSeedStories()).find((story) => story.id === id);
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const story = await findStory(props);
+  return { title: story ? `${story.title} · TaleKeeper` : "TaleKeeper" };
+}
+
+export default async function ReadPage(props: Props) {
+  const story = await findStory(props);
+  if (!story) notFound();
+  return (
+    <main className="reading">
+      <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
+      <h1 lang={story.language}>{story.title}</h1>
+      {story.sample && <p className="label">Sample story generated with Sarvam</p>}
+      <Reader pages={story.pages} language={story.language} />
+    </main>
+  );
+}
