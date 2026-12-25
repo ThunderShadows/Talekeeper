@@ -1,6 +1,6 @@
 import type { ShelfItem } from "@/lib/shelf";
 
-export const kiteId = "dadaji-ki-patang";
+const kiteId = "dadaji-ki-patang";
 const covers: Record<string, { image: string; translation: string; alt: string }> = {
   [kiteId]: { image: "kite", translation: "दादाजी की पतंग", alt: "Dadaji and Meera flying a red kite over Jaipur" },
   "sher-aur-khargosh": { image: "lion", translation: "The Lion and the Rabbit", alt: "A rabbit meets a lion in the forest" },
@@ -24,8 +24,8 @@ export function Titles({ story, hindi }: { story: ShelfItem; hindi: boolean }) {
   return <>{swap ? translation : original}{other && <small>{swap ? original : translation}</small>}</>;
 }
 
-export function SampleLabel({ id }: { id: string }) {
-  return <span className="label">{id === kiteId ? "Sample story narrated with OpenAI Sound" : "Sample story generated with Sarvam"}</span>;
+export function SampleLabel({ credit }: { credit?: string }) {
+  return <span className="label"><span lang="hi">नमूना कहानी</span> · <span lang="en">{credit ?? "Sample story"}</span></span>;
 }
 
 const paths = {

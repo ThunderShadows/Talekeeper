@@ -9,7 +9,7 @@ import { ShareShelf } from "./share-shelf";
 import { artwork, Brand, Icon, SampleLabel, Titles } from "./art";
 import "./shelf.css";
 
-type Book = ShelfItem & { pageCount?: number; hasQuiz?: boolean };
+type Book = ShelfItem & { credit?: string; pageCount?: number; hasQuiz?: boolean };
 const languages: Record<string, string> = {
   "hi-IN": "हिन्दी", "en-IN": "English", "ta-IN": "தமிழ்", "te-IN": "తెలుగు", "kn-IN": "ಕನ್ನಡ", "ml-IN": "മലയാളം",
   "mr-IN": "मराठी", "bn-IN": "বাংলা", "gu-IN": "ગુજરાતી", "pa-IN": "ਪੰਜਾਬੀ", "od-IN": "ଓଡ଼ିଆ",
@@ -33,7 +33,7 @@ function preferences() {
 function parsePreferences(value: string | null) {
   let data;
   try { data = JSON.parse(value ?? "{}"); } catch { /* Use defaults on damaged data. */ }
-  return { hindi: data?.hindi === true, saved: (Array.isArray(data?.saved) ? data.saved : []) as string[] };
+  return { hindi: data?.hindi !== false, saved: (Array.isArray(data?.saved) ? data.saved : []) as string[] };
 }
 const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), location.hash, preferences()]);
 
@@ -41,8 +41,15 @@ function Details({ book, hindi }: { book: Book; hindi: boolean }) {
   return <div className="details">
     <span>{languages[book.language] ?? book.language}</span>
     {book.pageCount && <span>{book.pageCount} {hindi ? "पन्ने" : "pages"}</span>}
-    {book.sample ? <span className="sample">{hindi ? "नमूना" : "Sample"}</span> : <span>{book.teller.name}</span>}
+    {!book.sample && <span>{book.teller.name}</span>}
   </div>;
+}
+
+function ActionText({ hi, en, hindi }: { hi: string; en: string; hindi: boolean }) {
+  return <span className="action-text">
+    <span lang={hindi ? "hi" : "en"}>{hindi ? hi : en}</span>
+    <small lang={hindi ? "en" : "hi"}>{hindi ? en : hi}</small>
+  </span>;
 }
 
 function Featured({ book, done, hindi }: { book: Book; done: boolean; hindi: boolean }) {
@@ -54,12 +61,12 @@ function Featured({ book, done, hindi }: { book: Book; done: boolean; hindi: boo
       <div className={done ? "eyebrow read" : "eyebrow"}><Icon name={done ? "check" : "sun"} />{done ? (hindi ? "आज की कहानी पूरी हुई" : "Today’s story finished") : (hindi ? "आज की कहानी" : "Today’s story")}</div>
       <h1 id="story-title"><Titles story={book} hindi={hindi} /></h1>
       <Details book={book} hindi={hindi} />
+      {book.sample && <SampleLabel credit={book.credit} />}
       <div className="actions">
-        <Link href={href} className="pill"><Icon name="book" />{done ? (hindi ? "फिर से पढ़ें" : "Read again") : (hindi ? "पढ़ें" : "Read")}</Link>
-        <Link href={href+"#listen"} className="pill golden"><Icon name="listen" />{hindi ? "सुनें" : "Listen"}</Link>
+        <Link href={href} className="pill"><Icon name="book" /><ActionText hindi={hindi} hi={done ? "फिर से पढ़ें" : "पढ़ें"} en={done ? "Read again" : "Read"} /></Link>
+        <Link href={href+"#listen"} className="pill golden"><Icon name="listen" /><ActionText hindi={hindi} hi="सुनें" en="Listen" /></Link>
       </div>
       {book.hasQuiz !== false && <Link href={href+"#quiz"} className="quiz-link"><Icon name="star" />{hindi ? "कहानी का खेल" : "Quick quiz"} <Icon name="arrow" /></Link>}
-      {book.sample && <SampleLabel id={book.id} />}
     </div>
   </article>;
 }
@@ -80,7 +87,7 @@ export function Stories({ stories }: { stories: Book[] }) {
 
   const days = parseReading(reading);
   const family = parseShelf(shelf);
-  const books = [...family, ...stories];
+  const books: Book[] = [...family, ...stories];
   const today = todaysStory(books, days, date);
   const streak = date ? readingStreak(days, date) : 0;
   const finished = storiesFinished(days);
@@ -91,7 +98,7 @@ export function Stories({ stories }: { stories: Book[] }) {
     ["home", "home", t("Home", "होम")], ["library", "library", t("My library", "मेरी किताबें")],
     ["progress", "trophy", t("Progress", "मेरी प्रगति")],
   ] as const;
-  const list = section === "home" ? books.filter(book => book !== today).slice(0, 3)
+  const list: Book[] = section === "home" ? books.filter(book => book !== today).slice(0, Math.max(3, stories.length - 1))
     : filter === "family" ? family : filter === "saved" ? books.filter(book => saved.includes(book.id)) : books;
 
   return <div className="shelf" lang={hindi ? "hi" : "en"}>
@@ -104,12 +111,12 @@ export function Stories({ stories }: { stories: Book[] }) {
         </a>)}
       </nav>
       <label className="locale">
-        <Icon name="globe" />{t("English", "हिन्दी")}<Icon name="down" />
+        <Icon name="globe" /><span>{t("English", "हिन्दी")}</span><Icon name="down" />
         <select value={hindi ? "hi" : "en"} aria-label={t("Menu language", "मेन्यू की भाषा")} onChange={e => remember({ hindi: e.target.value === "hi" })}>
           <option value="en">English</option><option value="hi">हिन्दी</option>
         </select>
       </label>
-      <Link href="/record" className="pill tell"><Icon name="mic" />{t("Tell a story", "कहानी सुनाएँ")}</Link>
+      <Link href="/record" className="pill tell"><Icon name="mic" /><ActionText hindi={hindi} hi="कहानी सुनाएँ" en="Tell a story" /></Link>
     </div></header>
     <main className="wrap" aria-busy={raw === null} key={section}>
       {section === "home" && today && <Featured book={today} hindi={hindi} done={!!days[date]?.includes(today.id)} />}
@@ -149,7 +156,7 @@ export function Stories({ stories }: { stories: Book[] }) {
                 <img src={`/art/${artwork(book.id).image}.webp`} alt="" />
                 <h3><Titles story={book} hindi={hindi} /></h3>
                 <Details book={book} hindi={hindi} />
-                {book.sample && <SampleLabel id={book.id} />}
+                {book.sample && <SampleLabel credit={book.credit} />}
               </Link>
               <button aria-pressed={marked} aria-label={t("Bookmark ", "बुकमार्क ")+book.title} onClick={() => remember({ saved: marked ? saved.filter(id => id !== book.id) : [...saved, book.id] })}>
                 <Icon name="save" />
