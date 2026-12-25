@@ -24,6 +24,8 @@ export async function POST(request: Request) {
     const result = await handleUploadPresigned({
       request,
       body,
+      // Only used to check "upload finished" messages, which we don't ask for. Older stores don't have this key.
+      webhookPublicKey: process.env.BLOB_WEBHOOK_PUBLIC_KEY || "not-used",
       getSignedToken: async (pathname) => {
         if (!/^recordings\/recording\.[a-z0-9]{2,4}$/.test(pathname)) throw new Error("Unexpected file name");
         if (await currentLimit()) throw new Error("Daily limit reached");

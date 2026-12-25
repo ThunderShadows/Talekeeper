@@ -31,6 +31,7 @@ test("resume only missing pages and never synthesize during playback", async t =
   });
   process.env.NODE_ENV = "development";
   delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.BLOB_STORE_ID;
   const calls = [];
   const fetchMock = t.mock.method(globalThis, "fetch", async (_url, init) => {
     const body = JSON.parse(init.body);
