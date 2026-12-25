@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { indianDate, loadReading, parseReading, todaysStory } from "@/lib/reading";
+import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import type { Story } from "@/lib/story";
 
 type Item = Pick<Story, "id" | "title" | "language" | "sample">;
@@ -24,6 +24,26 @@ function Title({ story }: { story: Item }) {
       <h3 lang={story.language}>{story.title}</h3>
       {story.sample && <p className="label">Sample story generated with Sarvam</p>}
     </>
+  );
+}
+
+function Progress({ days, date }: { days: ReadingDays; date: string }) {
+  const finished = storiesFinished(days);
+  if (finished === 0) return null;
+  const streak = readingStreak(days, date);
+  const readToday = !!days[date]?.length;
+  return (
+    <section className="progress" aria-label="Your reading">
+      <p><strong>{streak}</strong><span lang="hi">{streak === 1 ? "दिन पढ़ा" : "दिन लगातार पढ़ा"}</span><small>{streak === 1 ? "day of reading" : "days in a row"}</small></p>
+      <p><strong>{finished}</strong><span lang="hi">{finished === 1 ? "कहानी पूरी" : "कहानियाँ पूरी"}</span><small>{finished === 1 ? "story finished" : "stories finished"}</small></p>
+      {!readToday && (
+        <p className="nudge">
+          {streak > 0
+            ? <><span lang="hi">आज भी पढ़िए और सिलसिला बनाए रखिए!</span><small>Read today to keep it going!</small></>
+            : <><span lang="hi">आज पढ़िए और नई शुरुआत कीजिए!</span><small>Read today to start again!</small></>}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -52,6 +72,7 @@ export function Stories({ stories }: { stories: Item[] }) {
           )}
         </section>
       )}
+      <Progress days={days} date={date} />
       <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
       {others.length > 0 && (
         <section>
