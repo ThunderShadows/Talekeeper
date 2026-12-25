@@ -10,9 +10,9 @@
 - **Added:** a page-by-page reading screen with narration (#8).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
 - **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
-- **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
 - **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
+- **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
 - **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
 - **Tested:** six simulated reading days, including a missed day. The streak, best scores and story choice all worked (#32).
