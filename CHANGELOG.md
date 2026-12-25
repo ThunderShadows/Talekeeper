@@ -4,4 +4,5 @@
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
 - **Added:** record or upload a story by voice at `/record` (#4).
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
+- **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
 - **Blocked:** nothing yet. The first live link needs a Vercel login.

@@ -4,7 +4,7 @@ TaleKeeper helps children read more and remember it, using their own family's st
 
 Built for the Sarvam Year-End Hackathon, Read More Books track.
 
-**Status:** Day 1. The app skeleton shows one sample story with narration. Stories can be recorded and written down at `/record`. The storybook, daily reading, the quiz and the streak are being built this week.
+**Status:** Day 1. The app skeleton shows one sample story with narration. Stories can be recorded at `/record`, written down and turned into a storybook. Narration for new stories, daily reading, the quiz and the streak are being built this week.
 
 ## Run it
 
@@ -31,6 +31,7 @@ To make new stories, copy `.env.example` to `.env` and add your own `SARVAM_API_
 | Model | Used for | Where |
 |---|---|---|
 | `saaras:v4` | Writing down recorded stories | `lib/transcribe.ts` |
+| `sarvam-105b` | Turning a transcript into a storybook and quiz | `lib/storybook.ts` |
 | `sarvam-105b` | Writing the sample story and quiz | `scripts/make-sample-story.mjs` |
 | `bulbul:v4-flash` | Narrating each page | `scripts/make-sample-story.mjs` |
 
