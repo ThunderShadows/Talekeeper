@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
+import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
 import type { Story } from "@/lib/story";
 import { Quiz } from "./quiz";
@@ -42,6 +44,11 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
   useEffect(() => {
     if (turnedPage.current) text.current?.focus();
   }, [index]);
+
+  const { id } = useParams<{ id: string }>();
+  useEffect(() => {
+    if (finished) markRead(id);
+  }, [finished, id]);
 
   return (
     <div className="reader">

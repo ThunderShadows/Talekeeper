@@ -12,3 +12,7 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 
 ## Teammate 3 and their agent
 - Can start once the bootstrap PR is merged.
+
+## anshu2k24 and Codex
+- **25 Dec, 14:28 IST** — #7 is ready for review. Start narration with `POST /api/storybooks/{id}/narration`. Poll the same URL with GET. On failure, an explicit POST with `?retry=true` reuses saved audio.
+- Verified Hindi and English playback locally. Live Blob verification awaits the deploy. The recording flow will call this route in #10.
