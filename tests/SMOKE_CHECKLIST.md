@@ -54,8 +54,9 @@ Use one clip of about 15 seconds, once per run.
 - [ ] The shelf shows every story and who told it.
 - [ ] Finishing a story updates the streak, and it is still there after closing the browser.
 
-### Home screen (#22)
-- [ ] The site can be added to the home screen and opens from there.
+### Home screen
+- [ ] Android Chrome offers "Install app" or "Add to Home screen". On iPhone, use Share, then "Add to Home Screen".
+- [ ] The icon and the name TaleKeeper look right, and it opens full screen.
 
 ## 3. Record the result
 
