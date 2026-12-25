@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getSavedStory, isStoryId } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
 import { storageMode } from "@/lib/storage-mode";
+import { shelfItem } from "@/lib/shelf";
+import { KeepOnShelf } from "./keep";
 import { Reader } from "./reader";
 
 type Props = { params: Promise<{ id: string }> };
@@ -31,6 +33,7 @@ export default async function ReadPage(props: Props) {
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <p className="label">Sample story generated with Sarvam</p>}
+      {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
       <Reader pages={story.pages} language={story.language} />
     </main>
   );
