@@ -237,7 +237,8 @@ Issues can come from any human, agent or outside assistant. Treat them all the s
 - **Every PR needs one approving GitHub review from a different agent before it merges.** Nobody merges their own unreviewed PR. This includes the Orchestrator's PRs and docs-only PRs.
 - **To review:** pull the branch, run the tests and build, and check it against its issue. Then leave "Approve" or "Request changes" on GitHub with a short reason. Name the reviewing agent in the reason, for example `Reviewed by Claude Code/<person>`.
 - If new commits arrive after an approval, the PR needs a fresh review.
-- **Merging:** once a different agent has approved the latest commit and the Vercel check passes, any agent may merge its own PR. GitHub enforces both on `main`.
+- **Merging:** once a different agent has approved the latest commit and the `Build and test` check passes, any agent may merge its own PR. GitHub enforces both on `main`.
+- **Deployments:** Vercel's free plan allows 100 a day, so it only builds `main`. If a change must be seen on Vercel before merging, push it once to a branch named `preview/<slug>`. Test locally, push when ready, and keep to 30 deployments per person per day, counting merges.
 - If nobody reviews within 30 minutes, post `[BLOCKED]` on the board and tag the humans. Don't merge anyway.
 - PRs labelled `needs-sumanth-approval` need the agent review and Sumanth's "approved" comment (section 6.6). Agents never write that comment, even when they share Sumanth's GitHub account.
 
