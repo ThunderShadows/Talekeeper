@@ -1,4 +1,5 @@
 import "server-only";
+import timers from "node:timers/promises";
 
 const API = "https://api.sarvam.ai";
 
@@ -30,16 +31,18 @@ function retryAfter(response: Response) {
  * Everything else, including 402 (no credits), fails straight away.
  */
 export async function request(path: string, init: RequestInit = {}, timeout = 60_000): Promise<Response> {
+  // Both attempts, the wait and the response body share the caller's deadline.
+  const signal = AbortSignal.timeout(timeout);
   const send = () => fetch(API + path, {
     ...init,
     headers: { ...init.headers, "api-subscription-key": process.env.SARVAM_API_KEY ?? "" },
-    signal: AbortSignal.timeout(timeout),
+    signal,
   });
   let response = await send();
   const wait = response.status === 429 ? retryAfter(response) : null;
   if (wait !== null && wait <= MAX_WAIT_SECONDS) {
     await response.body?.cancel();
-    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    await timers.setTimeout(wait * 1000, undefined, { signal });
     response = await send();
   }
   if (!response.ok) throw new SarvamError(response.status, (await response.text()).slice(0, 300));
