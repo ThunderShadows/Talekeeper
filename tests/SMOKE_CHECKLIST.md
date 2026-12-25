@@ -24,7 +24,7 @@ Parts marked with an issue number are not built yet. Skip them until that issue 
 - [ ] Opens without a login, and nothing scrolls sideways.
 - [ ] Hindi text shows properly, with no empty boxes.
 - [ ] Every sample story says "Sample story generated with Sarvam".
-- [ ] Narration plays and pauses.
+- [ ] Tapping a story opens it.
 
 ### Record a story (uses credits)
 Use one clip of about 15 seconds, once per run.
@@ -35,13 +35,15 @@ Use one clip of about 15 seconds, once per run.
 - [ ] The recording plays back before it is saved.
 - [ ] Saving shows "Writing down your story", then "Making your storybook", then the finished book.
 - [ ] The book is in the language that was spoken and matches the story told.
+- [ ] The teller can check the narrated book, say who told it, and save or discard it (#10).
 - [ ] Choosing a file that is not audio shows a clear message.
 - [ ] If today's limit for new stories is reached, a friendly message shows instead of the record button (see `docs/DECISIONS.md`).
 - [ ] Turning off the internet before saving shows a clear message, and the recording is still there.
 
-### Read a story (#8, #11)
-- [ ] Next and previous page work, and the narration matches the page.
-- [ ] Today's story is easy to find from the home screen.
+### Read a story
+- [ ] Next and previous page work.
+- [ ] Narration plays and pauses, and matches the page.
+- [ ] Today's story is easy to find from the home screen (#11).
 
 ### Quiz (#12, #13)
 - [ ] Three questions appear after the story, and the marked answers are right.
