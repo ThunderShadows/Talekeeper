@@ -48,6 +48,16 @@ const checks = {
     // The screen gets its storage mode as a prop, which appears in the page data.
     need(!/\\?"storage\\?":\\?"none\\?"/.test(html), "storage is not connected, so stories can't be saved");
   },
+  "a sample book opens without recording": async () => {
+    const html = await page("/record");
+    const sample = stories.find((story) => story.sample && html.includes(`href="/read/${story.id}"`));
+    need(sample && html.includes("Open a sample book"), "the recorder needs a link to a finished sample");
+    if (stories.some((story) => story.sample && story.transcript?.trim())) {
+      need(sample.transcript?.trim(), "the recorder should open a book made from a simulated recording");
+    }
+    const book = await page(`/read/${sample.id}`);
+    need(book.includes(escapeHtml(sample.title)) && book.includes("Sample story generated with Sarvam"), "wrong or unlabelled book");
+  },
   "pages and scripts do not contain keys": async () => {
     // Vercel's upload library contains the name BLOB_READ_WRITE_TOKEN, so look for a real token instead.
     const pages = await Promise.all(["/", "/record"].map(page));

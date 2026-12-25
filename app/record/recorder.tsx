@@ -58,7 +58,7 @@ function Both({ hi, en }: Message) {
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limit | null }) {
+export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; limit: Limit | null; sampleId?: string }) {
   const router = useRouter();
   const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
@@ -248,6 +248,11 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
     router.refresh(); // Checks the daily limit again before the next story.
   }
 
+  const sample = sampleId && (
+    <Link className="button quiet" href={`/read/${sampleId}`}>
+      <Both hi="नमूना किताब खोलें" en="Open a sample book" />
+    </Link>
+  );
   const full = reached ?? (step === "ready" ? limit : null);
   if (full) {
     return (
@@ -255,6 +260,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
         <p className="done" role="status"><Both {...limits[full]} /></p>
         <p className="hint"><Both hi="तब तक कहानियाँ पढ़िए और सुनिए।" en="Until then, you can read and listen to stories." /></p>
         <Link className="button" href="/"><Both hi="कहानियाँ पढ़िए" en="Read stories" /></Link>
+        {sample}
       </div>
     );
   }
@@ -265,6 +271,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
 
       {(step === "ready" || step === "asking") && (
         <>
+          {problem && sample}
           <button className="record" onClick={start} disabled={step === "asking"}>
             <span className="dot" aria-hidden="true" />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
@@ -274,6 +281,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
             <Both hi="ऑडियो फ़ाइल चुनें" en="Choose an audio file" />
             <input type="file" accept="audio/*" onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
           </label>
+          {!problem && sample}
         </>
       )}
 

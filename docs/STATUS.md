@@ -15,5 +15,5 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - Can start once the bootstrap PR is merged.
 
 ## anshu2k24 and Codex
-- **25 Dec, 15:41 IST** — All 10 live smoke checks passed after #81 fixed the storage issue from [mobile QA](../tests/LIVE_MOBILE.md). Sumanth confirmed the Kannada recording flow on a phone in #8. An iPhone test is still pending.
-- The narration deadline and concurrent start test fix (#84) merged. In #89, the revised Hindi book identifies whose heart the crocodile's wife wants before the monkey explains his escape.
+- **25 Dec, 15:59 IST** — The narration fix (#84) and story continuity prompt (#89) merged. Sumanth verified Kannada recording on a phone in #8. An iPhone test is still pending.
+- For #35, the recording screen opens a sample without microphone access. Local checks passed with the current book and with the two additional Hindi books from #88. The latter still need human review before release.
