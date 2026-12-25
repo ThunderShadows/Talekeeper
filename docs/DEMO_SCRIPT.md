@@ -13,10 +13,10 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 0:32–0:38 | Tap **Stop**, then **Save this story** | "No typing, and no login." |
 | 0:38–0:52 | The three waiting screens, sped up. Caption: *Sped up. This took __ seconds* | "Saaras writes the story down. Sarvam 105B turns it into short pages and a quiz. Bulbul reads it aloud." |
 | 0:52–1:08 | The finished book. Play a few seconds of page 1, choose who told it, then tap **Save this book** | "The family checks the book, says who told it, and saves it." |
-| 1:08–1:18 | Home screen. The new book is today's story | "Now it's today's story." |
+| 1:08–1:18 | On the saved-book confirmation, tap **Back**. Show the new book under **Today's story** | "Now it's today's story." |
 | 1:18–1:42 | Tap **Read and listen**, then **Listen**. Let one full page play, then turn to the next | "The child reads along while each page is read aloud." Then let the narration play. |
-| 1:42–2:00 | The quiz. Tap one wrong answer and two right ones | "Three easy questions help them remember it. After a wrong answer, they see the right one." |
-| 2:00–2:12 | Home screen: day of reading, stories finished, quiz answers and family shelf | "Every day of reading grows the streak, and every story stays on the family shelf." |
+| 1:42–2:00 | Cut to the last page and tap **Quiz**. Answer one wrong and two right. Tap **Next question** between answers, then **See score** | "Three easy questions help them remember it. After a wrong answer, they see the right one." |
+| 2:00–2:12 | Tap **All stories**. Show one day of reading, one story finished, 2/3 correct and the family shelf | "Reading on consecutive days builds a streak. This browser keeps the family's saved books on its shelf." |
 | 2:12–2:22 | Open a sample book, with its label clear on screen | "No story yet? Start with a sample, generated with Sarvam and labelled that way." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
@@ -38,9 +38,9 @@ A phone recording of the live site, with a voice-over. A person records it.
 ## Before recording
 
 - [ ] Run `node tests/smoke.mjs https://talekeeper-theta.vercel.app` from the commit that is live. Every check should pass.
-- [ ] Use a private window, so the shelf, streak and quiz start empty. Turn on Do Not Disturb.
 - [ ] Choose the story. Either play the simulated monkey and crocodile recording (`bandar-aur-magarmachh`, 46 seconds, in #66), or have a teammate tell one. If a teammate tells it, change the caption to *Told by a team member*, and change the voice-over at 0:14 to match.
 - [ ] Do one practice run. Each book uses about 2 credits, and a phone can make 5 stories a day.
+- [ ] After rehearsal, use a fresh browser profile for filming. The first story finished today stays selected until midnight in India. Check that only labelled samples appear and no reading progress is shown. Turn on Do Not Disturb.
 - [ ] Record the whole story, and cut most of it in the edit.
 - [ ] Watch the finished book before using that take. The app writes a new version each time, so check that the plot makes sense.
 - [ ] Put the real waiting time in the caption at 0:38. The three live runs that finished took 62 to 79 seconds.
