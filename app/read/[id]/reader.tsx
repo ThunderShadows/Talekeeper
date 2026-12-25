@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { markRead } from "@/lib/reading";
 import type { StoryPage } from "@/lib/story";
 
 export function Reader({ pages, language }: { pages: StoryPage[]; language: string }) {
@@ -38,6 +40,11 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
   useEffect(() => {
     if (index > 0) text.current?.focus({ preventScroll: true });
   }, [index]);
+
+  const { id } = useParams<{ id: string }>();
+  useEffect(() => {
+    if (finished) markRead(id);
+  }, [finished, id]);
 
   return (
     <div className="reader">
