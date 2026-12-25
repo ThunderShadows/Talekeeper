@@ -22,6 +22,22 @@ Humans: please fill these in.
 
 Keep each session on one issue, check usage after each issue, and stop and report if over the cap.
 
+## Vercel Blob storage
+
+The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operations and 2,000 advanced operations a month ([Vercel's pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing)). Uploads and file listings count as advanced operations. **If we go over, we lose access to Blob for 30 days**, which would break the demo.
+
+**How we stay under**
+- Recordings use low speech bitrates (24 to 48 kbps, about 0.2 to 0.4 MB a minute) and stop at 10 minutes.
+- The server refuses files over 10 MB, and stops new uploads at 700 MB stored.
+- Seed stories are served from the repo, not Blob.
+- Planned with #5: delete the raw recording once its storybook is saved.
+
+**Stop and ask at 80%:** 800 MB stored, 8 GB downloaded, 8,000 simple operations or 1,600 advanced operations. Check the Usage page in Vercel.
+
+| Date | Stored | Downloaded | Advanced operations | Notes |
+|---|---|---|---|---|
+| 25 Dec | 0 MB | 0 GB | 0 | Blob store not created yet |
+
 ## Saving credits
 - No retry loops, and never retry a `402`.
 - Save every Sarvam output and reuse it.
