@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 import type { StoryPage } from "@/lib/story";
+import { ShareStory } from "../share-story";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
@@ -21,7 +22,7 @@ const messages = {
   empty: { hi: "कुछ रिकॉर्ड नहीं हुआ। दोबारा कोशिश करें।", en: "Nothing was recorded. Please try again." },
   wrongFile: { hi: "यह फ़ाइल नहीं चलेगी। कोई ऑडियो फ़ाइल चुनें, जैसे MP3।", en: "That file won't work. Choose an audio file, such as an MP3." },
   tooBig: { hi: "यह फ़ाइल बहुत बड़ी है। 10 MB से छोटी फ़ाइल चुनें।", en: "That file is too big. Choose one under 10 MB." },
-  saveFailed: { hi: "कहानी सेव नहीं हुई। इंटरनेट देखकर दोबारा कोशिश करें।", en: "Your story wasn't saved. Check the internet and try again." },
+  saveFailed: { hi: "रिकॉर्डिंग नहीं पहुँची। इंटरनेट देखकर दोबारा कोशिश करें।", en: "Your recording wasn't sent. Check the internet and try again." },
   noStorage: { hi: "अभी कहानी सेव नहीं हो सकती। रिकॉर्डिंग इसी पेज पर सुन सकते हैं।", en: "Stories can't be saved yet. You can listen to your recording on this page." },
   silent: { hi: "आवाज़ साफ़ सुनाई नहीं दी। दोबारा रिकॉर्ड करें।", en: "We couldn't hear any words. Please record again." },
   short: { hi: "यह कहानी बहुत छोटी है। थोड़ी लंबी कहानी सुनाइए।", en: "That was too short to make a book. Please tell a longer story." },
@@ -66,6 +67,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
   const [seconds, setSeconds] = useState(0);
   const [clip, setClip] = useState<{ blob: Blob; url: string; recorded: boolean } | null>(null);
   const [saved, setSaved] = useState<{ recording: string; seconds: number | null } | null>(null);
+  const [toldBy, setToldBy] = useState("");
   const [story, setStory] = useState<Book | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const micRequest = useRef(0);
@@ -318,7 +320,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
             <p className="problem"><Both {...messages.noStorage} /></p>
           ) : (
             <button className="button" onClick={save} disabled={step === "saving"}>
-              {step === "saving" ? <Both hi="सेव हो रही है…" en="Saving…" /> : <Both hi="कहानी सेव करें" en="Save this story" />}
+              {step === "saving" ? <Both hi="भेजी जा रही है…" en="Sending…" /> : <Both hi="किताब बनाएँ" en="Make the book" />}
             </button>
           )}
           <button className="button quiet" onClick={startOver} disabled={step === "saving"}><Both hi="दोबारा रिकॉर्ड करें" en="Record again" /></button>
@@ -341,12 +343,13 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         </>
       )}
 
-      {step === "check" && story && <Review book={story} onSaved={() => setStep("done")} onDiscarded={startOver} />}
+      {step === "check" && story && <Review book={story} onSaved={(teller) => { setToldBy(teller); setStep("done"); }} onDiscarded={startOver} />}
 
       {step === "done" && story && (
         <>
           <p className="done" role="status"><Both hi="किताब सेव हो गई। धन्यवाद!" en="Your book is saved. Thank you!" /></p>
           <Link className="button" href={`/read/${story.id}`}><Both hi="किताब पढ़िए और सुनिए" en="Read and listen" /></Link>
+          <ShareStory story={{ id: story.id, title: story.title, teller: { name: toldBy }, sample: false }} />
           <button className="button quiet" onClick={startOver}><Both hi="एक और कहानी सुनाइए" en="Tell another story" /></button>
         </>
       )}

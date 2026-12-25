@@ -16,7 +16,7 @@ const TELLERS = [
 ];
 
 /** The teller checks the finished book, says who told it, then saves or discards it. */
-export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: () => void; onDiscarded: () => void }) {
+export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (teller: string) => void; onDiscarded: () => void }) {
   const [who, setWho] = useState<(typeof TELLERS)[number] | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -44,7 +44,7 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: ()
     body: JSON.stringify({ id: book.id, teller: { name: teller, relation: who?.relation } }),
   }, () => {
     addToShelf({ id: book.id, title: book.title, language: book.language, teller: { name: teller!, relation: who?.relation }, sample: false });
-    onSaved();
+    onSaved(teller!);
   });
 
   return (
