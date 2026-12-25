@@ -1,4 +1,5 @@
 import "server-only";
+import { SAVE_WITHIN_MS } from "./clean-up";
 import { checkNarration } from "./narrate";
 import { deleteStored, readJson, writeJson } from "./store";
 import type { Story } from "./story";
@@ -19,6 +20,8 @@ export async function saveStory(id: string, teller: Story["teller"]): Promise<St
   const [book, narration, source] = await Promise.all([checkStorybook(id), checkNarration(id), readJson<Transcript>(transcriptFile(id))]);
   if (book?.status !== "done" || narration?.status !== "done" || !source) return null;
   const { title, language, createdAt, transcript, quiz } = book.draft;
+  // The clean-up may be about to delete an older book, and saving it then would lose the narration.
+  if (!(Date.now() - Date.parse(createdAt) < SAVE_WITHIN_MS)) return null;
   const story: Story = { contractVersion: 1, id, title, language, teller, createdAt, sample: false, transcript, pages: narration.pages, quiz };
   await writeJson(storyFile(id), story);
   // The book is safe now, so a failed clean-up must not look like a failed save.

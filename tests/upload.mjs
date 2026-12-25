@@ -1,7 +1,11 @@
 // Node 22.15+  node --experimental-transform-types --test tests/upload.mjs
 // Checks that a phone can get permission to upload with every way Vercel connects a Blob store. Nothing leaves this computer.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 import { MockAgent, setGlobalDispatcher } from "undici";
@@ -79,22 +83,30 @@ test("missing settings and other file names are refused", async (t) => {
 
 const hoursAgo = (hours) => new Date(Date.now() - hours * 3_600_000).toISOString();
 const file = (pathname, hours, size = 10) => ({ pathname, url: `https://test.public.blob.vercel-storage.com/${pathname}`, downloadUrl: "", size, uploadedAt: hoursAgo(hours), etag: "x" });
-const [left, kept, busy, late] = ["a", "b", "c", "d"].map((letter) => letter.repeat(32));
+const [left, kept, busy, late, recent] = ["a", "b", "c", "d", "e"].map((letter) => letter.repeat(32));
+const mp3 = `${"1".repeat(64)}.mp3`;
+const old = [
+  "recordings/recording-old.webm", `transcripts/${left}/job.json`, `transcripts/${left}/transcript.json`,
+  ...["state.json", "draft.json", "narration.json", mp3].map((name) => `storybooks/${left}/${name}`),
+];
 const blobs = [
-  file("recordings/recording-old.webm", 25), file("recordings/recording-new.webm", 23),
-  file(`transcripts/${left}/transcript.json`, 30), file(`storybooks/${left}/draft.json`, 29), file(`storybooks/${left}/page.mp3`, 25),
-  file(`stories/${kept}.json`, 90), file(`transcripts/${kept}/transcript.json`, 91), file(`storybooks/${kept}/page.mp3`, 91),
-  file(`transcripts/${busy}/transcript.json`, 40), file(`storybooks/${busy}/page.mp3`, 1),
-  file(`storybooks/${late}/page.mp3`, 50),
-  file("usage/2026-01-01.json", 900), file("recordings/notes.txt", 900), file("something-else.json", 900), file(`storybooks/${left}/more/deep.mp3`, 900),
+  ...old.map((name) => file(name, 26)),
+  file("recordings/recording-new.webm", 24.5), file(`storybooks/${recent}/draft.json`, 24.5),
+  file(`stories/${kept}.json`, 90), file(`transcripts/${kept}/transcript.json`, 91), file(`storybooks/${kept}/${mp3}`, 91),
+  file(`transcripts/${busy}/transcript.json`, 40), file(`storybooks/${busy}/${mp3}`, 1),
+  file(`storybooks/${late}/${mp3}`, 50),
+  // Files the app didn't make, some in the same folders.
+  ...["usage/2026-01-01.json", "something-else.json", "recordings/notes.txt", "recordings/recording-notes.txt", "recordings/recording-old.webm.bak",
+    `transcripts/${left}/notes.txt`, `storybooks/${left}/consent.pdf`, `storybooks/${left}/page.mp3`, `storybooks/${left}/more/${mp3}`, `storybooks/${left}/transcript.json`,
+  ].map((name) => file(name, 900)),
 ];
 
-test("asking to upload clears recordings and unsaved books left for a day, and nothing else", async (t) => {
+test("asking to upload clears recordings and unsaved books left for over a day, and nothing else", async (t) => {
   t.mock.method(console, "log", () => {});
   const { status, before, deleted } = await ask(store, undefined, { blobs, savedLate: [late] });
   assert.equal(status, 200);
   assert.equal(before, 0, "the reply doesn't wait for the clean-up");
-  assert.deepEqual(deleted.sort(), ["recordings/recording-old.webm", `storybooks/${left}/draft.json`, `storybooks/${left}/page.mp3`, `transcripts/${left}/transcript.json`]);
+  assert.deepEqual(deleted.sort(), old.toSorted());
 });
 
 test("a failed clean-up doesn't stop the upload", async (t) => {
@@ -105,6 +117,51 @@ test("a failed clean-up doesn't stop the upload", async (t) => {
 
 test("a full store refuses the upload, but still clears what was abandoned", async (t) => {
   for (const method of ["log", "error"]) t.mock.method(console, method, () => {});
-  const { status, asked, deleted } = await ask(store, undefined, { blobs: [file("recordings/recording-old.webm", 25, 701 * 1024 * 1024)] });
+  const { status, asked, deleted } = await ask(store, undefined, { blobs: [file("recordings/recording-old.webm", 26, 701 * 1024 * 1024)] });
   assert.deepEqual([status, asked.length, deleted], [400, 0, ["recordings/recording-old.webm"]]);
+});
+
+test("a book can't be saved once the clean-up may be deleting it", async (t) => {
+  for (const name of NAMES) delete process.env[name];
+  Object.assign(process.env, { NODE_ENV: "development" });
+  t.mock.method(console, "log", () => {});
+  const { saveStory } = await import("../lib/saved.ts");
+  const { cleanUp } = await import("../lib/clean-up.ts");
+  const start = process.cwd();
+  const folder = await mkdtemp(join(tmpdir(), "talekeeper-saved-"));
+  process.chdir(folder);
+  t.after(async () => { process.chdir(start); await rm(folder, { recursive: true, force: true }); });
+
+  const audio = `storybooks/${left}/${mp3}`;
+  const names = [`transcripts/${left}/transcript.json`, `storybooks/${left}/draft.json`, `storybooks/${left}/narration.json`, audio];
+  const make = async (hours) => {
+    await rm(".data", { recursive: true, force: true });
+    const draft = { id: left, title: "x", language: "hi-IN", createdAt: hoursAgo(hours), transcript: "x", pages: [{ text: "x" }], quiz: [] };
+    const contents = [{ recording: "recordings/recording-x.webm", transcript: "x", language: "hi-IN" }, draft, { status: "done", pages: [{ text: "x", audio }] }, "sound"];
+    for (const [i, name] of names.entries()) {
+      await mkdir(dirname(join(".data", name)), { recursive: true });
+      await writeFile(join(".data", name), JSON.stringify(contents[i]));
+    }
+    return names.map((name) => file(name, hours)).map((blob) => ({ ...blob, uploadedAt: new Date(blob.uploadedAt) }));
+  };
+  const has = (name) => existsSync(join(".data", name));
+  // In every order, and at the same time: a saved story always keeps its audio.
+  for (const hours of [1, 23.9, 24.1, 24.9, 25.1, 72]) {
+    for (const order of ["save first", "clean first", "together"]) {
+      const files = await make(hours);
+      const steps = [() => saveStory(left, { name: "x" }), () => cleanUp(files)];
+      let story;
+      if (order === "together") [story] = await Promise.all(steps.map((step) => step()));
+      else for (const step of order === "save first" ? steps : steps.toReversed()) story = (await step()) ?? story;
+      const label = `${hours} hours, ${order}`;
+      assert.equal(!!story, hours < 24, label);
+      assert.equal(has(`stories/${left}.json`), hours < 24, label);
+      assert.equal(has(audio), hours < 25, label);
+    }
+  }
+  // Saving twice still works later, because the story is already safe.
+  await make(1);
+  await saveStory(left, { name: "x" });
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() + 90 * 3_600_000 });
+  assert.ok(await saveStory(left, { name: "x" }));
 });
