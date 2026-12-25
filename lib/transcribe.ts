@@ -1,47 +1,22 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { EXTENSIONS } from "./recording";
+import { SarvamError, post, sarvam, type Problem } from "./sarvam";
 import { readJson, readStored, writeJson } from "./store";
 
-const API = "https://api.sarvam.ai";
 /** Saaras REST takes up to 30 seconds. Anything near that goes to the Batch API. */
 const REST_MAX_SECONDS = 28;
 
-export type Problem = "credits" | "setup" | "busy" | "silent" | "failed";
 export type TranscriptState =
   | { id: string; status: "working" }
   | { id: string; status: "done"; transcript: string; language: string }
   | { id: string; status: "failed"; problem: Problem };
 
 type Job = { recording: string; sarvamJobId: string };
-type Saved = { recording: string; transcript: string; language: string };
-
-export class SarvamError extends Error {
-  constructor(readonly status: number, detail: string) {
-    super(`Sarvam returned ${status}: ${detail}`);
-  }
-  get problem(): Problem {
-    if (this.status === 402) return "credits";
-    if (this.status === 401 || this.status === 403) return "setup";
-    return this.status === 429 ? "busy" : "failed";
-  }
-}
-
-async function sarvam(path: string, init: RequestInit = {}) {
-  const response = await fetch(API + path, {
-    ...init,
-    headers: { ...init.headers, "api-subscription-key": process.env.SARVAM_API_KEY ?? "" },
-    signal: AbortSignal.timeout(60_000),
-  });
-  if (!response.ok) throw new SarvamError(response.status, (await response.text()).slice(0, 300));
-  return response.json();
-}
-
-const post = (path: string, body: unknown) =>
-  sarvam(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+export type Transcript = { recording: string; transcript: string; language: string };
 
 const jobFile = (id: string) => `transcripts/${id}/job.json`;
-const resultFile = (id: string) => `transcripts/${id}/transcript.json`;
+export const transcriptFile = (id: string) => `transcripts/${id}/transcript.json`;
 
 /** Accepts only recordings in our own store, never an outside address. */
 export function recordingName(reference: unknown): string | null {
@@ -50,9 +25,9 @@ export function recordingName(reference: unknown): string | null {
   return /^recording-[A-Za-z0-9-]+\.[a-z0-9]{2,4}$/.test(name) ? `recordings/${name}` : null;
 }
 
-async function save(id: string, saved: Saved): Promise<TranscriptState> {
+async function save(id: string, saved: Transcript): Promise<TranscriptState> {
   if (!saved.transcript.trim()) return { id, status: "failed", problem: "silent" };
-  await writeJson(resultFile(id), saved);
+  await writeJson(transcriptFile(id), saved);
   return { id, status: "done", transcript: saved.transcript, language: saved.language };
 }
 
@@ -99,7 +74,7 @@ export async function startTranscript(recording: string, seconds: number | null,
 
 /** Checks a transcription, and saves the result the first time it is ready. */
 export async function checkTranscript(id: string): Promise<TranscriptState | null> {
-  const saved = await readJson<Saved>(resultFile(id));
+  const saved = await readJson<Transcript>(transcriptFile(id));
   if (saved) return { id, status: "done", transcript: saved.transcript, language: saved.language };
   const job = await readJson<Job>(jobFile(id));
   if (!job) return null;
