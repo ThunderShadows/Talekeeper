@@ -19,7 +19,7 @@ const { startNarration } = await import("../lib/narrate.ts");
 const { startStorybook } = await import("../lib/storybook.ts");
 
 const id = "a".repeat(32);
-const draft = { id, language: "hi-IN", pages: [{ text: "एक" }, { text: "दो" }] };
+const draft = { id, language: "hi-IN", createdAt: new Date().toISOString(), pages: [{ text: "एक" }, { text: "दो" }] };
 
 /** A store holding `saved`, behind a cache that says "not found" the first `misses` times each file is read. */
 function store(t, saved, misses, broken = false) {
