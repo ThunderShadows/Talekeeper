@@ -1,7 +1,7 @@
 import "server-only";
 import { expired } from "./clean-up";
 import { checkNarration } from "./narrate";
-import { deleteStored, readJson, writeJson } from "./store";
+import { deleteStored, readJson, readJustSaved, writeJson } from "./store";
 import type { Story } from "./story";
 import { checkStorybook } from "./storybook";
 import { transcriptFile, type Transcript } from "./transcribe";
@@ -17,10 +17,11 @@ export const getSavedStory = (id: string) => readJson<Story>(storyFile(id));
 export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | "expired" | null> {
   const earlier = await getSavedStory(id);
   if (earlier) return earlier;
-  const [book, narration, source] = await Promise.all([checkStorybook(id), checkNarration(id), readJson<Transcript>(transcriptFile(id))]);
-  // The clean-up may be about to delete an old book, or already has. Saving it then would lose the narration.
-  if (!book || !source || (book.status === "done" && expired(book.draft))) return "expired";
-  if (book.status !== "done" || narration?.status !== "done") return null;
+  const [book, narration, source] = await Promise.all([checkStorybook(id, true), checkNarration(id), readJustSaved<Transcript>(transcriptFile(id))]);
+  // The clean-up may be about to delete an old book. Saving it then would lose the narration.
+  // Only the book's own date proves that. A file that seems missing may be a slow cache, so the family can try again.
+  if (book?.status === "done" && expired(book.draft)) return "expired";
+  if (book?.status !== "done" || narration?.status !== "done" || !source) return null;
   const { title, language, createdAt, transcript, quiz } = book.draft;
   const story: Story = { contractVersion: 1, id, title, language, teller, createdAt, sample: false, transcript, pages: narration.pages, quiz };
   await writeJson(storyFile(id), story);

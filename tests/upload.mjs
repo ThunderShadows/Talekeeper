@@ -2,7 +2,7 @@
 // Checks that a phone can get permission to upload with every way Vercel connects a Blob store. Nothing leaves this computer.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -166,10 +166,22 @@ test("a book can't be saved or narrated once the clean-up may be deleting it", a
       if (order === "together") [story] = await Promise.all(steps.map((step) => step()));
       else for (const step of order === "save first" ? steps : steps.toReversed()) story = (await step()) ?? story;
       const label = `${hours} hours, ${order}`;
-      assert.equal(story === "expired" ? story : !!story, hours < 24 ? true : "expired", label);
+      // Once the clean-up has deleted a book there is no date left to prove its age, so it only counts as not ready.
+      const expected = hours < 24 ? "saved" : hours > 25 && order === "clean first" ? null : "expired";
+      if (order !== "together" || hours < 25) assert.equal(story?.id ? "saved" : story ?? null, expected, label);
+      else assert.ok(!story?.id, label);
       assert.equal(has(`stories/${left}.json`), hours < 24, label);
       assert.equal(has(audio), hours < 25, label);
     }
+  }
+  // A fresh book with a file that seems missing isn't expired, and saves on the next try.
+  for (const name of names.slice(0, 3)) {
+    await make(0.01);
+    await rename(join(".data", name), "hidden");
+    assert.equal(await saveStory(left, { name: "x" }), null, name);
+    assert.equal(has(`stories/${left}.json`), false);
+    await rename("hidden", join(".data", name));
+    assert.equal((await saveStory(left, { name: "x" })).id, left, name);
   }
   // An expired book must not pay for narration, on the first try or a retry. One that is still in time may.
   const paid = t.mock.method(globalThis, "fetch", async () => { throw new Error("no network"); });

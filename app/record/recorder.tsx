@@ -186,10 +186,7 @@ export function Recorder({ storage, limit }: { storage: StorageMode; limit: Limi
 
   /** Starts a slow job on the server, then checks on it until it is finished. */
   async function runJob(url: string, body: object, checkUrl = (id?: string) => `${url}/${id}`): Promise<Reply> {
-    const started = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    // What the last step saved is gone, so the clean-up has deleted it.
-    if (started.status === 404) return { status: "failed", problem: "expired" };
-    let reply = (await started.json()) as Reply;
+    let reply = (await (await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json()) as Reply;
     let missed = 0;
     const giveUp = Date.now() + 10 * 60 * 1000;
     while (reply.status === "working" && mounted.current && Date.now() < giveUp) {
