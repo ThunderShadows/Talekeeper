@@ -19,6 +19,14 @@ test("today's story does not change after it is finished", () => {
   assert.equal(pick({ "2026-12-25": ["a", "b"] }, "2026-12-25"), "a");
 });
 
+test("a family story added after today's is finished waits until tomorrow", () => {
+  const days = { "2026-12-25": ["gone", "b", "a"] };
+  const withFamily = [{ id: "family" }, ...stories];
+  assert.equal(todaysStory(withFamily, days, "2026-12-25").id, "b");
+  assert.equal(todaysStory(withFamily, days, "2026-12-26").id, "family");
+  assert.equal(todaysStory(withFamily, {}, "2026-12-25").id, "family");
+});
+
 test("the day changes at midnight in India", () => {
   assert.equal(indianDate(new Date("2026-12-25T18:29:59Z")), "2026-12-25");
   assert.equal(indianDate(new Date("2026-12-25T18:30:00Z")), "2026-12-26");
