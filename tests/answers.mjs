@@ -17,7 +17,7 @@ delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
 process.env.NODE_ENV = "development";
 // Each copy keeps its own memory, like a separate server. They share the saved count.
-const servers = await Promise.all(Array.from({ length: 7 }, (_, i) => import(`../lib/limits.ts?server=${i}`)));
+const servers = await Promise.all(Array.from({ length: 8 }, (_, i) => import(`../lib/limits.ts?server=${i}`)));
 const server = () => servers.shift();
 
 async function inFolder(t) {
@@ -69,4 +69,17 @@ test("if the count can't be saved or read, no answer is allowed, and it recovers
   await rm(".data");
   await mkdir(".data");
   assert.ok(await countAnswer());
+});
+
+test("a damaged count allows no answers and isn't overwritten", async (t) => {
+  await inFolder(t);
+  const { countAnswer, countStep } = server();
+  await countStep("story", "phone");
+  const [file] = await readdir(".data/usage");
+  for (const answers of [-5, 1.5, "10", {}]) {
+    const damaged = { ...(await saved()), answers };
+    await writeFile(`.data/usage/${file}`, JSON.stringify(damaged));
+    await assert.rejects(countAnswer());
+    assert.deepEqual(await saved(), damaged);
+  }
 });
