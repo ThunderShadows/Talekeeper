@@ -65,3 +65,13 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** gourav-banerjee7
 - **Agreed by:** Sumanth
 - **Link:** [review-rule PR](https://github.com/ThunderShadows/Talekeeper/pull/65)
+
+## 8. The family shelf is private to each phone
+- **When:** 25 Dec 2026, IST
+- **Decision:** The shelf is kept in the phone's browser. A story joins it when it is saved on that phone or opened from its link. An empty shelf shows the sample stories, labelled "Sample story generated with Sarvam". A "Share my shelf" button copies the list of story links or sends it on WhatsApp.
+- **Why:** There is no login, so a shared list would show every family's stories to anyone who opens the site. The samples mean judges never see a blank screen, and the shared links mean clearing the browser doesn't lose a family's stories.
+- **Alternatives considered:** One public list of all stories (not private); logins (judges must be able to open the app without one).
+- **Known limit:** Anyone who has a story's link can open that story. After clearing the browser, a family needs its links to get its stories back.
+- **Proposed by:** Orchestrator's Claude Code (private shelf), Sumanth (samples and sharing)
+- **Agreed by:** Sumanth
+- **Link:** [issue #72](https://github.com/ThunderShadows/Talekeeper/issues/72)

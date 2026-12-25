@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { ShareShelf } from "./share-shelf";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -94,8 +95,18 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
       )}
       <Progress days={days} date={date} />
       <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
-      <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={[...family].reverse()} />
-      <List hi="और कहानियाँ" en="More stories" stories={stories.filter((story) => story !== today)} />
+      {family.length > 0 ? (
+        <>
+          <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={[...family].reverse()} />
+          <ShareShelf stories={family} />
+          <List hi="और कहानियाँ" en="More stories" stories={stories.filter((story) => story !== today)} />
+        </>
+      ) : (
+        <>
+          <List hi="नमूना कहानियाँ" en="Sample stories" stories={stories} />
+          <p className="hint"><span lang="hi">आपके परिवार की कहानियाँ भी यहीं दिखेंगी।</span><small>Your family&apos;s stories will appear here too.</small></p>
+        </>
+      )}
     </>
   );
 }
