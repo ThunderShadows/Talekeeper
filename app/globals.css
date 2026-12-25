@@ -3,7 +3,7 @@
 body { margin: 0; background: #fff; color: #1d2433; font: 1.125rem/1.6 system-ui, "Noto Sans", sans-serif; }
 main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 article { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ccd2de; }
-h1, h2 { line-height: 1.25; }
+h1, h2, h3 { line-height: 1.25; }
 audio { width: 100%; }
 .label { font-size: 1rem; color: #4a5468; }
 small { display: block; font-size: 1rem; font-weight: 500; line-height: 1.4; }
@@ -53,3 +53,8 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .name input { width: 100%; min-height: 3.5rem; margin-top: 0.4rem; padding: 0 0.9rem; border: 2px solid #6b768c; border-radius: 0.9rem; font: inherit; }
 .name input:focus-visible { outline: 4px solid #f2a900; outline-offset: 2px; }
 .button.danger { background: #b3172b; }
+.today { min-height: 17rem; margin: 1.5rem 0; padding: 1.25rem 1rem; border-radius: 1.25rem; background: #fff4d5; }
+.today h2 { margin: 0; color: #765014; font-size: 1.15rem; }
+.today h3 { margin: 0.75rem 0 0; font-size: 1.6rem; }
+.today .button.quiet { background: #fff; }
+.read { font-weight: 700; color: #0b463b; }
