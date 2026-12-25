@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getSavedStory, isStoryId } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
+import { storageMode } from "@/lib/storage-mode";
 import { Reader } from "./reader";
-
-export const dynamicParams = false;
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -14,6 +14,7 @@ export async function generateStaticParams() {
 
 async function findStory({ params }: Props) {
   const { id } = await params;
+  if (isStoryId(id)) return storageMode() === "none" ? null : getSavedStory(id);
   return (await getSeedStories()).find((story) => story.id === id);
 }
 

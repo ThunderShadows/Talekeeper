@@ -1,6 +1,6 @@
 import "server-only";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { BlobPreconditionFailedError, del, get, put } from "@vercel/blob";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { storageMode } from "./storage-mode";
 
@@ -33,6 +33,12 @@ export async function writeJson(name: string, value: unknown) {
   const file = path.join(".data", name);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, text);
+}
+
+/** Deletes stored files. Names that don't exist are ignored. */
+export async function deleteStored(names: string[]) {
+  if (storageMode() === "blob") await del(names);
+  else await Promise.all(names.map((name) => rm(path.join(".data", name), { force: true })));
 }
 
 let localQueue: Promise<unknown> = Promise.resolve();
