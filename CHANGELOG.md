@@ -15,4 +15,5 @@
 - **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
 - **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
 - **Tested:** six simulated reading days, including a missed day. The streak, best scores and story choice all worked (#32).
-- **Blocked:** nothing yet. The first live link needs a Vercel login.
+- **Live:** https://talekeeper-theta.vercel.app works end to end, tagged `demo-safe-v1` (#8, #80).
+- **Blocked:** nothing. Real phones are still untested.
