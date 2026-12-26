@@ -40,7 +40,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
-| **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B translates its quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
+| **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B corrects the translation and translates the quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
 The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 
@@ -74,7 +74,7 @@ flowchart TB
 
 Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Dictate and matches the words to an option without saving the audio.
 
-Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam 105B translates the quiz and Bulbul narrates the new pages. Each translation is saved, so it is only made once.
+Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages. Each translation is saved, so it is only made once.
 
 ## Run it on your computer
 
