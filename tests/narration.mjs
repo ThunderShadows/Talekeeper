@@ -15,7 +15,7 @@ registerHooks({
     return next(name, context);
   },
 });
-const { startNarration, checkNarration, narratePage } = await import("../lib/narrate.ts");
+const { startNarration, checkNarration, narrationProgress, narratePage } = await import("../lib/narrate.ts");
 const { writeJson } = await import("../lib/store.ts");
 const audio = await readFile("seed/storybooks/sher-aur-khargosh/page-1.mp3", "base64");
 const id = "a".repeat(32);
@@ -41,7 +41,11 @@ test("resume only missing pages and never synthesize during playback", async t =
   });
   process.env.SARVAM_API_KEY = "offline-only";
   assert.equal(await startNarration(id, false), null);
+  assert.equal(await narrationProgress(id), null, "no such book");
   await writeJson(`storybooks/${id}/draft.json`, draft);
+  assert.deepEqual(await narrationProgress(id), { status: "working", completed: 0 }, "a book whose status isn't readable yet is not an error");
+  assert.equal(await checkNarration(id), null, "checking doesn't start narration");
+  assert.equal(calls.length, 0, "checking spends nothing");
   // Either request may finish reading the draft first. Only one may start paid work.
   const jobs = await Promise.all([startNarration(id, false), startNarration(id, false)]);
   const runners = jobs.filter(job => job.run);
@@ -55,6 +59,7 @@ test("resume only missing pages and never synthesize during playback", async t =
   await (await startNarration(id, true)).run();
   const done = await checkNarration(id);
   assert.equal(done.status, "done");
+  assert.deepEqual(await narrationProgress(id), done);
   assert.deepEqual(calls.map(c => c.text), ["एक", "दो", "दो", "तीन"]);
   assert.ok(calls.every(c => c.model === "bulbul:v4-flash" && c.language_code === "hi-IN" && c.output_audio_codec === "mp3" && c.output_audio_bitrate === "64k"));
   for (const page of done.pages) {

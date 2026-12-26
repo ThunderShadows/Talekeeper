@@ -1,5 +1,5 @@
 import { after } from "next/server";
-import { checkNarration, startNarration } from "@/lib/narrate";
+import { narrationProgress, startNarration } from "@/lib/narrate";
 import { storageMode } from "@/lib/storage-mode";
 import { readStored } from "@/lib/store";
 
@@ -51,7 +51,7 @@ export async function GET(request: Request, { params }: Context) {
       const audio = await readStored(`storybooks/${id}/${clip}`);
       return audio ? play(audio.bytes, request.headers.get("range")) : missing();
     }
-    const state = await checkNarration(id);
+    const state = await narrationProgress(id);
     return state ? Response.json(state, { headers: { "Cache-Control": "no-store" } }) : missing();
   } catch {
     return failed();
