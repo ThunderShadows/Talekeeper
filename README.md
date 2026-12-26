@@ -58,15 +58,17 @@ flowchart TB
         STT["1 · Saaras v4<br/>Transcribe"]
         LLM["2 · Sarvam 105B<br/>Write pages and quiz"]
         TTS["3 · Bulbul v4 Flash<br/>Narrate each page"]
+        Dictate["Dictate<br/>Transcribe a spoken quiz answer"]
     end
     Server --> STT
     Server --> LLM
     Server --> TTS
+    Server --> Dictate
 ```
 
 [Saaras](lib/transcribe.ts) uses the Batch API for recordings over 28 seconds or of unknown length. The family checks the [narrated pages](lib/narrate.ts) before saving the book. Anyone with its link can read it, but each browser keeps its own reading progress.
 
-Children answer by tapping. [Spoken answers with Dictate](https://github.com/ThunderShadows/Talekeeper/pull/76) are under review.
+Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Dictate and matches the words to an option without saving the audio.
 
 ## Run it on your computer
 
