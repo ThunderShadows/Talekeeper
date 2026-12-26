@@ -75,6 +75,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7) | Kannada story recorded again (#16), made into a book (#24), and its narration checked with Saaras | 15 | about 4.8 (estimate) | about 111 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Checking the trailer's voice-over with Saaras (#118) | 3 | about 0.5 (estimate) | about 110.5 of the 150 cap, counting #88 |
 | 26 Dec | Claude Code (gourav-banerjee7), on the live site's key | One spoken answer on the live link, after #76 | 1 | under 0.1 | not checked, on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |
