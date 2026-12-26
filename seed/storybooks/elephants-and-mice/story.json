@@ -1,0 +1,87 @@
+{
+  "contractVersion": 1,
+  "id": "elephants-and-mice",
+  "title": "The Kind Elephants and the Little Mice",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-26T05:41:19.970Z",
+  "sample": true,
+  "source": {
+    "tale": "The Elephants and the Mice (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4"
+    ]
+  },
+  "transcript": "Come closer my dears and listen to a gentle tale. Once upon a time, a big herd of elephants was walking through a ruined town to reach a cool lake. The tiny mice who lived there were very frightened and did not know what to do. The mouse chief stepped forward and politely asked the elephant king to use another path instead. He also promised that his friends would help the elephants one day if ever they were in trouble. The elephants smiled kindly and agreed to take the other way so the little mice would feel safe. One day, the elephants were caught in hunters' nets near the lake. The mice heard their call and came quickly to chew through the ropes with their sharp teeth. The elephants were free and nobody was hurt at all. The 2 groups stayed good friends forever. Always remember that even the smallest friend can be of great help.",
+  "pages": [
+    {
+      "text": "Come closer, my dears. I will tell you a gentle tale. A big herd of elephants walked through a ruined town to reach a cool lake.",
+      "audio": "/seed/storybooks/elephants-and-mice/page-1.mp3"
+    },
+    {
+      "text": "The tiny mice who lived there were very frightened. They did not know what to do. The mouse chief stepped forward and politely asked the elephant king to use another path.",
+      "audio": "/seed/storybooks/elephants-and-mice/page-2.mp3"
+    },
+    {
+      "text": "The mouse chief promised that his friends would help the elephants one day. The elephants smiled kindly and agreed to take the other way. This made the little mice feel safe.",
+      "audio": "/seed/storybooks/elephants-and-mice/page-3.mp3"
+    },
+    {
+      "text": "One day, the elephants were caught in hunters' nets near the lake. The mice heard their call and came quickly. They chewed through the ropes with their sharp teeth.",
+      "audio": "/seed/storybooks/elephants-and-mice/page-4.mp3"
+    },
+    {
+      "text": "The elephants were free and nobody was hurt at all. The two groups stayed good friends forever. Always remember that even the smallest friend can be of great help.",
+      "audio": "/seed/storybooks/elephants-and-mice/page-5.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What did the mouse chief ask the elephant king to do?",
+      "options": [
+        "walk through the ruined town",
+        "use another path",
+        "go to the cool lake"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "use another path",
+        "take the other way",
+        "find a different way"
+      ]
+    },
+    {
+      "question": "What did the mice use to chew through the ropes?",
+      "options": [
+        "their strong tails",
+        "their sharp teeth",
+        "the hunters' nets"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "their teeth",
+        "sharp teeth",
+        "little teeth"
+      ]
+    },
+    {
+      "question": "Where were the elephants caught?",
+      "options": [
+        "in the ruined town",
+        "in a cool cave",
+        "in hunters' nets near the lake"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "near the lake",
+        "by the lake",
+        "in nets by the lake"
+      ]
+    }
+  ]
+}

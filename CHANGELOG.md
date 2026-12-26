@@ -23,6 +23,7 @@
 - **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
 - **Privacy:** recordings and unsaved books are deleted after about a day, when someone next uploads a story. A book can be saved for 24 hours (#95).
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
+- **Added:** two Hindi sample books, "नीला सियार" and "जामुन का पेड़", and one in English, "The Kind Elephants and the Little Mice". All were made by putting simulated recordings through the app's real flow (#24).
 - **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
 - **Added:** children can say their quiz answers, heard by Sarvam Dictate. An unclear answer is asked again, never marked wrong (#13).
 - **Fixed:** the browser skips clips it detects as silent, because Sarvam Dictate hears silence as "हाँ" (yes) (#91).
