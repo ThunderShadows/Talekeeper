@@ -20,4 +20,5 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 ## anshu2k24 and Codex
 - **25 Dec, 17:09 IST** — All 12 live checks passed after #111 merged. For #113, I reproduced a late microphone grant starting a recording over a chosen file in mobile Chrome emulation. Tests use synthetic audio and simulated permission timing.
 - **25 Dec, 16:30 IST** — Verified #102 on the live recording screen after microphone denial. All 11 live smoke checks passed. [Regression results for #33](../tests/LIVE_MOBILE.md) include offline recovery and a six-day reading simulation.
-- The end-to-end retest after #106 is tracked in #21. Physical iPhone installation and launch are still unverified.
+- **25 Dec, 18:00 IST** — For #36, all 12 live checks passed on `c6682ad`. In Chrome at 375×812, only the labelled Hindi sample appeared on a fresh shelf. All four pages played. One wrong and two right answers gave 2/3, one day and one finished story after reload. A second profile showed no progress or family books.
+- We rehearsed recording through **Save this book** and **Back** locally with synthetic audio and mocked replies. The [earlier live run](../tests/LIVE_FULL_RUN.md) covers generation. Physical iPhone installation and launch remain unverified.

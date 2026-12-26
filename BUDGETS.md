@@ -43,6 +43,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 
 - **30 new stories a day** across everyone, and **5 a day per device**, by Indian date. The numbers are in `lib/limits.ts`.
 - Sample stories, and reading or listening to saved books, never count.
+- **Spoken quiz answers:** 150 a day for everyone together, saved in the same daily count as stories. An answer costs about 0.1 credits, or 0.25 if someone misuses the route by sending 30 seconds, so a day costs at most about 38. A server sets aside 10 answers per save, so a full day needs about 15 saves on one server. At the limit, or if the count can't be saved, children tap their answers instead.
 - **Blob operations are the tighter limit.** A story uses roughly 14 advanced operations once narration is added (estimate), so 30 stories a day would use about 420. Four full days would reach our 1,600 stop point. Check the Usage page in Vercel if the app gets busy.
 
 ## Saving credits
@@ -58,14 +59,18 @@ Update at the end of every session, and after every sample story run. Credits ar
 |---|---|---|---|---|---|
 | 25 Dec | Orchestrator's Claude Code | Key check, storybook prompt tests, one sample story | 11 | 2 | 998 |
 | 25 Dec | Orchestrator's Claude Code | Transcription tests, about 95 seconds of audio (#5) | 4 | 1 | 997 |
+| 25 Dec | Claude Code (gourav-banerjee7) | Dictate on silence, room noise and quiet speech (#91) | 9 | 0.3 | about 121 of the 150 cap, counting #66, #88 and #92 |
 | 25 Dec | Orchestrator's Claude Code | Storybook tests in Hindi, Tamil and English (#6) | 9 | 2 | 995 |
 | 25 Dec | Codex (anshu2k24) | SDK check, Hindi and English narration (#7), 116 characters | 7 | 0.233 | 999.767 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
+| 25 Dec | Claude Code (gourav-banerjee7) | Spoken quiz answer tests (#13): 9 short clips made, about 18 heard | 27 | 0.8 | 997.96 (147.96 of the 150 cap, before #66) |
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
 | 25 Dec | Codex (anshu2k24) | 105B story continuity checks on simulated transcripts (#87) | 5 | 0.836 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Sample book shortcut and playback checks (#35) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Live sample quiz and local demo rehearsal (#36) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |

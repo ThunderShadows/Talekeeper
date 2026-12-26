@@ -7,7 +7,7 @@ import type { ShelfItem } from "@/lib/shelf";
 export function ShareShelf({ stories }: { stories: ShelfItem[] }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<boolean | null>(null);
-  if (!open) return <button className="button quiet" onClick={() => setOpen(true)}><span lang="hi">मेरी कहानियाँ भेजें</span><small>Share my shelf</small></button>;
+  if (!open) return <button className="button quiet open-share" onClick={() => setOpen(true)}><span lang="hi">मेरी कहानियाँ भेजें</span><small>Share my shelf</small></button>;
 
   const text = ["हमारे परिवार की कहानियाँ · Our family's stories", ...stories.map(({ id, title, teller }) => `${title} (${teller.name})\n${location.origin}/read/${id}`)].join("\n\n");
 
