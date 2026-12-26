@@ -1,7 +1,7 @@
 import { useParams } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { storyCheck } from "@/lib/check";
-import { saveScore } from "@/lib/scores";
+import { saveScore, starsFor } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
 import type { QuizQuestion } from "@/lib/story";
 import styles from "./quiz.module.css";
@@ -21,30 +21,24 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
   const question = questions[index];
   const selected = answers[index];
   const answered = selected !== undefined;
-  const score = answers.filter((answer, i) => answer === questions[i].answerIndex).length;
+  const results = answers.map((answer, i) => ({ right: answer === questions[i].answerIndex, measures: questions[i].measures }));
+  const score = results.filter(({ right }) => right).length;
 
   useEffect(() => {
     if (answered) next.current?.focus();
     else heading.current?.focus();
   }, [index, answered]);
 
-  const finished = !question;
-  useEffect(() => {
-    if (finished) saveScore(id, score, questions.length);
-  }, [finished, id, score, questions.length]);
-
   if (!question) {
     const perfect = score === questions.length;
     return (
       <section className={styles.quiz}>
         <div className={styles.result}>
-          <div aria-hidden="true">{questions.map((q, i) => (
-            <span key={i}>{answers[i] === q.answerIndex ? "★" : "☆"}</span>
-          ))}</div>
+          <div aria-hidden="true">{results.map(({ right }) => (right ? "★★" : "★☆"))}</div>
           <h2 ref={heading} tabIndex={-1}>
             <span lang="hi">{perfect ? "वाह! सारे जवाब सही!" : "शाबाश! आपने कोशिश की।"}</span>
             <small>{perfect ? "You got them all!" : "Thanks for playing!"}</small>
-            {score} / {questions.length}
+            {starsFor(results.map(({ right }) => ({ best: right })))} / {questions.length * 2} ★
           </h2>
         </div>
         {children}
@@ -82,13 +76,17 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
       {!sayFirst && speak}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
-          ? <><span lang="hi">बिल्कुल सही!</span> Well done!</>
-          : <><span lang="hi">सही जवाब</span> · Answer <strong lang={language}>{question.options[question.answerIndex]}</strong></>)}
+          ? <><span lang="hi">बिल्कुल सही!</span> Well done! <strong>+2 ★</strong></>
+          : <><span lang="hi">सही जवाब</span> · Answer <strong lang={language}>{question.options[question.answerIndex]}</strong><span lang="hi">कोशिश के लिए</span> · For trying <strong>+1 ★</strong></>)}
       </div>
       {answered && (
-        <button ref={next} aria-describedby="quiz-feedback" className="button" onClick={() => setIndex(index + 1)}>
+        <button ref={next} aria-describedby="quiz-feedback" className="button" onClick={() => {
+          // Saved before the result shows, because what comes under it depends on the stars.
+          if (last) saveScore(id, results);
+          setIndex(index + 1);
+        }}>
           <span lang="hi">{last ? "नतीजा देखें" : "अगला सवाल"}</span>
-          <small>{last ? "See score" : "Next question"}</small>
+          <small>{last ? "See my stars" : "Next question"}</small>
         </button>
       )}
     </section>

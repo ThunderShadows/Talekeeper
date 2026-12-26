@@ -1,3 +1,5 @@
+import type { ReadingDays } from "./reading";
+
 /**
  * What kind of story each sample is, using the same names as the tiles in parent setup.
  * A translation opens at its sample's own address, so these cover all the translations too.
@@ -13,3 +15,13 @@ const GENRES: Record<string, string[]> = {
 
 /** Whether a story is one of the kinds a parent chose. A family's own story always is. */
 export const suits = ({ id, sample }: { id: string; sample: boolean }, liked: string[] = []) => !sample || !!GENRES[id]?.some((genre) => liked.includes(genre));
+
+/**
+ * How far up a story goes among those read equally long ago: a family's own, then the kinds a parent chose,
+ * then the kinds this child has finished most.
+ */
+export function interest(story: { id: string; sample: boolean }, liked: string[] | undefined, days: ReadingDays) {
+  if (!story.sample) return 1_000_000;
+  const read = Object.values(days).flat().flatMap((id) => GENRES[id] ?? []);
+  return (suits(story, liked) ? 1_000 : 0) + read.filter((genre) => GENRES[story.id]?.includes(genre)).length;
+}

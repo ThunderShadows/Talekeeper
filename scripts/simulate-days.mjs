@@ -1,5 +1,5 @@
 // Simulates a child reading over several days, in Chrome without a window, with a pretend date and microphone.
-// It checks today's story, the quiz, the best scores and the streak, including a missed day.
+// It checks today's story, the story check, the stars and the streak, including a missed day.
 //
 // 1. Start the app: npm run dev
 // 2. node scripts/simulate-days.mjs [url] [--spoken=clip.wav]     Needs Node 22.18+ and Chrome (or CHROME=path)
@@ -89,7 +89,7 @@ try {
       const progress = [...document.querySelectorAll(".progress p")].map((p) => p.querySelector("strong")?.innerText ?? "");
       return { story: link.getAttribute("href").split("/").pop(), done: !!document.querySelector(".today .read"),
         streak: Number(document.querySelector(".today .daily span")?.innerText.match(/\\d+/)?.[0] ?? 0),
-        finished: Number(progress[0] ?? 0), score: (progress[1] ?? "").replace("/", " / "), wide: document.documentElement.scrollWidth > innerWidth };
+        finished: Number(progress[0] ?? 0), stars: Number.parseInt(progress[1] ?? "0"), wide: document.documentElement.scrollWidth > innerWidth };
     })()`, "today's story");
   };
 
@@ -138,27 +138,27 @@ try {
     const oldest = Object.keys(stories).map((id) => readOn[id] ?? "").sort()[0];
     assert.equal(readOn[before.story] ?? "", oldest, `${day}: today's story is the one read longest ago`);
     if (right === null) {
-      rows.push([day, "Did not read", "", "", before.streak, before.streak, before.finished, before.score]);
+      rows.push([day, "Did not read", "", "", before.streak, before.streak, before.finished, before.stars]);
       missed = true;
       continue;
     }
     const aloud = !!spoken && day === "2026-12-28";
     const { score, heard } = await read(before.story, right, aloud);
-    assert.equal(score, `${right} / 2`, `${day}: quiz score`);
+    assert.equal(score, `${right + 2} / 4`, `${day}: stars for this story`);
     streak = missed ? 1 : streak + 1;
     missed = false;
     readOn[before.story] = day;
-    best[before.story] = Math.max(best[before.story] ?? 0, right);
+    best[before.story] = Math.max(best[before.story] ?? 0, right + 2);
 
     const after = await home();
     const scores = Object.values(best);
-    assert.deepEqual([after.story, after.done, after.streak, after.finished, after.score, after.wide],
-      [before.story, true, streak, scores.length, `${scores.reduce((a, b) => a + b)} / ${scores.length * 2}`, false], `${day}: home screen after reading`);
-    rows.push([day, stories[before.story].title, score, heard ? `tap, last one spoken: "${heard}"` : "tap", before.streak, after.streak, after.finished, after.score]);
+    assert.deepEqual([after.story, after.done, after.streak, after.finished, after.stars, after.wide],
+      [before.story, true, streak, scores.length, scores.reduce((a, b) => a + b), false], `${day}: home screen after reading`);
+    rows.push([day, stories[before.story].title, score, heard ? `tap, last one spoken: "${heard}"` : "tap", before.streak, after.streak, after.finished, after.stars]);
   }
 
   console.log(`${samples} sample stories, ${site}\n`);
-  console.log("| Date | Today's story | Quiz | Answered by | Streak before | Streak after | Stories finished | Best scores |\n|---|---|---|---|---|---|---|---|");
+  console.log("| Date | Today's story | Stars earned | Answered by | Streak before | Streak after | Stories finished | Stars |\n|---|---|---|---|---|---|---|---|");
   for (const row of rows) console.log(`| ${row.join(" | ")} |`);
   console.log("\nAll days passed");
 } catch (error) {
