@@ -137,3 +137,64 @@ test("exciting pages keep two exclamation marks, calm pages none", () => {
   assert.equal(fewerExclamations("Run! Jump! Hide! Phew.", 2, "en-IN"), "Run! Jump! Hide. Phew.");
   assert.equal(fewerExclamations("भागो! कूदो!", 0, "hi-IN"), "भागो। कूदो।");
 });
+
+const HINDI = book(PAGES.map(() => "खरगोश पेड़ के पीछे छिप गया"));
+const wrongLanguage = async () => {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const { total, steps, wrongLanguage: once, wrongLanguageTwice: twice } = JSON.parse(await readFile(`.data/usage/${day}.json`, "utf8"));
+  return { total, steps: Object.values(steps), once, twice };
+};
+
+/** Starts one book, giving these replies in turn. A number moves the clock on by that many seconds first. */
+async function replies(t, wishes, ...list) {
+  const cwd = process.cwd();
+  const folder = await mkdtemp(join(tmpdir(), "talekeeper-test-"));
+  process.chdir(folder);
+  t.after(async () => { process.chdir(cwd); await rm(folder, { recursive: true, force: true }); });
+  const logged = [];
+  for (const how of ["error", "warn", "log"]) t.mock.method(console, how, (...args) => logged.push(args.join(" ")));
+  let calls = 0, late = 0;
+  const now = Date.now;
+  t.mock.method(Date, "now", () => now() + late);
+  t.mock.method(globalThis, "fetch", async () => {
+    const [content, seconds = 0] = [list[calls++]].flat();
+    late += seconds * 1000;
+    return Response.json({ choices: [{ message: { content } }] });
+  });
+  const id = "f".repeat(32);
+  await writeJson(`transcripts/${id}/transcript.json`, { recording: "recordings/z.webm", language: "en-IN", transcript: "The hare hid behind a tree. He promised to come back. He came back and they were friends." });
+  await (await startStorybook(id, false, "phone", wishes)).run();
+  return { state: await checkStorybook(id), calls, logged: logged.join("\n") };
+}
+
+test("a book in the wrong language is tried once more, and counted", async (t) => {
+  const { state, calls, logged } = await replies(t, undefined, HINDI, book());
+  assert.equal(calls, 2);
+  assert.deepEqual(state.draft.pages.map(({ text }) => text), PAGES);
+  assert.deepEqual(await wrongLanguage(), { total: 1, steps: [1], once: 1, twice: undefined });
+  assert.match(logged, /wrong language: f+ en-IN trying once more/);
+  assert.doesNotMatch(logged, /खरगोश/);
+});
+
+test("a made-to-order book is still checked after a second try", async (t) => {
+  const { state, calls } = await replies(t, { length: "short" }, HINDI, book(), book());
+  assert.equal(calls, 3);
+  assert.equal(state.status, "done");
+});
+
+test("two wrong languages show Try again, with no third call", async (t) => {
+  const { state, calls } = await replies(t, undefined, HINDI, HINDI, book());
+  assert.equal(calls, 2);
+  assert.equal(state.status, "failed");
+  assert.deepEqual(await wrongLanguage(), { total: 1, steps: [1], once: 1, twice: 1 });
+});
+
+test("there is no second try for other problems", async (t) => {
+  assert.equal((await replies(t, undefined, book(PAGES.slice(1)), book())).calls, 1);
+});
+
+test("a second try is not started when it couldn't finish", async (t) => {
+  const { state, calls } = await replies(t, { length: "short" }, [HINDI, 120], book());
+  assert.equal(calls, 1);
+  assert.equal(state.status, "failed");
+});

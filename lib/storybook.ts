@@ -1,6 +1,6 @@
 import "server-only";
 import { randomInt } from "node:crypto";
-import { countStep } from "./limits";
+import { countStep, countWrongLanguage } from "./limits";
 import { RejectedReply, SarvamError, errorKind, post, type Problem } from "./sarvam";
 import { type Wishes, bookWishes, cleanAnswers, readingPace } from "./setup";
 import { readJson, readJustSaved, writeJson } from "./store";
@@ -52,6 +52,13 @@ export const NOTES: Record<string, string> = {
 const MIN_WORDS = 12;
 /** The route stops at 300 seconds, so a job still "working" after this has died. */
 const STALE_MS = 6 * 60 * 1000;
+/** Everything must fit in the 300 seconds that Vercel allows. */
+const WRITE_MS = 270_000;
+const CHECK_MS = 100_000;
+/** Books usually take 20 to 60 seconds, so a second try isn't worth starting with less time than this. */
+const RETRY_MS = 60_000;
+
+class WrongLanguage extends RejectedReply {}
 
 const stateFile = (id: string) => `storybooks/${id}/state.json`;
 const draftFile = (id: string) => `storybooks/${id}/draft.json`;
@@ -143,7 +150,7 @@ export function parseStorybook(reply: string, language: string): Pick<Draft, "ti
   const pages = book.pages.map((p: { text: string }) => ({ text: punctuate(p.text.trim(), language) }));
   const all = [book.title, ...pages.map((p: { text: string }) => p.text), ...quiz.map((q: QuizQuestion) => q.question)];
   const { script } = LANGUAGES[language];
-  if (!all.every((text) => letters(text, script) > letters(text, /\p{L}/gu) / 2)) fail("wrong language");
+  if (!all.every((text) => letters(text, script) > letters(text, /\p{L}/gu) / 2)) throw new WrongLanguage("Storybook rejected: wrong language");
   return { title: punctuate(book.title.trim(), language), pages, quiz };
 }
 
@@ -198,7 +205,7 @@ Reply with the whole book. ${LAYOUT}` },
           quiz: book.quiz.map(({ question, options, answerIndex, acceptedAnswers }) => ({ question, answer: options[answerIndex], wrongOptions: options.toSpliced(answerIndex, 1), acceptedAnswers })),
         })}\n</book>` },
       ],
-    }, 100_000);
+    }, CHECK_MS);
     const checked = parseStorybook(reply.choices?.[0]?.message?.content ?? "", language);
     const size = ({ pages }: Words) => pages.reduce((total, { text }) => total + text.length, 0);
     const change = size(checked) / size(book);
@@ -210,20 +217,46 @@ Reply with the whole book. ${LAYOUT}` },
   }
 }
 
+async function firstDraft(id: string, source: Transcript, language: string, wishes: Wishes, timeout: number) {
+  const reply = await post("/v2/chat/completions", {
+    model: "sarvam-105b",
+    reasoning_effort: "low", // Without reasoning, stories came back contradictory and less gentle.
+    max_tokens: 32_000, // Some books ran out at 16,000 while the model was still thinking.
+    messages: [
+      { role: "system", content: instructions(LANGUAGES[language].name, wishes) },
+      { role: "user", content: `<transcript>\n${source.transcript}\n</transcript>` },
+    ],
+  }, timeout);
+  console.log("storybook", id, "tokens", reply.usage?.completion_tokens, reply.choices?.[0]?.finish_reason);
+  return parseStorybook(reply.choices?.[0]?.message?.content ?? "", language);
+}
+
+/** The model sometimes answers in another language. One more try usually fixes that, so the family isn't asked to. */
+async function draftOrRetry(id: string, source: Transcript, language: string, wishes: Wishes) {
+  const end = Date.now() + WRITE_MS - (Object.keys(wishes).length ? CHECK_MS : 0); // Leaves time to check a made-to-order book.
+  const attempt = () => firstDraft(id, source, language, wishes, end - Date.now());
+  const count = (again: boolean) => countWrongLanguage(again).catch((error) => console.error("Wrong language not counted:", id, errorKind(error)));
+  try {
+    return await attempt();
+  } catch (error) {
+    if (!(error instanceof WrongLanguage)) throw error;
+    const retry = end - Date.now() >= RETRY_MS;
+    console.warn("Storybook in the wrong language:", id, language, retry ? "trying once more" : "no time to try again");
+    await count(false);
+    if (!retry) throw error;
+  }
+  try {
+    return await attempt();
+  } catch (error) {
+    if (error instanceof WrongLanguage) await count(true);
+    throw error;
+  }
+}
+
 async function write(id: string, source: Transcript, wishes: Wishes) {
   const language = storyLanguage(source.language, source.transcript);
   try {
-    const reply = await post("/v2/chat/completions", {
-      model: "sarvam-105b",
-      reasoning_effort: "low", // Without reasoning, stories came back contradictory and less gentle.
-      max_tokens: 32_000, // Some books ran out at 16,000 while the model was still thinking.
-      messages: [
-        { role: "system", content: instructions(LANGUAGES[language].name, wishes) },
-        { role: "user", content: `<transcript>\n${source.transcript}\n</transcript>` },
-      ],
-    }, Object.keys(wishes).length ? 170_000 : 270_000); // Leaves time to check a made-to-order book.
-    console.log("storybook", id, "tokens", reply.usage?.completion_tokens, reply.choices?.[0]?.finish_reason);
-    const first = parseStorybook(reply.choices?.[0]?.message?.content ?? "", language);
+    const first = await draftOrRetry(id, source, language, wishes);
     const book = Object.keys(wishes).length ? await checkEvents(source.transcript, first, language) : first;
     if (wishes.style) book.pages = book.pages.map(({ text }) => ({ text: fewerExclamations(text, wishes.style === "calm" ? 0 : 2, language) }));
     const { length, style } = wishes;
