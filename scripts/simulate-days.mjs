@@ -87,8 +87,8 @@ try {
       const link = document.querySelector(".today a"); if (!link) return null;
       const progress = [...document.querySelectorAll(".progress p")].map((p) => p.querySelector("strong")?.innerText ?? "");
       return { story: link.getAttribute("href").split("/").pop(), done: !!document.querySelector(".today .read"),
-        streak: Number(progress[0] ?? 0), finished: Number(progress[1] ?? 0), score: (progress[2] ?? "").replace("/", " / "),
-        nudge: document.querySelector(".progress .nudge small")?.innerText ?? "", wide: document.documentElement.scrollWidth > innerWidth };
+        streak: Number(document.querySelector(".today .daily span")?.innerText.match(/\\d+/)?.[0] ?? 0),
+        finished: Number(progress[0] ?? 0), score: (progress[1] ?? "").replace("/", " / "), wide: document.documentElement.scrollWidth > innerWidth };
     })()`, "today's story");
   };
 
@@ -132,7 +132,6 @@ try {
     assert.equal(before.done, false, `${day}: today's story starts unread`);
     assert.equal(before.wide, false, `${day}: no sideways scroll`);
     assert.equal(before.streak, missed ? 0 : streak, `${day}: streak before reading`);
-    assert.equal(before.nudge, before.finished === 0 ? "" : before.streak ? "Read today to keep it going!" : "Read today to start again!", `${day}: reminder`);
     // The story should be one never read, or else the one read longest ago.
     const oldest = Object.keys(stories).map((id) => readOn[id] ?? "").sort()[0];
     assert.equal(readOn[before.story] ?? "", oldest, `${day}: today's story is the one read longest ago`);
