@@ -14,7 +14,7 @@ Built for the Sarvam Year-End Hackathon, **Read More Books** track.
   <strong><a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">▶ Watch the trailer</a></strong> · 52 seconds · <a href="public/talekeeper-trailer.mp4">MP4 on GitHub</a>
 </p>
 
-The trailer follows a simulated recording through the app and features a Hindi story with English captions. The illustrated scenes preview what we hope to build next.
+The trailer follows a simulated recording through the app and features a Hindi story with English captions. The only audio is [the first page of our Hindi sample](seed/storybooks/sher-aur-khargosh/page-1.mp3), narrated by Sarvam Bulbul. The illustrated scenes preview what we hope to build next.
 
 ## Why it fits Read More Books
 
