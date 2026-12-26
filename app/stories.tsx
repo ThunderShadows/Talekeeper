@@ -94,7 +94,7 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
       <header className="mast">
         <h1 lang="en"><Icon name="brand" size={40} />TaleKeeper</h1>
         <label className="locale">
-          <Icon name="language" />
+          <Icon name="language" /> {SETUP_LANGUAGES[language]}
           <select value={language} aria-label={t("Shelf language", "शेल्फ़ की भाषा", "ಪುಸ್ತಕದ ಕಪಾಟಿನ ಭಾಷೆ")}
             onChange={(event) => {
               const language = event.target.value as SetupLanguage;
@@ -107,6 +107,7 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
           </select>
         </label>
       </header>
+      <p className="intro">{t("Tell a family story. Read it as a book.", "परिवार की कहानी सुनाएँ। उसे किताब की तरह पढ़ें।", "ಕುಟುಂಬದ ಕಥೆ ಹೇಳಿ. ಅದನ್ನು ಪುಸ್ತಕವಾಗಿ ಓದಿ.")}</p>
       {stories.length > 0 && (
         <section className="today" aria-labelledby="today">
           <div className="daily">
