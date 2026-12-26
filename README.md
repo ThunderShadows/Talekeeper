@@ -28,6 +28,7 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
 3. **Read every day.** The child reads along while the page is read aloud, then plays the quiz.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
+5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation.
 
 No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings.
 
@@ -39,6 +40,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
+| **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B corrects the translation and translates the quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
 The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 
@@ -59,16 +61,20 @@ flowchart TB
         LLM["2 · Sarvam 105B<br/>Write pages and quiz"]
         TTS["3 · Bulbul v4 Flash<br/>Narrate each page"]
         Dictate["Dictate<br/>Transcribe a spoken quiz answer"]
+        Mayura["Mayura<br/>Translate a finished book"]
     end
     Server --> STT
     Server --> LLM
     Server --> TTS
     Server --> Dictate
+    Server --> Mayura
 ```
 
 [Saaras](lib/transcribe.ts) uses the Batch API for recordings over 28 seconds or of unknown length. The family checks the [narrated pages](lib/narrate.ts) before saving the book. Anyone with its link can read it, but each browser keeps its own reading progress.
 
 Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Dictate and matches the words to an option without saving the audio.
+
+Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages. Each translation is saved, so it is only made once.
 
 ## Run it on your computer
 
