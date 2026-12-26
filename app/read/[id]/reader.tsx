@@ -77,7 +77,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
   // Shown once the story check is done. The next step is always forward.
   const pick = <>
     <PickTomorrow id={id} samples={samples} />
-    <Link className="button" href="/#progress"><Icon name="next" /><span lang="hi">मेरी प्रगति देखें</span><small>See my progress</small></Link>
+    <Link className="button" href="/#progress"><span lang="hi">मेरी प्रगति देखें</span><small>See my progress</small></Link>
   </>;
   return (
     <div className="reader">
