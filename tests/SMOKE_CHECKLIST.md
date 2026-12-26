@@ -23,7 +23,7 @@ Parts marked with an issue number are not built yet. Skip them until that issue 
 ### Home
 - [ ] Opens without a login, and nothing scrolls sideways.
 - [ ] Hindi text shows properly, with no empty boxes.
-- [ ] Every sample story says "Sample story generated with Sarvam".
+- [ ] Every sample story says "Sample story · नमूना कहानी", and its reader also says "Generated with Sarvam".
 - [ ] Tapping a story opens it.
 
 ### Record a story (uses credits)
@@ -31,6 +31,7 @@ Use one clip of about 15 seconds, once per run.
 
 - [ ] The record button is easy to press with a thumb.
 - [ ] Refusing the microphone shows a clear message, and choosing a file still works.
+- [ ] If microphone permission is still pending, open the file picker. A late grant or denial must leave the microphone off and the chosen file playable and ready to save. Check that Record again still works.
 - [ ] Recording shows a running time, and Stop works.
 - [ ] The recording plays back before it is saved.
 - [ ] Saving shows "Writing down your story", then "Making your storybook", then the finished book.

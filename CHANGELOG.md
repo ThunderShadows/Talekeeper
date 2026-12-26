@@ -4,12 +4,14 @@
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
 - **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
 - **Added:** record or upload a story by voice at `/record` (#4).
+- **Fixed:** opening the audio picker cancels a pending recording attempt so a late microphone response cannot replace the chosen file (#113).
 - **Added:** open a sample book from the recording screen without using the microphone or uploading a file (#35).
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
 - **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
 - **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Added:** a page-by-page reading screen with narration (#8).
+- **Fixed:** Listen works again after a page's sound fails to load, for example when the internet drops (#127).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
 - **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).

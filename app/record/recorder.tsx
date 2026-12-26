@@ -15,9 +15,9 @@ type Message = { hi: string; en: string };
 
 const messages = {
   blocked: { hi: "माइक बंद है। ब्राउज़र की सेटिंग में माइक चालू करें, फिर दोबारा कोशिश करें।", en: "The microphone is off. Allow it in your browser settings, then try again." },
-  noMic: { hi: "माइक नहीं मिला। आप नीचे से ऑडियो फ़ाइल चुन सकते हैं।", en: "No microphone found. You can choose an audio file below." },
+  noMic: { hi: "माइक नहीं मिला। आप नीचे से रिकॉर्डिंग अपलोड कर सकते हैं।", en: "No microphone found. You can upload a recording below." },
   micFailed: { hi: "माइक चालू नहीं हुआ। दूसरे ऐप या कॉल बंद करके दोबारा कोशिश करें।", en: "The microphone didn't start. Close other apps or calls, then try again." },
-  unsupported: { hi: "इस ब्राउज़र में रिकॉर्डिंग नहीं हो सकती। आप नीचे से ऑडियो फ़ाइल चुन सकते हैं।", en: "This browser can't record. You can choose an audio file below." },
+  unsupported: { hi: "इस ब्राउज़र में रिकॉर्डिंग नहीं हो सकती। आप नीचे से रिकॉर्डिंग अपलोड कर सकते हैं।", en: "This browser can't record. You can upload a recording below." },
   empty: { hi: "कुछ रिकॉर्ड नहीं हुआ। दोबारा कोशिश करें।", en: "Nothing was recorded. Please try again." },
   wrongFile: { hi: "यह फ़ाइल नहीं चलेगी। कोई ऑडियो फ़ाइल चुनें, जैसे MP3।", en: "That file won't work. Choose an audio file, such as an MP3." },
   tooBig: { hi: "यह फ़ाइल बहुत बड़ी है। 10 MB से छोटी फ़ाइल चुनें।", en: "That file is too big. Choose one under 10 MB." },
@@ -68,6 +68,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
   const [saved, setSaved] = useState<{ recording: string; seconds: number | null } | null>(null);
   const [story, setStory] = useState<Book | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
+  const micRequest = useRef(0);
   const stream = useRef<MediaStream | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const mounted = useRef(true);
@@ -119,10 +120,11 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
     setProblem(null);
     const format = typeof MediaRecorder === "undefined" ? undefined : FORMATS.find((f) => MediaRecorder.isTypeSupported(f.mime));
     if (!format || !navigator.mediaDevices?.getUserMedia) return setProblem(messages.unsupported);
+    const request = ++micRequest.current;
     setStep("asking");
     try {
       const media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
-      if (!mounted.current) return media.getTracks().forEach((track) => track.stop());
+      if (!mounted.current || request !== micRequest.current) return media.getTracks().forEach((track) => track.stop());
       stream.current = media;
       const chunks: Blob[] = [];
       const next = new MediaRecorder(media, { mimeType: format.mime, audioBitsPerSecond: format.bitrate });
@@ -140,9 +142,11 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       setSeconds(0);
       setStep("recording");
       // Keeps the screen on, because a locked phone can stop the recording.
-      wakeLock.current = (await navigator.wakeLock?.request("screen").catch(() => null)) ?? null;
-      if (next.state !== "recording") releaseMic();
+      const lock = await navigator.wakeLock?.request("screen").catch(() => null);
+      if (next.state === "recording") wakeLock.current = lock ?? null;
+      else await lock?.release().catch(() => {});
     } catch (error) {
+      if (!mounted.current || request !== micRequest.current) return;
       releaseMic();
       const name = error instanceof DOMException ? error.name : "";
       setProblem(name === "NotAllowedError" ? messages.blocked : name === "NotFoundError" ? messages.noMic : messages.micFailed);
@@ -150,8 +154,16 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
     }
   }
 
+  function cancelPendingMic() {
+    // Permission can arrive while the file picker is open, even if the user cancels it.
+    if (step !== "asking") return;
+    micRequest.current++;
+    setStep("ready");
+  }
+
   function chooseFile(file: File | undefined) {
     if (!file) return;
+    cancelPendingMic();
     if (!EXTENSIONS[baseType(file.type)] || file.size === 0) return setProblem(messages.wrongFile);
     if (file.size > MAX_BYTES) return setProblem(messages.tooBig);
     review(file, false);
@@ -272,14 +284,16 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       {(step === "ready" || step === "asking") && (
         <>
           {problem && sample}
+          <p className="hint"><Both hi="रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर" en="Record → we make the book → it's on your shelf" /></p>
           <button className="record" onClick={start} disabled={step === "asking"}>
             <span className="dot" aria-hidden="true" />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
           </button>
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
           <label className="button quiet">
-            <Both hi="ऑडियो फ़ाइल चुनें" en="Choose an audio file" />
-            <input type="file" accept="audio/*" onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
+            <Both hi="या रिकॉर्डिंग अपलोड करें" en="Or upload a recording" />
+            <input type="file" accept="audio/*" onClick={cancelPendingMic}
+              onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
           </label>
           {!problem && sample}
         </>

@@ -26,7 +26,7 @@ The child gets one story to read each day. The words are on screen while the pag
 
 ## How it helps people read more and remember it
 
-- **Read more:** there is always one story for today, and family stories come before samples. The streak rewards coming back.
+- **Read more:** there is always one story for today. Unread family stories come before unread samples. The streak rewards coming back.
 - **Remember it:** the quiz comes straight after the story. A wrong answer shows the right one, and the best score is kept.
 - **Easy for grandparents:** one button, their own voice and language, and messages in Hindi and English.
 

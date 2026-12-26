@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = "Sample story generated with Sarvam";
+const sampleLabel = 'Sample story · <span lang="hi">नमूना कहानी</span>';
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {
@@ -35,11 +35,15 @@ const checks = {
     need(html.includes("width=device-width"), "the mobile viewport tag is missing");
     need(html.includes('href="/record"'), "there is no link to the recording screen");
   },
-  "home page shows and labels the sample stories": async () => {
+  "a fresh shelf shows only the expected stories with correct labels": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");
     // Match each link to its own shelf entry, not a title elsewhere in the page data.
     const cards = html.match(/<article\b[^>]*>.*?<\/article>/gs) ?? [];
+    // Before hydration there is no personal reading history or daily pick.
+    const links = html.match(/<a\b[^>]*\bhref="\/read\/[^"]+"[^>]*>/g) ?? [];
+    need(cards.length === stories.length && links.length === stories.length,
+      `expected ${stories.length} seed stories, found ${cards.length} cards and ${links.length} reader links`);
     for (const { id, title, sample } of stories) {
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
       need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);
@@ -50,7 +54,7 @@ const checks = {
     const html = await page("/record");
     need(!html.includes("made all of today"), "today's limit for new stories is reached, so nobody can record until midnight IST");
     need(html.includes("Start recording"), "the record button is missing");
-    need(html.includes("Choose an audio file"), "the file button is missing");
+    need(html.includes("Or upload a recording"), "the file button is missing");
     // The screen gets its storage mode as a prop, which appears in the page data.
     need(!/\\?"storage\\?":\\?"none\\?"/.test(html), "storage is not connected, so stories can't be saved");
   },
