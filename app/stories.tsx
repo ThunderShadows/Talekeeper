@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
-import { SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
+import { Icon } from "./ui-icon";
+import { SETUP_LIVE, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -17,55 +18,51 @@ const LANGUAGES: Record<string, string> = {
 /** Checks again when the page comes back into view, because the day may have changed. */
 function subscribe(update: () => void) {
   addEventListener("storage", update);
+  addEventListener("shelf-language", update);
   document.addEventListener("visibilitychange", update);
   return () => {
     removeEventListener("storage", update);
+    removeEventListener("shelf-language", update);
     document.removeEventListener("visibilitychange", update);
   };
 }
 const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), loadSetup()]);
 
-function Title({ story }: { story: ShelfItem }) {
+type Translate = (en: string, hi: string, kn: string) => string;
+
+function Title({ story, t }: { story: ShelfItem; t: Translate }) {
   return (
     <>
       <h3 lang={story.language}>{story.title}</h3>
       {story.sample && <SampleLabel />}
-      <p className="label">{!story.sample && <><span lang="hi">{story.teller.name} की कहानी</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>
+      <p className="label">{!story.sample && <><span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>
     </>
   );
 }
 
-function Progress({ days, date, scores }: { days: ReadingDays; date: string; scores: Scores }) {
+function Progress({ days, scores, t }: { days: ReadingDays; scores: Scores; t: Translate }) {
   const finished = storiesFinished(days);
   if (finished === 0) return null;
-  const streak = readingStreak(days, date);
   const { right, questions } = totalScore(scores);
-  const readToday = !!days[date]?.length;
   return (
-    <section className={questions > 0 ? "progress three" : "progress"} aria-label="Your reading">
-      <p><strong>{streak}</strong><span lang="hi">{streak === 1 ? "दिन पढ़ा" : "दिन लगातार पढ़ा"}</span><small>{streak === 1 ? "day of reading" : "days in a row"}</small></p>
-      <p><strong>{finished}</strong><span lang="hi">{finished === 1 ? "कहानी पूरी" : "कहानियाँ पूरी"}</span><small>{finished === 1 ? "story finished" : "stories finished"}</small></p>
-      {questions > 0 && <p><strong>{right}/{questions}</strong><span lang="hi">सही जवाब</span><small>{questions === 1 ? "quiz answer right" : "quiz answers right"}</small></p>}
-      {!readToday && (
-        <p className="nudge">
-          {streak > 0
-            ? <><span lang="hi">आज भी पढ़िए और सिलसिला बनाए रखिए!</span><small>Read today to keep it going!</small></>
-            : <><span lang="hi">आज पढ़िए और नई शुरुआत कीजिए!</span><small>Read today to start again!</small></>}
-        </p>
-      )}
+    <section className="progress" aria-label={t("Your reading", "आपकी पढ़ाई", "ನಿಮ್ಮ ಓದು")}>
+      <p><strong>{finished}</strong>{t(finished === 1 ? "Story finished" : "Stories finished", "पूरी कहानियाँ", "ಓದಿದ ಕಥೆಗಳು")}</p>
+      {questions > 0 && <p><strong>{right}/{questions}</strong>{t("Correct answers", "सही जवाब", "ಸರಿಯಾದ ಉತ್ತರಗಳು")}</p>}
     </section>
   );
 }
 
-function List({ hi, en, stories }: { hi: string; en: string; stories: ShelfItem[] }) {
-  if (stories.length === 0) return null;
+function List({ title, stories, t }: { title: string; stories: ShelfItem[]; t: Translate }) {
+  if (!stories.length) return null;
   return (
     <section>
-      <h2><span lang="hi">{hi}</span><small>{en}</small></h2>
+      <h2>{title}</h2>
       {stories.map((story) => (
         <article key={story.id}>
-          <Title story={story} />
-          <Link className="button quiet" href={`/read/${story.id}`}><span lang="hi">पढ़िए और सुनिए</span><small>Read and listen</small></Link>
+          <Title story={story} t={t} />
+          <Link className="button quiet" href={`/read/${story.id}`}>
+            <Icon name="book" /> {t("Read and listen", "पढ़िए और सुनिए", "ಓದಿ ಮತ್ತು ಕೇಳಿ")}
+          </Link>
         </article>
       ))}
     </section>
@@ -83,42 +80,66 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
   const others = (list: ShelfItem[]) => list.filter(({ id }) => id !== today?.id);
   const done = !!today && !!days[date]?.includes(today.id);
 
+  const prefs = parseSetup(setup);
+  const [temporary, setTemporary] = useState<SetupLanguage>();
+  const language = temporary ?? (prefs.language && Object.hasOwn(SETUP_LANGUAGES, prefs.language) ? prefs.language
+    : saved === null ? "en-IN" : firstLanguage(navigator.languages));
+  const t: Translate = (en, hi, kn) => language === "hi-IN" ? hi : language === "kn-IN" ? kn : en;
+  const streak = saved === null ? 0 : readingStreak(days, date);
+  const more = others(stories);
+  const relatives = others(family).reverse();
+
   return (
-    <>
+    <div lang={language}>
+      <header className="mast">
+        <h1 lang="en"><Icon name="brand" size={40} />TaleKeeper</h1>
+        <label className="locale">
+          <Icon name="language" /> {SETUP_LANGUAGES[language]}
+          <select value={language} aria-label={t("Shelf language", "शेल्फ़ की भाषा", "ಪುಸ್ತಕದ ಕಪಾಟಿನ ಭಾಷೆ")}
+            onChange={(event) => {
+              const language = event.target.value as SetupLanguage;
+              saveSetup({ ...parseSetup(loadSetup()), language });
+              // A change in this tab does not emit a storage event. Re-read the shelf immediately.
+              setTemporary(parseSetup(loadSetup()).language === language ? undefined : language);
+              window.dispatchEvent(new Event("shelf-language"));
+            }}>
+            {Object.entries(SETUP_LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+          </select>
+        </label>
+      </header>
+      <p className="intro">{t("Tell a family story. Read it as a book.", "परिवार की कहानी सुनाएँ। उसे किताब की तरह पढ़ें।", "ಕುಟುಂಬದ ಕಥೆ ಹೇಳಿ. ಅದನ್ನು ಪುಸ್ತಕವಾಗಿ ಓದಿ.")}</p>
       {stories.length > 0 && (
         <section className="today" aria-labelledby="today">
-          <h2 id="today"><span lang="hi">आज की कहानी</span><small>Today's story</small></h2>
+          <div className="daily">
+            <h2 id="today"><Icon name="sun" /> {t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")}</h2>
+            {streak > 0 && <span><Icon name="streak" /> {streak} {t(streak === 1 ? "day" : "days", "दिन", "ದಿನ")}</span>}
+          </div>
           {today && (
-            <>
-              <Title story={today} />
-              {done && <p className="read"><span aria-hidden="true">✓ </span><span lang="hi">आज की कहानी पूरी हुई। शाबाश!</span><small>You finished today's story. Well done!</small></p>}
-              <Link className={done ? "button quiet" : "button"} href={`/read/${today.id}`}>
-                {done ? <><span lang="hi">फिर से पढ़ें</span><small>Read again</small></> : <><span lang="hi">पढ़िए और सुनिए</span><small>Read and listen</small></>}
+            <div className="feature">
+              <Title story={today} t={t} />
+              {done && <p className="read">✓ {t("Well done!", "शाबाश!", "ಶಭಾಷ್!")}</p>}
+              <Link className="button" href={`/read/${today.id}`}>
+                <Icon name={done ? "retry" : "book"} />
+                {done ? t("Read again", "फिर से पढ़ें", "ಮತ್ತೆ ಓದಿ") : t("Read and listen", "पढ़िए और सुनिए", "ಓದಿ ಮತ್ತು ಕೇಳಿ")}
               </Link>
-            </>
+            </div>
           )}
         </section>
       )}
-      {SETUP_LIVE && saved !== null && !parseSetup(setup).finished && (
-        <Link className="button quiet for-parents" href="/setup"><span lang="hi">माता-पिता के लिए: बच्चे की पसंद बताइए</span><small>For parents: tell us what stories your child likes</small></Link>
+      <nav className="actions">
+        {(relatives.length > 0 || more.length > 0) && <a href="#books"><Icon name="shelf" size={34} />{t("My shelf", "मेरी किताबें", "ನನ್ನ ಪುಸ್ತಕಗಳು")}</a>}
+        <Link href="/record"><Icon name="mic" size={34} />{t("Tell a story", "कहानी सुनाइए", "ಕಥೆ ಹೇಳಿ")}</Link>
+      </nav>
+      {SETUP_LIVE && saved !== null && (
+        <Link className="back" href="/setup"><Icon name="parent" /> {t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</Link>
       )}
-      <Progress days={days} date={date} scores={parseScores(quiz)} />
-      <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
-      {family.length > 0 ? (
-        <>
-          <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={others(family).reverse()} />
-          <ShareShelf stories={family} />
-          <List hi="और कहानियाँ" en="More stories" stories={others(stories)} />
-        </>
-      ) : (
-        <>
-          <List hi="नमूना कहानियाँ" en="Sample stories" stories={others(stories)} />
-          <p className="hint"><span lang="hi">आपके परिवार की कहानियाँ भी यहीं दिखेंगी।</span><small>Your family&apos;s stories will appear here too.</small></p>
-        </>
-      )}
-      {SETUP_LIVE && saved !== null && parseSetup(setup).finished && (
-        <Link className="back" href="/setup"><span lang="hi">माता-पिता के लिए</span> · For parents</Link>
-      )}
-    </>
+      <Progress days={days} scores={parseScores(quiz)} t={t} />
+      <div id="books" tabIndex={-1}>
+        <List title={t("Our family's stories", "हमारे परिवार की कहानियाँ", "ನಮ್ಮ ಕುಟುಂಬದ ಕಥೆಗಳು")} stories={relatives} t={t} />
+        {family.length > 0 && <div lang="en"><ShareShelf stories={family} /></div>}
+        <List title={family.length ? t("More stories", "और कहानियाँ", "ಇನ್ನಷ್ಟು ಕಥೆಗಳು") : t("Sample stories", "नमूना कहानियाँ", "ಮಾದರಿ ಕಥೆಗಳು")} stories={more} t={t} />
+        {!family.length && <p className="hint">{t("Your family's stories will appear here too.", "आपके परिवार की कहानियाँ भी यहीं दिखेंगी।", "ನಿಮ್ಮ ಕುಟುಂಬದ ಕಥೆಗಳೂ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.")}</p>}
+      </div>
+    </div>
   );
 }

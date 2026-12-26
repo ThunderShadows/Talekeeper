@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 import type { StoryPage } from "@/lib/story";
+import { Icon } from "../ui-icon";
 import { ShareStory } from "../share-story";
 import { bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { Review, type Book } from "./review";
@@ -290,7 +291,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
           {problem && sample}
           <p className="hint"><Both hi="रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर" en="Record → we make the book → it's on your shelf" /></p>
           <button className="record" onClick={start} disabled={step === "asking"}>
-            <span className="dot" aria-hidden="true" />
+            <Icon name="mic" size={46} />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
           </button>
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
