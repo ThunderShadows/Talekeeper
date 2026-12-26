@@ -352,7 +352,8 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           <p className="done" role="status"><Both hi="किताब सेव हो गई। धन्यवाद!" en="Your book is saved. Thank you!" /></p>
           <p className="hint"><Both hi={`${toldBy} की कहानी`} en={`Told by ${toldBy}`} /></p>
-          <Link className="button" href={`/read/${story.id}`}><Both hi="किताब पढ़िए और सुनिए" en="Read and listen" /></Link>
+          {/* Not a Link: on Vercel, switching to a page that was never built yet left the screen blank. */}
+          <a className="button" href={`/read/${story.id}`}><Both hi="किताब पढ़िए और सुनिए" en="Read and listen" /></a>
           <ShareStory story={{ id: story.id, title: story.title, teller: { name: toldBy }, sample: false }} />
           <button className="button quiet" onClick={startOver}><Both hi="एक और कहानी सुनाइए" en="Tell another story" /></button>
         </>
