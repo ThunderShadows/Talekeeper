@@ -67,6 +67,9 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .progress.three strong { font-size: 1.75rem; }
 .progress .nudge { grid-column: 1 / -1; }
 .progress .nudge { padding: 0; background: none; }
+.share-story { width: 100%; margin-top: 1.5rem; }
+.recorder .share-story { margin-top: 0; }
+.share-story .hint { margin: 0.5rem 0 0; }
 .open-share { margin: 1.5rem 0; }
 .share { margin: 1.5rem 0; padding: 1rem; border-radius: 0.9rem; background: #f1f4f8; }
 .share p { margin: 0 0 1rem; }

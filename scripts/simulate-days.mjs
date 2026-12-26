@@ -87,7 +87,7 @@ try {
       const link = document.querySelector(".today a"); if (!link) return null;
       const progress = [...document.querySelectorAll(".progress p")].map((p) => p.querySelector("strong")?.innerText ?? "");
       return { story: link.getAttribute("href").split("/").pop(), done: !!document.querySelector(".today .read"),
-        streak: Number(progress[0] ?? 0), finished: Number(progress[1] ?? 0), score: document.querySelector(".progress .wide strong")?.innerText ?? "",
+        streak: Number(progress[0] ?? 0), finished: Number(progress[1] ?? 0), score: (progress[2] ?? "").replace("/", " / "),
         nudge: document.querySelector(".progress .nudge small")?.innerText ?? "", wide: document.documentElement.scrollWidth > innerWidth };
     })()`, "today's story");
   };
@@ -98,7 +98,7 @@ try {
     await open(`/read/${id}`);
     await until("document.querySelector('.controls') && document.querySelector('audio').readyState > 1", "the first page");
     await wait(300);
-    await click(".controls button", 1);
+    await click(".controls .listen");
     for (let page = 0; page < story.pages.length; page++) {
       await until(`document.querySelector('.count')?.innerText === "${page + 1} / ${story.pages.length}" && document.querySelector('audio').currentTime > 0.2`, `${id} page ${page + 1} to play`);
       await click(".controls button", -1);

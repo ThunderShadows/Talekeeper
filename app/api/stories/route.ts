@@ -15,7 +15,8 @@ export async function POST(request: Request) {
     const story = await saveStory(body.id, relation ? { name, relation } : { name });
     if (!story) return Response.json({ error: "Book not ready" }, { status: 409 });
     revalidatePath(`/read/${story.id}`);
-    return Response.json({ id: story.id });
+    // After a lost reply, the first save stands, so its name may differ from the one just sent.
+    return Response.json({ id: story.id, teller: story.teller });
   } catch (error) {
     console.error("Story not saved:", error);
     return Response.json({ error: "Not saved" }, { status: 502 });
