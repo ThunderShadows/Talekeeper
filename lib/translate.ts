@@ -8,7 +8,7 @@ import { getSeedTranslation } from "./seed";
 import { SarvamError, post, type Problem } from "./sarvam";
 import { readJson, readJustSaved, updateJson, writeJson } from "./store";
 import type { Story } from "./story";
-import { parseStorybook, type Draft } from "./storybook";
+import { NOTES, parseStorybook, type Draft } from "./storybook";
 
 /** A translated book is saved like any other book, so it needs no storage rules of its own. `translationOf` is the original's id. */
 export type Translation = Story & { translationOf: string; review: Review };
@@ -47,11 +47,6 @@ export const translationId = (id: string, language: string) =>
 const storyFile = (id: string) => `stories/${id}.json`;
 const stateFile = (id: string) => `storybooks/${id}/state.json`;
 const draftFile = (id: string) => `storybooks/${id}/draft.json`;
-/** Mistakes that sarvam-105b kept making in one language. */
-const NOTES: Record<string, string> = {
-  "kn-IN": `
-- In Kannada, an animal called by its kind, such as ಸಿಂಹ, ಮೊಲ, ಮಂಗ or ನರಿ, is always ಅದು, with neuter verb endings: ಸಿಂಹ ಕೇಳಿತು, ಅದು ನಾಚಿಕೆಪಟ್ಟಿತು. Never use ಆತ, ಅವನು, ಅವರು or a verb ending in -ನು or -ರು for it. Only an animal with a name of its own, such as ಪುಣ್ಯಕೋಟಿ, may be ಅವಳು or ಅವನು.`,
-};
 const languageName = (code: string) => new Intl.DisplayNames(["en"], { type: "language" }).of(code.slice(0, 2).replace("od", "or"));
 
 /** Splits long text between sentences, so that every part fits in one request. */

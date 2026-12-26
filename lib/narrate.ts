@@ -61,7 +61,7 @@ export async function narratePage(draft: Draft, index: number): Promise<StoryPag
   }
   const body = {
     model: "bulbul:v4-flash", text, language_code: language, speaker: voices[language],
-    pace: 0.9, output_audio_codec: "mp3", output_audio_bitrate: "64k",
+    pace: draft.pace ?? 0.9, output_audio_codec: "mp3", output_audio_bitrate: "64k",
   };
   const file = createHash("sha256").update(JSON.stringify(body)).digest("hex") + ".mp3";
   const name = `storybooks/${id}/${file}`;
