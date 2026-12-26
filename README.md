@@ -14,7 +14,7 @@ Built for the Sarvam Year-End Hackathon, **Read More Books** track.
   <strong><a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">▶ Watch the trailer</a></strong> · 52 seconds · <a href="public/talekeeper-trailer.mp4">MP4 on GitHub</a>
 </p>
 
-The trailer follows a simulated recording through the app and features a Hindi story with English captions. The only audio is [the first page of our Hindi sample](seed/storybooks/sher-aur-khargosh/page-1.mp3), narrated by Sarvam Bulbul. The illustrated scenes preview what we hope to build next.
+The trailer shows a simulated recording and real app screens. Sarvam Bulbul narrates the walkthrough and [Hindi sample](seed/storybooks/sher-aur-khargosh/page-1.mp3). The forest illustration is a concept. The music is a new instrumental rendering of the opening of Bach’s Prelude in C major, BWV 846 ([public-domain score, Franz Kroll edition, 1866](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major%2C_BWV_846_%28Bach%2C_Johann_Sebastian%29#Sheet_Music)).
 
 ## Why it fits Read More Books
 
