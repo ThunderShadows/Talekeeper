@@ -34,6 +34,9 @@ const { findStory } = await import(join(start, "lib/saved.ts"));
 const { writeJson } = await import(join(start, "lib/store.ts"));
 test.after(async () => { process.chdir(start); await rm(dir, { recursive: true, force: true }); });
 
+const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+const usage = async () => JSON.parse(await readFile(`.data/usage/${day}.json`, "utf8"));
+
 const quiz = [1, 2, 3].map((n) => ({ question: `ಪ್ರಶ್ನೆ ${n}`, answer: "ಸರಿ", wrongOptions: ["ತಪ್ಪು", "ಬೇರೆ"], acceptedAnswers: ["ಸರಿಯಾದ"] }));
 function sarvam(t, { quizReply = quiz, narration = () => new Response(audio) } = {}) {
   const calls = [];
@@ -52,6 +55,7 @@ test("a translation is made once, then reused", async (t) => {
   const { calls, count } = sarvam(t);
   const original = JSON.parse(seed);
   const both = await Promise.all([startTranslation(sample, "kn-IN", false), startTranslation(sample, "kn-IN", false)]);
+  assert.equal((await usage()).translations, 1, "and use up one of the day's translations");
   const runs = both.filter((one) => one.run);
   assert.equal(runs.length, 1, "two phones asking together must start one translation");
   assert.deepEqual(await checkTranslation(sample, "kn-IN"), { status: "working" });
@@ -96,6 +100,19 @@ test("a retry after failed narration doesn't pay for the words again", async (t)
   assert.equal(count("/translate"), words);
 });
 
+test("an old unfinished translation is made again, because its sound may be cleared", async (t) => {
+  const { count } = sarvam(t, { narration: () => new Response(null, { status: 402 }) });
+  const id = "f".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  await (await startTranslation(id, "kn-IN", false)).run();
+  const draft = `storybooks/${translationId(id, "kn-IN")}/draft.json`;
+  await writeJson(draft, { ...JSON.parse(await readFile(`.data/${draft}`, "utf8")), createdAt: new Date(Date.now() - 25 * 3600_000).toISOString() });
+  const [words, used] = [count("/translate"), (await usage()).translations];
+  await (await startTranslation(id, "kn-IN", true)).run();
+  assert.equal(count("/translate"), words * 2);
+  assert.equal((await usage()).translations, used + 1);
+});
+
 test("only offered languages and real stories are accepted, and quiz options must differ", async (t) => {
   const { calls } = sarvam(t, { quizReply: quiz.map((q) => ({ ...q, wrongOptions: ["ಸರಿ", "ಬೇರೆ"] })) });
   assert.equal(otherLanguages(JSON.parse(seed)).length, 10);
@@ -109,14 +126,15 @@ test("only offered languages and real stories are accepted, and quiz options mus
 
 test("the daily limit stops new translations before any spending", async (t) => {
   const { calls } = sarvam(t);
-  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
   await writeJson(`usage/${day}.json`, { total: 2, devices: {}, steps: {}, translations: TRANSLATIONS_PER_DAY - 1 });
   const id = "e".repeat(32);
   await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
   assert.ok((await startTranslation(id, "ta-IN", false)).run);
   assert.deepEqual((await startTranslation(id, "te-IN", false)).reply, { status: "failed", problem: "day-limit" });
   assert.equal(calls.length, 0);
-  assert.equal(JSON.parse(await readFile(`.data/usage/${day}.json`, "utf8")).total, 2, "translations must not use up new stories");
+  assert.equal((await usage()).total, 2, "translations must not use up new stories");
+  await writeJson(`usage/${day}.json`, { total: 0, devices: {}, steps: {} });
+  assert.ok((await startTranslation(id, "te-IN", false)).run, "a refused translation can start the next day");
 });
 
 test("long pages are split between sentences", () => {

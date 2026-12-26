@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { expired } from "./clean-up";
 import { countTranslation } from "./limits";
 import { narratePage } from "./narrate";
 import { findStory } from "./saved";
@@ -114,12 +115,16 @@ export async function checkTranslation(original: string, language: string): Prom
   return saved ? shown(saved) : { status: "working" };
 }
 
+/** Whether a failed translation can start again. One refused by the daily limit never began, so the next request may try. */
+const canRestart = (state: { status: string; problem?: Problem } | null, retry: boolean) =>
+  state?.status === "failed" && (retry || state.problem === "day-limit");
+
 /** Starts a translation, or returns the saved one. `run` is the slow part, to call after answering the phone. */
 export async function startTranslation(original: string, language: string, retry: boolean): Promise<{ reply: TranslationReply; run?: () => Promise<void> } | null> {
   const story = await findStory(original);
   if (!story || !otherLanguages(story).includes(language)) return null;
   const earlier = await checkTranslation(original, language);
-  if (earlier && !(retry && earlier.status === "failed")) return { reply: earlier };
+  if (earlier && !canRestart(earlier, retry)) return { reply: earlier };
 
   const id = translationId(original, language);
   const saved = await readJustSaved<Translation>(storyFile(id));
@@ -128,19 +133,31 @@ export async function startTranslation(original: string, language: string, retry
     return { reply: shown(saved) };
   }
   // The words are saved before the narration, so a retry after that point isn't a new translation.
-  const draft = await readJustSaved<Draft>(draftFile(id));
-  if (!draft && !(await countTranslation())) return { reply: { status: "failed", problem: "day-limit" } };
+  // An old one is made again, because the clean-up may be about to delete its sound.
+  const words = await readJustSaved<Draft>(draftFile(id));
+  const draft = words && !expired(words) ? words : null;
 
   // Claim once, even when two phones ask for the same translation together.
   const taken = new Error("Translation already started");
   try {
     await updateJson<State | null>(stateFile(id), null, (state) => {
-      if (state && !(retry && current(state)?.status === "failed")) throw taken;
+      if (state && !canRestart(current(state), retry)) throw taken;
       return { status: "working", at: Date.now() };
     });
   } catch (error) {
     if (error !== taken) throw error;
     return { reply: (await checkTranslation(original, language)) ?? { status: "working" } };
+  }
+  // Counted only after claiming, so requests that arrive together use up one translation.
+  try {
+    if (!draft && !(await countTranslation())) {
+      const refused = { status: "failed", problem: "day-limit" } as const;
+      await writeJson(stateFile(id), refused satisfies State);
+      return { reply: refused };
+    }
+  } catch (error) {
+    await writeJson(stateFile(id), { status: "failed", problem: "failed" } satisfies State);
+    throw error;
   }
   return { reply: { status: "working" }, run: () => make(story, language, id, draft) };
 }

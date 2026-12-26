@@ -34,8 +34,9 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
     setProblem(null);
     try {
       let reply = (await (await fetch(retry ? `${url}&retry=true` : url, { method: "POST" })).json()) as Reply;
-      // Someone may have hit a problem with this language earlier. Choosing it again is a new try.
-      if (reply.status === "failed" && reply.problem !== "day-limit" && !retry && mine === turn.current) return void open(next, true);
+      // Someone may have hit a problem with this language earlier. Choosing it again is a new try,
+      // except when credits or setup are the problem. Then only the button tries again.
+      if (reply.status === "failed" && (reply.problem === "failed" || reply.problem === "busy") && !retry && mine === turn.current) return void open(next, true);
       let missed = 0;
       const giveUp = Date.now() + 6 * 60 * 1000;
       while (reply.status === "working" && mine === turn.current && Date.now() < giveUp) {
