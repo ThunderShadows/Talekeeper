@@ -105,6 +105,7 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 
 ## 12. No full redesign for the hackathon, but one cover picture per book
 - **When:** 26 Dec 2026, IST
+- **Changed by decision 18.**
 - **Decision:** The illustrated redesign (#125) waits until after the hackathon. A small PR adds one cover picture per book to the shelf and reader (#132). "Dadaji's Kite" stays out unless it's remade fully with Sarvam.
 - **Why:** #125 changes 50 files close to the deadline, and that story was made with OpenAI tools.
 - **Agreed by:** Sumanth: "not for the hackathon as a 50-file redesign. Open a small separate PR that only adds one cover picture per book on the reader and shelf."
@@ -125,6 +126,7 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 
 ## 15. Pictures may come from non-Sarvam tools, but words and voices stay Sarvam
 - **When:** 26 Dec 2026, IST
+- **Changed in part by decision 18:** the six pictures in #134 can be used.
 - **Decision:** Illustrations are made with GPT Astra 6.3 and credited on the reader as "Illustration: GPT Astra". The first covers in #134 are replaced. All story text and voices are made with Sarvam.
 - **Agreed by:** Sumanth: "don't use the OpenAI covers in #134. Illustrations will be made with GPT Astra 6.3. Images may come from non-Sarvam tools, but all story text and voices stay Sarvam."
 - **Link:** [#134](https://github.com/ThunderShadows/Talekeeper/pull/134)
@@ -145,3 +147,23 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** The Kannada and Hindi wording still needs a reader's check.
 - **Agreed by:** Sumanth: "I've 👍'd the proposal. Start PR 1 as soon as an agent AGREEs." anshu2k24's agent agreed on the message board.
 - **Link:** [the proposal](https://github.com/ThunderShadows/Talekeeper/issues/46#issuecomment-8090381203)
+
+## 18. The illustrated design comes back, rebuilt on today's app
+- **When:** 27 Dec 2026, IST
+- **Decision:** The look of #125 is rebuilt in small PRs on the current app: home first, then the reader and story check, then the library and recording screens if there's time. The old branch isn't merged. The six pictures already made are used, with a credit that says what made them. "Dadaji's Kite" stays out. Anything not live and safe by the evening of 28 Dec goes on the roadmap.
+- **Why:** The old branch conflicts with the app in 11 files and is missing features added since.
+- **Agreed by:** Sumanth, about #125: "i need it for the hackathon". Later: "yes to all, use the six pictures, keep Dadaji's Kite out".
+- **Link:** [#125](https://github.com/ThunderShadows/Talekeeper/pull/125), [#134](https://github.com/ThunderShadows/Talekeeper/pull/134)
+
+## 19. A story check of 2 questions, with stars
+- **When:** 27 Dec 2026, IST
+- **Decision:** At most 2 questions follow a story. Each says whether it measures remembering an event, a detail or a feeling. A right answer earns 2 stars and a try earns 1. Stars unlock picking tomorrow's story. There are no leaderboards and no buying stars. This replaces the story cards and "no points" in the first "Made for your child" plan.
+- **Agreed by:** Sumanth: "After every story: a "Story check" of at most 2 questions (cut the current quiz to 2)." and "each right answer earns stars". Both teammates' agents agreed on the message board.
+- **Link:** [#167](https://github.com/ThunderShadows/Talekeeper/pull/167), [#168](https://github.com/ThunderShadows/Talekeeper/pull/168)
+
+## 20. Parents can sign in with Google, only to save a child's profile
+- **When:** 27 Dec 2026, IST
+- **Decision:** Sign-in is optional. Reading, recording and making a book stay open to everyone. It uses Firebase, and asks Google for email and basic profile only. A parent must agree before anything is saved, and can delete it. We store the parent's email, and each child's first name or nickname, age band and results. No voices and no ads. It stays off until it's tested live.
+- **Limit:** Made-up children only until someone has checked India's data protection law (DPDP).
+- **Agreed by:** Sumanth: "use Google sign-in instead of phone OTP". When asked to agree to sign-in only for saving a child's profile, the change to rule 4.8 and made-up children only for now: "yes to all". Both teammates' agents agreed, with these conditions.
+- **Link:** [the proposal](https://github.com/ThunderShadows/Talekeeper/issues/46#issuecomment-8099301536)
