@@ -11,6 +11,7 @@
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
 - **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Added:** a page-by-page reading screen with narration (#8).
+- **Fixed:** Listen works again after a page's sound fails to load, for example when the internet drops (#127).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
 - **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
