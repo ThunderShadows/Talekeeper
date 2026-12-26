@@ -94,7 +94,8 @@ function Progress({ days, scores, t }: { days: ReadingDays; scores: Scores; t: T
 
 /** A marigold blooms for each reading day, ending on today's Indian date. */
 function ReadingWeek({ days, date, language, t }: { days: ReadingDays; date: string; language: string; t: Translate }) {
-  const weekday = new Intl.DateTimeFormat(language, { weekday: "short", timeZone: "UTC" });
+  const weekday = new Intl.DateTimeFormat(language, { weekday: language === "kn-IN" ? "narrow" : "short", timeZone: "UTC" });
+  const fullDate = new Intl.DateTimeFormat(language, { dateStyle: "full", timeZone: "UTC" });
   return (
     <ol className="garland" aria-label={t("Last seven days", "पिछले सात दिन", "ಕಳೆದ ಏಳು ದಿನಗಳು")}>
       {Array.from({ length: 7 }, (_, i) => {
@@ -111,7 +112,7 @@ function ReadingWeek({ days, date, language, t }: { days: ReadingDays; date: str
                 <path d="m15 20 3 3 7-7" stroke="white" strokeWidth="2.5" fill="none" />
               </> : <circle cx="20" cy="20" r="14" stroke="#a87958" strokeDasharray="3 3" strokeWidth="2" fill="#fffaf2" />}
             </svg>
-            <time dateTime={key}>{weekday.format(day)}</time>
+            <time dateTime={key} aria-label={fullDate.format(day)}>{weekday.format(day)}</time>
           </li>
         );
       })}
@@ -182,7 +183,7 @@ export function Stories({ stories }: { stories: Book[] }) {
             {Object.entries(SETUP_LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
           </select>
         </label>
-        <Link className="pill tell" href="/record"><Icon name="mic" size={20} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
+        <Link className="pill tell" href="/record"><Icon name="mic" size={26} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
       </header>
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
