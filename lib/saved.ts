@@ -1,8 +1,9 @@
 import "server-only";
+import { expired, isSaved } from "./clean-up";
 import { checkNarration } from "./narrate";
+import { deleteStored, readJson, readJustSaved, writeJson } from "./store";
 import { getSeedStories } from "./seed";
 import { storageMode } from "./storage-mode";
-import { deleteStored, readJson, writeJson } from "./store";
 import type { Story } from "./story";
 import { checkStorybook } from "./storybook";
 import { transcriptFile, type Transcript } from "./transcribe";
@@ -12,7 +13,7 @@ export const isStoryId = (id: unknown): id is string => typeof id === "string" &
 const storyFile = (id: string) => `stories/${id}.json`;
 
 /** A finished family story, or null if it was never saved. Makes no Sarvam calls. */
-export const getSavedStory = (id: string) => readJson<Story>(storyFile(id));
+export const getSavedStory = (id: string) => readJustSaved<Story>(storyFile(id), { failIfStale: true });
 
 /** A saved family story or a sample story. */
 export async function findStory(id: string): Promise<Story | null> {
@@ -21,10 +22,13 @@ export async function findStory(id: string): Promise<Story | null> {
 }
 
 /** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording. */
-export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | null> {
+export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | "expired" | null> {
   const earlier = await getSavedStory(id);
   if (earlier) return earlier;
-  const [book, narration, source] = await Promise.all([checkStorybook(id), checkNarration(id), readJson<Transcript>(transcriptFile(id))]);
+  const [book, narration, source] = await Promise.all([checkStorybook(id, true), checkNarration(id), readJson<Transcript>(transcriptFile(id))]);
+  // The clean-up may be about to delete an old book. Saving it then would lose the narration.
+  // Only the book's own date proves that. A file that seems missing may be a slow cache, so the family can try again.
+  if (book?.status === "done" && expired(book.draft)) return "expired";
   if (book?.status !== "done" || narration?.status !== "done" || !source) return null;
   const { title, language, createdAt, transcript, quiz } = book.draft;
   const story: Story = { contractVersion: 1, id, title, language, teller, createdAt, sample: false, transcript, pages: narration.pages, quiz };
@@ -36,9 +40,10 @@ export async function saveStory(id: string, teller: Story["teller"]): Promise<St
 
 /** Deletes everything made from a recording the teller didn't want to keep. Saved stories are never touched. */
 export async function discardStory(id: string): Promise<boolean> {
-  if (await getSavedStory(id)) return false;
   const [source, narration] = await Promise.all([readJson<Transcript>(transcriptFile(id)), checkNarration(id)]);
   const audio = narration?.status === "done" ? narration.pages.map((page) => page.audio.split(/[/=]/).pop()!) : [];
+  // Save may have succeeded even if its response was lost. Check immediately before deletion.
+  if (await isSaved(id)) return false;
   await deleteStored([
     ...(source ? [source.recording] : []),
     transcriptFile(id),
