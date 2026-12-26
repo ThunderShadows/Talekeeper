@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readdir } from "node:fs/promises";
 import { suits } from "../lib/genres.ts";
-import { indianDate, loadPick, loadReading, markRead, parsePick, parseReading, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
+import { indianDate, loadPick, loadReading, markRead, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const pick = (days, today) => todaysStory(stories, days, today)?.id;
@@ -107,7 +107,7 @@ test("a pick waits for the next day in India, stays until it is read, then is ov
 
 test("tomorrow's first choice is what comes without picking", () => {
   const days = { "2026-12-26": ["a"] };
-  const two = tomorrowsChoices(stories, days, "2026-12-26", () => true);
+  const two = tomorrowsChoices(stories, days, "2026-12-26", null, () => true);
   assert.deepEqual(two.map(({ id }) => id), ["b", "c"]);
   assert.equal(todaysStory(stories, days, "2026-12-27").id, "b");
 });
@@ -115,10 +115,26 @@ test("tomorrow's first choice is what comes without picking", () => {
 test("a pick is saved with today's date, and damaged or blocked storage is not an error", () => {
   const saved = new Map();
   globalThis.localStorage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) };
-  savePick("b");
+  assert.equal(savePick("b"), true);
   assert.deepEqual(parsePick(loadPick()), { id: "b", on: indianDate() });
   for (const bad of ["", "{", "null", "7", '{"id":"b"}', '{"id":1,"on":"x"}']) assert.equal(parsePick(bad), null);
   globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
-  savePick("b");
+  assert.equal(savePick("b"), false, "so the screen makes no promise");
   assert.equal(loadPick(), "");
+});
+
+test("the picker only promises what home will open the next day", () => {
+  const five = ["a", "b", "c", "d", "e"].map((id) => ({ id }));
+  const pick = { id: "b", on: "2026-12-26" };
+  const days = { "2026-12-26": ["c"], "2026-12-27": ["b"], "2026-12-28": ["d", "e", "a"] };
+  assert.equal(pickForTomorrow(pick, days, "2026-12-28"), undefined, "b was read on the 27th");
+  assert.equal(todaysStory(five, days, "2026-12-29", pick).id, "c");
+  // Every pick, on every day, against what home really opens.
+  for (const id of ["a", "b", "c", "d", "e"]) for (const on of ["2026-12-26", "2026-12-27", "2026-12-28"]) {
+    const promised = pickForTomorrow({ id, on }, days, "2026-12-28");
+    if (promised) assert.equal(todaysStory(five, days, "2026-12-29", { id, on }).id, promised);
+    const shown = tomorrowsChoices(five, days, "2026-12-28", { id, on }, () => true).map((story) => story.id);
+    assert.equal(new Set(shown).size, 2);
+    assert.ok(shown.includes(todaysStory(five, days, "2026-12-29", { id, on }).id), `${id} ${on}`);
+  }
 });

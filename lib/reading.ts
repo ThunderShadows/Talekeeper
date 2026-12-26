@@ -43,9 +43,19 @@ export function parsePick(saved: string): Pick | null {
   } catch { return null; }
 }
 
-export function savePick(id: string) {
-  try { localStorage.setItem(PICK_KEY, JSON.stringify({ id, on: indianDate() } satisfies Pick)); } catch { /* Not remembered. */ }
+/** Returns false if the phone couldn't keep it, so the app never promises a story it will forget. */
+export function savePick(id: string): boolean {
+  try {
+    localStorage.setItem(PICK_KEY, JSON.stringify({ id, on: indianDate() } satisfies Pick));
+    return true;
+  } catch { return false; }
 }
+
+/** The story picked before this day and not read since, or undefined. */
+const waitingOn = (day: string, pick: Pick | null, days: ReadingDays) =>
+  pick && pick.on < day && !Object.keys(days).some((read) => read > pick.on && read < day && days[read].includes(pick.id)) ? pick.id : undefined;
+/** What the child will find tomorrow because they picked it. */
+export const pickForTomorrow = (pick: Pick | null, days: ReadingDays, today: string) => waitingOn(dayAfter(today), pick, days);
 
 type Likes<T> = (story: T) => boolean;
 
@@ -63,12 +73,16 @@ function inOrder<T extends { id: string }>(stories: T[], days: ReadingDays, befo
 export function todaysStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string, pick: Pick | null = null, likes: Likes<T> = () => true): T | undefined {
   const finished = days[today]?.map((id) => stories.find((story) => story.id === id)).find((story) => !!story);
   if (finished) return finished;
-  const waiting = pick && pick.on < today && !Object.keys(days).some((day) => day > pick.on && day < today && days[day].includes(pick.id));
-  return (waiting && stories.find((story) => story.id === pick.id)) || inOrder(stories, days, today, likes)[0];
+  const waiting = waitingOn(today, pick, days);
+  return stories.find((story) => story.id === waiting) ?? inOrder(stories, days, today, likes)[0];
 }
 
-/** Two stories for a child to choose between for tomorrow. The first is the one they'd get anyway. */
-export const tomorrowsChoices = <T extends { id: string }>(stories: T[], days: ReadingDays, today: string, likes: Likes<T>): T[] => inOrder(stories, days, dayAfter(today), likes).slice(0, 2);
+/** Two stories for a child to choose between for tomorrow. The one they'd get anyway is always there, and an earlier pick still waiting is that one. */
+export function tomorrowsChoices<T extends { id: string }>(stories: T[], days: ReadingDays, today: string, pick: Pick | null, likes: Likes<T>): T[] {
+  const [first, second, ...rest] = inOrder(stories, days, dayAfter(today), likes);
+  const waiting = rest.find((story) => story.id === pickForTomorrow(pick, days, today));
+  return (waiting ? [waiting, first] : [first, second]).filter((story) => !!story);
+}
 
 const shift = (day: string, by: number) => new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
 const dayBefore = (day: string) => shift(day, -1);
