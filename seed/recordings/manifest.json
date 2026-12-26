@@ -1,0 +1,102 @@
+{
+  "label": "Simulated recordings generated with Sarvam. Not real grandparents or family recordings.",
+  "generatedWith": "bulbul:v4-flash",
+  "recordings": [
+    {
+      "file": "bandar-aur-magarmachh.mp3",
+      "story": "bandar-aur-magarmachh",
+      "title": "जामुन का दोस्त",
+      "language": "hi-IN",
+      "teller": "Grandfather",
+      "voice": "ratan_hi_latenight_warm",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 46,
+      "fingerprint": "1247907525935bc6"
+    },
+    {
+      "file": "chal-re-bhoplya.mp3",
+      "story": "chal-re-bhoplya",
+      "title": "भोपळ्यातील आजीची गोष्ट",
+      "language": "mr-IN",
+      "teller": "Grandmother",
+      "voice": "mrunal_mr_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 65,
+      "fingerprint": "8f2d6d08b71980e8"
+    },
+    {
+      "file": "elephants-and-mice.mp3",
+      "story": "elephants-and-mice",
+      "title": "The Elephants and the Mice",
+      "language": "en-IN",
+      "teller": "Grandfather",
+      "voice": "girish_en_documentary",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 65,
+      "fingerprint": "0a66f69af26fdd32"
+    },
+    {
+      "file": "matladu-tabelu.mp3",
+      "story": "matladu-tabelu",
+      "title": "మాట్లాడే తాబేలు",
+      "language": "te-IN",
+      "teller": "Grandfather",
+      "voice": "venkat_te_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 85,
+      "fingerprint": "5083f5743012a83e"
+    },
+    {
+      "file": "neela-siyar.mp3",
+      "story": "neela-siyar",
+      "title": "नीला सियार",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 57,
+      "fingerprint": "18faedb32c1e5881"
+    },
+    {
+      "file": "paatti-vadai-kaagam.mp3",
+      "story": "paatti-vadai-kaagam",
+      "title": "பாட்டியின் வடையும் காகமும்",
+      "language": "ta-IN",
+      "teller": "Grandmother",
+      "voice": "meenakshi_ta_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 73,
+      "fingerprint": "9b4dc5a8eeeb1e2f"
+    },
+    {
+      "file": "punyakoti.mp3",
+      "story": "punyakoti",
+      "title": "ಪುಣ್ಯಕೋಟಿಯ ಪ್ರಾಮಾಣಿಕತೆ",
+      "language": "kn-IN",
+      "teller": "Grandmother",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 80,
+      "fingerprint": "7e4000bc8acef2f5"
+    },
+    {
+      "file": "tuntuni-aar-raja.mp3",
+      "story": "tuntuni-aar-raja",
+      "title": "ছোট টুনটুনি আর রাজা",
+      "language": "bn-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 67,
+      "fingerprint": "b2f0367341fa4493"
+    }
+  ]
+}
