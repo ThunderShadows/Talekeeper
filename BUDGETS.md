@@ -97,3 +97,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Orchestrator's Claude Code | One full story on the live link, before tagging demo-safe-v2 | about 10 | about 2 (estimate) | about 791 |
 | 26 Dec | Orchestrator's Claude Code | Parent setup (#146): 15 question clips, their check with Saaras, and about 220 short matching tests | about 260 | about 6 of the feature's 80 (estimate) | about 785 |
 | 26 Dec | Orchestrator's Claude Code | Personalised books (#150): 18 text-only trial books, 6 with the second check, and 2 full narrated books | about 60 | about 9 of the feature's 80, so about 15 used (estimate) | about 776 |
+| 26 Dec | Orchestrator's Claude Code | Calm and Exciting styles (#150): 21 text-only trial books with the second check, and 2 full narrated books | about 50 | about 15 of the feature's 80, so about 30 used (estimate) | about 761 |

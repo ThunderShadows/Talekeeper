@@ -104,11 +104,18 @@ export function saveSetup(setup: Setup) {
 export type Wishes = Pick<Answers, "age" | "length" | "style">;
 export const bookWishes = ({ age, length, style }: Answers): Wishes => ({ ...(age && { age }), ...(length && { length }), ...(style && { style }) });
 
-export const SLOW = 0.8;
+const SLOW = 0.8;
+const PACES: Record<string, number> = { calm: 0.85, playful: 1, exciting: 1.1 };
+/** What a parent hears at each pace. The usual pace has no name. */
+const VOICES: Record<number, Words> = {
+  [SLOW]: words("Slow voice", "धीमी आवाज़", "ನಿಧಾನ ಧ್ವನಿ"),
+  [PACES.calm]: words("Gentle voice", "कोमल आवाज़", "ಮೃದು ಧ್ವನಿ"),
+  [PACES.exciting]: words("Lively voice", "फुर्तीली आवाज़", "ಉತ್ಸಾಹದ ಧ್ವನಿ"),
+};
 /** How fast to read aloud, or undefined for the usual pace. The youngest children always get the slow one. */
 export function readingPace({ age, style }: Wishes): number | undefined {
   if (style === "slow" || age === "3-5") return SLOW;
-  return style === "calm" ? 0.9 : style ? 1 : undefined;
+  return style ? PACES[style] : undefined;
 }
 
 export const answered = (answers: Answers, id: Question["id"]) => (id === "stories" ? !!answers.stories?.length : !!answers[id]);
@@ -121,7 +128,7 @@ export const chosen = (answers: Answers, language: SetupLanguage) => QUESTIONS.f
 export function madeFor({ length, style, pace }: { length?: string; style?: string; pace?: number }): { hi: string; en: string } | null {
   const label = (language: SetupLanguage) => [
     ...chosen({ length, style: style === "slow" ? undefined : style }, language),
-    ...(pace === SLOW ? [{ "en-IN": "Slow voice", "hi-IN": "धीमी आवाज़", "kn-IN": "ನಿಧಾನ ಧ್ವನಿ" }[language]] : []),
+    ...(pace && VOICES[pace] ? [VOICES[pace][language]] : []),
   ].join(" · ");
   return label("en-IN") ? { hi: label("hi-IN"), en: label("en-IN") } : null;
 }

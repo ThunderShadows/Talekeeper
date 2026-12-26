@@ -5,10 +5,10 @@ import { countTranslation } from "./limits";
 import { narratePage } from "./narrate";
 import { findStory } from "./saved";
 import { getSeedTranslation } from "./seed";
-import { SarvamError, post, type Problem } from "./sarvam";
+import { RejectedReply, errorKind, SarvamError, post, type Problem } from "./sarvam";
 import { readJson, readJustSaved, updateJson, writeJson } from "./store";
 import type { Story } from "./story";
-import { NOTES, parseStorybook, type Draft } from "./storybook";
+import { NOTES, parseStorybook, type Draft, wishesFor } from "./storybook";
 
 /** A translated book is saved like any other book, so it needs no storage rules of its own. `translationOf` is the original's id. */
 export type Translation = Story & { translationOf: string; review: Review };
@@ -69,7 +69,7 @@ async function mayura(text: string, from: string, to: string) {
       model: "mayura:v1", input, source_language_code: from, target_language_code: to,
       mode: "formal", // The colloquial modes put English words into the story.
     });
-    if (typeof reply.translated_text !== "string" || !reply.translated_text.trim()) throw new Error("Mayura returned no text");
+    if (typeof reply.translated_text !== "string" || !reply.translated_text.trim()) throw new RejectedReply("Mayura returned no text");
     return reply.translated_text.trim();
   }));
   return translated.join(" ");
@@ -156,11 +156,11 @@ Reply with JSON only, in exactly this layout, with every page in order:
     const { title, pages: reviewed } = parseJson(reply) as { title?: string; pages?: { page?: number; text?: string }[] };
     const pages = reviewed?.map(({ page, text }, i) => (page === i + 1 ? (text ?? "") : ""));
     const similar = (now: unknown, old: string) => typeof now === "string" && now.trim().length > old.length / 2 && now.length < old.length * 3;
-    if (!similar(title, words.title) || pages?.length !== words.pages.length || !pages.every((page, i) => similar(page, words.pages[i]))) throw new Error("Review rejected");
+    if (!similar(title, words.title) || pages?.length !== words.pages.length || !pages.every((page, i) => similar(page, words.pages[i]))) throw new RejectedReply("Review rejected");
     const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages, story.pages.map((page) => page.text)) };
     return { words: after, review: { model: "sarvam-105b", done: true, tokens, changes: changes(words, after) } };
   } catch (error) {
-    console.error("Translation not reviewed:", story.id, language, error);
+    console.error("Translation not reviewed:", story.id, language, errorKind(error));
     return { words, review: { model: "sarvam-105b", done: false, tokens, changes: [] } };
   }
 }
@@ -279,14 +279,16 @@ async function make(story: Story, language: string, id: string, earlier: Transla
   const at = Date.now();
   const onStep = (step: Step) => writeJson(stateFile(id), { status: "working", at, step } satisfies State);
   try {
-    const draft = earlier ?? (await translate(story, language, id, onStep));
+    // A book made with a slow or lively voice keeps it in every language.
+    const pace = story.sample ? undefined : (await wishesFor(story.id))?.pace;
+    const draft = earlier ?? { ...(await translate(story, language, id, onStep)), ...(pace && { pace }) };
     if (!earlier) await writeJson(draftFile(id), draft);
     await onStep("narrating");
     const pages = await Promise.all(draft.pages.map((_, index) => narratePage(draft, index)));
     await writeJson(storyFile(id), finished(story, draft, pages));
     await writeJson(stateFile(id), { status: "done" } satisfies State);
   } catch (error) {
-    console.error("Translation failed:", story.id, language, error);
+    console.error("Translation failed:", story.id, language, errorKind(error));
     await writeJson(stateFile(id), { status: "failed", problem: error instanceof SarvamError ? error.problem : "failed" } satisfies State);
   }
 }

@@ -19,17 +19,16 @@ process.env.NODE_ENV = "development";
 process.env.SARVAM_API_KEY = "offline-only";
 delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
-const { checkStorybook, instructions, punctuate, startStorybook } = await import("../lib/storybook.ts");
+const { checkStorybook, fewerExclamations, instructions, punctuate, startStorybook, wishesFor } = await import("../lib/storybook.ts");
 const { startNarration } = await import("../lib/narrate.ts");
+const { spokenOption } = await import("../lib/spoken.ts");
 const { bookWishes, madeFor, readingPace } = await import("../lib/setup.ts");
 const { writeJson } = await import("../lib/store.ts");
 const audio = await readFile("seed/storybooks/sher-aur-khargosh/page-1.mp3");
 
 const PAGES = ["The hare hid behind a tree.", "He promised to come back.", "He came back and they were friends."];
-const book = (pages = PAGES) => JSON.stringify({
-  title: "The Hare", pages: pages.map((text) => ({ text })),
-  quiz: [1, 2, 3].map((n) => ({ question: `Question ${n}?`, answer: "yes", wrongOptions: ["no", "maybe"], acceptedAnswers: ["yes"] })),
-});
+const QUIZ = [1, 2, 3].map((n) => ({ question: `Question ${n}?`, answer: "red", wrongOptions: ["blue", "green"], acceptedAnswers: ["the red one"] }));
+const book = (pages = PAGES, quiz = QUIZ) => JSON.stringify({ title: "The Hare", pages: pages.map((text) => ({ text })), quiz });
 
 /** Makes one book with pretend Sarvam replies. `check` is the second reply, or null if there must not be one. */
 async function make(t, wishes, check) {
@@ -63,7 +62,7 @@ test("without setup, the instructions, calls and pace are exactly as before", as
 
 test("a made-to-order book is checked against the recording, and read at the chosen pace", async (t) => {
   const repaired = [PAGES[0], "He promised to come back with a friend.", PAGES[2]];
-  const { draft, chats, voices } = await make(t, { age: "3-5", length: "short", style: "playful", nickname: "Chinnu" }, JSON.stringify({ pages: repaired }));
+  const { draft, chats, voices } = await make(t, { age: "3-5", length: "short", style: "playful", nickname: "Chinnu" }, book(repaired));
   assert.match(chats[0][0].content, /aged 3 to 5[^]*3 to 4 pages[^]*Playful/);
   assert.equal(chats.length, 2);
   assert.deepEqual(draft.pages.map(({ text }) => text), repaired);
@@ -73,7 +72,38 @@ test("a made-to-order book is checked against the recording, and read at the cho
   assert.doesNotMatch(JSON.stringify(chats), /Chinnu/);
 });
 
-for (const [name, reply] of [["isn't JSON", "sorry"], ["drops a page", JSON.stringify({ pages: PAGES.slice(1) })], ["empties the pages", JSON.stringify({ pages: ["A.", "B.", "C."] })], ["changes language", JSON.stringify({ pages: PAGES.map(() => "खरगोश पेड़ के पीछे छिप गया और फिर") })]]) {
+test("when the check corrects a page, the quiz is corrected with it, for tapping and speaking", async (t) => {
+  const pages = PAGES.with(0, "The hare hid behind a blue tree.");
+  const { draft } = await make(t, { length: "short" }, book(pages, QUIZ.with(0, { question: "Which tree?", answer: "blue", wrongOptions: ["red", "green"], acceptedAnswers: ["the blue one"] })));
+  assert.equal(draft.pages[0].text, pages[0]);
+  const [question] = draft.quiz;
+  assert.equal(question.options[question.answerIndex], "blue");
+  assert.equal(spokenOption("the blue one", question), question.answerIndex);
+  assert.equal(question.options[spokenOption("red", question)], "red");
+  assert.notEqual(spokenOption("red", question), question.answerIndex);
+});
+
+test("a broken reply is never copied into the logs", async (t) => {
+  const logged = [];
+  for (const how of ["error", "warn", "log"]) t.mock.method(console, how, (...args) => logged.push(...args.map((arg) => (arg instanceof Error ? arg.stack : String(arg)))));
+  await make(t, { length: "short" }, "PRIVATE_MARKER said the hare");
+  assert.match(logged.join(" "), /Book not compared with the transcript: SyntaxError/);
+  t.mock.method(globalThis, "fetch", async () => Response.json({ choices: [{ message: { content: "PRIVATE_MARKER" } }] }));
+  const id = "d".repeat(32);
+  await writeJson(`transcripts/${id}/transcript.json`, { recording: "recordings/y.webm", language: "en-IN", transcript: "one two three four five six seven eight nine ten eleven twelve thirteen" });
+  await (await startStorybook(id, false, "phone")).run();
+  assert.equal((await checkStorybook(id)).status, "failed");
+  assert.match(logged.join(" "), /Storybook failed:/);
+  assert.doesNotMatch(logged.join(" "), /PRIVATE/);
+});
+
+test("the reader can say how a book was made, and a missing or plain book says nothing", async (t) => {
+  await make(t, { style: "exciting" }, book());
+  assert.equal(madeFor(await wishesFor("c".repeat(32))).en, "Exciting · Lively voice");
+  assert.equal(await wishesFor("e".repeat(32)), null);
+});
+
+for (const [name, reply] of [["isn't JSON", "sorry"], ["breaks a question", book(PAGES, QUIZ.with(0, { ...QUIZ[0], wrongOptions: ["red", "blue"] }))], ["drops a page", book(PAGES.slice(1))], ["empties the pages", book(["A.", "B.", "C."])], ["changes language", book(PAGES.map(() => "खरगोश पेड़ के पीछे छिप गया और फिर"))]]) {
   test(`a check that ${name} leaves the book as it was`, async (t) => {
     t.mock.method(console, "error", () => {});
     const { draft } = await make(t, { length: "long" }, reply);
@@ -89,14 +119,21 @@ test("wishes that aren't on the tiles are ignored", async (t) => {
 });
 
 test("pace, what is sent, and the Made for line", () => {
-  assert.deepEqual([{ style: "slow" }, { age: "3-5", style: "exciting" }, { style: "calm" }, { style: "playful" }, { age: "6-8", style: "exciting" }, { age: "9-12" }, {}].map(readingPace), [0.8, 0.8, 0.9, 1, 1, undefined, undefined]);
+  assert.deepEqual([{ style: "slow" }, { age: "3-5", style: "exciting" }, { style: "calm" }, { style: "playful" }, { age: "6-8", style: "exciting" }, { age: "9-12" }, {}].map(readingPace), [0.8, 0.8, 0.85, 1, 1.1, undefined, undefined]);
   assert.deepEqual(bookWishes({ age: "6-8", stories: ["funny"], length: "short", style: "calm", quiz: "say" }), { age: "6-8", length: "short", style: "calm" });
   assert.equal(madeFor({ length: "short", style: "playful", pace: 0.8 }).en, "Short · Playful · Slow voice");
   assert.equal(madeFor({ style: "slow", pace: 0.8 }).en, "Slow voice");
+  assert.equal(madeFor({ length: "long", style: "exciting", pace: 1.1 }).en, "Long · Exciting · Lively voice");
+  assert.equal(madeFor({ style: "calm", pace: 0.85 }).en, "Calm · Gentle voice");
   assert.equal(madeFor({}), null);
 });
 
 test("quotation marks have no stray backslashes, and Hindi speech ends with a danda", () => {
   assert.equal(punctuate(String.raw`उसने कहा, \"आओ, सैर कराता हूँ.\" बंदर हँसा.`, "hi-IN"), 'उसने कहा, "आओ, सैर कराता हूँ।" बंदर हँसा।');
   assert.equal(punctuate(String.raw`He said, \"Come.\" It is 3.5 km.`, "en-IN"), 'He said, "Come." It is 3.5 km.');
+});
+
+test("exciting pages keep two exclamation marks, calm pages none", () => {
+  assert.equal(fewerExclamations("Run! Jump! Hide! Phew.", 2, "en-IN"), "Run! Jump! Hide. Phew.");
+  assert.equal(fewerExclamations("भागो! कूदो!", 0, "hi-IN"), "भागो। कूदो।");
 });
