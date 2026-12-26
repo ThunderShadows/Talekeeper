@@ -5,7 +5,7 @@ import type { QuizQuestion } from "@/lib/story";
 import styles from "./quiz.module.css";
 import { Speak } from "./speak";
 
-export function Quiz({ questions, language }: { questions: QuizQuestion[]; language: string }) {
+export function Quiz({ questions, language, answersFrom }: { questions: QuizQuestion[]; language: string; answersFrom: string }) {
   const { id } = useParams<{ id: string }>();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -70,7 +70,7 @@ export function Quiz({ questions, language }: { questions: QuizQuestion[]; langu
           </button>
         );
       })}
-      {!answered && <Speak key={index} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />}
+      {!answered && <Speak key={index} story={answersFrom} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
           ? <><span lang="hi">बिल्कुल सही!</span> Well done!</>

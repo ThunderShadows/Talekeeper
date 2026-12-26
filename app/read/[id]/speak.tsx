@@ -1,4 +1,3 @@
-import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FORMATS, MAX_ANSWER_SECONDS, baseType } from "@/lib/recording";
 import { silentClip } from "@/lib/silence";
@@ -15,8 +14,7 @@ const messages = {
 const canRecord = () => typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia && FORMATS.find((f) => MediaRecorder.isTypeSupported(f.mime));
 
 /** Lets a child say an answer. Anything unclear is asked again, and tapping always works. */
-export function Speak({ question, over, onOver, onAnswer }: { question: number; over: boolean; onOver: () => void; onAnswer: (option: number) => void }) {
-  const { id } = useParams<{ id: string }>();
+export function Speak({ story, question, over, onOver, onAnswer }: { story: string; question: number; over: boolean; onOver: () => void; onAnswer: (option: number) => void }) {
   const [step, setStep] = useState<"ready" | "asking" | "listening" | "checking">("ready");
   const [problem, setProblem] = useState<Message | null>(null);
   const [heard, setHeard] = useState("");
@@ -44,7 +42,7 @@ export function Speak({ question, over, onOver, onAnswer }: { question: number; 
       const silent = await silentClip(clip);
       if (signal.aborted) return;
       if (silent) return stuck(messages.unclear);
-      const response = await fetch(`/api/stories/${id}/answer?question=${question}`, { method: "POST", headers: { "Content-Type": clip.type }, body: clip, signal });
+      const response = await fetch(`/api/stories/${story}/answer?question=${question}`, { method: "POST", headers: { "Content-Type": clip.type }, body: clip, signal });
       if (response.status === 429 && !signal.aborted) return onOver();
       if (!response.ok) throw new Error(`Answer check failed: ${response.status}`);
       const reply = (await response.json()) as { heard: string; option: number | null };

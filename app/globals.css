@@ -75,3 +75,11 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .share p { margin: 0 0 1rem; }
 .share .button { margin-bottom: 0.9rem; }
 .share textarea { width: 100%; margin-top: 0.4rem; padding: 0.6rem; border: 2px solid #6b768c; border-radius: 0.6rem; font: inherit; font-size: 1rem; }
+.languages, .translating { width: 100%; margin-top: 1.5rem; }
+.languages summary { list-style: none; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+.translating { display: grid; gap: 1rem; }
+.translating p { margin: 0; }
+.translated h2 { margin: 1rem 0 0; }
+.translated h2:focus { outline: none; }
