@@ -29,7 +29,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 **How we stay under**
 - Recordings use low speech bitrates (24 to 48 kbps, about 0.2 to 0.4 MB a minute) and stop at 10 minutes.
 - The server refuses files over 10 MB, and stops new uploads at 700 MB stored.
-- Seed stories are served from the repo, not Blob.
+- Seed stories are served from the repo, not Blob. The narration of their 50 translations is in Blob under `translations/`: 280 clips, 24.5 MB, uploaded once on 26 Dec. That used about 280 of the month's advanced operations, so don't upload them again.
 - The raw recording is deleted as soon as its words are written down. Discarding a book deletes the words and the book too.
 
 **Stop and ask at 80%:** 800 MB stored, 8 GB downloaded, 8,000 simple operations or 1,600 advanced operations. Check the Usage page in Vercel.
@@ -44,6 +44,9 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 - **30 new stories a day** across everyone, and **5 a day per device**, by Indian date. The numbers are in `lib/limits.ts`.
 - Sample stories, and reading or listening to saved books, never count.
 - **Spoken quiz answers:** 150 a day for everyone together, saved in the same daily count as stories. An answer costs about 0.1 credits, or 0.25 if someone misuses the route by sending 30 seconds, so a day costs at most about 38. A server sets aside 10 answers per save, so a full day needs about 15 saves on one server. At the limit, or if the count can't be saved, children tap their answers instead.
+- **"Made for your child" (cap 80):** about 30 used. No more style trials. The rest is for live checks, PRs 3 to 6 and the demo recording (Sumanth, 26 Dec: "no more style trials").
+- **Books made to a parent's choices** cost about 0.3 credits more, for a second 105B pass that checks no event was lost.
+- **Spoken setup answers:** 50 a day for everyone together, saved in the same daily count. One costs about 0.1 credits. At the limit, parents tap instead.
 - **Blob operations are the tighter limit.** A story uses roughly 14 advanced operations once narration is added (estimate), so 30 stories a day would use about 420. Four full days would reach our 1,600 stop point. Check the Usage page in Vercel if the app gets busy.
 
 ## Saving credits
@@ -61,6 +64,10 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Transcription tests, about 95 seconds of audio (#5) | 4 | 1 | 997 |
 | 25 Dec | Claude Code (gourav-banerjee7) | Dictate on silence, room noise and quiet speech (#91) | 9 | 0.3 | about 121 of the 150 cap, counting #66, #88 and #92 |
 | 25 Dec | Orchestrator's Claude Code | Storybook tests in Hindi, Tamil and English (#6) | 9 | 2 | 995 |
+| 25 Dec | Claude Code (gourav-banerjee7) | 3 storybooks from Hindi recordings, 2 kept (#24): 1,876 characters narrated | about 25 | 5.2 | 993.56 (143.56 of the 150 cap, before #66 and #76) |
+| 25 Dec | Claude Code (gourav-banerjee7) | One page narrated again after review, and checked with Saaras (#24) | 2 | 0.4 | about 122 of the 150 cap, counting #66 and #76 |
+| 26 Dec | Orchestrator's Claude Code | Translations with Mayura (#42) and their review by 105B (#139): four full books, one of them on the live link, plus 10 trial reviews and short tests | about 100 | about 17 (estimate) | about 968 on the Orchestrator's key |
+| 26 Dec | Claude Code (gourav-banerjee7) | English story recorded again after its text was approved (#16), made into a book (#24), and its narration checked with Saaras | 13 | about 4.5 (estimate) | about 116 of the 150 cap, counting #66, #76 and #130 |
 | 25 Dec | Codex (anshu2k24) | SDK check, Hindi and English narration (#7), 116 characters | 7 | 0.233 | 999.767 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken quiz answer tests (#13): 9 short clips made, about 18 heard | 27 | 0.8 | 997.96 (147.96 of the 150 cap, before #66) |
@@ -70,11 +77,25 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live sample quiz and local demo rehearsal (#36) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Orchestrator's Claude Code | One spoken answer on the live link (#76), with a short Bulbul clip as the voice | 2 | about 0.1 (estimate) | about 985 on the Orchestrator's key |
 | 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Codex (anshu2k24) | Bulbul walkthrough for trailer (#118), 383 characters | 4 | 0.766 estimated | 998.165 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |
+| 26 Dec | Claude Code (gourav-banerjee7) | Kannada story recorded again (#16), made into a book (#24), and its narration checked with Saaras | 15 | about 4.8 (estimate) | about 111 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Checking the trailer's voice-over with Saaras (#118) | 3 | about 0.5 (estimate) | about 110.5 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Two Kannada pages narrated again and checked (#135) | 4 | about 0.7 (estimate) | about 110 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | One English to Hindi translation, to review #138 | 12 | about 3.5 (estimate) | about 106 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Six trial reviews of translations by 105B, to review #140 | 6 | about 1.5 (estimate) | about 105 of the 150 cap |
+| 26 Dec | Claude Code (gourav-banerjee7), on the live site's key | One spoken answer on the live link, after #76 | 1 | under 0.1 | not checked, on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |
 | 25 Dec | Orchestrator's Claude Code | First full story on the live link (#80) | 10 | 2 | 991 |
 | 25 Dec | Orchestrator's Claude Code | One full story on the live link, to check #98 and #99 | 10 | 2 (estimate) | 989 |
 | 25 Dec | Orchestrator's Claude Code | Two silent clips and one 12-second story on the live link, stopped before narration (#107) | 4 | under 1 (estimate) | about 985, counting the live runs for #21 above |
+| 26 Dec | Orchestrator's Claude Code | 50 sample translations (#141), with failed ones made again: Mayura, 105B review and quiz, narration | about 700 | about 175 (estimate) | about 793 on the Orchestrator's key |
+| 26 Dec | Orchestrator's Claude Code | One full story on the live link, before tagging demo-safe-v2 | about 10 | about 2 (estimate) | about 791 |
+| 26 Dec | Orchestrator's Claude Code | Parent setup (#146): 15 question clips, their check with Saaras, and about 220 short matching tests | about 260 | about 6 of the feature's 80 (estimate) | about 785 |
+| 26 Dec | Orchestrator's Claude Code | Personalised books (#150): 18 text-only trial books, 6 with the second check, and 2 full narrated books | about 60 | about 9 of the feature's 80, so about 15 used (estimate) | about 776 |
+| 26 Dec | Orchestrator's Claude Code | Calm and Exciting styles (#150): 21 text-only trial books with the second check, and 2 full narrated books | about 50 | about 15 of the feature's 80, so about 30 used (estimate) | about 761 |

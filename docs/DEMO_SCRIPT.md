@@ -15,12 +15,12 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 0:52–1:08 | The finished book. Play a few seconds of page 1, choose who told it, then tap **Save this book** | "The family checks the book, says who told it, and saves it." |
 | 1:08–1:18 | On the saved-book confirmation, tap **Back**. Show the new book under **Today's story** | "Now it's today's story." |
 | 1:18–1:42 | Tap **Read and listen**, then **Listen**. Let one full page play, then turn to the next | "The child reads along while each page is read aloud." Then let the narration play. |
-| 1:42–2:00 | Cut to the last page and tap **Start the quiz**. Answer one wrong and two right. Tap **Next question** between answers, then **See score** | "Three easy questions help them remember it. After a wrong answer, they see the right one." |
+| 1:42–2:00 | Cut to the last page and tap **Start the quiz**. Answer one wrong and two right, the last one with **Say your answer**. Tap **Next question** between answers, then **See score** | "Three easy questions help them remember it. They can tap an answer, or say it, and Dictate understands." |
 | 2:00–2:12 | Tap **All stories**. Show one day of reading, one story finished, 2/3 correct and the family shelf | "Reading on consecutive days builds a streak. This browser keeps the family's saved books on its shelf." |
-| 2:12–2:22 | Open a sample book, with its label clear on screen | "No story yet? Start with a sample, generated with Sarvam and labelled that way." |
+| 2:12–2:22 | Open a sample book, with its label clear on screen. Tap **Read in another language** and open one that is already saved | "No story yet? Start with a Sarvam sample. Mayura translates any story into 10 other languages." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
-**Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B and Bulbul · Sample stories generated with Sarvam · Read More Books
+**Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B, Bulbul, Dictate and Mayura · Sample stories generated with Sarvam · Read More Books
 
 ## Storyboard
 
@@ -57,7 +57,3 @@ A phone recording of the live site, with a voice-over. A person records it.
 - Don't claim users, reviews or reading results. We have none yet.
 - Don't show a longer streak than the days really read.
 - Don't show any keys, dashboards or private messages.
-
-## When spoken answers are live (#76)
-
-At 1:42, answer one question aloud with **Say your answer**, and add: "They can also say the answer, and Dictate understands it." Add Dictate to the closing card.

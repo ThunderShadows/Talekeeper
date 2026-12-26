@@ -2,6 +2,7 @@ import "server-only";
 import { BlobNotFoundError, head, put } from "@vercel/blob";
 import { rename, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
+import { expired } from "./clean-up";
 import { SarvamError, request, type Problem } from "./sarvam";
 import { storageMode } from "./storage-mode";
 import { readJson, readStored, updateJson, writeJson } from "./store";
@@ -60,7 +61,7 @@ export async function narratePage(draft: Draft, index: number): Promise<StoryPag
   }
   const body = {
     model: "bulbul:v4-flash", text, language_code: language, speaker: voices[language],
-    pace: 0.9, output_audio_codec: "mp3", output_audio_bitrate: "64k",
+    pace: draft.pace ?? 0.9, output_audio_codec: "mp3", output_audio_bitrate: "64k",
   };
   const file = createHash("sha256").update(JSON.stringify(body)).digest("hex") + ".mp3";
   const name = `storybooks/${id}/${file}`;
@@ -106,6 +107,16 @@ export async function checkNarration(id: string): Promise<State | null> {
   return currentState(await readJson<State>(stateFile(id)));
 }
 
+/**
+ * For a phone that is waiting. Storage can say "not found" for a few seconds after narration starts, so a finished
+ * book without a readable status counts as "nothing narrated yet". Returns null only if there is no such book.
+ */
+export async function narrationProgress(id: string): Promise<State | { status: "working"; completed: 0 } | null> {
+  const state = await checkNarration(id);
+  if (state) return state;
+  return (await checkStorybook(id))?.status === "done" ? { status: "working", completed: 0 } : null;
+}
+
 function currentState(state: State | null): State | null {
   // The server stops a job after five minutes. Allow a manual resume if it died mid-page.
   if (state?.status === "working" && Date.now() - state.at > 360_000) return { status: "failed", problem: "failed" };
@@ -119,6 +130,7 @@ export async function startNarration(id: string, retry: boolean): Promise<Job | 
   const book = await checkStorybook(id, true);
   if (book?.status !== "done" || book.draft.id !== id) return null;
   const draft = book.draft;
+  if (expired(draft)) return { state: { status: "failed", problem: "expired" } };
   const state = { status: "working", at: Date.now(), completed: 0, total: draft.pages.length } as const;
   // Claim once even when two devices start the same story at the same time.
   const alreadyStarted = new Error("Narration already started");

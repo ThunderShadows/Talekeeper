@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 import type { StoryPage } from "@/lib/story";
+import { Icon } from "../ui-icon";
 import { ShareStory } from "../share-story";
+import { bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
-type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed" };
+type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string; length?: string; style?: string; pace?: number }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed" };
 type Limit = "day-limit" | "device-limit";
 type Message = { hi: string; en: string };
 
@@ -30,6 +32,7 @@ const messages = {
   paused: { hi: "अभी नई किताबें नहीं बन सकतीं। आपकी कहानी सेव है। थोड़ी देर बाद कोशिश करें।", en: "We can't make new books right now. Your story is saved. Please try again later." },
   offline: { hi: "इंटरनेट नहीं चल रहा। आपकी कहानी सेव है। इंटरनेट आने पर फिर कोशिश करें।", en: "There's no internet. Your story is saved. Try again when you're back online." },
   slow: { hi: "इसमें ज़्यादा समय लग रहा है। आपकी कहानी सेव है। थोड़ी देर बाद फिर कोशिश करें।", en: "This is taking longer than usual. Your story is saved. Please try again in a little while." },
+  expired: { hi: "यह किताब एक दिन से ज़्यादा पुरानी है, इसलिए अब सेव नहीं हो सकती। कृपया कहानी फिर से सुनाइए।", en: "This book is more than a day old, so it can't be saved any more. Please tell the story again." },
   makeFailed: { hi: "कहानी की किताब नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't make your storybook. Your story is saved, so please try again." },
   narrateFailed: { hi: "किताब की आवाज़ नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't add the narration. Your story is saved, so please try again." },
   writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
@@ -226,7 +229,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       if (reply.status === "done") {
         setStep("making");
         failed = messages.makeFailed;
-        reply = await runJob("/api/storybooks", { id: reply.id, retry });
+        reply = await runJob("/api/storybooks", { id: reply.id, retry, wishes: bookWishes(parseSetup(loadSetup())) });
         if (!mounted.current) return;
         if (reply.status === "done" && reply.draft) {
           const { id, draft } = reply;
@@ -236,14 +239,14 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
           reply = await runJob(retry ? `${narration}?retry=true` : narration, {}, () => narration);
           if (!mounted.current) return;
           if (id && reply.status === "done" && reply.pages) {
-            setStory({ id, title: draft.title, language: draft.language, pages: reply.pages });
+            setStory({ id, title: draft.title, language: draft.language, pages: reply.pages, made: madeFor(draft) });
             return setStep("check");
           }
         }
       }
       const why = reply.problem;
       if (why === "day-limit" || why === "device-limit") return setReached(why);
-      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : reply.status === "working" ? messages.slow : failed);
+      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "expired" ? messages.expired : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : reply.status === "working" ? messages.slow : failed);
     } catch (error) {
       console.error(error);
       if (!mounted.current) return;
@@ -288,7 +291,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
           {problem && sample}
           <p className="hint"><Both hi="रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर" en="Record → we make the book → it's on your shelf" /></p>
           <button className="record" onClick={start} disabled={step === "asking"}>
-            <span className="dot" aria-hidden="true" />
+            <Icon name="mic" size={46} />
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
           </button>
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
@@ -338,7 +341,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
 
       {step === "stuck" && (
         <>
-          {saved && problem !== messages.silent && problem !== messages.short && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
+          {saved && problem !== messages.silent && problem !== messages.short && problem !== messages.expired && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
           <button className="button quiet" onClick={startOver}><Both hi="दोबारा रिकॉर्ड करें" en="Record again" /></button>
         </>
       )}
@@ -349,7 +352,8 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           <p className="done" role="status"><Both hi="किताब सेव हो गई। धन्यवाद!" en="Your book is saved. Thank you!" /></p>
           <p className="hint"><Both hi={`${toldBy} की कहानी`} en={`Told by ${toldBy}`} /></p>
-          <Link className="button" href={`/read/${story.id}`}><Both hi="किताब पढ़िए और सुनिए" en="Read and listen" /></Link>
+          {/* Not a Link: on Vercel, switching to a page that was never built yet left the screen blank. */}
+          <a className="button" href={`/read/${story.id}`}><Both hi="किताब पढ़िए और सुनिए" en="Read and listen" /></a>
           <ShareStory story={{ id: story.id, title: story.title, teller: { name: toldBy }, sample: false }} />
           <button className="button quiet" onClick={startOver}><Both hi="एक और कहानी सुनाइए" en="Tell another story" /></button>
         </>

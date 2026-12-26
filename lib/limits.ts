@@ -8,6 +8,10 @@ export const STORIES_PER_DAY = 30;
 export const STORIES_PER_DEVICE = 5;
 /** Spoken quiz answers, for everyone together. */
 export const ANSWERS_PER_DAY = 150;
+/** New translations of finished books, for everyone together. One costs about 3 to 5 credits. */
+export const TRANSLATIONS_PER_DAY = 10;
+/** Spoken answers in parent setup, for everyone together. */
+export const SETUP_ANSWERS_PER_DAY = 50;
 /** Each saved count uses up a Blob operation, so a server sets aside this many answers at a time. */
 const ANSWERS_AT_ONCE = 10;
 /** One story needs 2 paid steps. This leaves room for retries before it counts as another story. */
@@ -15,7 +19,7 @@ const STEPS_PER_STORY = 6;
 
 const COOKIE = "talekeeper-device";
 
-type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number };
+type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number; translations?: number; setupAnswers?: number; wrongLanguage?: number; wrongLanguageTwice?: number };
 const EMPTY: Usage = { total: 0, devices: {}, steps: {} };
 
 export type Limit = Extract<Problem, "day-limit" | "device-limit">;
@@ -35,7 +39,7 @@ function reached(usage: Usage, device: string | null): Limit | null {
   return device && (usage.devices[device] ?? 0) >= STORIES_PER_DEVICE ? "device-limit" : null;
 }
 
-// Stored files have public addresses, so the counter keeps a hash and never the cookie itself.
+// Stored files have public addresses, so the counter keeps hashes. A cookie must stay private, and a book's id is enough to open it.
 const hash = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 16);
 
 async function knownDevice() {
@@ -58,14 +62,33 @@ export async function currentLimit(): Promise<Limit | null> {
 
 /** Counts a paid step. Call just before spending credits. Throws LimitError if a new story is not allowed. */
 export async function countStep(story: string, device: string) {
+  const key = hash(story);
   await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
-    const steps = usage.steps[story] ?? 0;
-    const next = { ...usage, steps: { ...usage.steps, [story]: steps + 1 } };
+    const steps = usage.steps[key] ?? 0;
+    const next = { ...usage, steps: { ...usage.steps, [key]: steps + 1 } };
     if (steps % STEPS_PER_STORY !== 0) return next;
     const limit = reached(usage, device);
     if (limit) throw new LimitError(limit);
     return { ...next, total: usage.total + 1, devices: { ...usage.devices, [device]: (usage.devices[device] ?? 0) + 1 } };
   });
+}
+
+/** Counts a new translation. Call just before paying for it. Returns false once today's are used up. */
+export const countTranslation = () => countOne("translations", TRANSLATIONS_PER_DAY);
+/** The same, for a spoken answer in parent setup. */
+export const countSetupAnswer = () => countOne("setupAnswers", SETUP_ANSWERS_PER_DAY);
+
+/** Counts books that came back in the wrong language, and those that did so again. Compare with `total`, the day's stories. */
+export const countWrongLanguage = (again: boolean) => countOne(again ? "wrongLanguageTwice" : "wrongLanguage", Infinity);
+
+async function countOne(what: "translations" | "setupAnswers" | "wrongLanguage" | "wrongLanguageTwice", most: number): Promise<boolean> {
+  let allowed = false;
+  await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
+    const used = usage[what] ?? 0;
+    allowed = used < most;
+    return allowed ? { ...usage, [what]: used + 1 } : usage;
+  });
+  return allowed;
 }
 
 let reserved = { day: "", left: 0, full: false };

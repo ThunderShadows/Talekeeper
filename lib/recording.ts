@@ -27,6 +27,9 @@ export const EXTENSIONS: Record<string, string> = {
   "audio/flac": "flac",
 };
 
+/** The file endings above, for matching recording names. Uploads and the clean-up must agree on them. */
+export const ENDINGS = [...new Set(Object.values(EXTENSIONS))].join("|");
+
 export const baseType = (type: string) => type.split(";")[0].trim().toLowerCase();
 
 export type StorageMode = "blob" | "local" | "none";

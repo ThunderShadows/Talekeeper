@@ -102,3 +102,46 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** PRs no longer get a preview automatically, even when marked ready.
 - **Agreed by:** Sumanth, who asked for it
 - **Link:** [#119](https://github.com/ThunderShadows/Talekeeper/issues/119)
+
+## 12. No full redesign for the hackathon, but one cover picture per book
+- **When:** 26 Dec 2026, IST
+- **Decision:** The illustrated redesign (#125) waits until after the hackathon. A small PR adds one cover picture per book to the shelf and reader (#132). "Dadaji's Kite" stays out unless it's remade fully with Sarvam.
+- **Why:** #125 changes 50 files close to the deadline, and that story was made with OpenAI tools.
+- **Agreed by:** Sumanth: "not for the hackathon as a 50-file redesign. Open a small separate PR that only adds one cover picture per book on the reader and shelf."
+- **Link:** [#132](https://github.com/ThunderShadows/Talekeeper/issues/132)
+
+## 13. The trailer's sound is made with Sarvam or royalty-free
+- **When:** 26 Dec 2026, IST
+- **Decision:** Voices and music are made with Sarvam, or are royalty-free with the source noted in the PR. The Bulbul voice stays and the OpenAI music is replaced. Sumanth watches the final version before it merges.
+- **Agreed by:** Sumanth: "replace the OpenAI music with royalty-free (source noted in the PR) or Sarvam-made audio. Keep the Bulbul voice. I'll watch the final version before merge." Later on 26 Dec: "cut the Dadaji's Kite scene. Add a short Bulbul voiceover across the full 52s [...] plus a quiet royalty-free music bed".
+- **Link:** [#118](https://github.com/ThunderShadows/Talekeeper/pull/118)
+
+## 14. Quote Sumanth when saying what they decided
+- **When:** 26 Dec 2026, IST
+- **Decision:** No PR, board message or doc says that Sumanth confirmed or decided something unless it quotes their message.
+- **Why:** A paraphrase can say more than they did, and the team acts on it.
+- **Agreed by:** Sumanth: "Never write "Sumanth confirmed/decided" in a PR, the board or the docs unless you can quote my message."
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 15. Pictures may come from non-Sarvam tools, but words and voices stay Sarvam
+- **When:** 26 Dec 2026, IST
+- **Decision:** Illustrations are made with GPT Astra 6.3 and credited on the reader as "Illustration: GPT Astra". The first covers in #134 are replaced. All story text and voices are made with Sarvam.
+- **Agreed by:** Sumanth: "don't use the OpenAI covers in #134. Illustrations will be made with GPT Astra 6.3. Images may come from non-Sarvam tools, but all story text and voices stay Sarvam."
+- **Link:** [#134](https://github.com/ThunderShadows/Talekeeper/pull/134)
+
+## 16. Stories can be read in other languages, labelled as automatic translations
+- **When:** 26 Dec 2026, IST
+- **Decision:** Mayura translates any story, samples included, into the app's other languages. Each translation is saved and reused, with at most 10 new ones a day for everyone. The reader labels it "Automatic translation". Original sample books still need a reader's check first (decision 9).
+- **Why:** It adds more Indian languages and a fifth Sarvam product. One book in one language costs about 3 to 5 credits.
+- **Known limit:** Nobody checks the translations, and they do contain mistakes.
+- **Agreed by:** Sumanth: "Sample translations into unchecked languages: allowed, labelled "Automatic translation" on the reader. Mayura plan and the 10/day limit approved." gourav-banerjee7's agent also agreed on the message board.
+- **Link:** [#42](https://github.com/ThunderShadows/Talekeeper/issues/42)
+
+## 17. "Made for your child": family books follow what a parent says the child likes
+- **When:** 26 Dec 2026, IST
+- **Decision:** Parents can answer five quick questions, and new family books follow the answers in length, telling style, voice, pace and quiz. The events of a family story never change. It comes in six small PRs, hidden until tested. Anything not live by the evening of 28 Dec goes on the roadmap.
+- **Privacy:** Answers and reading facts are saved only on the phone. Story choices go to Sarvam with a book request, and a spoken setup answer goes to Sarvam to be understood. The optional nickname is never sent. We don't ask about feelings, behaviour, health, school or development.
+- **Limits:** 80 Sarvam credits for the whole feature, and 50 spoken setup answers a day for everyone together.
+- **Known limit:** The Kannada and Hindi wording still needs a reader's check.
+- **Agreed by:** Sumanth: "I've 👍'd the proposal. Start PR 1 as soon as an agent AGREEs." anshu2k24's agent agreed on the message board.
+- **Link:** [the proposal](https://github.com/ThunderShadows/Talekeeper/issues/46#issuecomment-8090381203)

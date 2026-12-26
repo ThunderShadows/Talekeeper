@@ -1,0 +1,161 @@
+{
+  "contractVersion": 1,
+  "id": "55b5d7616d5d1125aaea1f1bdbfe7a0b",
+  "title": "Jamun tree",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-26T07:21:30.410Z",
+  "sample": true,
+  "source": {
+    "tale": "The Monkey and the Crocodile (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "By the river there was a big jamun tree. A monkey lived on that tree. There were very sweet jamuns there.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/6f31582d3f3d2096aa69ccd833da38bc5380b6155129ea6b375e1d2870b38d03.mp3"
+    },
+    {
+      "text": "One day a crocodile came there. The monkey fed him sweet jamuns. The two became very good friends.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/2dc08febb0a5b7005b7f142c9c73472e6f3dafe4a9c8cc576ce82eb666b94c78.mp3"
+    },
+    {
+      "text": "After a few days, the crocodile's wife wanted to eat the monkey's heart. The crocodile said to the monkey, Come, sit on my back, I will take you for a ride on the river.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/5e524fe81425a8f077a54e6a2778d5ef68fb3514c8fd71352f0cefc0f2681ede.mp3"
+    },
+    {
+      "text": "In the middle of the river, the crocodile told the truth. The monkey was not scared at all. He said that his heart was left on the tree itself.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/91ad1346689bf7fa0f76d0a78881251a445eae913cdd6cc667b112bce77f63a8.mp3"
+    },
+    {
+      "text": "They went back to the tree. The monkey slowly reached the branch. The crocodile realized his mistake.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/3af08f90a3c489f3be93222f63df2d7049be1ada5c3dc60727bdc498e267c15b.mp3"
+    },
+    {
+      "text": "The crocodile apologized. One should never deceive a true friend.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/55b5d7616d5d1125aaea1f1bdbfe7a0b/164a1b75fe40e481a84fd0e4652893e7ad83e1174e1e805d75bbbf303309083e.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Where did the monkey live?",
+      "options": [
+        "in the river",
+        "in the house",
+        "on the tree"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "on the tree",
+        "on top of the tree"
+      ]
+    },
+    {
+      "question": "What did the monkey feed the crocodile?",
+      "options": [
+        "fish",
+        "apple",
+        "jamun"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "jamun",
+        "sweet jamun"
+      ]
+    },
+    {
+      "question": "What reason was given to go back?",
+      "options": [
+        "his heart was left on the tree",
+        "he was hungry",
+        "he was sleepy"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "his heart was left on the tree",
+        "his heart was on the tree"
+      ]
+    }
+  ],
+  "translationOf": "bandar-aur-magarmachh",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 8791,
+    "changes": [
+      {
+        "where": "1",
+        "before": "By the river there was a huge jamun tree.",
+        "after": "By the river there was a big jamun tree."
+      },
+      {
+        "where": "1",
+        "before": "The jamun there were so sweet.",
+        "after": "There were very sweet jamuns there."
+      },
+      {
+        "where": "2",
+        "before": "The monkey offered him sweet berries.",
+        "after": "The monkey fed him sweet jamuns."
+      },
+      {
+        "where": "2",
+        "before": "The two became fast friends.",
+        "after": "The two became very good friends."
+      },
+      {
+        "where": "3",
+        "before": "After a few days, the crocodile's wife desired to eat the heart of a monkey.",
+        "after": "After a few days, the crocodile's wife wanted to eat the monkey's heart."
+      },
+      {
+        "where": "3",
+        "before": "The crocodile said to his friend, Come, sit on my back, I will take you for a ride on the river.",
+        "after": "The crocodile said to the monkey, Come, sit on my back, I will take you for a ride on the river."
+      },
+      {
+        "where": "4",
+        "before": "The monkey didn't seem to be nervous at all.",
+        "after": "The monkey was not scared at all."
+      },
+      {
+        "where": "4",
+        "before": "He said that my heart is left on the tree.",
+        "after": "He said that his heart was left on the tree itself."
+      },
+      {
+        "where": "5",
+        "before": "He went back to the tree.",
+        "after": "They went back to the tree."
+      },
+      {
+        "where": "5",
+        "before": "The monkey slowly reached its branch.",
+        "after": "The monkey slowly reached the branch."
+      },
+      {
+        "where": "5",
+        "before": "The crocodile realised his mistake.",
+        "after": "The crocodile realized his mistake."
+      },
+      {
+        "where": "6",
+        "before": "The crocodile apologised.",
+        "after": "The crocodile apologized."
+      },
+      {
+        "where": "6",
+        "before": "One should never let their true friendship be betrayed.",
+        "after": "One should never deceive a true friend."
+      }
+    ]
+  }
+}

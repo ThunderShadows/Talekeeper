@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = 'Sample story · <span lang="hi">नमूना कहानी</span>';
+const sampleLabel = "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {
@@ -111,6 +111,22 @@ for (const story of stories) {
     need(bytes.byteLength === 1024, `page ${i + 1}: expected 1024 bytes, got ${bytes.byteLength}`);
   }));
 }
+
+const translationsDir = new URL("../seed/translations/", import.meta.url);
+const translations = readdirSync(translationsDir).map((file) => JSON.parse(readFileSync(new URL(file, translationsDir), "utf8")));
+checks[`all ${translations.length} sample translations open at once`] = () => Promise.all(translations.map(async ({ translationOf, language, title, pages }) => {
+  const response = await get(`/api/stories/${translationOf}/translation?language=${language}`);
+  const reply = await response.json();
+  need(reply.status === "done", `${translationOf} in ${language}: ${response.status} ${reply.status ?? reply.problem}`);
+  need(reply.story.title === title && reply.story.pages.length === pages.length, `${translationOf} in ${language}: wrong book`);
+}));
+// One clip per book keeps the check light on Blob's monthly limits.
+checks["sample translations have sound"] = () => Promise.all(stories.map(async ({ id }) => {
+  const { language, pages } = translations.find(({ translationOf }) => translationOf === id);
+  const response = await get(pages[0].audio, { headers: { Range: "bytes=0-1023" } });
+  await response.body?.cancel();
+  need(response.status === 206 && response.headers.get("content-type")?.startsWith("audio/"), `${id} in ${language}: got ${response.status}`);
+}));
 
 console.log(`Checking ${base.origin}`);
 const results = await Promise.all(Object.entries(checks).map(async ([name, check]) => {
