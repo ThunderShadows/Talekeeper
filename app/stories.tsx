@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
@@ -27,7 +28,7 @@ function Title({ story }: { story: ShelfItem }) {
   return (
     <>
       <h3 lang={story.language}>{story.title}</h3>
-      {story.sample && <p className="label">Sample story generated with Sarvam</p>}
+      {story.sample && <SampleLabel />}
       <p className="label">{!story.sample && <><span lang="hi">{story.teller.name} की कहानी</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>
     </>
   );
@@ -40,10 +41,10 @@ function Progress({ days, date, scores }: { days: ReadingDays; date: string; sco
   const { right, questions } = totalScore(scores);
   const readToday = !!days[date]?.length;
   return (
-    <section className="progress" aria-label="Your reading">
+    <section className={questions > 0 ? "progress three" : "progress"} aria-label="Your reading">
       <p><strong>{streak}</strong><span lang="hi">{streak === 1 ? "दिन पढ़ा" : "दिन लगातार पढ़ा"}</span><small>{streak === 1 ? "day of reading" : "days in a row"}</small></p>
       <p><strong>{finished}</strong><span lang="hi">{finished === 1 ? "कहानी पूरी" : "कहानियाँ पूरी"}</span><small>{finished === 1 ? "story finished" : "stories finished"}</small></p>
-      {questions > 0 && <p className="wide"><strong>{right} / {questions}</strong><span lang="hi">सवालों के सही जवाब</span><small>quiz answers right</small></p>}
+      {questions > 0 && <p><strong>{right}/{questions}</strong><span lang="hi">सही जवाब</span><small>{questions === 1 ? "quiz answer right" : "quiz answers right"}</small></p>}
       {!readToday && (
         <p className="nudge">
           {streak > 0
@@ -78,6 +79,7 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
   const family = parseShelf(shelf);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
   const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date);
+  const others = (list: ShelfItem[]) => list.filter(({ id }) => id !== today?.id);
   const done = !!today && !!days[date]?.includes(today.id);
 
   return (
@@ -100,13 +102,13 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
       <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
       {family.length > 0 ? (
         <>
-          <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={[...family].reverse()} />
+          <List hi="हमारे परिवार की कहानियाँ" en="Our family's stories" stories={others(family).reverse()} />
           <ShareShelf stories={family} />
-          <List hi="और कहानियाँ" en="More stories" stories={stories.filter((story) => story !== today)} />
+          <List hi="और कहानियाँ" en="More stories" stories={others(stories)} />
         </>
       ) : (
         <>
-          <List hi="नमूना कहानियाँ" en="Sample stories" stories={stories} />
+          <List hi="नमूना कहानियाँ" en="Sample stories" stories={others(stories)} />
           <p className="hint"><span lang="hi">आपके परिवार की कहानियाँ भी यहीं दिखेंगी।</span><small>Your family&apos;s stories will appear here too.</small></p>
         </>
       )}
