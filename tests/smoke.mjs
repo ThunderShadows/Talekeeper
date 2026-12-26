@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = 'Sample story · <span lang="hi">नमूना कहानी</span>';
+const sampleLabel = "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {

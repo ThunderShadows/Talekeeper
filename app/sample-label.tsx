@@ -1,3 +1,4 @@
-export function SampleLabel({ full = false }: { full?: boolean }) {
-  return <p className="label">Sample story · <span lang="hi">नमूना कहानी</span>{full && " · Generated with Sarvam"}</p>;
+/** The wording comes from decision 8. The smoke test checks it. */
+export function SampleLabel() {
+  return <p className="label">Sample story generated with Sarvam · <span lang="hi">नमूना कहानी</span></p>;
 }
