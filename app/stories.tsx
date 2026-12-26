@@ -1,5 +1,6 @@
 "use client";
 
+import { BookCover } from "./book-cover";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
@@ -34,6 +35,7 @@ type Translate = (en: string, hi: string, kn: string) => string;
 function Title({ story, t }: { story: ShelfItem; t: Translate }) {
   return (
     <>
+      <BookCover story={story} />
       <h3 lang={story.language}>{story.title}</h3>
       {story.sample && <SampleLabel />}
       <p className="label">{!story.sample && <><span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>
