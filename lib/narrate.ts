@@ -2,7 +2,7 @@ import "server-only";
 import { BlobNotFoundError, head, put } from "@vercel/blob";
 import { rename, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
-import { SarvamError, type Problem } from "./sarvam";
+import { SarvamError, request, type Problem } from "./sarvam";
 import { storageMode } from "./storage-mode";
 import { readJson, readStored, updateJson, writeJson } from "./store";
 import type { StoryPage } from "./story";
@@ -81,14 +81,11 @@ export async function narratePage(draft: Draft, index: number): Promise<StoryPag
       return { text, audio: local };
     }
 
-    const key = process.env.SARVAM_API_KEY;
-    if (!key) throw new SarvamError(403, "Missing key");
+    if (!process.env.SARVAM_API_KEY) throw new SarvamError(403, "Missing key");
     // Only the binary HTTP stream supports lower bitrates. Keep one small MP3 per page.
-    const response = await fetch("https://api.sarvam.ai/text-to-speech/stream", {
-      method: "POST", headers: { "api-subscription-key": key, "Content-Type": "application/json" },
-      body: JSON.stringify(body), signal: AbortSignal.timeout(60_000),
+    const response = await request("/text-to-speech/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
-    if (!response.ok) throw new SarvamError(response.status, "Narration failed");
     const audio = Buffer.from(await response.arrayBuffer());
     checkMp3(audio);
 
@@ -119,7 +116,7 @@ function currentState(state: State | null): State | null {
 export async function startNarration(id: string, retry: boolean): Promise<Job | null> {
   const previous = await checkNarration(id);
   if (previous && !(retry && previous.status === "failed")) return { state: previous };
-  const book = await checkStorybook(id);
+  const book = await checkStorybook(id, true);
   if (book?.status !== "done" || book.draft.id !== id) return null;
   const draft = book.draft;
   const state = { status: "working", at: Date.now(), completed: 0, total: draft.pages.length } as const;
@@ -141,12 +138,13 @@ export async function startNarration(id: string, retry: boolean): Promise<Job | 
       try {
         const pages: StoryPage[] = [];
         for (const index of draft.pages.keys()) {
-          if (Date.now() - state.at > 230_000) throw new Error("Resume narration in a new request");
+          if (Date.now() - state.at > 210_000) throw new Error("Resume narration in a new request");
           pages.push(await narratePage(draft, index));
           if (pages.length < state.total) await saveState(id, { ...state, completed: pages.length });
         }
         await saveState(id, { status: "done", pages });
       } catch (error) {
+        console.error("Narration failed:", id, error);
         const problem = error instanceof SarvamError ? error.problem : "failed";
         await saveState(id, { status: "failed", problem });
       }

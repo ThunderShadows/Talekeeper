@@ -40,9 +40,10 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .reader p:focus { outline: none; }
 .count { text-align: center; color: #4a5468; font-variant-numeric: tabular-nums; }
 .page { min-height: 15rem; font-size: 1.6rem; line-height: 1.75; overflow-wrap: anywhere; }
-.controls { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 0.6rem; padding: 0.75rem 0; background: #fff; }
-.controls .button { padding: 0.6rem 0.3rem; }
-.controls .button:disabled { opacity: 0.4; cursor: default; }
+.controls { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.75rem 0; background: #fff; }
+.controls .button { flex: 1; width: auto; padding: 0.6rem 0.3rem; }
+.controls .listen { flex: 1.4; }
+.controls .wide { flex-basis: 100%; }
 .book li audio { display: block; margin-top: 0.5rem; }
 .tellers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; width: 100%; margin: 0; padding: 0; border: 0; }
 .tellers legend, .name { font-weight: 700; }
@@ -58,3 +59,16 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .today h3 { margin: 0.75rem 0 0; font-size: 1.6rem; }
 .today .button.quiet { background: #fff; }
 .read { font-weight: 700; color: #0b463b; }
+.progress { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1.5rem 0; }
+.progress p { margin: 0; padding: 0.9rem 0.6rem; border-radius: 0.9rem; background: #f1f4f8; text-align: center; font-weight: 700; line-height: 1.4; }
+.progress strong { display: block; color: #0b5d4e; font-size: 2.5rem; line-height: 1.2; }
+.progress.three { grid-template-columns: repeat(3, 1fr); }
+.progress.three p:not(.nudge) { padding: 0.9rem 0.3rem; }
+.progress.three strong { font-size: 1.75rem; }
+.progress .nudge { grid-column: 1 / -1; }
+.progress .nudge { padding: 0; background: none; }
+.open-share { margin: 1.5rem 0; }
+.share { margin: 1.5rem 0; padding: 1rem; border-radius: 0.9rem; background: #f1f4f8; }
+.share p { margin: 0 0 1rem; }
+.share .button { margin-bottom: 0.9rem; }
+.share textarea { width: 100%; margin-top: 0.4rem; padding: 0.6rem; border: 2px solid #6b768c; border-radius: 0.6rem; font: inherit; font-size: 1rem; }

@@ -4,33 +4,43 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
-import type { StoryPage } from "@/lib/story";
+import type { Story } from "@/lib/story";
+import { Quiz } from "./quiz";
 
-export function Reader({ pages, language }: { pages: StoryPage[]; language: string }) {
+export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "language" | "quiz">) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
+  const turnedPage = useRef(false);
   const finished = index === pages.length;
+  const quizNext = index === pages.length - 1 && quiz.length > 0;
 
   async function play() {
     setProblem(false);
     try {
+      // After a failed download, playing alone never asks for the sound again.
+      if (audio.current?.error) audio.current.load();
       await audio.current?.play();
     } catch (error) {
       // Turning the page while sound is loading cancels the old page, which is not a problem.
-      if (!(error instanceof DOMException && error.name === "AbortError")) setProblem(true);
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setPlaying(false);
+      setProblem(true);
     }
   }
 
   function goTo(next: number) {
-    const keepPlaying = playing || (audio.current?.ended ?? false);
+    turnedPage.current = true;
+    const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setIndex(next);
     const player = audio.current;
     if (!player) return;
     player.pause();
+    // Changing the sound file drops the browser's own "paused" event, so the button must be reset here.
+    setPlaying(false);
     if (next >= pages.length) return;
     player.src = pages[next].audio;
     // Once a child has started listening, the next page reads itself.
@@ -38,7 +48,7 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
   }
 
   useEffect(() => {
-    if (index > 0) text.current?.focus({ preventScroll: true });
+    if (turnedPage.current) text.current?.focus();
   }, [index]);
 
   const { id } = useParams<{ id: string }>();
@@ -52,8 +62,10 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
 
       {finished ? (
         <>
-          <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
-          <button className="button" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
+          {quiz.length > 0 ? <Quiz questions={quiz} language={language} /> : (
+            <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
+          )}
+          <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
           <Link className="button quiet" href="/"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>
         </>
       ) : (
@@ -62,11 +74,13 @@ export function Reader({ pages, language }: { pages: StoryPage[]; language: stri
           <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
           {problem && <p className="problem" role="alert"><span lang="hi">आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।</span><small>The sound didn't play. Check the internet and press again.</small></p>}
           <div className="controls">
-            <button className="button quiet" onClick={() => goTo(index - 1)} disabled={index === 0}><span lang="hi">पीछे</span><small>Back</small></button>
-            <button className="button" onClick={() => (playing ? audio.current?.pause() : void play())}>
+            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><span lang="hi">पीछे</span><small>Back</small></button>}
+            <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
               {playing ? <><span lang="hi">रोकें</span><small>Pause</small></> : <><span lang="hi">सुनें</span><small>Listen</small></>}
             </button>
-            <button className="button quiet" onClick={() => goTo(index + 1)}><span lang="hi">आगे</span><small>Next</small></button>
+            <button className={quizNext ? "button quiet wide" : "button quiet"} onClick={() => goTo(index + 1)}>
+              <span lang="hi">{quizNext ? "क्विज़ शुरू करें" : "आगे"}</span><small>{quizNext ? "Start the quiz" : "Next"}</small>
+            </button>
           </div>
         </>
       )}

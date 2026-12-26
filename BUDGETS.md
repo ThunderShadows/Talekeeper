@@ -30,13 +30,14 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 - Recordings use low speech bitrates (24 to 48 kbps, about 0.2 to 0.4 MB a minute) and stop at 10 minutes.
 - The server refuses files over 10 MB, and stops new uploads at 700 MB stored.
 - Seed stories are served from the repo, not Blob.
-- The raw recording is deleted once its book is saved. Discarding a book deletes the recording and the book.
+- The raw recording is deleted as soon as its words are written down. Discarding a book deletes the words and the book too.
 
 **Stop and ask at 80%:** 800 MB stored, 8 GB downloaded, 8,000 simple operations or 1,600 advanced operations. Check the Usage page in Vercel.
 
 | Date | Stored | Downloaded | Advanced operations | Notes |
 |---|---|---|---|---|
 | 25 Dec | 0 MB | 0 GB | 0 | Blob store not created yet |
+| 25 Dec, about 15:20 IST | about 2 MB (estimate) | under 0.1 GB (estimate) | about 20 (estimate) | First real story on the live site. Check the Usage page in Vercel for exact numbers |
 
 ## Daily limit in the live app
 
@@ -59,7 +60,20 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Transcription tests, about 95 seconds of audio (#5) | 4 | 1 | 997 |
 | 25 Dec | Orchestrator's Claude Code | Storybook tests in Hindi, Tamil and English (#6) | 9 | 2 | 995 |
 | 25 Dec | Codex (anshu2k24) | SDK check, Hindi and English narration (#7), 116 characters | 7 | 0.233 | 999.767 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
+| 25 Dec | Codex (anshu2k24) | 105B story continuity checks on simulated transcripts (#87) | 5 | 0.836 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Sample book shortcut and playback checks (#35) | 0 | 0 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Live sample quiz and local demo rehearsal (#36) | 0 | 0 | 998.931 of project allocation |
+| 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 simulated recordings, about 9 minutes (#16), and transcribing parts of them to check | 24 | 16.8 | 981.9 (131.9 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | 2 Hindi recordings made again after a text check (#16), and checking them | 6 | 3.4 | 978.5 (128.5 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
+| 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
+| 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |
+| 25 Dec | Orchestrator's Claude Code | First full story on the live link (#80) | 10 | 2 | 991 |
+| 25 Dec | Orchestrator's Claude Code | One full story on the live link, to check #98 and #99 | 10 | 2 (estimate) | 989 |
+| 25 Dec | Orchestrator's Claude Code | Two silent clips and one 12-second story on the live link, stopped before narration (#107) | 4 | under 1 (estimate) | about 985, counting the live runs for #21 above |

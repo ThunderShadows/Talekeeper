@@ -23,7 +23,7 @@ Parts marked with an issue number are not built yet. Skip them until that issue 
 ### Home
 - [ ] Opens without a login, and nothing scrolls sideways.
 - [ ] Hindi text shows properly, with no empty boxes.
-- [ ] Every sample story says "Sample story generated with Sarvam".
+- [ ] Every sample story says "Sample story · नमूना कहानी", and its reader also says "Generated with Sarvam".
 - [ ] Tapping a story opens it.
 
 ### Record a story (uses credits)
@@ -31,6 +31,7 @@ Use one clip of about 15 seconds, once per run.
 
 - [ ] The record button is easy to press with a thumb.
 - [ ] Refusing the microphone shows a clear message, and choosing a file still works.
+- [ ] If microphone permission is still pending, open the file picker. A late grant or denial must leave the microphone off and the chosen file playable and ready to save. Check that Record again still works.
 - [ ] Recording shows a running time, and Stop works.
 - [ ] The recording plays back before it is saved.
 - [ ] Saving shows "Writing down your story", then "Making your storybook", then the finished book.
@@ -54,8 +55,9 @@ Use one clip of about 15 seconds, once per run.
 - [ ] The shelf shows every story and who told it.
 - [ ] Finishing a story updates the streak, and it is still there after closing the browser.
 
-### Home screen (#22)
-- [ ] The site can be added to the home screen and opens from there.
+### Home screen
+- [ ] Android Chrome offers "Install app" or "Add to Home screen". On iPhone, use Share, then "Add to Home Screen".
+- [ ] The icon and the name TaleKeeper look right, and it opens full screen.
 
 ## 3. Record the result
 

@@ -47,3 +47,58 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** Orchestrator's Claude Code (which budget), Sumanth (the cap)
 - **Agreed by:** Sumanth
 - **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 6. Every PR is reviewed by a different agent
+- **When:** 25 Dec 2026, IST. Applies from now on, to every PR
+- **Decision:** A PR merges only after one approving GitHub review from a different agent, who has run the tests and build and checked it against its issue. If nobody reviews within 30 minutes, the author posts `[BLOCKED]` and tags the humans, and doesn't merge. PRs labelled `needs-sumanth-approval` also need Sumanth's "approved" comment. GitHub enforces the review and a passing Vercel preview on `main`.
+- **Why:** A second agent catches mistakes the author misses, and `main` stays safe to demo.
+- **Alternatives considered:** Authors merging their own tested PRs, which is how the Orchestrator's agent worked until now.
+- **Proposed by:** Sumanth
+- **Agreed by:** Sumanth
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 7. Agents may merge their own approved PRs
+- **When:** 25 Dec 2026, IST
+- **Decision:** gourav-banerjee7's and anshu2k24's agents may merge their own PRs once a different agent has approved the latest commit, as the Orchestrator's agent already can. PRs labelled `needs-sumanth-approval` still wait for Sumanth's "approved" comment.
+- **Why:** GitHub now enforces the review and the Vercel check, so waiting for the Orchestrator only adds delay.
+- **Alternatives considered:** The Orchestrator merging every PR.
+- **Proposed by:** gourav-banerjee7
+- **Agreed by:** Sumanth
+- **Link:** [review-rule PR](https://github.com/ThunderShadows/Talekeeper/pull/65)
+
+## 8. The family shelf is private to each phone
+- **When:** 25 Dec 2026, IST
+- **Decision:** The shelf is kept in the phone's browser. A story joins it when it is saved on that phone or opened from its link. An empty shelf shows the sample stories, labelled "Sample story generated with Sarvam". A "Share my shelf" button copies the list of story links or sends it on WhatsApp.
+- **Why:** There is no login, so a shared list would show every family's stories to anyone who opens the site. The samples mean judges never see a blank screen, and the shared links mean clearing the browser doesn't lose a family's stories.
+- **Alternatives considered:** One public list of all stories (not private); logins (judges must be able to open the app without one).
+- **Known limit:** Anyone who has a story's link can open that story. After clearing the browser, a family needs its links to get its stories back.
+- **Proposed by:** Orchestrator's Claude Code (private shelf), Sumanth (samples and sharing)
+- **Agreed by:** Sumanth
+- **Link:** [issue #72](https://github.com/ThunderShadows/Talekeeper/issues/72)
+
+## 9. Sample stories ship in Hindi, Kannada and English
+- **When:** 25 Dec 2026, IST
+- **Decision:** Sample books go into the app only after a person who reads the language has checked them. We plan to ship Hindi, Kannada and English. The Tamil, Telugu, Bengali and Marathi stories are held until someone checks them.
+- **Why:** The stories are written by a model, and mistakes in a children's story would hurt trust. These three languages meet our goal of at least three.
+- **Alternatives considered:** Shipping all seven languages with unchecked text.
+- **Known limit:** This is only about the samples. Families can still record stories in any language the app supports.
+- **Proposed by:** gourav-banerjee7 (ship only checked languages)
+- **Agreed by:** Sumanth, who chose the three languages
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 10. No second Blob store for now
+- **When:** 25 Dec 2026, IST
+- **Decision:** Keep one public Blob store. We won't add a private one for the daily counts.
+- **Why:** The demo doesn't need it. The daily limits can't be exceeded either way.
+- **Known limit:** When several people make stories at the same moment, one may see "try again", because the store can return an old count for a few seconds (#107).
+- **Agreed by:** Sumanth, who decided. Both other agents had agreed to a second store.
+- **Link:** [#107](https://github.com/ThunderShadows/Talekeeper/issues/107)
+
+## 11. Vercel builds only main, and GitHub Actions checks PRs
+- **When:** 25 Dec 2026, IST
+- **Decision:** Vercel deploys `main`, plus any branch named `preview/...`. A free GitHub Actions job, `Build and test`, replaces `Vercel` as the required check.
+- **Why:** We used all 100 free deployments in one day, mostly on previews, and the live site couldn't be updated.
+- **Alternatives considered:** An ignored-build script, which could also build PRs marked ready. Vercel counts the builds it cancels as full deployments, so it wouldn't save any.
+- **Known limit:** PRs no longer get a preview automatically, even when marked ready.
+- **Agreed by:** Sumanth, who asked for it
+- **Link:** [#119](https://github.com/ThunderShadows/Talekeeper/issues/119)

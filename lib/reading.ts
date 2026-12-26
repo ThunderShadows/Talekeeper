@@ -1,4 +1,4 @@
-// What a child has read, kept only in this phone's browser. Used for today's story, and ready for the streak (#20).
+// What a child has read, kept only in this phone's browser. Used for today's story and the streak.
 const KEY = "talekeeper-reading";
 
 /** Story ids finished on each Indian date, for example {"2026-12-25": ["sher-aur-khargosh"]}. */
@@ -29,10 +29,26 @@ export function markRead(id: string) {
 }
 
 /**
- * Picks a story never read before, or else the one read longest ago.
- * Only looks at earlier days, so the choice stays the same after today's story is finished.
+ * The first story finished today stays until midnight, even if new stories are added.
+ * Before that, picks a story never read before, or else the one read longest ago.
+ * Later dates are ignored, because a phone's clock may have been wrong.
  */
 export function todaysStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string): T | undefined {
+  const finished = days[today]?.map((id) => stories.find((story) => story.id === id)).find((story) => !!story);
+  if (finished) return finished;
   const lastRead = (id: string) => Object.keys(days).filter((day) => day < today && days[day].includes(id)).sort().at(-1) ?? "";
   return stories.reduce<T | undefined>((best, next) => (!best || lastRead(next.id) < lastRead(best.id) ? next : best), undefined);
 }
+
+const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+
+/** Days read in a row. Until today's reading is done, the streak up to yesterday still stands. */
+export function readingStreak(days: ReadingDays, today: string) {
+  const read = (day: string) => !!days[day]?.length;
+  let streak = 0;
+  for (let day = read(today) ? today : dayBefore(today); read(day); day = dayBefore(day)) streak++;
+  return streak;
+}
+
+/** How many different stories have been finished. */
+export const storiesFinished = (days: ReadingDays) => new Set(Object.values(days).flat()).size;

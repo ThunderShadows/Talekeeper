@@ -2,11 +2,25 @@
 
 ## 25 Dec 2026
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
+- **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
 - **Added:** record or upload a story by voice at `/record` (#4).
+- **Fixed:** opening the audio picker cancels a pending recording attempt so a late microphone response cannot replace the chosen file (#113).
+- **Added:** open a sample book from the recording screen without using the microphone or uploading a file (#35).
 - **Added:** recordings are written down with `saaras:v4`, using the Batch API for longer stories (#5).
 - **Added:** transcripts become a storybook with a quiz, written by `sarvam-105b` (#6).
 - **Added:** a daily limit of 30 new stories, and 5 per device (#53).
 - **Added:** saved drafts can now be narrated page by page with Bulbul. Retrying skips saved MP3s (#7).
 - **Added:** a page-by-page reading screen with narration (#8).
+- **Fixed:** Listen works again after a page's sound fails to load, for example when the internet drops (#127).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
-- **Blocked:** nothing yet. The first live link needs a Vercel login.
+- **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
+- **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
+- **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
+- **Added:** "Share my shelf" copies the story links or sends them on WhatsApp, and an empty shelf shows the sample stories (#72).
+- **Added:** the home screen shows the reading streak, the stories finished and the quiz answers right (#20).
+- **Tested:** six simulated reading days, including a missed day. The streak, best scores and story choice all worked (#32).
+- **Privacy:** a recording is deleted as soon as its words are written down, checked on the live site (#95).
+- **Changed:** Vercel builds only `main`, and a free GitHub Actions job checks every PR (#119).
+- **Live:** https://talekeeper-theta.vercel.app works end to end, tagged `demo-safe-v1` (#8, #80).
+- **Tested:** the first story recorded on a real phone, in Kannada, worked from start to finish on the live site (#8).
+- **Blocked:** nothing. iPhones are not confirmed yet.

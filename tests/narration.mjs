@@ -31,6 +31,7 @@ test("resume only missing pages and never synthesize during playback", async t =
   });
   process.env.NODE_ENV = "development";
   delete process.env.BLOB_READ_WRITE_TOKEN;
+  delete process.env.BLOB_STORE_ID;
   const calls = [];
   const fetchMock = t.mock.method(globalThis, "fetch", async (_url, init) => {
     const body = JSON.parse(init.body);
@@ -41,10 +42,12 @@ test("resume only missing pages and never synthesize during playback", async t =
   process.env.SARVAM_API_KEY = "offline-only";
   assert.equal(await startNarration(id, false), null);
   await writeJson(`storybooks/${id}/draft.json`, draft);
-  const [first, duplicate] = await Promise.all([startNarration(id, false), startNarration(id, false)]);
-  assert.equal(duplicate.run, undefined);
+  // Either request may finish reading the draft first. Only one may start paid work.
+  const jobs = await Promise.all([startNarration(id, false), startNarration(id, false)]);
+  const runners = jobs.filter(job => job.run);
+  assert.equal(runners.length, 1);
   assert.equal((await startNarration(id, false)).run, undefined);
-  await first.run();
+  await runners[0].run();
   assert.deepEqual(await checkNarration(id), { status: "failed", problem: "credits" });
   assert.equal((await startNarration(id, false)).run, undefined);
   assert.equal(calls.length, 2);

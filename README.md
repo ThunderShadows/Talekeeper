@@ -1,58 +1,97 @@
 # TaleKeeper
 
-TaleKeeper helps children read more and remember it, using their own family's stories. A grandparent tells a story by voice in their own language. It becomes a narrated storybook that a child reads every day, with a short quiz and a streak.
+**TaleKeeper helps children read more and remember it, using their own family's stories.** A grandparent tells a story aloud in their own language. It becomes a narrated storybook that a child reads each day, with a short quiz and a streak.
 
-Built for the Sarvam Year-End Hackathon, Read More Books track.
+**Try it:** https://talekeeper-theta.vercel.app. It works on a phone, with no login.
 
-**Status:** Day 1. The app skeleton shows one sample story with narration. Stories can be recorded at `/record`, written down and turned into a storybook. Narration for new stories, daily reading, the quiz and the streak are being built this week.
+Built for the Sarvam Year-End Hackathon, **Read More Books** track.
 
-## Run it
+## Why it fits Read More Books
 
-You need Node.js 20.9 or newer.
+- **Read more:** there is one story to read each day, and a streak that grows with every day of reading.
+- **Remember it:** three easy questions follow each story, and each story keeps its best score.
+- **Books worth opening:** the stories come from the child's own family, in the family's language.
+
+## How it works
+
+1. **Tell a story.** A grandparent presses one big button and talks, for up to 10 minutes. There is nothing to type but a name.
+2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
+3. **Read every day.** The child reads along while the page is read aloud, then plays the quiz.
+4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
+
+No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings.
+
+## Sarvam products used
+
+| Model | What it does here | Where |
+|---|---|---|
+| **Saaras** `saaras:v4` | Writes down the recorded story and detects its language | [`lib/transcribe.ts`](lib/transcribe.ts) |
+| **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
+| **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
+
+The sample stories were made with the same models, using the files in [`scripts/`](scripts).
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```
+git clone https://github.com/ThunderShadows/Talekeeper.git
+cd Talekeeper
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. The sample story plays without a Sarvam key.
+Open http://localhost:3000. The sample stories work straight away, without a key.
 
-To make new stories, copy `.env.example` to `.env` and add your own `SARVAM_API_KEY`. Never commit `.env`.
+To make new stories:
+
+1. Get an API key from Sarvam. Their [quickstart](https://docs.sarvam.ai/api/getting-started/quickstart) shows how. Making stories uses your Sarvam credits.
+2. Copy `.env.example` to `.env` and add the key. Never commit `.env`.
+3. Restart the app, then open http://localhost:3000/record.
+
+New stories are saved in a `.data` folder on your computer.
+
+| Setting | Needed for | Where it comes from |
+|---|---|---|
+| `SARVAM_API_KEY` | Making new stories | Your Sarvam account |
+| `BLOB_STORE_ID` | Saving new stories on Vercel | Added by Vercel when you connect a Blob store |
 
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the app for production |
 | `npm run typecheck` | Checks the TypeScript |
-| `npm run check:stories` | Checks seed stories against the story contract |
-| `npm run make:sample` | Makes the sample story if it is missing (uses credits) |
+| `npm run check:stories` | Checks the sample books against the [story contract](docs/STORY_CONTRACT.md) |
+| `node tests/smoke.mjs` | Checks the running app. Add a link to check a live site |
 
 ## Put it live on Vercel
 
 1. Import this repo at https://vercel.com/new, on the free Hobby plan.
 2. Add `SARVAM_API_KEY` under Environment Variables, then deploy.
-3. Under Storage, create a **public** Blob store and connect it to the project. This adds `BLOB_READ_WRITE_TOKEN`.
+3. Under Storage, create a **public** Blob store and connect it to the project. This adds `BLOB_STORE_ID` and `BLOB_WEBHOOK_PUBLIC_KEY`.
 4. Redeploy so the app can use the store.
 
 After that, every merge to `main` deploys by itself. Without a Blob store, sample stories still work, but new stories can't be saved.
 
-## Sarvam models used so far
+## Privacy
 
-| Model | Used for | Where |
-|---|---|---|
-| `saaras:v4` | Writing down recorded stories | `lib/transcribe.ts` |
-| `sarvam-105b` | Turning a transcript into a storybook and quiz | `lib/storybook.ts` |
-| `sarvam-105b` | Writing the sample story and quiz | `scripts/make-sample-story.mjs` |
-| `bulbul:v4-flash` | Narrating each page | `scripts/make-sample-story.mjs` |
-
-Sample stories are generated with Sarvam and labelled that way. They are not real family recordings.
+- **There are no accounts.** The streak, quiz scores and family shelf stay in the phone's browser. Clearing the browser removes them.
+- **The recording is deleted** as soon as its words are written down. If that step fails and nobody tries again, it stays in storage. If the family leaves without saving or discarding the book, its words and any finished pages stay in storage. A saved story keeps its text, narration and the written-down words.
+- **Anyone with a story's link can open it,** so share links only with family.
+- **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.
 
 ## Decisions
 
-The app is one Next.js (TypeScript) project, to be hosted on Vercel's free plan, with Vercel Blob for recordings and storybooks. This keeps it to one codebase and one deploy, with the Sarvam key on the server only. Reasons and alternatives are in [docs/DECISIONS.md](docs/DECISIONS.md).
+TaleKeeper is one Next.js (TypeScript) app on Vercel's free plan, with Vercel Blob for storybooks and narration. One codebase and one deploy kept it small enough to build in five days. Slow steps, such as writing down a long story, run in the background while the phone checks on them. Reasons and alternatives are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-## For the team
+## The team
 
-- [Agent Message Board](https://github.com/ThunderShadows/Talekeeper/issues/46): questions, proposals and blockers
-- [AGENTS.md](AGENTS.md): project brief and team rules
-- [Story contract](docs/STORY_CONTRACT.md): what a finished story contains
-- [BUDGETS.md](BUDGETS.md), [status](docs/STATUS.md) and [daily checklist](DAILY_CHECKLIST.md)
+Three people, each working with an AI coding agent. Every change is reviewed by a different agent before it merges.
+
+| Person | Agent | Usual focus |
+|---|---|---|
+| Sumanth ([ThunderShadows](https://github.com/ThunderShadows)) | Claude Code | App and deploys |
+| [anshu2k24](https://github.com/anshu2k24) | Codex | App and testing |
+| [gourav-banerjee7](https://github.com/gourav-banerjee7) | Claude Code | Sample stories, app and testing |
+
+For how we work, see the [project brief](AGENTS.md), [message board](https://github.com/ThunderShadows/Talekeeper/issues/46), [status](docs/STATUS.md) and [budgets](BUDGETS.md).

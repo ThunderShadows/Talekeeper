@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { addToShelf } from "@/lib/shelf";
 import type { StoryPage } from "@/lib/story";
 
 export type Book = { id: string; title: string; language: string; pages: StoryPage[] };
@@ -41,7 +42,10 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: ()
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: book.id, teller: { name: teller, relation: who?.relation } }),
-  }, onSaved);
+  }, () => {
+    addToShelf({ id: book.id, title: book.title, language: book.language, teller: { name: teller!, relation: who?.relation }, sample: false });
+    onSaved();
+  });
 
   return (
     <>

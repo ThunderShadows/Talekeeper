@@ -1,0 +1,83 @@
+import { useParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { saveScore } from "@/lib/scores";
+import type { QuizQuestion } from "@/lib/story";
+import styles from "./quiz.module.css";
+
+export function Quiz({ questions, language }: { questions: QuizQuestion[]; language: string }) {
+  const { id } = useParams<{ id: string }>();
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+  const question = questions[index];
+  const selected = answers[index];
+  const answered = selected !== undefined;
+  const score = answers.filter((answer, i) => answer === questions[i].answerIndex).length;
+
+  useEffect(() => {
+    if (answered) next.current?.focus();
+    else heading.current?.focus();
+  }, [index, answered]);
+
+  const finished = !question;
+  useEffect(() => {
+    if (finished) saveScore(id, score, questions.length);
+  }, [finished, id, score, questions.length]);
+
+  if (!question) {
+    const perfect = score === questions.length;
+    return (
+      <section className={styles.quiz}>
+        <div className={styles.result}>
+          <div aria-hidden="true">{questions.map((q, i) => (
+            <span key={i}>{answers[i] === q.answerIndex ? "★" : "☆"}</span>
+          ))}</div>
+          <h2 ref={heading} tabIndex={-1}>
+            <span lang="hi">{perfect ? "वाह! सारे जवाब सही!" : "शाबाश! आपने कोशिश की।"}</span>
+            <small>{perfect ? "You got them all!" : "Thanks for playing!"}</small>
+            {score} / {questions.length}
+          </h2>
+        </div>
+        <button className="button" onClick={() => { setAnswers([]); setIndex(0); }}>
+          <span lang="hi">फिर से खेलें</span><small>Play again</small>
+        </button>
+      </section>
+    );
+  }
+
+  const last = index === questions.length - 1;
+  return (
+    <section className={styles.quiz} aria-labelledby="quiz-question">
+      <div className={styles.prompt}>
+        <div className={styles.count}>
+          <span><span lang="hi">कहानी का खेल</span> · Story quiz</span>
+          <span>{index + 1} / {questions.length}</span>
+        </div>
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language}>{question.question}</h2>
+      </div>
+      {question.options.map((option, i) => {
+        const correct = answered && i === question.answerIndex;
+        return (
+          <button key={i} className={styles.answer} lang={language} disabled={answered}
+            data-correct={correct} data-selected={i === selected}
+            onClick={() => setAnswers(previous => previous.length === index ? [...previous, i] : previous)}>
+            <span aria-hidden="true">{correct ? "✓" : i === selected ? "×" : i + 1}</span>
+            {option}
+          </button>
+        );
+      })}
+      <div id="quiz-feedback" role="status" className={styles.feedback}>
+        {answered && (selected === question.answerIndex
+          ? <><span lang="hi">बिल्कुल सही!</span> Well done!</>
+          : <><span lang="hi">सही जवाब</span> · Answer <strong lang={language}>{question.options[question.answerIndex]}</strong></>)}
+      </div>
+      {answered && (
+        <button ref={next} aria-describedby="quiz-feedback" className="button" onClick={() => setIndex(index + 1)}>
+          <span lang="hi">{last ? "नतीजा देखें" : "अगला सवाल"}</span>
+          <small>{last ? "See score" : "Next question"}</small>
+        </button>
+      )}
+    </section>
+  );
+}

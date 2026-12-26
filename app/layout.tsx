@@ -5,9 +5,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "TaleKeeper",
   description: "Family stories, told by voice and read every day.",
+  appleWebApp: { capable: true, title: "TaleKeeper", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d4e" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
