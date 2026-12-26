@@ -41,7 +41,7 @@ export function abandoned(files: StoredFile[], now = Date.now()): { story: strin
 }
 
 /** Asks the store itself, because reading a file goes through a cache that can say "not found" just after a save (#105). */
-async function isSaved(story: string) {
+export async function isSaved(story: string) {
   const name = `stories/${story}.json`;
   if (storageMode() !== "blob") return !!(await readStored(name));
   try {
