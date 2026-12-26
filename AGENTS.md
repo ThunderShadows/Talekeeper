@@ -76,7 +76,7 @@ The MVP genuinely calls **four** Sarvam products: Saaras, Sarvam 105B, Bulbul an
 | Share a story link on WhatsApp | none |
 
 ### Cut for this week
-Real-family testing is dropped; Sarvam-generated sample stories replace it (section 7). Phone-line or Voice Agents features; the weekly family radio bulletin; user accounts, payments, native apps; AI illustrations unless trivial; many languages at launch (do one or two well, e.g. Hindi plus English).
+Real-family testing is dropped; Sarvam-generated sample stories replace it (section 7). Phone-line or Voice Agents features; the weekly family radio bulletin; user accounts (except the optional parent sign-in in decision 20), payments, native apps; AI illustrations unless trivial; many languages at launch (do one or two well, e.g. Hindi plus English).
 
 ---
 
@@ -149,7 +149,7 @@ General:
 5. **Deployable to a free live link** that works on a phone with no login. Ask the humans before creating any account or anything that could cost money.
 6. **Mobile-first**, large tap targets, voice-first for grandparents, clear states for recording, processing and errors, in simple language.
 7. **Voice cloning only with the speaker's clear consent**, and only if the humans approve it.
-8. **Children's content:** keep stories gentle and age-appropriate; don't collect personal data from children beyond a first name or nickname.
+8. **Children's content:** keep stories gentle and age-appropriate; don't collect personal data from children beyond a first name or nickname. A signed-in parent who agrees may also save the child's age band and reading results (decision 20). Until someone has checked India's data protection law (DPDP), use made-up children only.
 9. **No architecture is prescribed.** Choose a simple stack you can ship in 5 days and deploy for free. Write a short **"Decisions"** note in the README explaining the choice and how to run and deploy it.
 
 ---
