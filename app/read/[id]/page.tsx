@@ -12,6 +12,7 @@ import { ShareStory } from "../../share-story";
 import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
 import { Languages } from "./languages";
+import "./reading.css";
 
 /** A language's name in that language. */
 const languageName = (code: string) => {
@@ -39,14 +40,18 @@ export default async function ReadPage(props: Props) {
   return (
     <main className="reading">
       <Link className="back" href="/#books">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
-      <BookCover story={story} />
-      <small className="art-credit" lang="en">Illustration: OpenAI image generator</small>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
       {made && <p className="label"><span lang="hi">पसंद के हिसाब से: {made.hi}</span><small>Made for: {made.en}</small></p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
-      <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} samples={(await getSeedStories()).map(shelfItem)} />
+      <div className="spread">
+        <figure>
+          <BookCover story={story} />
+          <figcaption lang="en">Illustration: OpenAI image generator</figcaption>
+        </figure>
+        <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} samples={(await getSeedStories()).map(shelfItem)} />
+      </div>
       <ShareStory story={shelfItem(story)} />
     </main>
   );
