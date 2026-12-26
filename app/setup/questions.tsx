@@ -55,9 +55,13 @@ export function SetupQuestions() {
   useEffect(() => {
     const saved = parseSetup(loadSetup());
     setSetup({ ...saved, language: saved.language ?? firstLanguage(navigator.languages) });
-    setAt(saved.finished ? QUESTIONS.length : nextQuestion(saved));
-    setTwo((saved.stories?.length ?? 0) > 1);
+    // A reload while choosing two favourites comes back to that question.
+    const choosing = !saved.finished && !!saved.choosingTwo;
+    setAt(saved.finished ? QUESTIONS.length : choosing ? QUESTIONS.findIndex(({ id }) => id === "stories") : nextQuestion(saved));
+    setTwo(choosing || (saved.stories?.length ?? 0) > 1);
   }, []);
+  // Leaving by Skip or the phone's Back button must not talk over the next story.
+  useEffect(() => () => audio.current?.pause(), []);
   // After each step, screen readers start from the new question.
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [at]);
 
@@ -80,7 +84,7 @@ export function SetupQuestions() {
   }
   /** Saves answers, then opens the next question that has none. When changing one answer, returns to the list. */
   function answer(answers: Answers) {
-    const next = { ...setup, ...answers };
+    const next = { ...setup, ...answers, choosingTwo: undefined };
     const to = next.finished ? QUESTIONS.length : nextQuestion(next);
     go(to);
     keep({ ...next, ...(to >= QUESTIONS.length && { finished: true }) });
@@ -93,6 +97,7 @@ export function SetupQuestions() {
     keep({ ...setup, stories: now.includes(value) ? now.filter((v) => v !== value) : [...now, value].slice(-MOST_STORIES) });
   }
   function skip() {
+    audio.current?.pause();
     listen.cancel();
     // Skipping leaves the app exactly as it was, so half-given answers go too.
     if (!setup?.finished) saveSetup({ language, finished: true });
@@ -142,7 +147,7 @@ export function SetupQuestions() {
               </div>
               {question.id === "stories" && (two
                 ? <button className="button" disabled={!setup.stories?.length} onClick={() => answer({})}>{t(TEXT.next)}</button>
-                : <button className={styles.link} onClick={() => setTwo(true)}>{t(TEXT.two)}</button>)}
+                : <button className={styles.link} onClick={() => { setTwo(true); keep({ ...setup, choosingTwo: true }); }}>{t(TEXT.two)}</button>)}
               {listen.trouble && <p className={styles.trouble} role="alert">{t(TROUBLE[listen.trouble])}</p>}
               {listen.trouble !== "over" && (
                 <button className={listen.step === "listening" ? "button" : "button quiet"} disabled={listen.step === "asking" || listen.step === "checking"}

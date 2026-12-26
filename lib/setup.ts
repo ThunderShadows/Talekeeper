@@ -57,7 +57,7 @@ export const PRIVACY = words(
 export const MOST_STORIES = 2;
 export type Answers = { age?: string; stories?: string[]; length?: string; style?: string; quiz?: string };
 /** `finished` means the parent got to the end or skipped, so setup isn't offered on the home screen again. */
-export type Setup = Answers & { language?: SetupLanguage; nickname?: string; finished?: boolean };
+export type Setup = Answers & { language?: SetupLanguage; nickname?: string; finished?: boolean; choosingTwo?: boolean };
 
 const allowed = (id: Question["id"], value: unknown): value is string =>
   typeof value === "string" && QUESTIONS.some((q) => q.id === id && q.choices.some((choice) => choice.value === value));
@@ -85,12 +85,13 @@ export function parseSetup(saved: string): Setup {
   try {
     const from: unknown = JSON.parse(saved || "{}");
     if (!from || typeof from !== "object") return {};
-    const { language, nickname, finished } = from as Record<string, unknown>;
+    const { language, nickname, finished, choosingTwo } = from as Record<string, unknown>;
     return {
       ...cleanAnswers(from),
       ...(typeof language === "string" && language in SETUP_LANGUAGES && { language: language as SetupLanguage }),
       ...(typeof nickname === "string" && nickname.trim() && { nickname: nickname.trim().slice(0, 30) }),
       ...(finished === true && { finished: true }),
+      ...(choosingTwo === true && { choosingTwo: true }),
     };
   } catch { return {}; }
 }
