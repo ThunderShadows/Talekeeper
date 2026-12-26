@@ -80,7 +80,7 @@ for (const [name, settings] of [
 
 test("missing settings and other file names are refused", async (t) => {
   t.mock.method(console, "error", () => {});
-  for (const [settings, pathname] of [[{}], [{ BLOB_WEBHOOK_PUBLIC_KEY: "test" }], [store, "stories/a.json"], [store, "../recording.webm"]]) {
+  for (const [settings, pathname] of [[{}], [{ BLOB_WEBHOOK_PUBLIC_KEY: "test" }], [store, "stories/a.json"], [store, "../recording.webm"], [store, "recordings/recording.txt"]]) {
     const { status, asked } = await ask(settings, pathname);
     assert.deepEqual([status, asked.length], [400, 0]);
   }

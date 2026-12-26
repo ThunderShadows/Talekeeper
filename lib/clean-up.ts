@@ -1,6 +1,6 @@
 import "server-only";
 import { BlobNotFoundError, head } from "@vercel/blob";
-import { EXTENSIONS } from "./recording";
+import { ENDINGS } from "./recording";
 import { storageMode } from "./storage-mode";
 import { deleteStored, readStored } from "./store";
 
@@ -17,7 +17,7 @@ export const expired = (book: { createdAt: string }) => !(Date.now() - Date.pars
 const MOST_AT_ONCE = 50;
 
 // Only the exact names the app writes. Anything else in these folders isn't ours to delete.
-const RECORDING = new RegExp(`^recordings/recording-[A-Za-z0-9-]+\\.(?:${[...new Set(Object.values(EXTENSIONS))].join("|")})$`);
+const RECORDING = new RegExp(`^recordings/recording-[A-Za-z0-9-]+\\.(?:${ENDINGS})$`);
 const UNSAVED = /^(?:transcripts\/([a-f0-9]{32})\/(?:job|transcript)\.json|storybooks\/([a-f0-9]{32})\/(?:(?:state|draft|narration)\.json|[a-f0-9]{64}\.mp3))$/;
 
 /**

@@ -3,10 +3,12 @@ import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/b
 import { after } from "next/server";
 import { cleanUp } from "@/lib/clean-up";
 import { currentLimit } from "@/lib/limits";
-import { EXTENSIONS, MAX_BYTES } from "@/lib/recording";
+import { ENDINGS, EXTENSIONS, MAX_BYTES } from "@/lib/recording";
 
 // Going over Vercel Blob's free 1 GB locks us out for 30 days, so new uploads stop well before that.
 const STORE_LIMIT_BYTES = 700 * 1024 * 1024;
+
+const UPLOAD_NAME = new RegExp(`^recordings/recording\\.(?:${ENDINGS})$`);
 
 /** Lists the store to add up its size. The same list shows what was abandoned, so clearing that up needs no extra listing. */
 async function storeIsFull() {
@@ -32,7 +34,7 @@ export async function POST(request: Request) {
       // Only used to check "upload finished" messages, which we don't ask for. Older stores don't have this key.
       webhookPublicKey: process.env.BLOB_WEBHOOK_PUBLIC_KEY || "not-used",
       getSignedToken: async (pathname) => {
-        if (!/^recordings\/recording\.[a-z0-9]{2,4}$/.test(pathname)) throw new Error("Unexpected file name");
+        if (!UPLOAD_NAME.test(pathname)) throw new Error("Unexpected file name");
         if (await currentLimit()) throw new Error("Daily limit reached");
         if (await storeIsFull()) throw new Error("Storage is nearly full");
         const token = await issueSignedToken({
