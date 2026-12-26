@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
 import type { Story } from "@/lib/story";
+import { Icon } from "../../ui-icon";
 import { Quiz } from "./quiz";
 
 /** `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
@@ -71,15 +72,17 @@ export function Reader({ pages, language, quiz, answersFrom }: Pick<Story, "page
         </>
       ) : (
         <>
-          <p className="count" aria-label={`Page ${index + 1} of ${pages.length}`}>{index + 1} / {pages.length}</p>
+          <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={`Page ${index + 1} of ${pages.length}`}>{index + 1} / {pages.length}</p></div>
           <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
           {problem && <p className="problem" role="alert"><span lang="hi">आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।</span><small>The sound didn't play. Check the internet and press again.</small></p>}
           <div className="controls">
-            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><span lang="hi">पीछे</span><small>Back</small></button>}
+            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" /><span lang="hi">पीछे</span><small>Back</small></button>}
             <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
+              <Icon name={playing ? "pause" : "speaker"} />
               {playing ? <><span lang="hi">रोकें</span><small>Pause</small></> : <><span lang="hi">सुनें</span><small>Listen</small></>}
             </button>
             <button className={quizNext ? "button quiet wide" : "button quiet"} onClick={() => goTo(index + 1)}>
+              <Icon name={quizNext ? "quiz" : "next"} />
               <span lang="hi">{quizNext ? "क्विज़ शुरू करें" : "आगे"}</span><small>{quizNext ? "Start the quiz" : "Next"}</small>
             </button>
           </div>
