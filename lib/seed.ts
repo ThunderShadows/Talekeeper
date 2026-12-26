@@ -12,3 +12,14 @@ export async function getSeedStories(): Promise<Story[]> {
     ids.map(async (id) => JSON.parse(await readFile(path.join(root, id, "story.json"), "utf8")) as Story),
   );
 }
+
+/** A sample translation committed in seed/translations, or null. Its narration is in public/translations. Makes no Sarvam calls. */
+export async function getSeedTranslation(id: string): Promise<(Story & { translationOf: string }) | null> {
+  if (!/^[a-f0-9]{32}$/.test(id)) return null;
+  try {
+    return JSON.parse(await readFile(path.join(process.cwd(), "seed", "translations", `${id}.json`), "utf8"));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+}

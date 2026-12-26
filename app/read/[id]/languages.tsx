@@ -6,8 +6,14 @@ import { Reader } from "./reader";
 
 type Book = Pick<Story, "id" | "title" | "language" | "pages" | "quiz">;
 type Choice = { code: string; name: string };
-type Reply = { status: "working" | "done" | "failed"; story?: Book; problem?: string };
+type Reply = { status: "working" | "done" | "failed"; story?: Book; problem?: string; step?: keyof typeof steps };
 type Message = { hi: string; en: string };
+
+const steps = {
+  translating: { hi: "Sarvam से अनुवाद हो रहा है… लगभग एक मिनट", en: "Translating with Sarvam… about a minute" },
+  checking: { hi: "अनुवाद जाँचा जा रहा है…", en: "Checking the translation against the story…" },
+  narrating: { hi: "किताब की आवाज़ बन रही है… बस हो ही गया", en: "Adding the narration… nearly done" },
+} satisfies Record<string, Message>;
 
 const messages = {
   limit: { hi: "आज के नए अनुवाद पूरे हो गए। कल फिर कोशिश करें।", en: "Today's new translations are finished. Please try again tomorrow." },
@@ -19,6 +25,7 @@ const messages = {
 export function Languages({ book, name, choices }: { book: Book; name: string; choices: Choice[] }) {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
+  const [step, setStep] = useState<keyof typeof steps>("translating");
   const [problem, setProblem] = useState<Message | null>(null);
   // Changes when another language is chosen or the page closes, so a late reply is ignored.
   const turn = useRef(0);
@@ -32,6 +39,7 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
     setChoice(next);
     setTranslated(null);
     setProblem(null);
+    setStep("translating");
     try {
       let reply = (await (await fetch(retry ? `${url}&retry=true` : url, { method: "POST" })).json()) as Reply;
       // Someone may have hit a problem with this language earlier. Choosing it again is a new try,
@@ -44,6 +52,7 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
         try {
           reply = (await (await fetch(url, { cache: "no-store" })).json()) as Reply;
           missed = 0;
+          if (mine === turn.current && reply.step) setStep(reply.step);
         } catch (error) {
           // One lost check on a weak connection shouldn't end the wait.
           if (++missed >= 5) throw error;
@@ -78,7 +87,7 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
         ) : (
           <div className="working" role="status">
             <span className="pulse" aria-hidden="true" />
-            <p className="hint"><span lang="hi">{choice.name} में किताब बन रही है। इसमें एक-दो मिनट लगते हैं।</span><small>Making the book in <span lang={choice.code}>{choice.name}</span>. This takes a minute or two.</small></p>
+            <p className="hint"><strong lang={choice.code}>{choice.name}</strong><br /><span lang="hi">{steps[step].hi}</span><small>{steps[step].en}</small></p>
           </div>
         )}
         {back}

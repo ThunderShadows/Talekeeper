@@ -1,6 +1,6 @@
 // Node 22.15+  node --experimental-transform-types --test tests/translate.mjs
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -63,7 +63,7 @@ test("a translation is made once, then reused", async (t) => {
   assert.equal((await usage()).translations, 1, "and use up one of the day's translations");
   const runs = both.filter((one) => one.run);
   assert.equal(runs.length, 1, "two phones asking together must start one translation");
-  assert.deepEqual(await checkTranslation(sample, "kn-IN"), { status: "working" });
+  assert.deepEqual(await checkTranslation(sample, "kn-IN"), { status: "working", step: "translating" });
   await runs[0].run();
   const done = await checkTranslation(sample, "kn-IN");
   assert.equal(done.status, "done");
@@ -117,6 +117,18 @@ test("a corrected page that is damaged is thrown out", () => {
   assert.deepEqual(keepGood(["The tiger agreed. She fed it.", "She came back."], before), ["The tiger agreed. She fed it.", "She came back."]);
   assert.deepEqual(keepGood(["மனம் ಕரைந்தது."], ["மனம் கரைந்தது."]), ["மனம் கரைந்தது."], "a letter from another script is refused");
   assert.deepEqual(keepGood(["Run! He ran.", "Run! He hid."], ["Run! He run.", "Run! He hide."]), ["Run! He ran.", "Run! He hid."], "a line the story repeats is fine");
+});
+
+test("a committed sample translation opens without storage, credits or the daily limit", async (t) => {
+  const { calls } = sarvam(t);
+  const id = translationId(sample, "ml-IN");
+  await mkdir("seed/translations", { recursive: true });
+  await writeFile(`seed/translations/${id}.json`, JSON.stringify({ ...JSON.parse(seed), id, language: "ml-IN", translationOf: sample }));
+  const { reply, run } = await startTranslation(sample, "ml-IN", false);
+  assert.equal(run, undefined);
+  assert.equal(reply.status, "done");
+  assert.equal((await findStory(id)).language, "ml-IN", "spoken answers must find it");
+  assert.equal(calls.length, 0);
 });
 
 test("the change list is short", () => {
