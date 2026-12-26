@@ -28,8 +28,9 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Saaras** `saaras:v4` | Writes down the recorded story and detects its language | [`lib/transcribe.ts`](lib/transcribe.ts) |
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
+| **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
 
-The sample stories were made with the same models, using the files in [`scripts/`](scripts).
+The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 
 ## Run it on your computer
 
