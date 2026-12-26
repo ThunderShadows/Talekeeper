@@ -10,6 +10,8 @@ export const STORIES_PER_DEVICE = 5;
 export const ANSWERS_PER_DAY = 150;
 /** New translations of finished books, for everyone together. One costs about 3 to 5 credits. */
 export const TRANSLATIONS_PER_DAY = 10;
+/** Spoken answers in parent setup, for everyone together. */
+export const SETUP_ANSWERS_PER_DAY = 50;
 /** Each saved count uses up a Blob operation, so a server sets aside this many answers at a time. */
 const ANSWERS_AT_ONCE = 10;
 /** One story needs 2 paid steps. This leaves room for retries before it counts as another story. */
@@ -17,7 +19,7 @@ const STEPS_PER_STORY = 6;
 
 const COOKIE = "talekeeper-device";
 
-type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number; translations?: number };
+type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number; translations?: number; setupAnswers?: number };
 const EMPTY: Usage = { total: 0, devices: {}, steps: {} };
 
 export type Limit = Extract<Problem, "day-limit" | "device-limit">;
@@ -71,12 +73,16 @@ export async function countStep(story: string, device: string) {
 }
 
 /** Counts a new translation. Call just before paying for it. Returns false once today's are used up. */
-export async function countTranslation(): Promise<boolean> {
+export const countTranslation = () => countOne("translations", TRANSLATIONS_PER_DAY);
+/** The same, for a spoken answer in parent setup. */
+export const countSetupAnswer = () => countOne("setupAnswers", SETUP_ANSWERS_PER_DAY);
+
+async function countOne(what: "translations" | "setupAnswers", most: number): Promise<boolean> {
   let allowed = false;
   await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
-    const used = usage.translations ?? 0;
-    allowed = used < TRANSLATIONS_PER_DAY;
-    return allowed ? { ...usage, translations: used + 1 } : usage;
+    const used = usage[what] ?? 0;
+    allowed = used < most;
+    return allowed ? { ...usage, [what]: used + 1 } : usage;
   });
   return allowed;
 }
