@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { addToShelf } from "@/lib/shelf";
-import type { StoryPage } from "@/lib/story";
+import type { Story, StoryPage } from "@/lib/story";
 
 export type Book = { id: string; title: string; language: string; pages: StoryPage[] };
 
@@ -16,7 +16,7 @@ const TELLERS = [
 ];
 
 /** The teller checks the finished book, says who told it, then saves or discards it. */
-export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: () => void; onDiscarded: () => void }) {
+export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (teller: string) => void; onDiscarded: () => void }) {
   const [who, setWho] = useState<(typeof TELLERS)[number] | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -24,7 +24,7 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: ()
   const [confirming, setConfirming] = useState(false);
   const teller = name.trim() || who?.hi;
 
-  async function send(url: string, init: RequestInit, then: () => void) {
+  async function send(url: string, init: RequestInit, then: (reply: Response) => void | Promise<void>) {
     setBusy(true);
     setFailed(null);
     try {
@@ -34,7 +34,7 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: ()
         return setBusy(false);
       }
       if (!response.ok) throw new Error(`${url} returned ${response.status}`);
-      then();
+      await then(response);
     } catch (error) {
       console.error(error);
       setFailed("failed");
@@ -46,9 +46,11 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: ()
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id: book.id, teller: { name: teller, relation: who?.relation } }),
-  }, () => {
-    addToShelf({ id: book.id, title: book.title, language: book.language, teller: { name: teller!, relation: who?.relation }, sample: false });
-    onSaved();
+  }, async (reply) => {
+    // Uses the name that was really saved, because that is what anyone with the link will see.
+    const { teller: saved } = (await reply.json()) as Pick<Story, "teller">;
+    addToShelf({ id: book.id, title: book.title, language: book.language, teller: saved, sample: false });
+    onSaved(saved.name);
   });
 
   return (

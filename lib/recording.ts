@@ -1,6 +1,9 @@
 // Limits shared by the recording screen and the upload routes.
 export const MAX_SECONDS = 10 * 60;
 export const MAX_BYTES = 10 * 1024 * 1024;
+/** A spoken quiz answer. */
+export const MAX_ANSWER_SECONDS = 10;
+export const MAX_ANSWER_BYTES = 500_000;
 
 /** Low speech bitrates keep files small: about 0.2 to 0.4 MB a minute. */
 export const FORMATS = [

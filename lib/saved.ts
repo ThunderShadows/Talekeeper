@@ -2,6 +2,8 @@ import "server-only";
 import { expired, isSaved } from "./clean-up";
 import { checkNarration } from "./narrate";
 import { deleteStored, readJson, readJustSaved, writeJson } from "./store";
+import { getSeedStories } from "./seed";
+import { storageMode } from "./storage-mode";
 import type { Story } from "./story";
 import { checkStorybook } from "./storybook";
 import { transcriptFile, type Transcript } from "./transcribe";
@@ -12,6 +14,12 @@ const storyFile = (id: string) => `stories/${id}.json`;
 
 /** A finished family story, or null if it was never saved. Makes no Sarvam calls. */
 export const getSavedStory = (id: string) => readJustSaved<Story>(storyFile(id), { failIfStale: true });
+
+/** A saved family story or a sample story. */
+export async function findStory(id: string): Promise<Story | null> {
+  if (isStoryId(id)) return storageMode() === "none" ? null : getSavedStory(id);
+  return (await getSeedStories()).find((story) => story.id === id) ?? null;
+}
 
 /** Saves a reviewed book in the shape of docs/STORY_CONTRACT.md, then deletes the raw recording. */
 export async function saveStory(id: string, teller: Story["teller"]): Promise<Story | "expired" | null> {
