@@ -1,9 +1,16 @@
 const shapes = {
-  brand: <g transform="scale(.54)" stroke="none">
-    <path fill="#b95023" d="M22 0Q13 10 22 16Q31 10 22 0M8 6Q9 17 18 17Q18 9 8 6M36 6Q35 17 26 17Q26 9 36 6"/>
-    <path fill="currentColor" d="M2 17Q15 17 21 24V41Q14 34 2 34ZM42 17Q29 17 23 24V41Q30 34 42 34Z"/>
-    <path d="M6 23Q13 23 17 28M38 23Q31 23 27 28" stroke="#f6bd51" strokeWidth="2"/>
-  </g>,
+  brand: <g transform="translate(0 1.6) scale(.4)" stroke="none">
+      <path fill="#e89b28" d="M30 0q2 9 10 11-8 2-10 11-2-9-10-11 8-2 10-11M14 6l1.7 4L20 12l-4.3 1.5L14 18l-1.5-4.5L8 12l4.5-2ZM46 2l1.5 4L52 8l-4.5 1.5L46 14l-1.5-4.5L40 8l4.5-2Z"/>
+      {[1,-1].map(sign => <g key={sign} transform={sign===1 ? "" : "translate(60 0) scale(-1 1)"}>
+        <path fill="#522965" d="M1 23Q20 26 30 49 16 41 1 43Z"/>
+        <path fill="#884985" stroke="#fff9ee" strokeWidth="2" d="M6 16Q30 20 30 47 20 35 6 35Z"/>
+        <path fill="#d66b3c" d="M17 17q12 4 12 20Z"/>
+      </g>)}
+      </g>,
+  home: <path d="M3 10 12 2.7l9 7.3v9a2 2 0 0 1-2 2h-4.5v-7h-5v7H5a2 2 0 0 1-2-2Z"/>,
+  listen: <path d="M3 16v-4a9 9 0 1 1 18 0v4M3 14q0-2 2-2h2v9H5q-2 0-2-2Zm18 0q0-2-2-2h-2v9h2q2 0 2-2Z"/>,
+  trophy: <path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H2q0 7 6 7m9-7h5q0 7-6 7m-4 2v4m-4 3h8l-1-3H9Z"/>,
+  save: <path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.5L5 21Z"/>,
   speaker: <><path d="M3.5 8.5h3L12 4v16l-5.5-4.5h-3A1.5 1.5 0 0 1 2 14V10a1.5 1.5 0 0 1 1.5-1.5ZM16 8.5a5 5 0 0 1 0 7M19 5.5a9.25 9.25 0 0 1 0 13"/></>,
   book: <><path d="M12 6Q7.5 3 2 4.5v14Q7.5 17 12 20q4.5-3 10-1.5v-14Q16.5 3 12 6Zm0 0v14"/></>,
   quiz: <><path d="M9 19H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-3l-5 3zM9.5 8.5C10 5.3 15 5.8 14.5 9c-.25 1.6-2.5 1.5-2.5 3.2"/><circle cx="12" cy="15.35" r="1.1" fill="currentColor" stroke="none"/></>,
@@ -24,6 +31,27 @@ export function Icon({ name, size = 24 }: { name: keyof typeof shapes; size?: nu
     <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
       stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       {shapes[name]}
+    </svg>
+  );
+}
+
+/** Rangoli detail on the bottom corner of the featured book. */
+export function Marigold() {
+  return (
+    <svg className="marigold" aria-hidden="true" viewBox="-100 -100 200 200" fill="none" stroke="currentColor" strokeWidth="1.3">
+      <defs>
+        <g id="petal">
+          <path d="M0-10Q-22-40 0-63Q22-40 0-10ZM0-25Q-9-39 0-52Q9-39 0-25Z" />
+          <path d="M0-68Q-9-79 0-89Q9-79 0-68Z" fill="currentColor" />
+          <circle cy="-95" r="2" />
+          <g transform="rotate(15)">
+            <path d="M0-42Q-18-60 0-80Q18-60 0-42ZM0-56Q-7-62 0-74Q7-62 0-56Z" />
+            <circle cy="-86" r="2" fill="currentColor" />
+          </g>
+        </g>
+      </defs>
+      <circle r="8" /><circle r="4" fill="currentColor" />
+      {Array.from({ length: 12 }, (_, i) => <use key={i} href="#petal" transform={`rotate(${i * 30})`} />)}
     </svg>
   );
 }
