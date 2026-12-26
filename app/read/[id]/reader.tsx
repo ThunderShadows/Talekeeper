@@ -6,10 +6,12 @@ import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
 import type { Story } from "@/lib/story";
 import { Icon } from "../../ui-icon";
+import type { ShelfItem } from "@/lib/shelf";
+import { PickTomorrow } from "./pick-tomorrow";
 import { Quiz } from "./quiz";
 
 /** `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
-export function Reader({ pages, language, quiz, answersFrom }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string }) {
+export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[] }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
@@ -58,14 +60,15 @@ export function Reader({ pages, language, quiz, answersFrom }: Pick<Story, "page
     if (finished) markRead(id);
   }, [finished, id]);
 
+  const pick = <PickTomorrow id={id} samples={samples} />;
   return (
     <div className="reader">
       <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setProblem(true)} />
 
       {finished ? (
         <>
-          {quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom} /> : (
-            <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
+          {quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom}>{pick}</Quiz> : (
+            <><p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>{pick}</>
           )}
           <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
           <Link className="button quiet" href="/"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>

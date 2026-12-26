@@ -1,12 +1,13 @@
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { saveScore } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
 import type { QuizQuestion } from "@/lib/story";
 import styles from "./quiz.module.css";
 import { Speak } from "./speak";
 
-export function Quiz({ questions, language, answersFrom }: { questions: QuizQuestion[]; language: string; answersFrom: string }) {
+/** `children` show under the score. */
+export function Quiz({ questions, language, answersFrom, children }: { questions: QuizQuestion[]; language: string; answersFrom: string; children?: ReactNode }) {
   const { id } = useParams<{ id: string }>();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -44,6 +45,7 @@ export function Quiz({ questions, language, answersFrom }: { questions: QuizQues
             {score} / {questions.length}
           </h2>
         </div>
+        {children}
         <button className="button" onClick={() => { setAnswers([]); setIndex(0); }}>
           <span lang="hi">फिर से खेलें</span><small>Play again</small>
         </button>
