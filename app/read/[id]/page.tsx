@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
 import { shelfItem } from "@/lib/shelf";
 import { SampleLabel } from "../../sample-label";
 import { ShareStory } from "../../share-story";
+import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
-import { Reader } from "./reader";
+import { Languages } from "./languages";
+
+/** A language's name in that language. */
+const languageName = (code: string) => {
+  const short = code === "od-IN" ? "or" : code.slice(0, 2);
+  return new Intl.DisplayNames([short], { type: "language" }).of(short) ?? short;
+};
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,6 +30,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function ReadPage(props: Props) {
   const story = await findStory((await props.params).id);
   if (!story) notFound();
+  const { translationOf } = story as Partial<Translation>;
+  if (translationOf) redirect(`/read/${translationOf}`);
   return (
     <main className="reading">
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
@@ -30,7 +39,7 @@ export default async function ReadPage(props: Props) {
       {story.sample && <SampleLabel full />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
-      <Reader pages={story.pages} language={story.language} quiz={story.quiz} />
+      <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} />
       <ShareStory story={shelfItem(story)} />
     </main>
   );

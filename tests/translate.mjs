@@ -1,0 +1,128 @@
+// Node 22.15+  node --experimental-transform-types --test tests/translate.mjs
+import assert from "node:assert/strict";
+import { cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { registerHooks } from "node:module";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+
+registerHooks({
+  resolve(name, context, next) {
+    if (name === "next/headers") return next("next/headers.js", context);
+    if (name === "server-only") return next("next/dist/compiled/server-only/empty.js", context);
+    if (name.startsWith("./") && context.parentURL?.endsWith(".ts")) return next(name + ".ts", context);
+    return next(name, context);
+  },
+});
+
+const sample = "sher-aur-khargosh";
+const seed = await readFile(`seed/storybooks/${sample}/story.json`, "utf8");
+const audio = await readFile(`seed/storybooks/${sample}/page-1.mp3`);
+const start = process.cwd();
+const dir = await mkdtemp(join(tmpdir(), "talekeeper-test-"));
+await mkdir(join(dir, "seed/storybooks"), { recursive: true });
+await cp(`seed/storybooks/${sample}`, join(dir, `seed/storybooks/${sample}`), { recursive: true });
+// Samples are found from the folder the app starts in, which is read when the module loads.
+process.chdir(dir);
+process.env.NODE_ENV = "development";
+process.env.SARVAM_API_KEY = "offline-only";
+delete process.env.BLOB_READ_WRITE_TOKEN;
+delete process.env.BLOB_STORE_ID;
+const { checkTranslation, otherLanguages, parts, startTranslation, translationId } = await import(join(start, "lib/translate.ts"));
+const { TRANSLATIONS_PER_DAY } = await import(join(start, "lib/limits.ts"));
+const { findStory } = await import(join(start, "lib/saved.ts"));
+const { writeJson } = await import(join(start, "lib/store.ts"));
+test.after(async () => { process.chdir(start); await rm(dir, { recursive: true, force: true }); });
+
+const quiz = [1, 2, 3].map((n) => ({ question: `ಪ್ರಶ್ನೆ ${n}`, answer: "ಸರಿ", wrongOptions: ["ತಪ್ಪು", "ಬೇರೆ"], acceptedAnswers: ["ಸರಿಯಾದ"] }));
+function sarvam(t, { quizReply = quiz, narration = () => new Response(audio) } = {}) {
+  const calls = [];
+  t.mock.method(console, "error", () => {});
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push({ path: new URL(url).pathname, body });
+    if (url.endsWith("/translate")) return Response.json({ translated_text: "ಒಂದು ಕಥೆ." });
+    if (url.endsWith("/chat/completions")) return Response.json({ choices: [{ message: { content: JSON.stringify({ quiz: quizReply }) } }] });
+    return narration(calls);
+  });
+  return { calls, count: (part) => calls.filter(({ path }) => path.includes(part)).length };
+}
+
+test("a translation is made once, then reused", async (t) => {
+  const { calls, count } = sarvam(t);
+  const original = JSON.parse(seed);
+  const both = await Promise.all([startTranslation(sample, "kn-IN", false), startTranslation(sample, "kn-IN", false)]);
+  const runs = both.filter((one) => one.run);
+  assert.equal(runs.length, 1, "two phones asking together must start one translation");
+  assert.deepEqual(await checkTranslation(sample, "kn-IN"), { status: "working" });
+  await runs[0].run();
+  const done = await checkTranslation(sample, "kn-IN");
+  assert.equal(done.status, "done");
+  assert.equal(done.story.pages.length, original.pages.length);
+  assert.equal(done.story.language, "kn-IN");
+  for (const question of done.story.quiz) {
+    assert.equal(new Set(question.options).size, 3);
+    assert.equal(question.options[question.answerIndex], "ಸರಿ");
+  }
+  assert.equal(count("/translate"), original.pages.length + 1);
+  assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => body.model === "mayura:v1" && body.mode === "formal" && body.source_language_code === "hi-IN" && body.target_language_code === "kn-IN"));
+  const spent = calls.length;
+  assert.deepEqual((await startTranslation(sample, "kn-IN", true)).reply, done);
+  assert.equal(calls.length, spent, "opening it again must cost nothing");
+
+  const saved = await findStory(translationId(sample, "kn-IN"));
+  assert.equal(saved.translationOf, sample);
+  assert.equal(saved.sample, true, "a translated sample must keep its sample label");
+  assert.ok(saved.source.generatedWith.includes("mayura:v1"));
+  assert.deepEqual(otherLanguages(saved), [], "a translation can't be translated again");
+});
+
+test("a retry after failed narration doesn't pay for the words again", async (t) => {
+  let broken = true;
+  const { count } = sarvam(t, { narration: () => (broken ? new Response(null, { status: 402 }) : new Response(audio)) });
+  await (await startTranslation(sample, "en-IN", false)).run();
+  assert.equal((await checkTranslation(sample, "en-IN")).status, "failed", "Kannada words must be refused in an English book");
+  assert.equal(count("text-to-speech"), 0, "a rejected translation must not be narrated");
+
+  const id = "b".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  await (await startTranslation(id, "kn-IN", false)).run();
+  assert.deepEqual(await checkTranslation(id, "kn-IN"), { status: "failed", problem: "credits" });
+  assert.equal((await startTranslation(id, "kn-IN", false)).run, undefined, "a failure is only tried again when asked");
+  const words = count("/translate");
+  broken = false;
+  await (await startTranslation(id, "kn-IN", true)).run();
+  assert.equal((await checkTranslation(id, "kn-IN")).status, "done");
+  assert.equal(count("/translate"), words);
+});
+
+test("only offered languages and real stories are accepted, and quiz options must differ", async (t) => {
+  const { calls } = sarvam(t, { quizReply: quiz.map((q) => ({ ...q, wrongOptions: ["ಸರಿ", "ಬೇರೆ"] })) });
+  assert.equal(otherLanguages(JSON.parse(seed)).length, 10);
+  for (const [id, language] of [[sample, "hi-IN"], [sample, "xx"], ["nobody", "kn-IN"], ["c".repeat(32), "kn-IN"]]) assert.equal(await startTranslation(id, language, false), null);
+  assert.equal(calls.length, 0);
+  const id = "d".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  await (await startTranslation(id, "kn-IN", false)).run();
+  assert.deepEqual(await checkTranslation(id, "kn-IN"), { status: "failed", problem: "failed" });
+});
+
+test("the daily limit stops new translations before any spending", async (t) => {
+  const { calls } = sarvam(t);
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  await writeJson(`usage/${day}.json`, { total: 2, devices: {}, steps: {}, translations: TRANSLATIONS_PER_DAY - 1 });
+  const id = "e".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  assert.ok((await startTranslation(id, "ta-IN", false)).run);
+  assert.deepEqual((await startTranslation(id, "te-IN", false)).reply, { status: "failed", problem: "day-limit" });
+  assert.equal(calls.length, 0);
+  assert.equal(JSON.parse(await readFile(`.data/usage/${day}.json`, "utf8")).total, 2, "translations must not use up new stories");
+});
+
+test("long pages are split between sentences", () => {
+  const text = "पहला वाक्य है। दूसरा वाक्य है! तीसरा?";
+  assert.deepEqual(parts(text), [text]);
+  assert.deepEqual(parts(text, 16), ["पहला वाक्य है।", "दूसरा वाक्य है!", "तीसरा?"]);
+  assert.ok(parts("क".repeat(2500)).every((part) => part.length <= 1000));
+  assert.equal(parts("क".repeat(2500)).join("").length, 2500);
+});
