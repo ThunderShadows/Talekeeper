@@ -14,7 +14,7 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getFirestore(app);
 if (process.env.NEXT_PUBLIC_FIREBASE_EMULATOR) {
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectAuthEmulator(auth, "http://localhost:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
 }
 

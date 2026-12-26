@@ -1,5 +1,5 @@
 rules_version = '2';
-// Paste into Firebase console > Firestore > Rules after any change. Tested by tests/firestore/rules.mjs.
+// Paste into Firebase console > Firestore > Rules after any change. Tested by tests/profiles.mjs.
 service cloud.firestore {
   match /databases/{db}/documents {
     match /parents/{uid} {
@@ -7,7 +7,7 @@ service cloud.firestore {
         return request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'google.com';
       }
       allow read, delete: if mine();
-      // Holds only the time the parent agreed. Their email stays in Firebase's own sign-in records.
+      // Holds only the time the parent agreed. Their email, name and picture stay in Firebase's own sign-in records.
       allow create: if mine() && request.resource.data.keys().hasOnly(['agreedAt']) && request.resource.data.agreedAt == request.time;
 
       match /children/{child} {
