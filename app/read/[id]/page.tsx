@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
 import { shelfItem } from "@/lib/shelf";
+import { BookCover } from "../../book-cover";
 import { SampleLabel } from "../../sample-label";
 import { ShareStory } from "../../share-story";
 import { KeepOnShelf } from "./keep";
@@ -26,6 +27,7 @@ export default async function ReadPage(props: Props) {
   return (
     <main className="reading">
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
+      <BookCover story={story} />
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel full />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}

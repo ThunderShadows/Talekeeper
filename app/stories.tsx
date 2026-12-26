@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { BookCover } from "./book-cover";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
@@ -27,6 +28,7 @@ const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(),
 function Title({ story }: { story: ShelfItem }) {
   return (
     <>
+      <BookCover story={story} />
       <h3 lang={story.language}>{story.title}</h3>
       {story.sample && <SampleLabel />}
       <p className="label">{!story.sample && <><span lang="hi">{story.teller.name} की कहानी</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>

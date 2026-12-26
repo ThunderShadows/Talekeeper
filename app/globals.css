@@ -55,6 +55,11 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .name input:focus-visible { outline: 4px solid #f2a900; outline-offset: 2px; }
 .button.danger { background: #b3172b; }
 .today { min-height: 17rem; margin: 1.5rem 0; padding: 1.25rem 1rem; border-radius: 1.25rem; background: #fff4d5; }
+.book-cover { display: block; width: 100%; height: auto; border-radius: 0.9rem; }
+.today .book-cover { margin-top: 1rem; }
+.reading .book-cover { width: min(40%, 12rem); float: right; margin: 0.5rem 0 0.5rem 1rem; }
+.reading h1 { overflow-wrap: anywhere; }
+.reading .reader { clear: both; }
 .today h2 { margin: 0; color: #765014; font-size: 1.15rem; }
 .today h3 { margin: 0.75rem 0 0; font-size: 1.6rem; }
 .today .button.quiet { background: #fff; }
