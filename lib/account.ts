@@ -1,6 +1,6 @@
 import { type User, GoogleAuthProvider, connectAuthEmulator, deleteUser, getAuth, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut } from "firebase/auth";
 import { initializeApp } from "firebase/app";
-import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, updateDoc } from "firebase/firestore/lite";
+import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc } from "firebase/firestore/lite";
 import { CHILD_IDS, type Child, NOTHING, type Progress, join, parseProgress, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "./profiles";
 
 // Loaded only on the parents page, or on a phone that saves a child's profile. Nobody else downloads it.
@@ -41,11 +41,19 @@ export async function children(uid: string): Promise<Child[]> {
 }
 
 /** Adds this phone's reading so far to a new child, and links the phone to them. */
-export async function addChild(uid: string, taken: Child[], name: string, age: string | undefined, progress: Progress) {
-  const id = CHILD_IDS.find((one) => !taken.some((child) => child.id === one));
-  if (!id) throw new Error("No room for another child");
+export async function addChild(uid: string, name: string, age: string | undefined, progress: Progress) {
   const key = crypto.randomUUID();
-  await setDoc(childDoc(uid, id), { key, name, ...(age && { age }), data: JSON.stringify(progress), savedAt: serverTimestamp() });
+  // Looks for a free place as it saves, so two phones adding a child at once can't overwrite each other.
+  const save = () => runTransaction(db, async (now) => {
+    for (const id of CHILD_IDS) {
+      if ((await now.get(childDoc(uid, id))).exists()) continue;
+      now.set(childDoc(uid, id), { key, name, ...(age && { age }), data: JSON.stringify(progress), savedAt: serverTimestamp() });
+      return id;
+    }
+    throw new Error("No room for another child");
+  });
+  // When another phone has just taken the place, the database's rules can refuse the save before the transaction tries again.
+  const id = await save().catch((error) => { if (error?.code !== "permission-denied") throw error; return save(); });
   setPhoneChild({ parent: uid, id, key });
 }
 
@@ -63,6 +71,15 @@ export async function sync(): Promise<void> {
   // An update, not a save, and with the key: the database refuses it if the child has just been deleted or replaced.
   if (JSON.stringify(progress) !== JSON.stringify(child.progress)) await updateDoc(childDoc(link.parent, child.id), { key: child.key, data: JSON.stringify(progress), savedAt: serverTimestamp() });
   if (JSON.stringify(progress) !== JSON.stringify(before)) putOnPhone(progress);
+}
+
+/**
+ * Signs out a parent who doesn't agree, and removes their sign-in record, so we don't keep their email.
+ * If they have agreed on another phone, it only signs out. It never touches a child's data.
+ */
+export async function decline(parent: Parent) {
+  if (!(await hasAgreed(parent.uid))) await deleteUser(parent).catch(() => {}); // Too old a sign-in can't be deleted.
+  await signOut(auth);
 }
 
 /**
