@@ -175,7 +175,7 @@ async function translateQuiz(story: Story, language: string, pages: string[]) {
   const reply = await post("/v2/chat/completions", {
     model: "sarvam-105b",
     reasoning_effort: "low",
-    max_tokens: 8_000,
+    max_tokens: 16_000, // Longer quizzes were cut off at 8,000.
     messages: [
       {
         role: "system",

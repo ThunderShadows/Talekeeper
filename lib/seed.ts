@@ -13,7 +13,7 @@ export async function getSeedStories(): Promise<Story[]> {
   );
 }
 
-/** A sample translation committed in seed/translations, or null. Its narration is in public/translations. Makes no Sarvam calls. */
+/** A sample translation committed in seed/translations, or null. Its narration is in Vercel Blob. Makes no Sarvam calls. */
 export async function getSeedTranslation(id: string): Promise<(Story & { translationOf: string }) | null> {
   if (!/^[a-f0-9]{32}$/.test(id)) return null;
   try {
