@@ -57,7 +57,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 - The streak, scores and shelf stay on one phone. Clearing the browser removes them.
 - Anyone with a story's link can open it.
 - New stories are limited to 30 a day in total and 5 a day per phone.
-- iPhones haven't been tested yet.
+- We haven't tested on a real iPhone. The main steps work in Safari's engine on a Mac ([results](../tests/SAFARI.md)).
 
 ## What we would do next
 

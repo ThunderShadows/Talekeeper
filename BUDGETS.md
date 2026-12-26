@@ -68,7 +68,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
-| 26 Dec | Claude Code (gourav-banerjee7) | Two spoken answer tests with #76 and the other open PRs combined | 2 | under 0.2 | about 121 of the 150 cap |
+| 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |
 | 25 Dec | Orchestrator's Claude Code | First full story on the live link (#80) | 10 | 2 | 991 |
