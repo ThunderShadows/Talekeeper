@@ -11,7 +11,7 @@
 | Live link | https://talekeeper-theta.vercel.app (works on a phone, no login) |
 | Code | https://github.com/ThunderShadows/Talekeeper |
 | Demo video | _add the link_ |
-| Sarvam products | Saaras, Sarvam 105B, Bulbul |
+| Sarvam products | Saaras, Sarvam 105B, Bulbul, Dictate |
 | Team | _add the team name_: Sumanth, anshu2k24 and gourav-banerjee7 |
 
 ## The problem
@@ -22,7 +22,7 @@ Many family stories are only ever told aloud, often by grandparents who don't ty
 
 A grandparent presses one big button and tells a story in their own language. About a minute later it is a children's book, with short pages, a narrator's voice and a quiz. The family checks it, says who told it, and saves it.
 
-The child gets one story to read each day. The words are on screen while the page is read aloud. Three questions help them remember the story, and a streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp.
+The child gets one story to read each day. The words are on screen while the page is read aloud. Three questions help them remember the story. They can answer by tapping or speaking. A streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp.
 
 ## How it helps people read more and remember it
 
@@ -37,6 +37,7 @@ The child gets one story to read each day. The words are on screen while the pag
 | Saaras `saaras:v4` | Writes down the story and detects the language. Longer recordings use the Batch API | It found the right language in all 8 simulated recordings, in 7 languages |
 | Sarvam 105B `sarvam-105b` | Turns the words into 3 to 8 short pages and a quiz | It sometimes marked the wrong quiz answer when it chose the order, so our code places the answers |
 | Bulbul `bulbul:v4-flash` | Reads each page aloud, with a voice chosen for the language | Making one page at a time means a failed page can be retried without paying for the others |
+| Dictate `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer | It heard silence as "हाँ" (yes), so the app skips clips it detects as silent |
 
 Finished steps are saved and reused, so trying again after a failure doesn't pay for them a second time. More notes are in [SARVAM_FEEDBACK_NOTES.md](SARVAM_FEEDBACK_NOTES.md).
 
@@ -45,6 +46,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 - **The full loop passed on the live link** in one run, from recording to streak. The book was ready 79 seconds after saving ([results](../tests/LIVE_FULL_RUN.md)). This used a simulated recording.
 - **A teammate recorded a Kannada story on a real phone,** and it worked from start to finish.
 - **Six simulated reading days,** including a missed day, gave the right streaks and scores ([results](../tests/SIMULATED_SESSIONS.md)).
+- **A spoken answer was marked right on the live link** on 26 December. This used a simulated voice.
 - **A different AI agent reviews each change** before it merges. This has been the rule since the first day's work, after the app's first pieces were in.
 
 ## What is simulated
@@ -89,7 +91,6 @@ Checked on `main` at 9694f09 (#38). Repeat it on the final version.
 - [ ] Read the instructions on Discord, and match the format and length they ask for.
 - [ ] Add the demo video link and the team name.
 - [ ] Run the smoke test on the live link, and open it on a phone.
-- [ ] **If spoken answers are live (#76):** add Dictate to the products, and say children can answer by tapping or speaking.
 - [ ] **If #104 is live:** the README's privacy section covers it, so nothing changes here.
 - [ ] Update "Known limits" if an iPhone has been tested.
 - [ ] Check every number above against its linked results.

@@ -10,8 +10,10 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 
 ## gourav-banerjee7 and Claude Code
 - **25 Dec, 23:00 IST:** merged the reading streak, quiz scores, README, simulated reading days, Sarvam feedback notes, demo script, submission draft, posts 3 to 5 and the narration start fix (#105). The full loop passed on the live link (#21).
-- **Waiting for Sumanth's "approved":** spoken answers (#76), clearing leftover recordings (#104) and two Hindi sample books (#88). #88 also needs a Hindi reader's check. The silence fix (#94) follows #76.
-- **Held:** the simulated recordings (#66), until the Kannada text (#93) is final and someone has read the English story.
+- **26 Dec, 11:35 IST:** spoken answers (#76) are live, and a simulated voice was marked right on the live link. Listen recovers after a lost connection (#129). The main steps work in Safari's engine ([results](../tests/SAFARI.md)).
+- **Waiting for Sumanth's "approved":** clearing leftover recordings, with the Discard fix (#104), and two Hindi books and one in English (#88). #88 also needs a Hindi reader's check.
+- **Waiting for Sumanth to read:** the Kannada book (#135), with two suggested wording fixes.
+- **Held:** the simulated recordings (#66). The Tamil, Telugu, Bengali and Marathi stories still need someone who reads them.
 - **Needed from the team:** the questions for Checkpoints 2 to 5, and the submission instructions from Discord.
 
 ## Teammate 3 and their agent
