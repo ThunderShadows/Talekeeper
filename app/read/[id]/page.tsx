@@ -6,6 +6,7 @@ import { getSeedStories } from "@/lib/seed";
 import { storageMode } from "@/lib/storage-mode";
 import { shelfItem } from "@/lib/shelf";
 import { SampleLabel } from "../../sample-label";
+import { ShareStory } from "../../share-story";
 import { KeepOnShelf } from "./keep";
 import { Reader } from "./reader";
 
@@ -34,8 +35,10 @@ export default async function ReadPage(props: Props) {
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel full />}
+      {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
       <Reader pages={story.pages} language={story.language} quiz={story.quiz} />
+      <ShareStory story={shelfItem(story)} />
     </main>
   );
 }
