@@ -25,11 +25,11 @@ seed/storybooks/<id>/page-1.mp3, page-2.mp3, ...
 | `source` | object | Required for samples: `tale` (the original tale) and `generatedWith` (list of models) |
 | `transcript` | text, optional | What Saaras heard, for recorded stories |
 | `pages` | list | 3 or more. Each has `text` (up to 2,500 characters, ideally 2 to 3 short sentences) and `audio` |
-| `quiz` | list | Exactly 3 questions |
+| `quiz` | list | 2 questions. Books made before 27 Dec 2026 have 3, and the app asks 2 of them (`lib/check.ts`) |
 
 **Page audio:** seed stories use `/seed/storybooks/<id>/page-N.mp3`. Stories recorded in the app use a full Vercel Blob URL.
 
-**Each quiz question** has `question`, `options` (3 different short answers), `answerIndex` (0, 1 or 2) and `acceptedAnswers` (other ways a child might say the right answer; can be empty).
+**Each quiz question** has `question`, `options` (3 different short answers), `answerIndex` (0, 1 or 2) and `acceptedAnswers` (other ways a child might say the right answer; can be empty). It can also have `measures`: `"remember"` (an event), `"detail"` (a name, object, place or number) or `"feeling"` (how a character felt).
 
 ## Example
 

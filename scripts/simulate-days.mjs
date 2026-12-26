@@ -2,7 +2,7 @@
 // It checks today's story, the quiz, the best scores and the streak, including a missed day.
 //
 // 1. Start the app: npm run dev
-// 2. node scripts/simulate-days.mjs [url] [--spoken=clip.wav]     Needs Node 22+ and Chrome (or CHROME=path)
+// 2. node scripts/simulate-days.mjs [url] [--spoken=clip.wav]     Needs Node 22.18+ and Chrome (or CHROME=path)
 //
 // --spoken answers day 3's last question aloud, with a short clip that repeats for 4 seconds. It uses under 0.1 credits.
 import assert from "node:assert/strict";
@@ -10,6 +10,7 @@ import { spawn } from "node:child_process";
 import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { storyCheck } from "../lib/check.ts";
 
 const args = process.argv.slice(2);
 const site = (args.find((arg) => !arg.startsWith("--")) ?? "http://localhost:3000").replace(/\/$/, "");
@@ -21,7 +22,7 @@ for (const id of await readdir("seed/storybooks")) stories[id] = JSON.parse(awai
 const samples = Object.keys(stories).length;
 
 // Each day: how many quiz answers to get right, or null for a day without reading.
-const plan = [["2026-12-26", 3], ["2026-12-27", 1], ["2026-12-28", 3], ["2026-12-29", null], ["2026-12-30", 2], ["2026-12-31", 3]];
+const plan = [["2026-12-26", 2], ["2026-12-27", 1], ["2026-12-28", 2], ["2026-12-29", null], ["2026-12-30", 0], ["2026-12-31", 2]];
 
 const profile = await mkdtemp(join(tmpdir(), "talekeeper-days-"));
 // Chrome's audio sandbox can't read the clip, and would record silence without saying so.
@@ -104,9 +105,10 @@ try {
       await click(".controls button", -1);
     }
     let heard = "";
-    for (const [i, { question, answerIndex }] of story.quiz.entries()) {
+    const asked = storyCheck(id, story.quiz);
+    for (const [i, { question, answerIndex }] of asked.entries()) {
       await until(`document.querySelector('#quiz-question')?.innerText === ${JSON.stringify(question)}`, `question ${i + 1}`);
-      if (aloud && i === story.quiz.length - 1) {
+      if (aloud && i === asked.length - 1) {
         await run(`{ const send = fetch; window.fetch = async (...a) => { const r = await send(...a); if (String(a[0]).includes("/answer")) window.reply = await r.clone().json(); return r; }; }`);
         await click("section button.button", -1);
         await wait(4000);
@@ -142,7 +144,7 @@ try {
     }
     const aloud = !!spoken && day === "2026-12-28";
     const { score, heard } = await read(before.story, right, aloud);
-    assert.equal(score, `${right} / 3`, `${day}: quiz score`);
+    assert.equal(score, `${right} / 2`, `${day}: quiz score`);
     streak = missed ? 1 : streak + 1;
     missed = false;
     readOn[before.story] = day;
@@ -151,7 +153,7 @@ try {
     const after = await home();
     const scores = Object.values(best);
     assert.deepEqual([after.story, after.done, after.streak, after.finished, after.score, after.wide],
-      [before.story, true, streak, scores.length, `${scores.reduce((a, b) => a + b)} / ${scores.length * 3}`, false], `${day}: home screen after reading`);
+      [before.story, true, streak, scores.length, `${scores.reduce((a, b) => a + b)} / ${scores.length * 2}`, false], `${day}: home screen after reading`);
     rows.push([day, stories[before.story].title, score, heard ? `tap, last one spoken: "${heard}"` : "tap", before.streak, after.streak, after.finished, after.score]);
   }
 

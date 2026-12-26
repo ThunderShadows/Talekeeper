@@ -28,11 +28,12 @@ for (const id of ids) {
       need(p.audio === `/seed/storybooks/${id}/${path.basename(p.audio ?? "")}`, `page ${i + 1}: audio path is wrong`);
       need(existsSync(file) && statSync(file).isFile() && statSync(file).size > 1000, `page ${i + 1}: audio file is missing or empty`);
     });
-    need(s.quiz?.length === 3, "exactly 3 quiz questions are needed");
+    need([2, 3].includes(s.quiz?.length), "2 quiz questions are needed, or 3 in older books");
     (s.quiz ?? []).forEach((q, i) => {
       need(text(q.question), `question ${i + 1}: text is missing`);
       need(q.options?.length === 3 && q.options.every(text) && new Set(q.options).size === 3, `question ${i + 1}: needs 3 different options`);
       need([0, 1, 2].includes(q.answerIndex), `question ${i + 1}: answerIndex must be 0, 1 or 2`);
+      need([undefined, "remember", "detail", "feeling"].includes(q.measures), `question ${i + 1}: measures must be remember, detail or feeling`);
       need(Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.every(text), `question ${i + 1}: acceptedAnswers must be a list of text`);
     });
   } catch (e) { errors.push(e.message); }
