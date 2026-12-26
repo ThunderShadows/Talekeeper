@@ -65,6 +65,25 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 2. Let a family keep its shelf across phones.
 3. Offer the same story in a second Indian language.
 
+## Package check, 26 December
+
+Checked on `main` at 9694f09 (#38). Repeat it on the final version.
+
+| Check | Result |
+|---|---|
+| README setup from a fresh copy, without a key, on Node 20.19 | Works. All 12 smoke checks, the build and the story check pass |
+| Known security problems in packages | None found by `npm install` |
+| Links in the README and docs | All open |
+| Keys in the files or git history, all branches | None found |
+| Live link opens without a login | Yes |
+
+**Still missing**
+- The submission instructions from Discord, so the format and length can't be checked.
+- The demo video.
+- The team name.
+- A short description on the GitHub repo page.
+- A licence. Without one, others can't legally reuse the code. This is the team's choice.
+
 ## Before submitting
 
 - [ ] Read the instructions on Discord, and match the format and length they ask for.
