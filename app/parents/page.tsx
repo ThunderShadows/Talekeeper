@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Parent } from "@/lib/account";
 import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "@/lib/profiles";
 import { parentView } from "@/lib/parent-view";
@@ -33,10 +33,14 @@ export default function Parents() {
   const [deleting, setDeleting] = useState<string>();
   const t = (en: string, hi: string, kn: string) => ({ "en-IN": en, "hi-IN": hi, "kn-IN": kn })[language];
 
+  /** Who is signed in now. An answer that arrives after they have changed is dropped. */
+  const current = useRef<string>(undefined);
   async function refresh(api: Account, who: Parent) {
     const yes = await api.hasAgreed(who.uid);
     if (yes) await api.sync();
-    setChildren(yes ? await api.children(who.uid) : []);
+    const theirs = yes ? await api.children(who.uid) : [];
+    if (current.current !== who.uid) return;
+    setChildren(theirs);
     const link = phoneChild();
     setUsed(!!link);
     setLinked(link?.parent === who.uid ? link.id : undefined);
@@ -44,10 +48,7 @@ export default function Parents() {
   }
 
   useEffect(() => {
-    const saved = parseSetup(loadSetup());
-    setLanguage(saved.language ?? firstLanguage(navigator.languages));
-    setName(saved.nickname ?? "");
-    setAge(saved.age);
+    setLanguage(parseSetup(loadSetup()).language ?? firstLanguage(navigator.languages));
     let stop = () => {};
     let gone = false;
     // Loaded before the button works, because browsers block a sign-in window that opens long after the tap.
@@ -55,9 +56,19 @@ export default function Parents() {
       if (gone) return;
       setAccount(api);
       stop = api.watchParent((who) => {
+        // Nothing one parent ticked, typed or saw is left for the next.
+        current.current = who?.uid;
+        const saved = parseSetup(loadSetup());
         setParent(who);
         setAgreed(undefined);
-        if (who) refresh(api, who).catch(() => setProblem("failed"));
+        setTicked(false);
+        setChildren([]);
+        setLinked(undefined);
+        setAdding(false);
+        setDeleting(undefined);
+        setName(saved.nickname ?? "");
+        setAge(saved.age);
+        if (who) refresh(api, who).catch(() => { if (current.current === who.uid) setProblem("failed"); });
       });
     }).catch(() => setProblem("failed"));
     return () => { gone = true; stop(); };
@@ -102,7 +113,7 @@ export default function Parents() {
     const used = !!phoneChild();
     if (used) await api.sync();
     const start = used ? NOTHING : phoneProgress();
-    await api.addChild(parent!.uid, children, name.trim().slice(0, 30), age, start);
+    await api.addChild(parent!.uid, name.trim().slice(0, 30), age, start);
     if (used) putOnPhone(NOTHING);
     setAdding(false);
     setName("");
@@ -162,7 +173,7 @@ export default function Parents() {
             {t("I am the parent and agree TaleKeeper stores my child's reading results to personalise stories.", "मैं माता/पिता हूँ और सहमत हूँ कि TaleKeeper कहानियाँ मेरे बच्चे के अनुसार चुनने के लिए उसकी पढ़ाई के नतीजे सेव करे।", "ನಾನು ಪೋಷಕ. ಕಥೆಗಳನ್ನು ನನ್ನ ಮಗುವಿಗೆ ಹೊಂದಿಸಲು TaleKeeper ಅವರ ಓದಿನ ಫಲಿತಾಂಶಗಳನ್ನು ಉಳಿಸಲು ಒಪ್ಪುತ್ತೇನೆ.")}
           </label>
           <button className="button" disabled={!ticked || busy} onClick={() => void run((api) => api.agree(parent.uid))}>{t("I agree", "मैं सहमत हूँ", "ನಾನು ಒಪ್ಪುತ್ತೇನೆ")}</button>
-          <button className="button quiet" disabled={busy} onClick={() => void run((api) => api.deleteEverything(parent), false)}>{t("No, sign me out", "नहीं, साइन आउट करें", "ಬೇಡ, ಸೈನ್ ಔಟ್ ಮಾಡಿ")}</button>
+          <button className="button quiet" disabled={busy} onClick={() => void run((api) => api.decline(parent), false)}>{t("No, sign me out", "नहीं, साइन आउट करें", "ಬೇಡ, ಸೈನ್ ಔಟ್ ಮಾಡಿ")}</button>
         </>}
 
         {parent && agreed && <>
