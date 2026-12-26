@@ -1,5 +1,12 @@
 # Changelog
 
+## 26 Dec 2026
+- **Fixed:** the Listen button resets on every page turn, so it never says Pause in silence (#122).
+- **Changed:** clearer home, reader and record screens in Hindi and English. Today's story appears once (#122).
+- **Added:** share one story on WhatsApp, and see who told it in the reader (#124).
+- **Added:** children can say their quiz answers, heard by Dictate (#76). Checked on the live link.
+- **Changed:** the English and Kannada sample texts are final (#131, #93).
+
 ## 25 Dec 2026
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
 - **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).
@@ -14,6 +21,7 @@
 - **Fixed:** Listen works again after a page's sound fails to load, for example when the internet drops (#127).
 - **Added:** recording, storybook and narration are one flow. The teller listens to the book, says who told it, then saves or discards it (#10).
 - **Fixed:** the app now works with Vercel's newer Blob sign-in, so the live site can save stories (#80).
+- **Privacy:** recordings and unsaved books are deleted after about a day, when someone next uploads a story. A book can be saved for 24 hours (#95).
 - **Improved:** each failure now has its own simple message, including no internet and slow replies. A busy reply from Sarvam is tried again once, after the wait Sarvam asks for (#14).
 - **Added:** a family story shelf on the home screen, with who told each story and its language. It is private to each phone (#19).
 - **Added:** children can say their quiz answers, heard by Sarvam Dictate. An unclear answer is asked again, never marked wrong (#13).

@@ -6,6 +6,16 @@
 
 Built for the Sarvam Year-End Hackathon, **Read More Books** track.
 
+<p align="center">
+  <a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">
+    <img src="docs/trailer.jpg" width="600" alt="Watch the TaleKeeper trailer. What if your favourite book was told by your family?">
+  </a>
+  <br>
+  <strong><a href="https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4">▶ Watch the trailer</a></strong> · 52 seconds · <a href="public/talekeeper-trailer.mp4">MP4 on GitHub</a>
+</p>
+
+The trailer shows a simulated recording and real app screens. Sarvam Bulbul narrates the walkthrough and [Hindi sample](seed/storybooks/sher-aur-khargosh/page-1.mp3). The forest illustration is a concept. The music is a new instrumental rendering of the opening of Bach’s Prelude in C major, BWV 846 ([public-domain score, Franz Kroll edition, 1866](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major%2C_BWV_846_%28Bach%2C_Johann_Sebastian%29#Sheet_Music)).
+
 ## Why it fits Read More Books
 
 - **Read more:** there is one story to read each day, and a streak that grows with every day of reading.
@@ -32,9 +42,37 @@ No one to record with you? Open a sample story from the home screen. Samples are
 
 The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 
+## Architecture
+
+The phone starts each step and checks its progress. Next.js keeps the Sarvam key on the server and reuses completed work if the family needs to retry.
+
+```mermaid
+flowchart TB
+    App["Phone browser<br/>Record, review and read"]
+    App -->|"Save locally"| Local[("Shelf links, streak<br/>and quiz scores")]
+    App <-->|"Authorize upload<br/>Start and poll jobs"| Server["Next.js on Vercel<br/>Server routes"]
+    App -->|"Upload recording"| Blob[("Vercel Blob<br/>Books and audio")]
+    Server <-->|"Read and save"| Blob
+
+    subgraph Sarvam["Sarvam AI"]
+        STT["1 · Saaras v4<br/>Transcribe"]
+        LLM["2 · Sarvam 105B<br/>Write pages and quiz"]
+        TTS["3 · Bulbul v4 Flash<br/>Narrate each page"]
+        Dictate["Dictate<br/>Transcribe a spoken quiz answer"]
+    end
+    Server --> STT
+    Server --> LLM
+    Server --> TTS
+    Server --> Dictate
+```
+
+[Saaras](lib/transcribe.ts) uses the Batch API for recordings over 28 seconds or of unknown length. The family checks the [narrated pages](lib/narrate.ts) before saving the book. Anyone with its link can read it, but each browser keeps its own reading progress.
+
+Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Dictate and matches the words to an option without saving the audio.
+
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 20.9 or newer. The unit tests (`npm test`) need Node 22.15 or newer, on macOS or Linux.
 
 ```
 git clone https://github.com/ThunderShadows/Talekeeper.git
@@ -77,7 +115,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 ## Privacy
 
 - **There are no accounts.** The streak, quiz scores and family shelf stay in the phone's browser. Clearing the browser removes them.
-- **The recording is deleted** as soon as its words are written down. If that step fails and nobody tries again, it stays in storage. If the family leaves without saving or discarding the book, its words and any finished pages stay in storage. A saved story keeps its text, narration and the written-down words.
+- **The recording is deleted** as soon as its words are written down. If that step fails, or the family leaves without saving or discarding the book, what's left is deleted from Vercel Blob after about a day, when someone next uploads a story. Each upload clears up to 50 of these, so a backlog can take a few. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
 - **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.
 

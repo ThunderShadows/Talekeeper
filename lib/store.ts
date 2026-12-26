@@ -29,7 +29,7 @@ export async function readJson<T>(name: string): Promise<T | null> {
  * Public files always come through Vercel's cache, even with `useCache: false`, and it can say "not found" for a
  * few seconds after a file is saved. So if a file seems missing, this asks the store itself, then waits for the cache.
  */
-export async function readJustSaved<T>(name: string): Promise<T | null> {
+export async function readJustSaved<T>(name: string, { failIfStale = false } = {}): Promise<T | null> {
   let found = await readJson<T>(name);
   if (found || storageMode() !== "blob") return found;
   try {
@@ -42,6 +42,8 @@ export async function readJustSaved<T>(name: string): Promise<T | null> {
     await new Promise((resolve) => setTimeout(resolve, 1000));
     found = await readJson<T>(name);
   }
+  // A save retry must not overwrite a book that exists but is still hidden by the cache.
+  if (!found && failIfStale) throw new Error("Saved file is not readable yet");
   console.warn(found ? "Read after an old \"not found\":" : "Saved, but still \"not found\":", name);
   return found;
 }
