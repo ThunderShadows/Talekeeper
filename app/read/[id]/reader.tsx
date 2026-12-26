@@ -32,7 +32,8 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
       // Turning the page while sound is loading cancels the old page, which is not a problem.
       if (error instanceof DOMException && error.name === "AbortError") return;
       setPlaying(false);
-      setProblem(true);
+      // Some phones require a tap in the reader before starting narration.
+      setProblem(!(error instanceof DOMException && error.name === "NotAllowedError"));
     }
   }
 

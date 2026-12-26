@@ -1,0 +1,59 @@
+.reading { max-width: 71rem; padding-top: 0.25rem; }
+.reading .back { font-size: 1rem; font-weight: 800; text-decoration: none; }
+.reading h1 { margin: 0 0 0.25rem; text-align: center; font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.reading .label { margin: 0.25rem 0; text-align: center; font-size: 0.9rem; }
+.reading .spread { max-width: 36rem; margin: 1rem auto 0; }
+.reading .controls, .reading .share-story, .reading .languages, .reading .translating {
+  width: 100%; max-width: 32rem; margin: 0.75rem auto 0;
+}
+
+/* The illustration and page share a single spread only while reading. */
+.reading figure { display: none; position: relative; margin: 0; }
+.reading .spread:has(.leaf) figure { display: block; }
+.reading figure .book-cover {
+  display: block; width: 100%; max-width: none; margin: 0; aspect-ratio: 1.65;
+  object-fit: cover; object-position: center top; border-radius: 1.25rem 1.25rem 0 0;
+}
+.reading figcaption {
+  position: absolute; bottom: 0; inset-inline: 0; padding: 1.25rem 0.75rem 0.4rem;
+  color: white; background: linear-gradient(transparent, #23112cbe 53%, #23112cd9); font-size: 0.8125rem;
+}
+.reading .reader:has(.leaf) { display: contents; }
+.reading .leaf {
+  padding: 1rem 1.25rem; background: #fffefa; border: 1px solid var(--line); border-top: none;
+  border-radius: 0 0 1.25rem 1.25rem; box-shadow: 0 4px #f9ebdb, 0 6px #e9d9c5, 0 12px 32px #52250012;
+}
+.reading .page { min-height: 0; margin: 0.5rem 0 0; padding: 0; border: none; background: none; box-shadow: none;
+  font: 550 clamp(1.3rem, 2vw, 1.7rem)/1.55 var(--display); }
+.reading .count { color: #914a13; font-weight: 800; font-size: 1rem; }
+.reading progress { accent-color: #bd650e; }
+.reading .button { min-height: 4.5rem; border-radius: 0.95rem; box-shadow: none; }
+.reading .button.quiet { background: #f1e7f5; border: none; color: var(--ink); }
+.reading .controls .button:last-child { background: #ffca5e; }
+.reading .controls .listen { flex: 1; }
+.reading .controls svg { width: 1.2em; height: 1.2em; display: inline; margin: 0 0.35em 0 0; }
+
+/* Keep the question, voice input, star picker and replay actions together. */
+.reading .reader:not(:has(.leaf)) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.reading .reader > :is(section, .done) { grid-column: 1 / -1; }
+.reading .reader > .button { padding-inline: 0.4rem; }
+.reading .reader button[data-selected] { min-height: 3.75rem; color: var(--ink); }
+.reading .reader button[data-selected="false"]:enabled { background: white; }
+.reading .reader button[data-selected]:enabled:hover { border-color: var(--green); }
+.reading .reader button[data-selected] span { width: 2rem; font-size: 1rem; line-height: 2; }
+.reading .reader button[data-selected]:enabled span { background: #f1e7f5; }
+.reading .reader button[aria-pressed] { background: var(--green); }
+
+@media (min-width: 50rem) {
+  .reading { padding-top: 0.75rem; }
+  .reading .spread:has(.leaf) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin-top: 1.5rem; }
+  .reading figure { border-radius: 1.5rem 0 0 1.5rem; overflow: hidden; box-shadow: 0 4px #f9ebdb, 0 6px #e9d9c5; }
+  .reading figure .book-cover { position: absolute; height: 100%; border-radius: 0; object-position: center; }
+  .reading .leaf {
+    display: grid; align-content: center; min-height: 23.75rem; padding: clamp(1.625rem, 3vw, 2.8rem);
+    border-top: 1px solid var(--line); border-left: none; border-radius: 0 1.5rem 1.5rem 0;
+    box-shadow: inset 20px 0 22px -22px #70482760, 0 4px #f9ebdb, 0 6px #e9d9c5;
+  }
+  .reading .translated { grid-row: 1; margin-bottom: 1rem; text-align: center; }
+  .reading :is(.translated, .controls, .problem, .languages) { grid-column: 1 / -1; }
+}

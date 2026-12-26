@@ -10,6 +10,7 @@ export default async function Home() {
   return (
     <main className="shelf">
       <Stories stories={stories} />
+      <p className="art-credit" lang="en">Illustrations: OpenAI image generator</p>
       <p className="label"><Link href="/privacy">Privacy · <span lang="hi">गोपनीयता</span> · <span lang="kn">ಗೌಪ್ಯತೆ</span></Link></p>
     </main>
   );

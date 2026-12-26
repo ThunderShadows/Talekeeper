@@ -53,8 +53,6 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .reader p { margin: 0; }
 .reader p:focus { outline: none; }
 .count { text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
-.reading h1 { margin-top: 0.35rem; }
-.reading .label { margin: 0.5rem 0; }
 .page-number { display: flex; gap: 1rem; align-items: center; }
 .page-number progress { flex: 1; min-width: 0; height: 0.55rem; accent-color: var(--green); }
 .page { min-height: 11rem; font: 1.45rem/1.65 var(--display); padding: 1.15rem; border-radius: 1.25rem;
@@ -118,7 +116,8 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .pill { width: fit-content; justify-content: center; background: var(--green); color: white; border-radius: 3rem;
   padding: .65rem 1.35rem; min-height: 50px; font-weight: 850; line-height: 1.2; box-shadow: 0 3px #421658; }
 .pill:active { transform: translateY(2px); box-shadow: none; }
-.tell { font-size: 1rem; }
+.tell { min-height: 60px; font-size: 1.15rem; padding-inline: 1.5rem; }
+.tell svg { color: #ffda82; }
 .feature { background: #fff0ce; border-radius: 2rem; overflow: hidden; position: relative; isolation: isolate;
   border: 1px solid #edbc765c; min-height: clamp(390px,36vw,475px); display: flex; align-items: center; box-shadow: 0 8px 24px #7848000b; }
 .feature .marigold { pointer-events: none; position: absolute; width: 300px; height: 300px; bottom: -150px; left: -150px; color: #ce7528; opacity: .16; z-index: -1; }
@@ -183,15 +182,15 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 }
 @media (max-width: 44rem) {
   .shelf { padding-inline: 1rem; }
-  .mast { min-height: 4.25rem; margin-bottom: 1rem; gap: .4rem; }
+  .mast { flex-wrap: wrap; padding-top: .5rem; margin-bottom: 1.2rem; gap: .5rem; border: none; }
   .mast h1 { font-size: clamp(1rem,5vw,1.6rem); }
-  .locale { width: 44px; justify-content: center; font-size: 0; gap: 0; }
-  .tell { padding: .5rem .8rem; font-size: .93rem; min-height: 44px; gap: .28rem; }
+  .locale { gap: .35rem; }
+  .tell { flex-basis: 100%; font-size: 1.25rem; }
   .feature { display: block; text-align: center; border-radius: 1.45rem; }
   .scene { position: static; }
   .scene img { aspect-ratio: 1.65; height: auto; mask-image: linear-gradient(black 82%,transparent); }
   .feature-copy { width: 100%; padding: .25rem .8rem .3rem; }
-  .daily, .details { justify-content: center; }
+  .daily, .feature .details { justify-content: center; }
   .daily h2 { font-size: .84rem; }
   .daily h2::after { display: none; }
   .feature h3, .feature h3:not(:lang(en)) { font-size: clamp(2rem,9vw,2.8rem); margin: .4rem 0 .65rem; }
@@ -209,11 +208,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 }
 @media (max-width: 23rem) {
   .shelf { padding-inline: .6rem; }
-  .tell { padding-inline: .45rem; font-size: .82rem; }
-  .mast { gap: .18rem; }
   .mast h1 { font-size: 1rem; }
   .section-title h2 { font-size: 1.23rem; }
 }
-.reading > .book-cover { margin: 0.5rem auto 0.75rem; max-width: 24rem; }
-.art-credit { display: block; text-align: center; color: var(--muted); font-size: 0.875rem; }
-.reading h1 { font-size: clamp(1.5rem, 6.5vw, 2.25rem); overflow-wrap: anywhere; }
+.art-credit { color: var(--muted); font-size: .875rem; margin: 0; }
