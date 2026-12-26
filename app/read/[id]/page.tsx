@@ -43,7 +43,7 @@ export default async function ReadPage(props: Props) {
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
       {made && <p className="label"><span lang="hi">पसंद के हिसाब से: {made.hi}</span><small>Made for: {made.en}</small></p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
-      <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} />
+      <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} samples={(await getSeedStories()).map(shelfItem)} />
       <ShareStory story={shelfItem(story)} />
     </main>
   );

@@ -1,7 +1,9 @@
 // Node 22.18+  node --test tests/reading.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { indianDate, loadReading, markRead, parseReading, readingStreak, storiesFinished, todaysStory } from "../lib/reading.ts";
+import { readdir } from "node:fs/promises";
+import { suits } from "../lib/genres.ts";
+import { indianDate, loadPick, loadReading, markRead, parsePick, parseReading, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const pick = (days, today) => todaysStory(stories, days, today)?.id;
@@ -63,4 +65,60 @@ test("the streak grows each day, waits for today, and resets after a missed day"
 test("a story read twice counts as one finished story", () => {
   assert.equal(storiesFinished({}), 0);
   assert.equal(storiesFinished({ "2026-12-24": ["a"], "2026-12-25": ["a", "b"] }), 2);
+});
+
+const samples = (await readdir("seed/storybooks")).sort().map((id) => ({ id, sample: true }));
+const likes = (...liked) => (story) => suits(story, liked);
+
+test("a favourite kind comes first, but only among stories read equally long ago", () => {
+  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("funny")).id, "neela-siyar");
+  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("family")).id, "punyakoti");
+  assert.notEqual(todaysStory(samples, { "2026-12-26": ["neela-siyar"] }, "2026-12-27", null, likes("funny")).id, "neela-siyar");
+  const family = [{ id: "nani", sample: false }, ...samples];
+  assert.equal(todaysStory(family, {}, "2026-12-27", null, likes("funny")).id, "nani");
+});
+
+test("every sample has a kind, and without setup or with only magic the order is as before", () => {
+  for (const story of samples) assert.ok(suits(story, ["animals", "funny", "adventure", "family", "bedtime"]), story.id);
+  for (const liked of [[], ["magic"]]) {
+    const days = {};
+    for (let day = 1; day <= 12; day++) {
+      const today = `2027-01-${String(day).padStart(2, "0")}`;
+      const story = todaysStory(samples, days, today, null, likes(...liked));
+      assert.equal(story.id, samples[(day - 1) % samples.length].id);
+      days[today] = [story.id];
+    }
+  }
+});
+
+test("a pick waits for the next day in India, stays until it is read, then is over", () => {
+  const pick = { id: "c", on: "2026-12-26" };
+  const on = (days, today) => todaysStory(stories, days, today, pick).id;
+  assert.equal(on({}, "2026-12-26"), "a", "not on the day it was picked");
+  assert.equal(on({ "2026-12-26": ["a"] }, "2026-12-27"), "c");
+  assert.equal(on({ "2026-12-26": ["a", "c"] }, "2026-12-27"), "c", "picking a story read earlier that day still counts");
+  assert.equal(on({ "2026-12-26": ["a"] }, "2026-12-29"), "c", "a day away doesn't lose it");
+  assert.equal(on({ "2026-12-26": ["a"], "2026-12-27": ["c"] }, "2026-12-27"), "c");
+  assert.equal(on({ "2026-12-26": ["a"], "2026-12-27": ["c"] }, "2026-12-28"), "b");
+  assert.equal(on({ "2026-12-27": ["b"] }, "2026-12-27"), "b", "a story finished today stays");
+  assert.equal(todaysStory(stories, {}, "2026-12-27", { id: "gone", on: "2026-12-26" }).id, "a");
+  assert.equal(todaysStory(stories, {}, "2026-12-27", { id: "c", on: "2027-05-01" }).id, "a", "a wrong clock is ignored");
+});
+
+test("tomorrow's first choice is what comes without picking", () => {
+  const days = { "2026-12-26": ["a"] };
+  const two = tomorrowsChoices(stories, days, "2026-12-26", () => true);
+  assert.deepEqual(two.map(({ id }) => id), ["b", "c"]);
+  assert.equal(todaysStory(stories, days, "2026-12-27").id, "b");
+});
+
+test("a pick is saved with today's date, and damaged or blocked storage is not an error", () => {
+  const saved = new Map();
+  globalThis.localStorage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) };
+  savePick("b");
+  assert.deepEqual(parsePick(loadPick()), { id: "b", on: indianDate() });
+  for (const bad of ["", "{", "null", "7", '{"id":"b"}', '{"id":1,"on":"x"}']) assert.equal(parsePick(bad), null);
+  globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
+  savePick("b");
+  assert.equal(loadPick(), "");
 });

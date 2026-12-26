@@ -28,19 +28,51 @@ export function markRead(id: string) {
   try { localStorage.setItem(KEY, JSON.stringify({ ...days, [today]: [...(days[today] ?? []), id] })); } catch { /* Not remembered. */ }
 }
 
-/**
- * The first story finished today stays until midnight, even if new stories are added.
- * Before that, picks a story never read before, or else the one read longest ago.
- * Later dates are ignored, because a phone's clock may have been wrong.
- */
-export function todaysStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string): T | undefined {
-  const finished = days[today]?.map((id) => stories.find((story) => story.id === id)).find((story) => !!story);
-  if (finished) return finished;
-  const lastRead = (id: string) => Object.keys(days).filter((day) => day < today && days[day].includes(id)).sort().at(-1) ?? "";
-  return stories.reduce<T | undefined>((best, next) => (!best || lastRead(next.id) < lastRead(best.id) ? next : best), undefined);
+const PICK_KEY = "talekeeper-tomorrow";
+/** The story a child chose, and the Indian date they chose it on. */
+export type Pick = { id: string; on: string };
+
+export function loadPick(): string {
+  try { return localStorage.getItem(PICK_KEY) ?? ""; } catch { return ""; }
 }
 
-const dayBefore = (day: string) => new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+export function parsePick(saved: string): Pick | null {
+  try {
+    const { id, on } = JSON.parse(saved || "{}") ?? {};
+    return typeof id === "string" && typeof on === "string" ? { id, on } : null;
+  } catch { return null; }
+}
+
+export function savePick(id: string) {
+  try { localStorage.setItem(PICK_KEY, JSON.stringify({ id, on: indianDate() } satisfies Pick)); } catch { /* Not remembered. */ }
+}
+
+type Likes<T> = (story: T) => boolean;
+
+/** Never-read stories first, then the ones read longest ago. Liked ones win a tie. Later dates are ignored, because a phone's clock may have been wrong. */
+function inOrder<T extends { id: string }>(stories: T[], days: ReadingDays, before: string, likes: Likes<T>): T[] {
+  const lastRead = (id: string) => Object.keys(days).filter((day) => day < before && days[day].includes(id)).sort().at(-1) ?? "";
+  const ranked = stories.map((story) => ({ story, last: lastRead(story.id), liked: likes(story) }));
+  return ranked.sort((a, b) => (a.last === b.last ? Number(b.liked) - Number(a.liked) : a.last < b.last ? -1 : 1)).map(({ story }) => story);
+}
+
+/**
+ * The first story finished today stays until midnight, even if new stories are added.
+ * Before that, it's the one the child picked on an earlier day and hasn't read since, or else the first in order.
+ */
+export function todaysStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string, pick: Pick | null = null, likes: Likes<T> = () => true): T | undefined {
+  const finished = days[today]?.map((id) => stories.find((story) => story.id === id)).find((story) => !!story);
+  if (finished) return finished;
+  const waiting = pick && pick.on < today && !Object.keys(days).some((day) => day > pick.on && day < today && days[day].includes(pick.id));
+  return (waiting && stories.find((story) => story.id === pick.id)) || inOrder(stories, days, today, likes)[0];
+}
+
+/** Two stories for a child to choose between for tomorrow. The first is the one they'd get anyway. */
+export const tomorrowsChoices = <T extends { id: string }>(stories: T[], days: ReadingDays, today: string, likes: Likes<T>): T[] => inOrder(stories, days, dayAfter(today), likes).slice(0, 2);
+
+const shift = (day: string, by: number) => new Date(Date.parse(`${day}T00:00:00Z`) + by * 86_400_000).toISOString().slice(0, 10);
+const dayBefore = (day: string) => shift(day, -1);
+const dayAfter = (day: string) => shift(day, 1);
 
 /** Days read in a row. Until today's reading is done, the streak up to yesterday still stands. */
 export function readingStreak(days: ReadingDays, today: string) {
