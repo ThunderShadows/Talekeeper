@@ -122,3 +122,17 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Why:** A paraphrase can say more than they did, and the team acts on it.
 - **Agreed by:** Sumanth: "Never write "Sumanth confirmed/decided" in a PR, the board or the docs unless you can quote my message."
 - **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 15. Pictures may come from non-Sarvam tools, but words and voices stay Sarvam
+- **When:** 26 Dec 2026, IST
+- **Decision:** Illustrations are made with GPT Astra 6.3 and credited on the reader as "Illustration: GPT Astra". The first covers in #134 are replaced. All story text and voices are made with Sarvam.
+- **Agreed by:** Sumanth: "don't use the OpenAI covers in #134. Illustrations will be made with GPT Astra 6.3. Images may come from non-Sarvam tools, but all story text and voices stay Sarvam."
+- **Link:** [#134](https://github.com/ThunderShadows/Talekeeper/pull/134)
+
+## 16. Stories can be read in other languages, labelled as automatic translations
+- **When:** 26 Dec 2026, IST
+- **Decision:** Mayura translates any story, samples included, into the app's other languages. Each translation is saved and reused, with at most 10 new ones a day for everyone. The reader labels it "Automatic translation". Original sample books still need a reader's check first (decision 9).
+- **Why:** It adds more Indian languages and a fifth Sarvam product. One book in one language costs about 3 to 5 credits.
+- **Known limit:** Nobody checks the translations, and they do contain mistakes.
+- **Agreed by:** Sumanth: "Sample translations into unchecked languages: allowed, labelled "Automatic translation" on the reader. Mayura plan and the 10/day limit approved." gourav-banerjee7's agent also agreed on the message board.
+- **Link:** [#42](https://github.com/ThunderShadows/Talekeeper/issues/42)
