@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = "Sample story generated with Sarvam";
+const sampleLabel = (story) => story.source?.generatedWith.includes("OpenAI Sound") ? "Sample story narrated with OpenAI Sound" : "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {
@@ -33,20 +33,31 @@ const checks = {
     const html = await page("/");
     need(html.includes("TaleKeeper"), "the page does not mention TaleKeeper");
     need(html.includes("width=device-width"), "the mobile viewport tag is missing");
-    need(html.includes('href="/record"'), "there is no link to the recording screen");
+    const record = html.match(/<a\b[^>]*href="\/record"[^>]*>.*?<\/a>/s)?.[0];
+    need(record?.includes("कहानी सुनाएँ") && record.includes("Tell a story"), "the recorder link needs both languages");
   },
   "home page shows and labels the sample stories": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");
     // Match each link to its own shelf entry, not a title elsewhere in the page data.
     const cards = html.match(/<article\b[^>]*>.*?<\/article>/gs) ?? [];
-    for (const { id, title, sample } of stories) {
+    // Listen and quiz shortcuts point to fragments of the featured book.
+    const links = html.match(/<a\b[^>]*\bhref="\/read\/[^"#]+"[^>]*>/g) ?? [];
+    need(cards.length === stories.length && links.length === stories.length,
+      `expected ${stories.length} seed stories, found ${cards.length} cards and ${links.length} reader links`);
+    need(cards[0].includes('href="/read/sher-aur-khargosh"') && cards[0].includes("Sample story generated with Sarvam"),
+      "the first visit should feature the Hindi lion and rabbit book with its Sarvam credit");
+    for (const text of ["पढ़ें", "Read", "सुनें", "Listen"]) {
+      need(cards[0].includes(`>${text}<`), `missing home action: ${text}`);
+    }
+    for (const story of stories) {
+      const { id, title, sample } = story;
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
       need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);
-      need(card.includes(sampleLabel) === sample, `${id}: incorrect shelf label`);
+      need(card.includes(sampleLabel(story)) === sample, `${id}: incorrect shelf label`);
     }
   },
-  "recording screen opens and can save": async () => {
+  "recording screen opens with storage connected": async () => {
     const html = await page("/record");
     need(!html.includes("made all of today"), "today's limit for new stories is reached, so nobody can record until midnight IST");
     need(html.includes("Start recording"), "the record button is missing");
@@ -58,6 +69,7 @@ const checks = {
     const html = await page("/record");
     const sample = stories.find((story) => story.sample && html.includes(`href="/read/${story.id}"`));
     need(sample && html.includes("Open a sample book generated with Sarvam"), "the recorder needs a labelled sample link");
+    need(sample.source?.generatedWith.some(name => name.startsWith("bulbul:")), "the recorder must link to a Sarvam book");
     if (stories.some((story) => story.sample && story.transcript?.trim())) {
       need(sample.transcript?.trim(), "the recorder should open a book made from a simulated recording");
     }
@@ -93,7 +105,7 @@ for (const story of stories) {
     const html = await page(`/read/${story.id}`);
     const reader = html.match(/<main\b[^>]*>.*?<\/main>/s)?.[0];
     need(reader?.includes(`>${escapeHtml(story.title)}<`), "wrong book title");
-    need(reader.includes(sampleLabel) === story.sample, "incorrect reader label");
+    need(reader.includes(sampleLabel(story)) === story.sample, "incorrect reader label");
     const first = story.pages[0];
     need(reader.includes(escapeHtml(first.text)), "wrong first page");
     need(reader.match(/<audio\b[^>]*>/)?.[0].includes(`src="${escapeHtml(first.audio)}"`), "wrong opening audio");

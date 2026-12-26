@@ -19,7 +19,13 @@ Built for the Sarvam Year-End Hackathon, **Read More Books** track.
 3. **Read every day.** The child reads along while the page is read aloud, then plays the quiz.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
 
-No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings.
+No one to record with you? Start with the Hindi story about the lion and the rabbit. Each sample credits its narrator. The menu starts in Hindi, and the globe switches the shelf between Hindi and English. Each recording plays in its original language.
+
+## Illustrations and sample stories
+
+The covers and the three scenes in *Dadaji’s Kite* were created with OpenAI image generation and are bundled with the app. Each Hindi sample uses its cover throughout the story. Family recordings share one illustration of a grandmother and child. Recording a story does not generate new pictures.
+
+The Hindi samples use Sarvam. *Dadaji’s Kite* is a fictional English design sample written with GPT-6 and narrated with OpenAI Sound. No family recordings or cloned voices were used for the samples.
 
 ## Sarvam products used
 
@@ -29,7 +35,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
 
-The sample stories were made with the same models, using the files in [`scripts/`](scripts).
+The Hindi sample stories were made with the same models, using the files in [`scripts/`](scripts).
 
 ## Run it on your computer
 

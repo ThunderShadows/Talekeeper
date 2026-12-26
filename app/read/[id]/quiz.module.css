@@ -4,11 +4,11 @@
 .quiz h2 { margin: 0.6rem 0 0; line-height: 1.45; font-size: 1.45rem; scroll-margin-top: 5rem; outline: none; }
 .answer {
   display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 1rem;
-  text-align: start; font: inherit; font-size: 1.25rem; font-weight: 600; color: #123d36;
-  border: 2px solid #d3e5de; border-radius: 1rem; background: white; cursor: pointer;
+  text-align: start; font: inherit; font-size: 1.25rem; font-weight: 600; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 1rem; background: white; cursor: pointer;
 }
-.answer span { flex: none; width: 2rem; border-radius: 50%; text-align: center; background: #e6efed; font-size: 1rem; line-height: 2; }
-.answer:enabled:hover { border-color: #0b5d4e; }
+.answer span { flex: none; width: 2rem; border-radius: 50%; text-align: center; background: #f1e7f5; font-size: 1rem; line-height: 2; }
+.answer:enabled:hover { border-color: var(--purple); }
 .answer:disabled { cursor: default; opacity: 1; }
 .answer[data-selected="true"] { border-color: #be7c1f; background: #fff9ec; }
 .answer[data-correct="true"] { border-color: #0b5d4e; background: #e6f6ec; }

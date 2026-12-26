@@ -84,7 +84,7 @@ try {
   const home = async () => {
     await open("/");
     return until(`(() => {
-      const link = document.querySelector(".today a"); if (!link) return null;
+      const link = document.querySelector('main[aria-busy="false"] .today a'); if (!link) return null;
       const progress = [...document.querySelectorAll(".progress p")].map((p) => p.querySelector("strong")?.innerText ?? "");
       return { story: link.getAttribute("href").split("/").pop(), done: !!document.querySelector(".today .read"),
         streak: Number(progress[0] ?? 0), finished: Number(progress[1] ?? 0), score: document.querySelector(".progress .wide strong")?.innerText ?? "",
@@ -98,7 +98,7 @@ try {
     await open(`/read/${id}`);
     await until("document.querySelector('.controls') && document.querySelector('audio').readyState > 1", "the first page");
     await wait(300);
-    await click(".controls button", 1);
+    await click(".controls .listen");
     for (let page = 0; page < story.pages.length; page++) {
       await until(`document.querySelector('.count')?.innerText === "${page + 1} / ${story.pages.length}" && document.querySelector('audio').currentTime > 0.2`, `${id} page ${page + 1} to play`);
       await click(".controls button", -1);
@@ -132,7 +132,7 @@ try {
     assert.equal(before.done, false, `${day}: today's story starts unread`);
     assert.equal(before.wide, false, `${day}: no sideways scroll`);
     assert.equal(before.streak, missed ? 0 : streak, `${day}: streak before reading`);
-    assert.equal(before.nudge, before.finished === 0 ? "" : before.streak ? "Read today to keep it going!" : "Read today to start again!", `${day}: reminder`);
+    assert.equal(before.nudge, before.finished === 0 ? "" : before.streak ? "आज भी पढ़िए और सिलसिला बनाए रखिए!" : "आज पढ़िए और नई शुरुआत कीजिए!", `${day}: reminder`);
     // The story should be one never read, or else the one read longest ago.
     const oldest = Object.keys(stories).map((id) => readOn[id] ?? "").sort()[0];
     assert.equal(readOn[before.story] ?? "", oldest, `${day}: today's story is the one read longest ago`);
