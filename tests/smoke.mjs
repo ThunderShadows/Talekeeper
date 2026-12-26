@@ -35,11 +35,15 @@ const checks = {
     need(html.includes("width=device-width"), "the mobile viewport tag is missing");
     need(html.includes('href="/record"'), "there is no link to the recording screen");
   },
-  "home page shows and labels the sample stories": async () => {
+  "a fresh shelf shows only the expected stories with correct labels": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");
     // Match each link to its own shelf entry, not a title elsewhere in the page data.
     const cards = html.match(/<article\b[^>]*>.*?<\/article>/gs) ?? [];
+    // Before hydration there is no personal reading history or daily pick.
+    const links = html.match(/<a\b[^>]*\bhref="\/read\/[^"]+"[^>]*>/g) ?? [];
+    need(cards.length === stories.length && links.length === stories.length,
+      `expected ${stories.length} seed stories, found ${cards.length} cards and ${links.length} reader links`);
     for (const { id, title, sample } of stories) {
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
       need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);

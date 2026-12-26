@@ -20,6 +20,8 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
   async function play() {
     setProblem(false);
     try {
+      // After a failed download, playing alone never asks for the sound again.
+      if (audio.current?.error) audio.current.load();
       await audio.current?.play();
     } catch (error) {
       // Turning the page while sound is loading cancels the old page, which is not a problem.
