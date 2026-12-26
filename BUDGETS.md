@@ -83,6 +83,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Claude Code (gourav-banerjee7) | Checking the trailer's voice-over with Saaras (#118) | 3 | about 0.5 (estimate) | about 110.5 of the 150 cap, counting #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | Two Kannada pages narrated again and checked (#135) | 4 | about 0.7 (estimate) | about 110 of the 150 cap, counting #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | One English to Hindi translation, to review #138 | 12 | about 3.5 (estimate) | about 106 of the 150 cap, counting #88 |
+| 26 Dec | Claude Code (gourav-banerjee7) | Six trial reviews of translations by 105B, to review #140 | 6 | about 1.5 (estimate) | about 105 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7), on the live site's key | One spoken answer on the live link, after #76 | 1 | under 0.1 | not checked, on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | One more full run on the live link, after #106 (#21) | about 11 | 1.5 (estimate) | 985.5 on the Orchestrator's key |

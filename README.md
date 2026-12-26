@@ -61,16 +61,20 @@ flowchart TB
         LLM["2 · Sarvam 105B<br/>Write pages and quiz"]
         TTS["3 · Bulbul v4 Flash<br/>Narrate each page"]
         Dictate["Dictate<br/>Transcribe a spoken quiz answer"]
+        Mayura["Mayura<br/>Translate a finished book"]
     end
     Server --> STT
     Server --> LLM
     Server --> TTS
     Server --> Dictate
+    Server --> Mayura
 ```
 
 [Saaras](lib/transcribe.ts) uses the Batch API for recordings over 28 seconds or of unknown length. The family checks the [narrated pages](lib/narrate.ts) before saving the book. Anyone with its link can read it, but each browser keeps its own reading progress.
 
 Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Dictate and matches the words to an option without saving the audio.
+
+Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam 105B translates the quiz and Bulbul narrates the new pages. Each translation is saved, so it is only made once.
 
 ## Run it on your computer
 
