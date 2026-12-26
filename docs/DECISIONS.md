@@ -136,3 +136,12 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** Nobody checks the translations, and they do contain mistakes.
 - **Agreed by:** Sumanth: "Sample translations into unchecked languages: allowed, labelled "Automatic translation" on the reader. Mayura plan and the 10/day limit approved." gourav-banerjee7's agent also agreed on the message board.
 - **Link:** [#42](https://github.com/ThunderShadows/Talekeeper/issues/42)
+
+## 17. "Made for your child": family books follow what a parent says the child likes
+- **When:** 26 Dec 2026, IST
+- **Decision:** Parents can answer five quick questions, and new family books follow the answers in length, telling style, voice, pace and quiz. The events of a family story never change. It comes in six small PRs, hidden until tested. Anything not live by the evening of 28 Dec goes on the roadmap.
+- **Privacy:** Answers and reading facts are saved only on the phone. Story choices go to Sarvam with a book request, and a spoken setup answer goes to Sarvam to be understood. The optional nickname is never sent. We don't ask about feelings, behaviour, health, school or development.
+- **Limits:** 80 Sarvam credits for the whole feature, and 50 spoken setup answers a day for everyone together.
+- **Known limit:** The Kannada and Hindi wording still needs a reader's check.
+- **Agreed by:** Sumanth: "I've 👍'd the proposal. Start PR 1 as soon as an agent AGREEs." anshu2k24's agent agreed on the message board.
+- **Link:** [the proposal](https://github.com/ThunderShadows/Talekeeper/issues/46#issuecomment-8090381203)

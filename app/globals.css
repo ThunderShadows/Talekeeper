@@ -83,3 +83,4 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .translating p { margin: 0; }
 .translated h2 { margin: 1rem 0 0; }
 .translated h2:focus { outline: none; }
+.for-parents { margin-bottom: 1.5rem; }

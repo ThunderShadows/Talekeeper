@@ -44,6 +44,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 - **30 new stories a day** across everyone, and **5 a day per device**, by Indian date. The numbers are in `lib/limits.ts`.
 - Sample stories, and reading or listening to saved books, never count.
 - **Spoken quiz answers:** 150 a day for everyone together, saved in the same daily count as stories. An answer costs about 0.1 credits, or 0.25 if someone misuses the route by sending 30 seconds, so a day costs at most about 38. A server sets aside 10 answers per save, so a full day needs about 15 saves on one server. At the limit, or if the count can't be saved, children tap their answers instead.
+- **Spoken setup answers:** 50 a day for everyone together, saved in the same daily count. One costs about 0.1 credits. At the limit, parents tap instead.
 - **Blob operations are the tighter limit.** A story uses roughly 14 advanced operations once narration is added (estimate), so 30 stories a day would use about 420. Four full days would reach our 1,600 stop point. Check the Usage page in Vercel if the app gets busy.
 
 ## Saving credits
@@ -91,3 +92,6 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | First full story on the live link (#80) | 10 | 2 | 991 |
 | 25 Dec | Orchestrator's Claude Code | One full story on the live link, to check #98 and #99 | 10 | 2 (estimate) | 989 |
 | 25 Dec | Orchestrator's Claude Code | Two silent clips and one 12-second story on the live link, stopped before narration (#107) | 4 | under 1 (estimate) | about 985, counting the live runs for #21 above |
+| 26 Dec | Orchestrator's Claude Code | 50 sample translations (#141), with failed ones made again: Mayura, 105B review and quiz, narration | about 700 | about 175 (estimate) | about 793 on the Orchestrator's key |
+| 26 Dec | Orchestrator's Claude Code | One full story on the live link, before tagging demo-safe-v2 | about 10 | about 2 (estimate) | about 791 |
+| 26 Dec | Orchestrator's Claude Code | Parent setup (#146): 15 question clips, their check with Saaras, and about 220 short matching tests | about 260 | about 6 of the feature's 80 (estimate) | about 785 |

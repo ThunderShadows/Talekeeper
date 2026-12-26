@@ -6,6 +6,7 @@ import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak,
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
+import { SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -22,7 +23,7 @@ function subscribe(update: () => void) {
     document.removeEventListener("visibilitychange", update);
   };
 }
-const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores()]);
+const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), loadSetup()]);
 
 function Title({ story }: { story: ShelfItem }) {
   return (
@@ -74,7 +75,7 @@ function List({ hi, en, stories }: { hi: string; en: string; stories: ShelfItem[
 export function Stories({ stories }: { stories: ShelfItem[] }) {
   // The server doesn't know what this child has read, so today's story appears once the page has loaded.
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const [date, reading, shelf, quiz]: string[] = saved === null ? ["", "", "", ""] : JSON.parse(saved);
+  const [date, reading, shelf, quiz, setup]: string[] = saved === null ? ["", "", "", "", ""] : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
@@ -98,6 +99,9 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
           )}
         </section>
       )}
+      {SETUP_LIVE && saved !== null && !parseSetup(setup).finished && (
+        <Link className="button quiet for-parents" href="/setup"><span lang="hi">माता-पिता के लिए: बच्चे की पसंद बताइए</span><small>For parents: tell us what stories your child likes</small></Link>
+      )}
       <Progress days={days} date={date} scores={parseScores(quiz)} />
       <Link className="button quiet" href="/record"><span lang="hi">कहानी सुनाइए</span><small>Tell a story</small></Link>
       {family.length > 0 ? (
@@ -111,6 +115,9 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
           <List hi="नमूना कहानियाँ" en="Sample stories" stories={others(stories)} />
           <p className="hint"><span lang="hi">आपके परिवार की कहानियाँ भी यहीं दिखेंगी।</span><small>Your family&apos;s stories will appear here too.</small></p>
         </>
+      )}
+      {SETUP_LIVE && saved !== null && parseSetup(setup).finished && (
+        <Link className="back" href="/setup"><span lang="hi">माता-पिता के लिए</span> · For parents</Link>
       )}
     </>
   );
