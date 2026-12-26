@@ -109,11 +109,13 @@ export default function Parents() {
    * If the phone was another parent's, their child's reading is already saved with them and is only cleared here.
    */
   const useHere = (child: Child) => run(async (api) => {
+    setAdded(undefined);
     if (phoneChild()) { await api.sync(); putOnPhone(NOTHING); }
     setPhoneChild({ parent: parent!.uid, id: child.id, key: child.key });
     await api.sync();
   });
   const add = () => run(async (api) => {
+    setAdded(undefined);
     const used = !!phoneChild();
     if (used) await api.sync();
     const start = used ? NOTHING : phoneProgress();
