@@ -1,6 +1,6 @@
 # TaleKeeper
 
-**TaleKeeper helps children read more and remember it, using their own family's stories.** A grandparent tells a story aloud in their own language. It becomes a narrated storybook that a child reads each day, with a short quiz and a streak.
+**TaleKeeper helps children read more and remember it, using their own family's stories.** A grandparent tells a story aloud in their own language. It becomes a narrated storybook that a child reads each day, with two quick questions, stars and a streak.
 
 **Try it:** https://talekeeper-theta.vercel.app. It works on a phone, with no login.
 
@@ -19,18 +19,18 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 ## Why it fits Read More Books
 
 - **Read more:** there is one story to read each day, and a streak that grows with every day of reading.
-- **Remember it:** three easy questions follow each story, and each story keeps its best score.
+- **Remember it:** two easy questions follow each story. A right answer earns 2 stars and a try earns 1. At 6 stars, the child picks tomorrow's story.
 - **Books worth opening:** the stories come from the child's own family, in the family's language.
 
 ## How it works
 
 1. **Tell a story.** A grandparent presses one big button and talks, for up to 10 minutes. There is nothing to type but a name.
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
-3. **Read every day.** The child reads along while the page is read aloud, then plays the quiz.
+3. **Read every day.** The child reads along while the page is read aloud, then answers two questions to earn stars.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
-5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation.
+5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation. The five sample books already have all 10, so they open straight away.
 
-No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings.
+No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings. The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
 
 ## Sarvam products used
 
@@ -42,7 +42,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
 | **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B corrects the translation and translates the quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
-The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
+The words and narration of the sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 
 ## Architecture
 
@@ -51,7 +51,7 @@ The phone starts each step and checks its progress. Next.js keeps the Sarvam key
 ```mermaid
 flowchart TB
     App["Phone browser<br/>Record, review and read"]
-    App -->|"Save locally"| Local[("Shelf links, streak<br/>and quiz scores")]
+    App -->|"Save locally"| Local[("Shelf links, streak<br/>and stars")]
     App <-->|"Authorize upload<br/>Start and poll jobs"| Server["Next.js on Vercel<br/>Server routes"]
     App -->|"Upload recording"| Blob[("Vercel Blob<br/>Books and audio")]
     Server <-->|"Read and save"| Blob
@@ -120,7 +120,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 
 ## Privacy
 
-- **There are no accounts.** The streak, quiz scores and family shelf stay in the phone's browser. Clearing the browser removes them.
+- **There are no accounts.** The streak, stars, quiz results and family shelf stay in the phone's browser. Clearing the browser removes them.
 - **The recording is deleted** as soon as its words are written down. If that step fails, or the family leaves without saving or discarding the book, what's left is deleted from Vercel Blob after about a day, when someone next uploads a story. Each upload clears up to 50 of these, so a backlog can take a few. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
 - **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.

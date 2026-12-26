@@ -1,11 +1,27 @@
 # Changelog
 
+## 27 Dec 2026
+- **Added:** stars for the story check, 2 for a right answer and 1 for trying. At 6 stars, a child picks tomorrow's story (#166).
+- **Changed:** two questions after each story instead of three (#165).
+- **Added:** a cover picture for every book, credited in the reader (#132).
+- **Changed:** an illustrated home, with a library, bookmarks and a marigold for each day of reading. **Listen** and **Quick quiz** open straight from today's story (#175).
+- **Added:** a plain privacy page at `/privacy`, linked from home (#169).
+- **Privacy:** the public daily counter no longer lists the ids of family books, and the old files are deleted (#171).
+
 ## 26 Dec 2026
 - **Fixed:** the Listen button resets on every page turn, so it never says Pause in silence (#122).
 - **Changed:** clearer home, reader and record screens in Hindi and English. Today's story appears once (#122).
 - **Added:** share one story on WhatsApp, and see who told it in the reader (#124).
 - **Added:** children can say their quiz answers, heard by Dictate (#76). Checked on the live link.
 - **Changed:** the English and Kannada sample texts are final (#131, #93).
+- **Added:** read any story in 10 other languages, translated with Mayura and checked by Sarvam 105B (#42, #139). All 50 sample translations are ready (#141).
+- **Changed:** a new design for the home, reader and recording screens, with menus in English, Hindi and Kannada (#154).
+- **Added, hidden for now:** a few questions about what a child likes, and books made to match (#146, #150). It isn't linked from the home screen yet.
+- **Added:** a child can pick tomorrow's story, and favourite kinds come first (#159).
+- **Fixed:** a book opened straight after saving no longer shows a blank page (#157).
+- **Fixed:** daily counts no longer fail when a server saves several close together (#142).
+- **Fixed:** a book that comes back in the wrong language is tried once more (#153).
+- **Fixed:** quiz answers no longer end with mixed full stops (#161).
 
 ## 25 Dec 2026
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.

@@ -1,6 +1,6 @@
 # Final submission write-up
 
-**Draft, true of the live site on 25 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
+**Draft, true of the live site on 27 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
 
 ## At a glance
 
@@ -22,12 +22,12 @@ Many family stories are only ever told aloud, often by grandparents who don't ty
 
 A grandparent presses one big button and tells a story in their own language. About a minute later it is a children's book, with short pages, a narrator's voice and a quiz. The family checks it, says who told it, and saves it.
 
-The child gets one story to read each day. The words are on screen while the page is read aloud. Three questions help them remember the story. They can answer by tapping or speaking. A streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp.
+The child gets one story to read each day. The words are on screen while the page is read aloud. Two questions help them remember the story. They can answer by tapping or speaking, and answers earn stars. A streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp.
 
 ## How it helps people read more and remember it
 
 - **Read more:** there is always one story for today. Unread family stories come before unread samples. The streak rewards coming back.
-- **Remember it:** the quiz comes straight after the story. A wrong answer shows the right one, and the best score is kept.
+- **Remember it:** two questions come straight after the story. Each one checks an event, a detail or a feeling. A wrong answer shows the right one. A right answer earns 2 stars and a try earns 1, so trying always counts. At 6 stars, the child picks tomorrow's story.
 - **Easy for grandparents:** one button, their own voice and language, and messages in Hindi and English.
 
 ## How we use Sarvam
@@ -46,19 +46,20 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 - **The full loop passed on the live link** in one run, from recording to streak. The book was ready 79 seconds after saving ([results](../tests/LIVE_FULL_RUN.md)). This used a simulated recording.
 - **Sumanth recorded a Kannada story on a real phone,** a OnePlus Nord with Chrome, and it worked from start to finish.
-- **Six simulated reading days,** including a missed day, gave the right streaks and scores ([results](../tests/SIMULATED_SESSIONS.md)).
+- **Six simulated reading days,** including a missed day, gave the right streaks and stars, on the live link too ([results](../tests/SIMULATED_SESSIONS.md)).
 - **A spoken answer was marked right on the live link** on 26 December. This used a simulated voice.
 - **A different AI agent reviews each change** before it merges. This has been the rule since the first day's work, after the app's first pieces were in.
 
 ## What is simulated
 
 - Sample stories are generated with Sarvam and labelled in the app. They are not real family recordings.
+- The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
 - Translations are automatic and labelled that way in the app. They may have mistakes.
 - We have **not** tested with real grandparents or children, and we claim no users or reading results.
 
 ## Known limits
 
-- The streak, scores and shelf stay on one phone. Clearing the browser removes them.
+- The streak, stars and shelf stay on one phone. Clearing the browser removes them.
 - Anyone with a story's link can open it.
 - New stories are limited to 30 a day in total and 5 a day per phone.
 - We haven't tested on a real iPhone. The main steps work in Safari's engine on a Mac ([results](../tests/SAFARI.md)).
@@ -67,11 +68,11 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 1. Test with real families, and check stories in more languages with people who read them.
 2. Let a family keep its shelf across phones.
-3. Offer the same story in a second Indian language.
+3. Have people who read each language check the automatic translations.
 
 ## Package check, 26 December
 
-Checked on `main` at 9694f09 (#38). Repeat it on the final version.
+Checked on `main` at 9694f09 (#38). A lot has changed since, so repeat it on the final version.
 
 | Check | Result |
 |---|---|
@@ -93,7 +94,7 @@ Checked on `main` at 9694f09 (#38). Repeat it on the final version.
 - [ ] Read the instructions on Discord, and match the format and length they ask for.
 - [ ] Add the demo video link and the team name.
 - [ ] Run the smoke test on the live link, and open it on a phone.
-- [ ] **If #104 is live:** the README's privacy section covers it, so nothing changes here.
+- [ ] **If parent sign-in is live:** update "no login", "Known limits" and the README's privacy section. Reading, recording and making a book must still work without it.
 - [ ] Update "Known limits" if an iPhone has been tested.
 - [ ] Check every number above against its linked results.
 - [ ] Check the README's setup steps still work from a fresh copy.
