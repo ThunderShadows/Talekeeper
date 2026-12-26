@@ -6,7 +6,7 @@ import { Stories } from "./stories";
 export const dynamic = "force-static";
 
 export default async function Home() {
-  const stories = (await getSeedStories()).map(shelfItem);
+  const stories = (await getSeedStories()).map(story => ({ ...shelfItem(story), pageCount: story.pages.length }));
   return (
     <main className="shelf">
       <Stories stories={stories} />

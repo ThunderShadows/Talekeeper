@@ -38,7 +38,7 @@ export default async function ReadPage(props: Props) {
   const made = story.sample ? null : madeFor((await wishesFor(story.id)) ?? {});
   return (
     <main className="reading">
-      <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
+      <Link className="back" href="/#books">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <BookCover story={story} />
       <small className="art-credit" lang="en">Illustration: OpenAI image generator</small>
       <h1 lang={story.language}>{story.title}</h1>
