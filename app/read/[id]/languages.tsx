@@ -78,7 +78,7 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
         ) : (
           <div className="working" role="status">
             <span className="pulse" aria-hidden="true" />
-            <p className="hint"><span lang="hi">{choice.name} में किताब बन रही है। इसमें लगभग एक मिनट लगता है।</span><small>Making the book in <span lang={choice.code}>{choice.name}</span>. This takes about a minute.</small></p>
+            <p className="hint"><span lang="hi">{choice.name} में किताब बन रही है। इसमें एक-दो मिनट लगते हैं।</span><small>Making the book in <span lang={choice.code}>{choice.name}</span>. This takes a minute or two.</small></p>
           </div>
         )}
         {back}
