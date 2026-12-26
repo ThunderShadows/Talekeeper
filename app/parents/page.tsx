@@ -93,7 +93,7 @@ export default function Parents() {
    */
   const useHere = (child: Child) => run(async (api) => {
     if (phoneChild()) { await api.sync(); putOnPhone(NOTHING); }
-    setPhoneChild({ parent: parent!.uid, id: child.id });
+    setPhoneChild({ parent: parent!.uid, id: child.id, key: child.key });
     await api.sync();
   });
   const add = () => run(async (api) => {
@@ -155,6 +155,7 @@ export default function Parents() {
                 : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.id)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
             </section>
           ))}
+          {used && !linked && <p className={styles.trouble}>{t("This phone was saving another parent's child. If you choose or add a child here, anything that child read since that parent signed out is lost.", "यह फ़ोन किसी और माता-पिता के बच्चे की पढ़ाई सेव कर रहा था। यहाँ बच्चा चुनने या जोड़ने पर, उनके साइन आउट के बाद की उस बच्चे की पढ़ाई मिट जाएगी।", "ಈ ಫೋನ್ ಬೇರೆ ಪೋಷಕರ ಮಗುವಿನ ಓದನ್ನು ಉಳಿಸುತ್ತಿತ್ತು. ಇಲ್ಲಿ ಮಗುವನ್ನು ಆರಿಸಿದರೆ ಅಥವಾ ಸೇರಿಸಿದರೆ, ಆ ಪೋಷಕರು ಸೈನ್ ಔಟ್ ಮಾಡಿದ ನಂತರ ಆ ಮಗು ಓದಿದ್ದು ಅಳಿಸಿಹೋಗುತ್ತದೆ.")}</p>}
           {!used && children.length > 0 && !adding && <p className={styles.privacy}>{t("If you choose a child, the reading already on this phone is added to theirs.", "बच्चा चुनने पर इस फ़ोन की पढ़ाई उसके साथ जुड़ जाएगी।", "ಮಗುವನ್ನು ಆರಿಸಿದರೆ, ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಓದು ಅವರದಕ್ಕೆ ಸೇರುತ್ತದೆ.")}</p>}
           {(adding || !children.length) ? (
             <form className={styles.nickname} onSubmit={(event) => { event.preventDefault(); void add(); }}>

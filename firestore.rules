@@ -12,7 +12,8 @@ service cloud.firestore {
 
       match /children/{child} {
         function valid(data) {
-          return data.keys().hasAll(['name', 'data', 'savedAt']) && data.keys().hasOnly(['name', 'age', 'data', 'savedAt'])
+          return data.keys().hasAll(['key', 'name', 'data', 'savedAt']) && data.keys().hasOnly(['key', 'name', 'age', 'data', 'savedAt'])
+            && data.key is string && data.key.size() >= 20 && data.key.size() <= 40
             && data.name is string && data.name.size() > 0 && data.name.size() <= 30
             && (!('age' in data) || data.age in ['3-5', '6-8', '9-12'])
             && data.data is string && data.data.size() < 200000
@@ -21,7 +22,9 @@ service cloud.firestore {
         allow read, delete: if mine();
         // At most six children, and nothing is saved before the parent agrees.
         allow create, update: if mine() && child in ['1', '2', '3', '4', '5', '6']
-          && exists(/databases/$(db)/documents/parents/$(uid)) && valid(request.resource.data);
+          && exists(/databases/$(db)/documents/parents/$(uid)) && valid(request.resource.data)
+          // A phone still holding a deleted child can't write to the child who took their place.
+          && (resource == null || resource.data.key == request.resource.data.key);
       }
     }
   }
