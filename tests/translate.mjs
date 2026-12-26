@@ -28,7 +28,7 @@ process.env.NODE_ENV = "development";
 process.env.SARVAM_API_KEY = "offline-only";
 delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
-const { changes, checkTranslation, otherLanguages, parts, startTranslation, translationId, keepGood } = await import(join(start, "lib/translate.ts"));
+const { changes, checkTranslation, otherLanguages, parts, startTranslation, translationId, keepGood: keepGoodPages } = await import(join(start, "lib/translate.ts"));
 const { TRANSLATIONS_PER_DAY } = await import(join(start, "lib/limits.ts"));
 const { findStory } = await import(join(start, "lib/saved.ts"));
 const { writeJson } = await import(join(start, "lib/store.ts"));
@@ -101,6 +101,23 @@ test("sarvam-105b corrects each new translation once, before it is narrated", as
   assert.equal(count("/chat/completions"), 2, "opening it again must not review it again");
 });
 
+test("a page that loses a sentence keeps Mayura's words in the saved book and the narration", async (t) => {
+  const { calls } = sarvam(t, { edit: ({ title, pages }) => ({ title, pages: pages.with(0, "ಹುಲಿ ಹಿಂತಿರುಗಿ ಬಂತು.").with(1, "ಒಂದು ಹೊಸ ಕಥೆ.") }) });
+  const id = "3".repeat(32);
+  const story = JSON.parse(seed);
+  await writeJson(`stories/${id}.json`, { ...story, id, sample: false });
+  const answer = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    if (url.endsWith("/translate") && JSON.parse(init.body).input === story.pages[0].text) return Response.json({ translated_text: "ಹುಲಿ ಹಿಂತಿರುಗಿ ಬಂತು. ಆಕೆ ಹಾಲು ಕೊಟ್ಟಳು." });
+    return answer(url, init);
+  });
+  await (await startTranslation(id, "kn-IN", false)).run();
+  const saved = await findStory(translationId(id, "kn-IN"));
+  assert.equal(saved.pages[0].text, "ಹುಲಿ ಹಿಂತಿರುಗಿ ಬಂತು. ಆಕೆ ಹಾಲು ಕೊಟ್ಟಳು.");
+  assert.equal(saved.pages[1].text, "ಒಂದು ಹೊಸ ಕಥೆ.", "corrections on other pages stay");
+  assert.ok(calls.some(({ path, body }) => path.includes("text-to-speech") && body.text === saved.pages[0].text));
+});
+
 test("a review that drops a page is ignored, and Mayura's words are kept", async (t) => {
   sarvam(t, { edit: ({ title, pages }) => ({ title, pages: pages.slice(1) }) });
   const id = "2".repeat(32);
@@ -112,6 +129,7 @@ test("a review that drops a page is ignored, and Mayura's words are kept", async
 });
 
 test("a corrected page that is damaged is thrown out", () => {
+  const keepGood = (pages, before, originals = before) => keepGoodPages(pages, before, originals);
   const before = ["The tigre agreed. She fed it.", "She returned to the tiger."];
   assert.deepEqual(keepGood(["She came back. She asked the cows.", "She came back."], before), before);
   assert.deepEqual(keepGood(["The tiger agreed. She fed it.", "She came back."], before), ["The tiger agreed. She fed it.", "She came back."]);
@@ -120,6 +138,10 @@ test("a corrected page that is damaged is thrown out", () => {
   assert.deepEqual(keepGood([long[1], long[0]], long), long, "swapped pages are refused");
   assert.deepEqual(keepGood(["The tiger agreed.", long[1]], long), long, "a page that lost two sentences is refused");
   assert.deepEqual(keepGood(["Run! He ran.", "Run! He hid."], ["Run! He run.", "Run! He hide."]), ["Run! He ran.", "Run! He hid."], "a line the story repeats is fine");
+  assert.deepEqual(keepGood(["The tiger agreed. She fed her calf.", long[1]], long), long, "a page that lost one sentence is refused");
+  assert.deepEqual(keepGood(["The tiger agreed. The tiger agreed. The cows listened.", long[1]], long), long, "a page that repeats itself is refused");
+  assert.deepEqual(keepGood(["Run! Run! He hid."], ["Run! Run! He hide."]), ["Run! Run! He hid."], "a refrain is fine");
+  assert.deepEqual(keepGood(["She fed her calf and left."], ["She fed calf. She left."], ["She fed her calf and left."]), ["She fed her calf and left."], "joining what Mayura split is fine");
 });
 
 test("a committed sample translation opens without storage, credits or the daily limit", async (t) => {

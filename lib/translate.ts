@@ -96,6 +96,8 @@ export function changes(before: Words, after: Words): Review["changes"] {
 const SCRIPTS = ["Devanagari", "Bengali", "Gujarati", "Kannada", "Malayalam", "Oriya", "Gurmukhi", "Tamil", "Telugu", "Latin"].map((name) => new RegExp(`(?=\\p{L})\\p{Script=${name}}`, "u"));
 
 const wordsIn = (text: string) => new Set(text.match(/[\p{L}\p{M}]+/gu));
+/** How many sentences in a page say the same as an earlier one. */
+const repeats = (page: string) => sentences(page).length - new Set(sentences(page)).size;
 /** How many of the first text's words are in the second, from 0 to 1. */
 function shared(a: string, b: string) {
   const [first, second] = [wordsIn(a), wordsIn(b)];
@@ -104,15 +106,16 @@ function shared(a: string, b: string) {
 
 /**
  * Keeps Mayura's words for a page the review damaged. It once copied a sentence from the next page over what really
- * happened, and once put a letter from another script inside a word. This also refuses pages that lost two or more
- * sentences, or that match another page much better than their own.
+ * happened, and once put a letter from another script inside a word. This also refuses pages that lost a sentence, or
+ * repeat one the original doesn't (#143), or that match another page much better than their own.
  */
-export function keepGood(pages: string[], before: string[]) {
+export function keepGood(pages: string[], before: string[], originals: string[]) {
   const counts = new Map<string, number>();
   for (const page of pages) for (const sentence of new Set(sentences(page))) counts.set(sentence, (counts.get(sentence) ?? 0) + 1);
   return pages.map((page, i) => (sentences(page).some((sentence) => counts.get(sentence)! > 1 && !before[i].includes(sentence))
     || SCRIPTS.some((script) => script.test(page) && !script.test(before[i]))
-    || sentences(page).length <= sentences(before[i]).length - 2
+    || sentences(page).length < Math.min(sentences(before[i]).length, sentences(originals[i]).length)
+    || repeats(page) > Math.max(repeats(before[i]), repeats(originals[i]))
     || before.some((other) => shared(page, other) > shared(page, before[i]) + 0.25) ? before[i] : page));
 }
 
@@ -159,7 +162,7 @@ Reply with JSON only, in exactly this layout, with every page in order:
     const pages = reviewed?.map(({ page, text }, i) => (page === i + 1 ? (text ?? "") : ""));
     const similar = (now: unknown, old: string) => typeof now === "string" && now.trim().length > old.length / 2 && now.length < old.length * 3;
     if (!similar(title, words.title) || pages?.length !== words.pages.length || !pages.every((page, i) => similar(page, words.pages[i]))) throw new Error("Review rejected");
-    const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages) };
+    const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages, story.pages.map((page) => page.text)) };
     return { words: after, review: { model: "sarvam-105b", done: true, tokens, changes: changes(words, after) } };
   } catch (error) {
     console.error("Translation not reviewed:", story.id, language, error);
