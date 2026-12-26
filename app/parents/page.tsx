@@ -27,6 +27,8 @@ export default function Parents() {
   const [problem, setProblem] = useState<"browser" | "failed" | null>(null);
   const [ticked, setTicked] = useState(false);
   const [adding, setAdding] = useState(false);
+  /** The child just added, so the page can say it worked. */
+  const [added, setAdded] = useState<string>();
   const [name, setName] = useState("");
   const [age, setAge] = useState<string>();
   /** A child's id, or "all". Deleting always asks first. */
@@ -66,6 +68,7 @@ export default function Parents() {
         setLinked(undefined);
         setAdding(false);
         setDeleting(undefined);
+        setAdded(undefined);
         setName(saved.nickname ?? "");
         setAge(saved.age);
         if (who) refresh(api, who).catch(() => { if (current.current === who.uid) setProblem("failed"); });
@@ -92,6 +95,7 @@ export default function Parents() {
 
   const forget = () => { putOnPhone(NOTHING); setPhoneChild(null); };
   const remove = (which: string) => run(async (api) => {
+    setAdded(undefined);
     if (which === "all") {
       await api.deleteEverything(parent!);
       if (linked) forget();
@@ -116,6 +120,7 @@ export default function Parents() {
     await api.addChild(parent!.uid, name.trim().slice(0, 30), age, start);
     if (used) putOnPhone(NOTHING);
     setAdding(false);
+    setAdded(name.trim());
     setName("");
   });
 
@@ -177,12 +182,14 @@ export default function Parents() {
         </>}
 
         {parent && agreed && <>
+          {added && linked && <p role="status"><strong>✓ {t(`${added} is saved.`, `${added} की जानकारी सेव हो गई।`, `${added} ಮಾಹಿತಿ ಉಳಿದಿದೆ.`)}</strong> {t("Their reading and stars from now on are saved too.", "अब से उनकी पढ़ाई और सितारे भी सेव होंगे।", "ಇನ್ನು ಮುಂದೆ ಅವರ ಓದು ಮತ್ತು ನಕ್ಷತ್ರಗಳೂ ಉಳಿಯುತ್ತವೆ.")}</p>}
           {children.map((child) => (
             <section key={child.id} className={styles.confirm}>
               <strong>{child.name}</strong>
               {child.age && <p>{AGES.find(({ value }) => value === child.age)?.label[language]}</p>}
               {about(child)}
-              {child.id === linked ? <p>✓ {t("Reading on this phone", "इस फ़ोन पर पढ़ रहे हैं", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಓದುತ್ತಿದ್ದಾರೆ")}</p>
+              {child.id === linked ? <><p>✓ {t("Reading on this phone", "इस फ़ोन पर पढ़ रहे हैं", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಓದುತ್ತಿದ್ದಾರೆ")}</p>
+                  <Link className="button" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link></>
                 : <button className="button quiet" disabled={busy} onClick={() => void useHere(child)}>{t("Use on this phone", "इस फ़ोन पर चुनें", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಿ")}</button>}
               {deleting === child.id ? sure(child.id, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
                 : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.id)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
