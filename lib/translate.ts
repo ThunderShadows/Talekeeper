@@ -95,15 +95,25 @@ export function changes(before: Words, after: Words): Review["changes"] {
 
 const SCRIPTS = ["Devanagari", "Bengali", "Gujarati", "Kannada", "Malayalam", "Oriya", "Gurmukhi", "Tamil", "Telugu", "Latin"].map((name) => new RegExp(`(?=\\p{L})\\p{Script=${name}}`, "u"));
 
+const wordsIn = (text: string) => new Set(text.match(/[\p{L}\p{M}]+/gu));
+/** How many of the first text's words are in the second, from 0 to 1. */
+function shared(a: string, b: string) {
+  const [first, second] = [wordsIn(a), wordsIn(b)];
+  return [...first].filter((word) => second.has(word)).length / Math.max(first.size, 1);
+}
+
 /**
  * Keeps Mayura's words for a page the review damaged. It once copied a sentence from the next page over what really
- * happened, and once put a letter from another script inside a word.
+ * happened, and once put a letter from another script inside a word. This also refuses pages that lost two or more
+ * sentences, or that match another page much better than their own.
  */
 export function keepGood(pages: string[], before: string[]) {
   const counts = new Map<string, number>();
   for (const page of pages) for (const sentence of new Set(sentences(page))) counts.set(sentence, (counts.get(sentence) ?? 0) + 1);
   return pages.map((page, i) => (sentences(page).some((sentence) => counts.get(sentence)! > 1 && !before[i].includes(sentence))
-    || SCRIPTS.some((script) => script.test(page) && !script.test(before[i])) ? before[i] : page));
+    || SCRIPTS.some((script) => script.test(page) && !script.test(before[i]))
+    || sentences(page).length <= sentences(before[i]).length - 2
+    || before.some((other) => shared(page, other) > shared(page, before[i]) + 0.25) ? before[i] : page));
 }
 
 /**
@@ -143,13 +153,13 @@ Reply with JSON only, in exactly this layout, with every page in order:
           pages: words.pages.map((translation, i) => ({ page: i + 1, original: story.pages[i].text, translation })),
         })}\n</book>` },
       ],
-    }, 150_000);
+    }, 100_000);
     tokens = reply.usage?.completion_tokens ?? 0;
     const { title, pages: reviewed } = parseJson(reply) as { title?: string; pages?: { page?: number; text?: string }[] };
     const pages = reviewed?.map(({ page, text }, i) => (page === i + 1 ? (text ?? "") : ""));
-    const similar = (now: unknown, old: string) => typeof now === "string" && now.trim().length > old.length / 3 && now.length < old.length * 3;
+    const similar = (now: unknown, old: string) => typeof now === "string" && now.trim().length > old.length / 2 && now.length < old.length * 3;
     if (!similar(title, words.title) || pages?.length !== words.pages.length || !pages.every((page, i) => similar(page, words.pages[i]))) throw new Error("Review rejected");
-    const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim()), words.pages) };
+    const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages) };
     return { words: after, review: { model: "sarvam-105b", done: true, tokens, changes: changes(words, after) } };
   } catch (error) {
     console.error("Translation not reviewed:", story.id, language, error);

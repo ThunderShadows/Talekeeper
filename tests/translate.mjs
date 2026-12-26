@@ -116,6 +116,9 @@ test("a corrected page that is damaged is thrown out", () => {
   assert.deepEqual(keepGood(["She came back. She asked the cows.", "She came back."], before), before);
   assert.deepEqual(keepGood(["The tiger agreed. She fed it.", "She came back."], before), ["The tiger agreed. She fed it.", "She came back."]);
   assert.deepEqual(keepGood(["மனம் ಕரைந்தது."], ["மனம் கரைந்தது."]), ["மனம் கரைந்தது."], "a letter from another script is refused");
+  const long = ["The tiger agreed. She fed her calf. The cows listened.", "She returned to the tiger. His heart melted. He let her go."];
+  assert.deepEqual(keepGood([long[1], long[0]], long), long, "swapped pages are refused");
+  assert.deepEqual(keepGood(["The tiger agreed.", long[1]], long), long, "a page that lost two sentences is refused");
   assert.deepEqual(keepGood(["Run! He ran.", "Run! He hid."], ["Run! He run.", "Run! He hide."]), ["Run! He ran.", "Run! He hid."], "a line the story repeats is fine");
 });
 
