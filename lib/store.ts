@@ -50,6 +50,7 @@ export async function readJustSaved<T>(name: string, { failIfStale = false } = {
 
 export async function writeJson(name: string, value: unknown) {
   const text = JSON.stringify(value);
+  remembered.delete(name);
   if (storageMode() === "blob") {
     await put(name, text, { access: "public", contentType: "application/json", allowOverwrite: true, cacheControlMaxAge: 60 });
     return;
@@ -61,33 +62,77 @@ export async function writeJson(name: string, value: unknown) {
 
 /** Deletes stored files. Names that don't exist are ignored. */
 export async function deleteStored(names: string[]) {
+  for (const name of names) remembered.delete(name);
   if (storageMode() === "blob") await del(names);
   else await Promise.all(names.map((name) => rm(path.join(".data", name), { force: true })));
 }
 
-let localQueue: Promise<unknown> = Promise.resolve();
+/** The last change waiting for each file. */
+const queues = new Map<string, Promise<unknown>>();
+
+/** What this server last saved with updateJson. Reading a file straight after saving it can return an old copy for up to a minute. */
+const remembered = new Map<string, { text: string; etag: string }>();
+const MOST_REMEMBERED = 100;
+
+function remember(name: string, text: string, etag: string | undefined) {
+  remembered.delete(name);
+  if (!etag) return;
+  if (remembered.size >= MOST_REMEMBERED) remembered.delete(remembered.keys().next().value!);
+  remembered.set(name, { text, etag });
+}
+
+/** Asks the store itself, not the cache, which version of a file it has. Returns null if the file doesn't exist. */
+async function savedVersion(name: string) {
+  try {
+    return (await head(name)).etag;
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return null;
+    throw error;
+  }
+}
 
 /**
  * Changes a stored JSON file safely when several requests do it at once.
  * With Blob, the write only succeeds if nobody changed the file since we read it. Otherwise we read again.
+ * `change` can run more than once. One server changes a file one request at a time, so its own requests never clash.
  */
-export async function updateJson<T>(name: string, empty: T, change: (value: T) => T): Promise<void> {
-  if (storageMode() !== "blob") {
-    const turn = localQueue.then(async () => writeJson(name, change((await readJson<T>(name)) ?? empty)));
-    localQueue = turn.catch(() => {});
-    return turn;
+export function updateJson<T>(name: string, empty: T, change: (value: T) => T): Promise<void> {
+  const turn = (queues.get(name) ?? Promise.resolve()).then(async () => {
+    if (storageMode() === "blob") return updateBlob(name, empty, change);
+    return writeJson(name, change((await readJson<T>(name)) ?? empty));
+  });
+  const settled = turn.catch(() => {}).then(() => { if (queues.get(name) === settled) queues.delete(name); });
+  queues.set(name, settled);
+  return turn;
+}
+
+async function updateBlob<T>(name: string, empty: T, change: (value: T) => T): Promise<void> {
+  const options = { access: "public", contentType: "application/json", cacheControlMaxAge: 60 } as const;
+  const last = remembered.get(name);
+  if (last) {
+    // Try what this server saved last. If another server has changed the file since, the store refuses it.
+    let text: string | null = null;
+    try {
+      text = JSON.stringify(change(JSON.parse(last.text) as T));
+    } catch (error) {
+      if ((await savedVersion(name)) === last.etag) throw error;
+    }
+    try {
+      if (text !== null) return remember(name, text, (await put(name, text, { ...options, ifMatch: last.etag })).etag);
+    } catch (error) {
+      if (!(error instanceof BlobPreconditionFailedError || error instanceof BlobNotFoundError)) throw error;
+    }
+    remembered.delete(name);
   }
   for (let attempt = 0; attempt < 8; attempt++) {
     const found = await get(name, { access: "public", useCache: false });
     const current = found?.stream ? ((await new Response(found.stream).json()) as T) : null;
     const text = JSON.stringify(change(current ?? empty));
-    const options = { access: "public", contentType: "application/json", cacheControlMaxAge: 60 } as const;
     try {
-      await put(name, text, found ? { ...options, ifMatch: found.blob.etag } : options);
-      return;
+      return remember(name, text, (await put(name, text, found ? { ...options, ifMatch: found.blob.etag } : options)).etag);
     } catch (error) {
-      // A first write fails if another request created the file a moment earlier.
-      const lostRace = error instanceof BlobPreconditionFailedError || (!found && (await get(name, { access: "public", useCache: false })) !== null);
+      // A first write fails if another request created the file a moment earlier. The cache may still call it missing.
+      const lostRace = error instanceof BlobPreconditionFailedError || (!found && (await savedVersion(name)) !== null);
       if (!lostRace) throw error;
       await new Promise((resolve) => setTimeout(resolve, 50 + Math.random() * 200 * (attempt + 1)));
     }
