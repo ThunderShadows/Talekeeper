@@ -10,6 +10,7 @@ import { ShareShelf } from "./share-shelf";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
 import { SETUP_LIVE, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
+import { phoneChild } from "@/lib/profiles";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -32,7 +33,7 @@ function subscribe(update: () => void) {
 }
 const shelfState = () => ({
   date: indianDate(), reading: loadReading(), shelf: loadShelf(), quiz: loadScores(),
-  setup: loadSetup(), pick: loadPick(), hash: location.hash, marked: bookmarks(),
+  setup: loadSetup(), pick: loadPick(), hash: location.hash, marked: bookmarks(), child: !!phoneChild(),
 });
 
 type ShelfState = ReturnType<typeof shelfState>;
@@ -123,14 +124,17 @@ function ReadingWeek({ days, date, language, t }: { days: ReadingDays; date: str
 export function Stories({ stories }: { stories: Book[] }) {
   // The server doesn't know what this child has read, so today's story appears once the page has loaded.
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const { date, reading, shelf, quiz, setup, pick, hash, marked }: ShelfState = saved === null
-    ? { date: "", reading: "", shelf: "", quiz: "", setup: "", pick: "", hash: "", marked: [] }
+  const { date, reading, shelf, quiz, setup, pick, hash, marked, child }: ShelfState = saved === null
+    ? { date: "", reading: "", shelf: "", quiz: "", setup: "", pick: "", hash: "", marked: [], child: false }
     : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
   const prefs = parseSetup(setup);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
   const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days));
+  // After today's story, the way forward is one they haven't read today.
+  const next = saved === null || !days[date]?.length ? undefined
+    : todaysStory([...family, ...stories].filter(({ id }) => !days[date].includes(id)), days, date, null, (story) => interest(story, prefs.stories, days));
   const done = !!today && !!days[date]?.includes(today.id);
 
   const [temporary, setTemporary] = useState<SetupLanguage>();
@@ -210,7 +214,9 @@ export function Stories({ stories }: { stories: Book[] }) {
           <ReadingWeek days={days} date={date} language={language} t={t} />
           <h3>{streak} {t(streak === 1 ? "day in a row" : "days in a row", "दिन लगातार", "ದಿನಗಳು ಸತತವಾಗಿ")}</h3>
           <p>{days[date]?.length ? t("You read today! Come back tomorrow.", "शाबाश! कल फिर पढ़ना।", "ಇಂದು ಓದಿದ್ದೀರಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.") : t("Finish a book to grow your streak.", "एक कहानी पूरी करें।", "ಒಂದು ಕಥೆ ಓದಿ ಮುಗಿಸಿ.")}</p>
-          <a className="pill" href="#home">{t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")} <Icon name="next" /></a>
+          {next ? <Link className="pill" href={`/read/${next.id}`}>{t("Read the next story", "अगली कहानी पढ़ें", "ಮುಂದಿನ ಕಥೆ ಓದಿ")} <Icon name="next" /></Link>
+            : <a className="pill" href="#home">{t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")} <Icon name="next" /></a>}
+          {child && <p><Link href="/parents">{t("For parents: what your child remembers", "माता-पिता के लिए: बच्चे को क्या याद रहा", "ಪೋಷಕರಿಗಾಗಿ: ಮಗುವಿಗೆ ಏನು ನೆನಪಿದೆ")} <Icon name="next" size={18} /></Link></p>}
         </div>
       ) : (
         <section>

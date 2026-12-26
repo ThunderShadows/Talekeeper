@@ -74,7 +74,11 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
   }, [id, answersFrom, quiz.length]);
 
-  const pick = <PickTomorrow id={id} samples={samples} />;
+  // Shown once the story check is done. The next step is always forward.
+  const pick = <>
+    <PickTomorrow id={id} samples={samples} />
+    <Link className="button" href="/#progress"><Icon name="next" /><span lang="hi">मेरी प्रगति देखें</span><small>See my progress</small></Link>
+  </>;
   return (
     <div className="reader">
       <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setProblem(true)} />
@@ -84,8 +88,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
           {quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom}>{pick}</Quiz> : (
             <><p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>{pick}</>
           )}
-          <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
-          <Link className="button quiet" href="/#books"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>
+          <button className="button quiet" style={{ gridColumn: "1 / -1" }} onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
         </>
       ) : (
         <>
