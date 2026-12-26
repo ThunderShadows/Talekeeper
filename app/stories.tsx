@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
-import { BookCover } from "./book-cover";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
+import { BookCover } from "./book-cover";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 

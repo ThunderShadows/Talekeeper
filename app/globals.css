@@ -76,11 +76,14 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .share .button { margin-bottom: 0.9rem; }
 .book-cover { display: block; width: 100%; height: auto; border-radius: 0.9rem; }
 .today .book-cover { margin-top: 1rem; }
-.reading .book-cover { width: min(40%, 12rem); float: right; margin: 0.5rem 0 0.5rem 1rem; }
+.reading .book-cover { margin: 0.5rem auto 0.75rem; max-width: 24rem; }
 .reading h1 { font-size: clamp(1.5rem, 6.5vw, 2.25rem); overflow-wrap: anywhere; }
-.reading .reader { clear: both; }
-.feature .book-cover { margin: 0; }
-.feature .book-cover + h3 { min-height: 0; padding: 0.75rem 0 0; background: none; outline: none; color: inherit; }
+.feature { overflow: hidden; }
+.feature .book-cover {
+  width: calc(100% + 2rem); margin: -1rem -1rem 0; border-radius: 0;
+  mask-image: linear-gradient(black 78%, transparent);
+}
+.feature .book-cover + h3 { min-height: 0; padding: 0.25rem 0 0; background: none; outline: none; color: inherit; }
 .feature .book-cover + h3::before, .feature .book-cover + h3::after { content: none; }
 .shelf article .book-cover { margin-bottom: 0.75rem; }
 .share textarea { width: 100%; margin-top: 0.4rem; padding: 0.6rem; border: 2px solid #6b768c; border-radius: 0.6rem; font: inherit; font-size: 1rem; }
