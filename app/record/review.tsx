@@ -20,20 +20,24 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (t
   const [who, setWho] = useState<(typeof TELLERS)[number] | null>(null);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"expired" | "failed" | null>(null);
   const [confirming, setConfirming] = useState(false);
   const teller = name.trim() || who?.hi;
 
   async function send(url: string, init: RequestInit, then: (reply: Response) => void | Promise<void>) {
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try {
       const response = await fetch(url, init);
+      if (response.status === 410) {
+        setFailed("expired");
+        return setBusy(false);
+      }
       if (!response.ok) throw new Error(`${url} returned ${response.status}`);
       await then(response);
     } catch (error) {
       console.error(error);
-      setFailed(true);
+      setFailed("failed");
       setBusy(false);
     }
   }
@@ -73,9 +77,10 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (t
         <input type="text" value={name} maxLength={40} autoComplete="off" onChange={(event) => setName(event.target.value)} />
       </label>
 
-      {failed && <p className="problem" role="alert"><span lang="hi">यह नहीं हो पाया। इंटरनेट देखकर दोबारा कोशिश करें।</span><small>That didn&apos;t work. Check the internet and try again.</small></p>}
+      {failed === "expired" && <p className="problem" role="alert"><span lang="hi">यह किताब एक दिन से ज़्यादा पुरानी है, इसलिए अब सेव नहीं हो सकती। कृपया कहानी फिर से सुनाइए।</span><small>This book is more than a day old, so it can&apos;t be saved any more. Please tell the story again.</small></p>}
+      {failed === "failed" && <p className="problem" role="alert"><span lang="hi">यह नहीं हो पाया। इंटरनेट देखकर दोबारा कोशिश करें।</span><small>That didn&apos;t work. Check the internet and try again.</small></p>}
       {!teller && <p className="hint"><span lang="hi">किताब सेव करने के लिए बताइए कि कहानी किसने सुनाई।</span><small>To save the book, choose who told the story.</small></p>}
-      <button className="button" onClick={save} disabled={busy || !teller}><span lang="hi">किताब सेव करें</span><small>Save this book</small></button>
+      <button className="button" onClick={save} disabled={busy || !teller || failed === "expired"}><span lang="hi">किताब सेव करें</span><small>Save this book</small></button>
 
       {confirming ? (
         <button className="button danger" onClick={() => send(`/api/stories/${book.id}`, { method: "DELETE" }, onDiscarded)} disabled={busy}>
