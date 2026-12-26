@@ -3,7 +3,7 @@ import timers from "node:timers/promises";
 
 const API = "https://api.sarvam.ai";
 
-export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed";
+export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed";
 
 export class SarvamError extends Error {
   constructor(readonly status: number, detail: string) {

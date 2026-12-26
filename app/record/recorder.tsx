@@ -10,7 +10,7 @@ import { ShareStory } from "../share-story";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
-type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed" };
+type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed" };
 type Limit = "day-limit" | "device-limit";
 type Message = { hi: string; en: string };
 
@@ -30,6 +30,7 @@ const messages = {
   paused: { hi: "अभी नई किताबें नहीं बन सकतीं। आपकी कहानी सेव है। थोड़ी देर बाद कोशिश करें।", en: "We can't make new books right now. Your story is saved. Please try again later." },
   offline: { hi: "इंटरनेट नहीं चल रहा। आपकी कहानी सेव है। इंटरनेट आने पर फिर कोशिश करें।", en: "There's no internet. Your story is saved. Try again when you're back online." },
   slow: { hi: "इसमें ज़्यादा समय लग रहा है। आपकी कहानी सेव है। थोड़ी देर बाद फिर कोशिश करें।", en: "This is taking longer than usual. Your story is saved. Please try again in a little while." },
+  expired: { hi: "यह किताब एक दिन से ज़्यादा पुरानी है, इसलिए अब सेव नहीं हो सकती। कृपया कहानी फिर से सुनाइए।", en: "This book is more than a day old, so it can't be saved any more. Please tell the story again." },
   makeFailed: { hi: "कहानी की किताब नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't make your storybook. Your story is saved, so please try again." },
   narrateFailed: { hi: "किताब की आवाज़ नहीं बन सकी। आपकी कहानी सेव है, दोबारा कोशिश करें।", en: "We couldn't add the narration. Your story is saved, so please try again." },
   writeFailed: { hi: "कहानी लिखी नहीं जा सकी। आपकी रिकॉर्डिंग सेव है, दोबारा कोशिश करें।", en: "We couldn't write down your story. Your recording is saved, so please try again." },
@@ -243,7 +244,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       }
       const why = reply.problem;
       if (why === "day-limit" || why === "device-limit") return setReached(why);
-      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : reply.status === "working" ? messages.slow : failed);
+      setProblem(why === "silent" ? messages.silent : why === "short" ? messages.short : why === "expired" ? messages.expired : why === "busy" ? messages.busy : why === "credits" || why === "setup" ? messages.paused : reply.status === "working" ? messages.slow : failed);
     } catch (error) {
       console.error(error);
       if (!mounted.current) return;
@@ -338,7 +339,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
 
       {step === "stuck" && (
         <>
-          {saved && problem !== messages.silent && problem !== messages.short && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
+          {saved && problem !== messages.silent && problem !== messages.short && problem !== messages.expired && <button className="button" onClick={() => void write(saved, true)}><Both hi="फिर से कोशिश करें" en="Try again" /></button>}
           <button className="button quiet" onClick={startOver}><Both hi="दोबारा रिकॉर्ड करें" en="Record again" /></button>
         </>
       )}

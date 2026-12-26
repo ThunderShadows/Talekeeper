@@ -1,20 +1,27 @@
-import { issueSignedToken, list } from "@vercel/blob";
+import { issueSignedToken, list, type ListBlobResultBlob } from "@vercel/blob";
 import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
+import { after } from "next/server";
+import { cleanUp } from "@/lib/clean-up";
 import { currentLimit } from "@/lib/limits";
-import { EXTENSIONS, MAX_BYTES } from "@/lib/recording";
+import { ENDINGS, EXTENSIONS, MAX_BYTES } from "@/lib/recording";
 
 // Going over Vercel Blob's free 1 GB locks us out for 30 days, so new uploads stop well before that.
 const STORE_LIMIT_BYTES = 700 * 1024 * 1024;
 
+const UPLOAD_NAME = new RegExp(`^recordings/recording\\.(?:${ENDINGS})$`);
+
+/** Lists the store to add up its size. The same list shows what was abandoned, so clearing that up needs no extra listing. */
 async function storeIsFull() {
-  let total = 0;
+  const files: ListBlobResultBlob[] = [];
   let cursor: string | undefined;
   do {
     const page = await list({ cursor, limit: 1000 });
-    total += page.blobs.reduce((sum, blob) => sum + blob.size, 0);
+    files.push(...page.blobs);
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
-  return total > STORE_LIMIT_BYTES;
+  // Runs after the reply, so nobody waits for it, and a failure can't stop their recording.
+  after(() => cleanUp(files).catch((error) => console.error("Clean-up failed:", error)));
+  return files.reduce((sum, file) => sum + file.size, 0) > STORE_LIMIT_BYTES;
 }
 
 /** Gives the phone a short-lived permission to upload one recording straight to Vercel Blob. */
@@ -27,7 +34,7 @@ export async function POST(request: Request) {
       // Only used to check "upload finished" messages, which we don't ask for. Older stores don't have this key.
       webhookPublicKey: process.env.BLOB_WEBHOOK_PUBLIC_KEY || "not-used",
       getSignedToken: async (pathname) => {
-        if (!/^recordings\/recording\.[a-z0-9]{2,4}$/.test(pathname)) throw new Error("Unexpected file name");
+        if (!UPLOAD_NAME.test(pathname)) throw new Error("Unexpected file name");
         if (await currentLimit()) throw new Error("Daily limit reached");
         if (await storeIsFull()) throw new Error("Storage is nearly full");
         const token = await issueSignedToken({

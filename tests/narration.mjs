@@ -19,7 +19,7 @@ const { startNarration, checkNarration, narratePage } = await import("../lib/nar
 const { writeJson } = await import("../lib/store.ts");
 const audio = await readFile("seed/storybooks/sher-aur-khargosh/page-1.mp3", "base64");
 const id = "a".repeat(32);
-const draft = { id, language: "hi-IN", pages: ["एक", "दो", "तीन"].map(text => ({ text })) };
+const draft = { id, language: "hi-IN", createdAt: new Date().toISOString(), pages: ["एक", "दो", "तीन"].map(text => ({ text })) };
 
 test("resume only missing pages and never synthesize during playback", async t => {
   const cwd = process.cwd();

@@ -27,7 +27,7 @@ export default async function ReadPage(props: Props) {
     <main className="reading">
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <h1 lang={story.language}>{story.title}</h1>
-      {story.sample && <SampleLabel full />}
+      {story.sample && <SampleLabel />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
       <Reader pages={story.pages} language={story.language} quiz={story.quiz} />
