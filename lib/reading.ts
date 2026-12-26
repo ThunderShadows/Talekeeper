@@ -57,9 +57,10 @@ const waitingOn = (day: string, pick: Pick | null, days: ReadingDays) =>
 /** What the child will find tomorrow because they picked it. */
 export const pickForTomorrow = (pick: Pick | null, days: ReadingDays, today: string) => waitingOn(dayAfter(today), pick, days);
 
-type Likes<T> = (story: T) => boolean;
+/** A higher number wins a tie. */
+type Likes<T> = (story: T) => boolean | number;
 
-/** Never-read stories first, then the ones read longest ago. Liked ones win a tie. Later dates are ignored, because a phone's clock may have been wrong. */
+/** Never-read stories first, then the ones read longest ago. Better liked ones win a tie. Later dates are ignored, because a phone's clock may have been wrong. */
 function inOrder<T extends { id: string }>(stories: T[], days: ReadingDays, before: string, likes: Likes<T>): T[] {
   const lastRead = (id: string) => Object.keys(days).filter((day) => day < before && days[day].includes(id)).sort().at(-1) ?? "";
   const ranked = stories.map((story) => ({ story, last: lastRead(story.id), liked: likes(story) }));

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { suits } from "@/lib/genres";
+import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
-import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
+import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon } from "./ui-icon";
 import { SETUP_LIVE, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
@@ -44,11 +44,16 @@ function Title({ story, t }: { story: ShelfItem; t: Translate }) {
 function Progress({ days, scores, t }: { days: ReadingDays; scores: Scores; t: Translate }) {
   const finished = storiesFinished(days);
   if (finished === 0) return null;
-  const { right, questions } = totalScore(scores);
+  const stars = totalStars(scores);
   return (
     <section className="progress" aria-label={t("Your reading", "आपकी पढ़ाई", "ನಿಮ್ಮ ಓದು")}>
       <p><strong>{finished}</strong>{t(finished === 1 ? "Story finished" : "Stories finished", "पूरी कहानियाँ", "ಓದಿದ ಕಥೆಗಳು")}</p>
-      {questions > 0 && <p><strong>{right}/{questions}</strong>{t("Correct answers", "सही जवाब", "ಸರಿಯಾದ ಉತ್ತರಗಳು")}</p>}
+      {stars > 0 && (
+        <p>
+          <strong>{stars} ★</strong>{t("Stars", "सितारे", "ನಕ್ಷತ್ರಗಳು")}
+          {stars < PICK_STARS && <small>{t(`Pick tomorrow's story at ${PICK_STARS}`, `${PICK_STARS} होने पर कल की कहानी चुनें`, `${PICK_STARS} ಆದಾಗ ನಾಳೆಯ ಕಥೆ ಆರಿಸಿ`)}</small>}
+        </p>
+      )}
     </section>
   );
 }
@@ -78,7 +83,7 @@ export function Stories({ stories }: { stories: ShelfItem[] }) {
   const family = parseShelf(shelf);
   const prefs = parseSetup(setup);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
-  const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => suits(story, prefs.stories));
+  const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days));
   const others = (list: ShelfItem[]) => list.filter(({ id }) => id !== today?.id);
   const done = !!today && !!days[date]?.includes(today.id);
 

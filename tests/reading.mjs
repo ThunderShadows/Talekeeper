@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readdir } from "node:fs/promises";
-import { suits } from "../lib/genres.ts";
+import { interest, suits } from "../lib/genres.ts";
 import { indianDate, loadPick, loadReading, markRead, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
@@ -137,4 +137,17 @@ test("the picker only promises what home will open the next day", () => {
     assert.equal(new Set(shown).size, 2);
     assert.ok(shown.includes(todaysStory(five, days, "2026-12-29", { id, on }).id), `${id} ${on}`);
   }
+});
+
+test("the feed puts family first, then chosen kinds, then kinds the child reads more", () => {
+  const sample = (id) => ({ id, sample: true });
+  const all = ["bandar-aur-magarmachh", "elephants-and-mice", "neela-siyar", "punyakoti", "sher-aur-khargosh"].map(sample);
+  const first = (days, liked, stories = all) => todaysStory(stories, days, "2026-12-28", null, (story) => interest(story, liked, days)).id;
+  assert.equal(first({}, undefined), "bandar-aur-magarmachh", "nothing known, so the usual order");
+  const adventure = { "2026-12-27": ["bandar-aur-magarmachh"] };
+  assert.equal(first(adventure, undefined), "sher-aur-khargosh", "an adventure was read, so the other adventure is next");
+  assert.equal(first(adventure, ["funny"]), "neela-siyar", "what a parent chose comes first");
+  assert.equal(first(adventure, ["funny"], [...all, { id: "ours", sample: false }]), "ours");
+  const everything = { "2026-12-26": ["punyakoti"], "2026-12-27": all.map(({ id }) => id).filter((id) => id !== "punyakoti") };
+  assert.equal(first(everything, ["funny"]), "punyakoti", "once all are read, the oldest still comes back");
 });
