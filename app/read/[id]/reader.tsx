@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import type { Story } from "@/lib/story";
 import { Quiz } from "./quiz";
 
-export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "language" | "quiz">) {
+/** `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
+export function Reader({ pages, language, quiz, answersFrom }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
@@ -62,7 +63,7 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
 
       {finished ? (
         <>
-          {quiz.length > 0 ? <Quiz questions={quiz} language={language} /> : (
+          {quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom} /> : (
             <p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>
           )}
           <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
