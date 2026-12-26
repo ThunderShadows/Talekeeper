@@ -42,7 +42,7 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
           </h2>
         </div>
         {children}
-        <button className="button" onClick={() => { setAnswers([]); setIndex(0); }}>
+        <button className="button quiet" onClick={() => { setAnswers([]); setIndex(0); }}>
           <span lang="hi">फिर से खेलें</span><small>Play again</small>
         </button>
       </section>
