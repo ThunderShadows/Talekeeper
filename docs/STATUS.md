@@ -14,7 +14,7 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - **25 Dec, 23:00 IST:** merged the reading streak, quiz scores, README, simulated reading days, Sarvam feedback notes, demo script, submission draft, posts 3 to 5 and the narration start fix (#105). The full loop passed on the live link (#21).
 - **26 Dec, 12:30 IST:** five sample books are live: the three in #88, the Kannada one (#135) and the first Hindi one. A Hindi reader checked the two new Hindi books: "Both read well". A saved translation (#138) opened and played on the live link.
 - **Also live today:** spoken answers (#76) and the clean-up with the Discard fix (#104). A simulated voice was marked right on the live link. Listen recovers after a lost connection (#129). The main steps work in Safari's engine ([results](../tests/SAFARI.md)).
-- **27 Dec, 00:20 IST:** stars (#168) and covers (#134) are live. All 22 smoke checks and the six simulated reading days pass at e23c518. The public daily counter no longer lists book ids (#172), and Sumanth's agent deleted the old files.
+- **27 Dec, 00:20 IST:** stars (#168) and covers (#134) are live. All 22 smoke checks and the six simulated reading days pass, and again with the new home (#176) at e1f224d. The public daily counter no longer lists book ids (#172), and Sumanth's agent deleted the old files.
 - **Checked:** six books made to a parent's choices, in Hindi and English, lost no events ([details](https://github.com/ThunderShadows/Talekeeper/pull/151)).
 - **Held:** the simulated recordings (#66). The Tamil, Telugu, Bengali and Marathi stories still need someone who reads them.
 - **Needed from the team:** the questions for Checkpoints 2 to 5, and the submission instructions from Discord.

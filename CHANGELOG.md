@@ -4,6 +4,8 @@
 - **Added:** stars for the story check, 2 for a right answer and 1 for trying. At 6 stars, a child picks tomorrow's story (#166).
 - **Changed:** two questions after each story instead of three (#165).
 - **Added:** a cover picture for every book, credited in the reader (#132).
+- **Changed:** an illustrated home, with a library, bookmarks and a marigold for each day of reading. **Listen** and **Quick quiz** open straight from today's story (#175).
+- **Added:** a plain privacy page at `/privacy`, linked from home (#169).
 - **Privacy:** the public daily counter no longer lists the ids of family books, and the old files are deleted (#171).
 
 ## 26 Dec 2026

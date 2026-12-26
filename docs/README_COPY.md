@@ -31,8 +31,8 @@ The child gets one story to read each day, with the text on screen while it is r
 ## For judges: try it in two minutes
 
 1. Open https://talekeeper-theta.vercel.app on a phone.
-2. Open today's story and press **Listen**. Turn the pages, then answer the two questions. Tap **Say your answer** to answer aloud.
-3. Go back to the home screen to see the streak and stars.
+2. Press **Listen** on today's story. Turn the pages, then answer the two questions. Tap **Say your answer** to answer aloud.
+3. Go back with **All stories**, then tap **Progress** to see the streak and stars.
 4. Open a sample book and tap **Read in another language**. All 10 translations of each sample are ready.
 5. Press **Tell a story**, then open the sample book there. It works without a microphone.
 
