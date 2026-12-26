@@ -101,3 +101,4 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Orchestrator's Claude Code | Calm and Exciting styles (#150): 21 text-only trial books with the second check, and 2 full narrated books | about 50 | about 15 of the feature's 80, so about 30 used (estimate) | about 761 |
 | 26 Dec | Orchestrator's Claude Code | Live checks (#150, #157): 3 full books on the live link, which found the blank page after saving | about 21 | about 7 of the feature's 80, so about 37 used (estimate) | about 754 |
 | 26 Dec | Orchestrator's Claude Code | Story check (#165): 2 text-only books with the new 2-question instructions | 2 | about 1 of the feature's 80, so about 38 used (estimate) | about 753 |
+| 27 Dec | Codex (anshu2k24) | Illustrated home, local reading simulation and design review (#175) | 0 | 0 | Unchanged |
