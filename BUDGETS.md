@@ -61,6 +61,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Orchestrator's Claude Code | Storybook tests in Hindi, Tamil and English (#6) | 9 | 2 | 995 |
 | 25 Dec | Claude Code (gourav-banerjee7) | 3 storybooks from Hindi recordings, 2 kept (#24): 1,876 characters narrated | about 25 | 5.2 | 993.56 (143.56 of the 150 cap, before #66 and #76) |
 | 25 Dec | Claude Code (gourav-banerjee7) | One page narrated again after review, and checked with Saaras (#24) | 2 | 0.4 | about 122 of the 150 cap, counting #66 and #76 |
+| 26 Dec | Claude Code (gourav-banerjee7) | English story recorded again after its text was approved (#16), made into a book (#24), and its narration checked with Saaras | 13 | about 4.5 (estimate) | about 116 of the 150 cap, counting #66, #76 and #130 |
 | 25 Dec | Codex (anshu2k24) | SDK check, Hindi and English narration (#7), 116 characters | 7 | 0.233 | 999.767 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Tap quiz (#12), PR reviews and live mobile QA (#25) | 0 | 0 | 999.767 of project allocation |
 | 25 Dec | Orchestrator's Claude Code | Whole-flow tests, one full narrated book (#10) | 10 | 2 | 993 |
