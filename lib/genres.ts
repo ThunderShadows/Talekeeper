@@ -25,3 +25,17 @@ export function interest(story: { id: string; sample: boolean }, liked: string[]
   const read = Object.values(days).flat().flatMap((id) => GENRES[id] ?? []);
   return (suits(story, liked) ? 1_000 : 0) + read.filter((genre) => GENRES[story.id]?.includes(genre)).length;
 }
+
+/**
+ * The kind of sample a child finishes most, or undefined when no kind stands out.
+ * Counts are per sample of that kind. Otherwise "animals", which every sample has, would always win.
+ */
+export function oftenReads(days: ReadingDays): string | undefined {
+  const read = Object.values(days).flat();
+  const kinds = [...new Set(Object.values(GENRES).flat())].map((genre) => {
+    const ids = Object.keys(GENRES).filter((id) => GENRES[id].includes(genre));
+    const times = read.filter((id) => ids.includes(id)).length;
+    return { genre, times, share: times / ids.length };
+  }).sort((a, b) => b.share - a.share);
+  return kinds[0].times >= 2 && kinds[0].share > kinds[1].share ? kinds[0].genre : undefined;
+}

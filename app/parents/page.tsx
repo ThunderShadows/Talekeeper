@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Parent } from "@/lib/account";
 import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "@/lib/profiles";
+import { parentView } from "@/lib/parent-view";
 import { QUESTIONS, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import styles from "../setup/setup.module.css";
 
 type Account = typeof import("@/lib/account");
 const AGES = QUESTIONS[0].choices;
+const GENRE_NAMES = QUESTIONS[1].choices;
 
 /** Optional sign-in for a parent, to keep a child's reading across phones. */
 export default function Parents() {
@@ -106,6 +108,25 @@ export default function Parents() {
     setName("");
   });
 
+  const about = (child: Child) => {
+    const { finished, days, stars, strong, often } = parentView(child.progress);
+    const says = {
+      remember: t("Remembers events well", "घटनाएँ अच्छी तरह याद रखते हैं", "ಘಟನೆಗಳನ್ನು ಚೆನ್ನಾಗಿ ನೆನಪಿಡುತ್ತಾರೆ"),
+      detail: t("Notices names and details", "नाम और छोटी बातें ध्यान में रखते हैं", "ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ಗಮನಿಸುತ್ತಾರೆ"),
+      feeling: t("Understands how characters feel", "पात्रों की भावनाएँ समझते हैं", "ಪಾತ್ರಗಳ ಭಾವನೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಾರೆ"),
+    };
+    const genre = GENRE_NAMES.find(({ value }) => value === often)?.label[language];
+    const lines = [...strong.map((kind) => says[kind]), ...(genre ? [t("Often reads: ", "अक्सर पढ़ते हैं: ", "ಹೆಚ್ಚಾಗಿ ಓದುವುದು: ") + genre] : [])];
+    return (
+      <>
+        <p>{t("Stories finished", "पूरी कहानियाँ", "ಓದಿದ ಕಥೆಗಳು")}: {finished} · {t("Days read", "पढ़ने के दिन", "ಓದಿದ ದಿನಗಳು")}: {days} · ★ {stars}</p>
+        {lines.map((line) => <p key={line}><strong style={{ fontSize: "inherit" }}>{line}</strong></p>)}
+        <p className={styles.privacy}>{lines.length ? t("From first answers after each story, and the stories they finish.", "हर कहानी के बाद के पहले जवाबों और पूरी की गई कहानियों से।", "ಪ್ರತಿ ಕಥೆಯ ನಂತರದ ಮೊದಲ ಉತ್ತರಗಳು ಮತ್ತು ಓದಿ ಮುಗಿಸಿದ ಕಥೆಗಳಿಂದ.")
+          : t("More will show here after a few more stories.", "कुछ और कहानियों के बाद यहाँ और दिखेगा।", "ಇನ್ನೂ ಕೆಲವು ಕಥೆಗಳ ನಂತರ ಇಲ್ಲಿ ಹೆಚ್ಚು ಕಾಣಿಸುತ್ತದೆ.")}</p>
+      </>
+    );
+  };
+
   const sure = (which: string, text: string) => (
     <div className={styles.confirm} role="alertdialog" aria-label={text}>
       <p>{text}</p>
@@ -149,6 +170,7 @@ export default function Parents() {
             <section key={child.id} className={styles.confirm}>
               <strong>{child.name}</strong>
               {child.age && <p>{AGES.find(({ value }) => value === child.age)?.label[language]}</p>}
+              {about(child)}
               {child.id === linked ? <p>✓ {t("Reading on this phone", "इस फ़ोन पर पढ़ रहे हैं", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಓದುತ್ತಿದ್ದಾರೆ")}</p>
                 : <button className="button quiet" disabled={busy} onClick={() => void useHere(child)}>{t("Use on this phone", "इस फ़ोन पर चुनें", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಿ")}</button>}
               {deleting === child.id ? sure(child.id, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
