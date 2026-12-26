@@ -1,0 +1,166 @@
+{
+  "contractVersion": 1,
+  "id": "6d02a92bd5aeaf5e0264bc2020bba4f5",
+  "title": "ଜାମୁ ଗଛ",
+  "language": "od-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-26T07:22:43.404Z",
+  "sample": true,
+  "source": {
+    "tale": "The Monkey and the Crocodile (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "ନଦୀ କୂଳରେ ଏକ ବଡ଼ ଜାମୁ ଗଛ ଥିଲା। ସେହି ଗଛରେ ଗୋଟିଏ ମାଙ୍କଡ଼ ରହୁଥିଲା। ସେଠାରେ ବହୁତ ମିଠା ଜାମୁ ଫଳୁଥିଲା।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/34a9ffbbaf2020b82aeb0276d959578fffb34c634208e012e59416e28d727170.mp3"
+    },
+    {
+      "text": "ଦିନେ ଗୋଟିଏ କୁମ୍ଭୀର ସେଠାକୁ ଆସିଲା। ମାଙ୍କଡ଼ଟି ତାକୁ ମିଠା ଜାମୁ ଖୁଆଇଲା। ଦୁହେଁ ବହୁତ ଭଲ ବନ୍ଧୁ ହେଲେ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/16f3906d002eeedb6ac2dc34d9b8b3e26b0ced543875d4b3d693a9557106882f.mp3"
+    },
+    {
+      "text": "କିଛି ଦିନ ପରେ, କୁମ୍ଭୀରର ପତ୍ନୀ ମାଙ୍କଡ଼ର ହୃଦୟ ଖାଇବାକୁ ଚାହିଁଲା। କୁମ୍ଭୀରଟି ତା ବନ୍ଧୁକୁ କହିଲା, ଆସ, ମୋ ପିଠିରେ ବସ, ମୁଁ ତୁମକୁ ନଦୀରେ ବୁଲାଇ ନେବି।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/96182208b3fb15f3b3572cb164e5fcb2744133d2117d249844a11bf125bc93e2.mp3"
+    },
+    {
+      "text": "ନଦୀର ମଝିରେ କୁମ୍ଭୀର ସତ କହିଲା। ମାଙ୍କଡ଼ଟି ଆଦୌ ଡରି ନଥିଲା। ମାଙ୍କଡ଼ଟି କହିଲା ଯେ ମୋ ହୃଦୟ ଗଛରେ ହିଁ ରହିଯାଇଛି।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/03b75e9c43fef0593a4ac4f5c3b7df55640d994c70fe936a9ab5b9a089340bcf.mp3"
+    },
+    {
+      "text": "ମାଙ୍କଡ଼ ଓ କୁମ୍ଭୀର ଗଛ ଆଡ଼କୁ ଗଲେ। ମାଙ୍କଡ଼ଟି ଧୀରେ ଧୀରେ ନିଜ ଡାଳରେ ପହଞ୍ଚିଲା। କୁମ୍ଭୀରଟି ନିଜ ଭୁଲ ବୁଝିଲା।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/af35fa5666e38edd054c27a144afeec2047c46fbfbc611a9d6b6da03f3c0f22c.mp3"
+    },
+    {
+      "text": "କୁମ୍ଭୀର କ୍ଷମା ମାଗିଲା। ସତ ବନ୍ଧୁଙ୍କୁ କେବେ ବି ଧୋକା ଦେବା ଉଚିତ ନୁହେଁ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6d02a92bd5aeaf5e0264bc2020bba4f5/70262fedd29e3ca92ba6756aa9d361b437e8291f50667c5864dcf9ceb0fa12e6.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ମାଙ୍କଡ଼ କେଉଁଠି ରହୁଥିଲା?",
+      "options": [
+        "ନଦୀରେ",
+        "ଘରେ",
+        "ଗଛ ଉପରେ"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "ଗଛ ଉପରେ",
+        "ଗଛରେ"
+      ]
+    },
+    {
+      "question": "ମାଙ୍କଡ଼ କୁମ୍ଭୀରକୁ କଣ ଖୁଆଇଲା?",
+      "options": [
+        "ମାଛ",
+        "ସେଓ",
+        "ଜାମୁ"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "ଜାମୁ",
+        "ମିଠା ଜାମୁ"
+      ]
+    },
+    {
+      "question": "ଫେରିବାର କାରଣ କଣ ଥିଲା?",
+      "options": [
+        "ତାକୁ ଭୋକ ଲାଗିଥିଲା",
+        "ହୃଦୟ ଗଛରେ ରହିଯାଇଥିଲା",
+        "ତାକୁ ନିଦ ଆସୁଥିଲା"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "ହୃଦୟ ଗଛରେ ରହିଯାଇଥିଲା",
+        "ହୃଦୟ ଗଛରେ ଥିଲା"
+      ]
+    }
+  ],
+  "translationOf": "bandar-aur-magarmachh",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 7718,
+    "changes": [
+      {
+        "where": "title",
+        "before": "ଜାମୁ ଫଳ",
+        "after": "ଜାମୁ ଗଛ"
+      },
+      {
+        "where": "1",
+        "before": "ସେହି ଗଛରେ ଗୋଟିଏ ବାନର ବାସ କରୁଥିଲା ।",
+        "after": "ସେହି ଗଛରେ ଗୋଟିଏ ମାଙ୍କଡ଼ ରହୁଥିଲା।"
+      },
+      {
+        "where": "1",
+        "before": "ସେଠାକାର ଜାମୁ ଫଳ ବହୁତ ମିଠା ଥିଲା।",
+        "after": "ସେଠାରେ ବହୁତ ମିଠା ଜାମୁ ଫଳୁଥିଲା।"
+      },
+      {
+        "where": "2",
+        "before": "ବାନରଟି ତାକୁ ମିଠା ଫଳ ଦେଲା।",
+        "after": "ମାଙ୍କଡ଼ଟି ତାକୁ ମିଠା ଜାମୁ ଖୁଆଇଲା।"
+      },
+      {
+        "where": "2",
+        "before": "ଦୁହେଁ ଶୀଘ୍ର ବନ୍ଧୁ ହୋଇଗଲେ।",
+        "after": "ଦୁହେଁ ବହୁତ ଭଲ ବନ୍ଧୁ ହେଲେ।"
+      },
+      {
+        "where": "3",
+        "before": "କିଛି ଦିନ ପରେ, କୁମ୍ଭୀରର ପତ୍ନୀ ଏକ ବାନରର ହୃତ୍‌ପିଣ୍ଡ ଖାଇବାକୁ ଚାହିଁଲେ।",
+        "after": "କିଛି ଦିନ ପରେ, କୁମ୍ଭୀରର ପତ୍ନୀ ମାଙ୍କଡ଼ର ହୃଦୟ ଖାଇବାକୁ ଚାହିଁଲା।"
+      },
+      {
+        "where": "3",
+        "before": "କୁମ୍ଭୀରଟି ତା' ବନ୍ଧୁକୁ କହିଲା, ଆସ, ମୋ ପିଠିରେ ବସ, ମୁଁ ତୁମକୁ ଏକ ନଦୀ ଯାତ୍ରାରେ ନେଇଯିବି।",
+        "after": "କୁମ୍ଭୀରଟି ତା ବନ୍ଧୁକୁ କହିଲା, ଆସ, ମୋ ପିଠିରେ ବସ, ମୁଁ ତୁମକୁ ନଦୀରେ ବୁଲାଇ ନେବି।"
+      },
+      {
+        "where": "4",
+        "before": "ନଦୀର ମଝିରେ ଥିବା କୁମ୍ଭୀର ସତ କହିଲା।",
+        "after": "ନଦୀର ମଝିରେ କୁମ୍ଭୀର ସତ କହିଲା।"
+      },
+      {
+        "where": "4",
+        "before": "ମାଙ୍କଡ଼ଟି ଟିକେ ବି ଚିନ୍ତିତ ଥିବା ପରି ମନେ ହେଉନଥିଲା।",
+        "after": "ମାଙ୍କଡ଼ଟି ଆଦୌ ଡରି ନଥିଲା।"
+      },
+      {
+        "where": "4",
+        "before": "ସେ କହିଲେ ଯେ ମୋ ହୃଦୟ ଗଛରେ ରହିଯାଇଛି।",
+        "after": "ମାଙ୍କଡ଼ଟି କହିଲା ଯେ ମୋ ହୃଦୟ ଗଛରେ ହିଁ ରହିଯାଇଛି।"
+      },
+      {
+        "where": "5",
+        "before": "ସେ ଗଛ ପାଖକୁ ଫେରିଗଲେ।",
+        "after": "ମାଙ୍କଡ଼ ଓ କୁମ୍ଭୀର ଗଛ ଆଡ଼କୁ ଗଲେ।"
+      },
+      {
+        "where": "5",
+        "before": "ବାନରଟି ଧୀରେ ଧୀରେ ତା'ର ଆଶ୍ରୟସ୍ଥଳୀରେ ପହଞ୍ଚିଲା।",
+        "after": "ମାଙ୍କଡ଼ଟି ଧୀରେ ଧୀରେ ନିଜ ଡାଳରେ ପହଞ୍ଚିଲା।"
+      },
+      {
+        "where": "5",
+        "before": "କୁମ୍ଭୀରଟି ତା'ର ଭୁଲ ବୁଝିଲା।",
+        "after": "କୁମ୍ଭୀରଟି ନିଜ ଭୁଲ ବୁଝିଲା।"
+      },
+      {
+        "where": "6",
+        "before": "ଜଣେ କେବେ ବି ନିଜ ପ୍ରକୃତ ବନ୍ଧୁଙ୍କୁ ପ୍ରତାରିତ ହେବାକୁ ଦେବା ଉଚିତ୍ ନୁହେଁ ।",
+        "after": "ସତ ବନ୍ଧୁଙ୍କୁ କେବେ ବି ଧୋକା ଦେବା ଉଚିତ ନୁହେଁ।"
+      }
+    ]
+  }
+}

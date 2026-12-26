@@ -1,0 +1,166 @@
+{
+  "contractVersion": 1,
+  "id": "3a2216e2d68dcc4aa268f7ca9fd1f2e8",
+  "title": "Punyakoti the Cow's Truth",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-26T07:27:52.016Z",
+  "sample": true,
+  "source": {
+    "tale": "Punyakoti, the Honest Cow (Karnataka folk song)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "One day, a good cow named Punyakoti was slowly returning home. Her little calf was waiting for her. She wanted to go to her calf.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/9d5d398ff0d48b127994ec77e26950f095544087a6e01e5578876d932584dce3.mp3"
+    },
+    {
+      "text": "On the way, a hungry tiger saw her from far away. The tiger was breathing very loudly. The tiger wanted to eat her.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/b4a7d6043abde01e3499aca7d1b559534c02208c169307d2ca4886c83a5c32ed.mp3"
+    },
+    {
+      "text": "Punyakoti spoke with courage. She said to the tiger, \"I will go to give my calf milk one last time, and I will come back.\" She promised she would not break her word.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/d34671098b0986863b9c2a3c9b333bd61bc91978cd2a9ec24fa69b163a539906.mp3"
+    },
+    {
+      "text": "The tiger agreed. Punyakoti lovingly fed her calf. She told the other cows to look after the calf.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/db4bd04b075616f53dae094a369b3975006414f23c6273a66ea555782a533634.mp3"
+    },
+    {
+      "text": "Punyakoti returned to the tiger, as promised. Seeing her honesty, the tiger's heart melted. The tiger let Punyakoti go to her calf.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/37c8982d6bcb5f5afcd98fefa788dbf9e68b930604088e2f703054ed67c8d8b9.mp3"
+    },
+    {
+      "text": "That tiger never troubled those cows again. From that day, everyone lived peacefully. We must always tell the truth and keep our promises.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/3a2216e2d68dcc4aa268f7ca9fd1f2e8/21666ce50e948d1ae7f95d9676823682e654e23cc547f5ce63795c765f9b3f77.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What did Punyakoti tell the tiger?",
+      "options": [
+        "She said she would go feed her calf and come back.",
+        "She said she would feed the tiger.",
+        "She said she would let the calf see the tiger."
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "She said she would go feed her calf and come back.",
+        "She promised she would keep her word."
+      ]
+    },
+    {
+      "question": "What did the tiger do when it saw Punyakoti was honest?",
+      "options": [
+        "The tiger ate Punyakoti.",
+        "The tiger kept Punyakoti with it.",
+        "The tiger let Punyakoti go to her calf."
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "The tiger let her go to her calf.",
+        "The tiger let Punyakoti go because it saw her honesty."
+      ]
+    },
+    {
+      "question": "What must we always do at the end of the story?",
+      "options": [
+        "We must always tell the truth and keep our promises.",
+        "We must always scare the tiger.",
+        "We must forget our promises."
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "We must tell the truth.",
+        "We must keep our promises."
+      ]
+    }
+  ],
+  "translationOf": "punyakoti",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 7461,
+    "changes": [
+      {
+        "where": "title",
+        "before": "Punyakoti Hassina Satya",
+        "after": "Punyakoti the Cow's Truth"
+      },
+      {
+        "where": "1",
+        "before": "Her little calf waited expectantly.",
+        "after": "Her little calf was waiting for her."
+      },
+      {
+        "where": "2",
+        "before": "A hungry tiger saw her from a distance.",
+        "after": "On the way, a hungry tiger saw her from far away."
+      },
+      {
+        "where": "2",
+        "before": "It was like I had to gasp for breath.",
+        "after": "The tiger was breathing very loudly."
+      },
+      {
+        "where": "3",
+        "before": "She said to the tiger, “I will go and give my cub last milk and come back”.",
+        "after": "She said to the tiger, \"I will go to give my calf milk one last time, and I will come back.\""
+      },
+      {
+        "where": "3",
+        "before": "She promised not to break her word.",
+        "after": "She promised she would not break her word."
+      },
+      {
+        "where": "4",
+        "before": "Punyakoti lovingly fed her cub.",
+        "after": "Punyakoti lovingly fed her calf."
+      },
+      {
+        "where": "4",
+        "before": "She told the other cows to follow her to keep up with the calf.",
+        "after": "She told the other cows to look after the calf."
+      },
+      {
+        "where": "5",
+        "before": "Punyakoti, as promised, returned to the tiger.",
+        "after": "Punyakoti returned to the tiger, as promised."
+      },
+      {
+        "where": "5",
+        "before": "The tiger's heart melted, seeing her sincerity.",
+        "after": "Seeing her honesty, the tiger's heart melted."
+      },
+      {
+        "where": "5",
+        "before": "It let the Punyakoti go to the calf.",
+        "after": "The tiger let Punyakoti go to her calf."
+      },
+      {
+        "where": "6",
+        "before": "The tiger then never touched the cows again.",
+        "after": "That tiger never troubled those cows again."
+      },
+      {
+        "where": "6",
+        "before": "From that day on, everyone lived in peace.",
+        "after": "From that day, everyone lived peacefully."
+      },
+      {
+        "where": "6",
+        "before": "We must always be truthful and keep our promises.",
+        "after": "We must always tell the truth and keep our promises."
+      }
+    ]
+  }
+}
