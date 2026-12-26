@@ -19,7 +19,7 @@ const STEPS_PER_STORY = 6;
 
 const COOKIE = "talekeeper-device";
 
-type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number; translations?: number; setupAnswers?: number };
+type Usage = { total: number; devices: Record<string, number>; steps: Record<string, number>; answers?: number; translations?: number; setupAnswers?: number; wrongLanguage?: number; wrongLanguageTwice?: number };
 const EMPTY: Usage = { total: 0, devices: {}, steps: {} };
 
 export type Limit = Extract<Problem, "day-limit" | "device-limit">;
@@ -77,7 +77,10 @@ export const countTranslation = () => countOne("translations", TRANSLATIONS_PER_
 /** The same, for a spoken answer in parent setup. */
 export const countSetupAnswer = () => countOne("setupAnswers", SETUP_ANSWERS_PER_DAY);
 
-async function countOne(what: "translations" | "setupAnswers", most: number): Promise<boolean> {
+/** Counts books that came back in the wrong language, and those that did so again. Compare with `total`, the day's stories. */
+export const countWrongLanguage = (again: boolean) => countOne(again ? "wrongLanguageTwice" : "wrongLanguage", Infinity);
+
+async function countOne(what: "translations" | "setupAnswers" | "wrongLanguage" | "wrongLanguageTwice", most: number): Promise<boolean> {
   let allowed = false;
   await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
     const used = usage[what] ?? 0;
