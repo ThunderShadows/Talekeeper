@@ -7,18 +7,20 @@ export const ACCOUNTS_LIVE = false;
 
 /** What a phone knows about a child: the days they read, their story checks, and what a parent chose in setup. */
 export type Progress = { days: ReadingDays; results: Scores; likes: Answers };
-export type Child = { id: string; name: string; age?: string; progress: Progress };
+/** `key` is random. A new child can take a deleted child's id, so phones check the key too. */
+export type Child = { id: string; key: string; name: string; age?: string; progress: Progress };
 export const CHILD_IDS = ["1", "2", "3", "4", "5", "6"];
 
 const KEY = "talekeeper-child";
 /** The child whose reading this phone saves, or null. */
-export function phoneChild(): { parent: string; id: string } | null {
+export type Link = { parent: string; id: string; key: string };
+export function phoneChild(): Link | null {
   try {
-    const { parent, id } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    return typeof parent === "string" && CHILD_IDS.includes(id) ? { parent, id } : null;
+    const { parent, id, key } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return typeof parent === "string" && typeof key === "string" && CHILD_IDS.includes(id) ? { parent, id, key } : null;
   } catch { return null; }
 }
-export function setPhoneChild(child: { parent: string; id: string } | null) {
+export function setPhoneChild(child: Link | null) {
   try { if (child) localStorage.setItem(KEY, JSON.stringify(child)); else localStorage.removeItem(KEY); } catch { /* Not linked. */ }
 }
 
@@ -33,6 +35,7 @@ export function putOnPhone({ days, results, likes }: Progress) {
   } catch { /* Not remembered. */ }
   const { language, finished } = parseSetup(loadSetup());
   saveSetup({ ...likes, ...(language && { language }), ...(finished && { finished }) });
+  globalThis.window?.dispatchEvent(new Event("shelf-change")); // The home screen may be open.
 }
 export const NOTHING: Progress = { days: {}, results: {}, likes: {} };
 

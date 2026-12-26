@@ -40,9 +40,9 @@ test("switching child replaces the reading but keeps the shelf and menu language
 test("damaged profiles and links are harmless", () => {
   for (const bad of [undefined, "", "{", "null", "7", '{"days":5,"results":[1],"likes":"x"}']) assert.deepEqual(parseProgress(bad), NOTHING, String(bad));
   assert.deepEqual(parseProgress(JSON.stringify(phone)), phone);
-  setPhoneChild({ parent: "p", id: "2" });
-  assert.deepEqual(phoneChild(), { parent: "p", id: "2" });
-  saved.set("talekeeper-child", '{"parent":"p","id":"99"}');
+  setPhoneChild({ parent: "p", id: "2", key: "k" });
+  assert.deepEqual(phoneChild(), { parent: "p", id: "2", key: "k" });
+  saved.set("talekeeper-child", '{"parent":"p","id":"99","key":"k"}');
   assert.equal(phoneChild(), null);
   setPhoneChild(null);
   assert.equal(phoneChild(), null);
@@ -51,7 +51,7 @@ test("damaged profiles and links are harmless", () => {
 test("the database lets a parent reach only their own children, after agreeing", { skip: !process.env.FIRESTORE_EMULATOR_HOST && "needs the Firebase emulator" }, async () => {
   const { initializeApp, setLogLevel } = await import("firebase/app");
   setLogLevel("silent"); // Refusals are expected here.
-  const { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } = await import("firebase/firestore/lite");
+  const { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, updateDoc } = await import("firebase/firestore/lite");
   const [host, port] = process.env.FIRESTORE_EMULATOR_HOST.split(":");
   const as = (uid, provider = "google.com") => {
     const db = getFirestore(initializeApp({ projectId: "demo-talekeeper", apiKey: "x" }, `${uid}-${provider}`));
@@ -61,7 +61,8 @@ test("the database lets a parent reach only their own children, after agreeing",
   const [asha, other, stranger, guest] = [as("asha"), as("other"), as(""), as("asha", "anonymous")];
   const parent = (db, uid = "asha") => doc(db, "parents", uid);
   const child = (db, id = "1", uid = "asha") => doc(db, "parents", uid, "children", id);
-  const good = { name: "Test", age: "6-8", data: "{}", savedAt: serverTimestamp() };
+  const key = crypto.randomUUID();
+  const good = { key, name: "Test", age: "6-8", data: "{}", savedAt: serverTimestamp() };
   const no = (work, why) => assert.rejects(work, { code: "permission-denied" }, why);
 
   await no(setDoc(child(asha), good), "before agreeing");
@@ -77,10 +78,18 @@ test("the database lets a parent reach only their own children, after agreeing",
     await no(setDoc(child(db), good), `${who} writing`);
     await no(deleteDoc(child(db)), `${who} deleting`);
   }
-  for (const [why, bad] of Object.entries({ extra: { ...good, school: "x" }, age: { ...good, age: "7" }, name: { ...good, name: "" }, "long name": { ...good, name: "x".repeat(31) }, "too much": { ...good, data: "x".repeat(200_001) } })) await no(setDoc(child(asha), bad), why);
+  for (const [why, bad] of Object.entries({ "short key": { ...good, key: "1" }, extra: { ...good, school: "x" }, age: { ...good, age: "7" }, name: { ...good, name: "" }, "long name": { ...good, name: "x".repeat(31) }, "too much": { ...good, data: "x".repeat(200_001) } })) await no(setDoc(child(asha), bad), why);
   await no(setDoc(child(asha, "7"), good), "a seventh child");
+  // Another phone may still hold a child who was deleted, or whose place a new child took.
+  const late = () => updateDoc(child(asha), { key, data: '{"days":{}}', savedAt: serverTimestamp() });
+  await late();
   await deleteDoc(child(asha));
+  await assert.rejects(late, "a deleted child isn't brought back");
   assert.equal((await getDoc(child(asha))).exists(), false);
+  await setDoc(child(asha), { ...good, key: crypto.randomUUID(), name: "New" });
+  await no(late(), "a deleted child's reading can't reach the new child");
+  assert.equal((await getDoc(child(asha))).data().data, "{}");
+  await deleteDoc(child(asha));
   await deleteDoc(parent(asha));
   await no(setDoc(child(asha), good), "after the agreement is gone");
 });
