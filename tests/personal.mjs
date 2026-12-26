@@ -1,7 +1,7 @@
 // Node 22.15+  node --experimental-transform-types --test tests/personal.mjs
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,6 +20,7 @@ process.env.SARVAM_API_KEY = "offline-only";
 delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
 const { checkStorybook, fewerExclamations, instructions, parseStorybook, punctuate, startStorybook, wishesFor } = await import("../lib/storybook.ts");
+const { storyCheck } = await import("../lib/check.ts");
 const { startNarration } = await import("../lib/narrate.ts");
 const { spokenOption } = await import("../lib/spoken.ts");
 const { bookWishes, madeFor, readingPace } = await import("../lib/setup.ts");
@@ -51,8 +52,8 @@ async function make(t, wishes, check) {
   return { draft, chats, voices };
 }
 
-test("without setup, the instructions, calls and pace are exactly as before", async (t) => {
-  assert.equal(createHash("sha256").update(instructions("Hindi")).digest("hex").slice(0, 16), "8674440762d1e2f8");
+test("without setup, the instructions, calls and pace only change on purpose", async (t) => {
+  assert.equal(createHash("sha256").update(instructions("Hindi")).digest("hex").slice(0, 16), "2e7e68024538ba75");
   const { draft, chats, voices } = await make(t, undefined, null);
   assert.equal(chats.length, 1);
   assert.equal(chats[0][0].content, instructions("English"));
@@ -209,4 +210,29 @@ test("quiz answers have no full stops, so none stands out", () => {
   assert.deepEqual([...question.options].sort(), ["वह कुत्ता है", "वह राजा है", "वह सेवक है"].sort());
   assert.deepEqual(question.acceptedAnswers, ["नया राजा", "राजा"]);
   assert.throws(() => parseStorybook(reply({ ...one, wrongOptions: ["वह राजा है.", "वह कुत्ता है"] }), "hi-IN"), /3 different options/, "a full stop doesn't make two answers different");
+});
+
+test("a new book keeps 2 questions and what each measures", () => {
+  const measured = (measures, i = 0) => ({ ...QUIZ[i], measures });
+  const quiz = (...questions) => parseStorybook(book(PAGES, questions), "en-IN").quiz;
+  assert.deepEqual(quiz(measured("remember"), measured("feeling", 1), QUIZ[2]).map((q) => q.measures), ["remember", "feeling"], "a third question is left out");
+  assert.ok(!("measures" in quiz(measured("mood"), QUIZ[1])[0]), "an unknown kind is dropped, and the book is kept");
+  assert.throws(() => quiz(QUIZ[0]), /number of questions/);
+  assert.throws(() => parseStorybook(book(PAGES, QUIZ.slice(1)), "en-IN", 3), /number of questions/, "a translation can't lose one");
+  assert.equal(parseStorybook(book(), "en-IN", 3).quiz.length, 3);
+});
+
+test("the story check asks 2 questions, in samples and in older books with 3", async () => {
+  for (const id of await readdir("seed/storybooks")) {
+    const { quiz } = JSON.parse(await readFile(`seed/storybooks/${id}/story.json`, "utf8"));
+    const asked = storyCheck(id, quiz);
+    assert.equal(new Set(asked.map(({ at }) => at)).size, 2, id);
+    for (const { at, measures, question } of asked) {
+      assert.equal(question, quiz[at].question);
+      assert.ok(["remember", "detail", "feeling"].includes(measures), id);
+    }
+  }
+  assert.deepEqual(storyCheck("old", QUIZ).map(({ at, measures }) => [at, measures]), [[0, undefined], [1, undefined]]);
+  assert.deepEqual(storyCheck("none", []), []);
+  assert.equal(storyCheck("constructor", QUIZ).length, 2);
 });

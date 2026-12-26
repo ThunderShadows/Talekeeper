@@ -1,5 +1,6 @@
 import { useParams } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { storyCheck } from "@/lib/check";
 import { saveScore } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
 import type { QuizQuestion } from "@/lib/story";
@@ -7,8 +8,9 @@ import styles from "./quiz.module.css";
 import { Speak } from "./speak";
 
 /** `children` show under the score. */
-export function Quiz({ questions, language, answersFrom, children }: { questions: QuizQuestion[]; language: string; answersFrom: string; children?: ReactNode }) {
+export function Quiz({ questions: all, language, answersFrom, children }: { questions: QuizQuestion[]; language: string; answersFrom: string; children?: ReactNode }) {
   const { id } = useParams<{ id: string }>();
+  const questions = storyCheck(id, all);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [tapOnly, setTapOnly] = useState(false);
@@ -55,12 +57,12 @@ export function Quiz({ questions, language, answersFrom, children }: { questions
 
   const choose = (option: number) => setAnswers(previous => previous.length === index ? [...previous, option] : previous);
   const last = index === questions.length - 1;
-  const speak = !answered && <Speak key={index} story={answersFrom} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />;
+  const speak = !answered && <Speak key={index} story={answersFrom} question={question.at} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />;
   return (
     <section className={styles.quiz} aria-labelledby="quiz-question">
       <div className={styles.prompt}>
         <div className={styles.count}>
-          <span><span lang="hi">कहानी का खेल</span> · Story quiz</span>
+          <span><span lang="hi">कहानी का खेल</span> · Story check</span>
           <span>{index + 1} / {questions.length}</span>
         </div>
         <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language}>{question.question}</h2>
