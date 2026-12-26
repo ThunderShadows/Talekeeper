@@ -19,7 +19,7 @@ process.env.NODE_ENV = "development";
 process.env.SARVAM_API_KEY = "offline-only";
 delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
-const { checkStorybook, fewerExclamations, instructions, punctuate, startStorybook, wishesFor } = await import("../lib/storybook.ts");
+const { checkStorybook, fewerExclamations, instructions, parseStorybook, punctuate, startStorybook, wishesFor } = await import("../lib/storybook.ts");
 const { startNarration } = await import("../lib/narrate.ts");
 const { spokenOption } = await import("../lib/spoken.ts");
 const { bookWishes, madeFor, readingPace } = await import("../lib/setup.ts");
@@ -197,4 +197,16 @@ test("a second try is not started when it couldn't finish", async (t) => {
   const { state, calls } = await replies(t, { length: "short" }, [HINDI, 120], book());
   assert.equal(calls, 1);
   assert.equal(state.status, "failed");
+});
+
+test("quiz answers have no full stops, so none stands out", () => {
+  const page = { text: "सियार नीला हो गया।" };
+  const one = { question: "सियार ने क्या कहा.", answer: " वह राजा है। ", wrongOptions: ["वह सेवक है.", "वह कुत्ता है"], acceptedAnswers: ["नया राजा।", "राजा."] };
+  const reply = (first) => JSON.stringify({ title: "नीला सियार", pages: [page, page, page], quiz: [first, one, one] });
+  const [question] = parseStorybook(reply(one), "hi-IN").quiz;
+  assert.equal(question.question, "सियार ने क्या कहा।");
+  assert.equal(question.options[question.answerIndex], "वह राजा है");
+  assert.deepEqual([...question.options].sort(), ["वह कुत्ता है", "वह राजा है", "वह सेवक है"].sort());
+  assert.deepEqual(question.acceptedAnswers, ["नया राजा", "राजा"]);
+  assert.throws(() => parseStorybook(reply({ ...one, wrongOptions: ["वह राजा है.", "वह कुत्ता है"] }), "hi-IN"), /3 different options/, "a full stop doesn't make two answers different");
 });

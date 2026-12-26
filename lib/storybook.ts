@@ -127,6 +127,9 @@ export const punctuate = (text: string, language: string) => {
   return ["hi-IN", "bn-IN", "od-IN", "pa-IN"].includes(language) ? clean.replace(/(?<=[\p{L}\p{M}])\.(?=["'”’]*(?:\s|$))/gu, "।") : clean;
 };
 
+/** Tidies a short quiz answer. It has no full stop, because one option ending differently from the others gives it away. */
+const shortAnswer = (text: string, language: string) => punctuate(text.trim(), language).replace(/\s*[.।。]+$/u, "");
+
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 
 /** Checks the model's reply against the story contract. Throws if anything is missing. */
@@ -139,13 +142,15 @@ export function parseStorybook(reply: string, language: string): Pick<Draft, "ti
   if (!Array.isArray(book.quiz) || book.quiz.length !== 3) fail("needs 3 questions");
   // The model often mislabelled the right option when it chose the order, so the code places it instead.
   const quiz = book.quiz.map((q: { question?: unknown; answer?: unknown; wrongOptions?: unknown; acceptedAnswers?: unknown }): QuizQuestion => {
-    const { question, answer } = q;
-    const wrong = (Array.isArray(q.wrongOptions) ? q.wrongOptions : []).filter(filled).map((o) => o.trim());
-    if (!filled(question) || !filled(answer)) throw new RejectedReply("Storybook rejected: bad question");
-    if (new Set([answer.trim(), ...wrong]).size !== 3 || wrong.length !== 2) fail("needs 3 different options");
+    const { question } = q;
+    if (!filled(question) || !filled(q.answer)) throw new RejectedReply("Storybook rejected: bad question");
+    const tidy = (list: unknown) => (Array.isArray(list) ? list : []).filter(filled).map((o) => shortAnswer(o, language)).filter(filled);
+    const answer = shortAnswer(q.answer, language);
+    const wrong = tidy(q.wrongOptions);
+    if (!answer || new Set([answer, ...wrong]).size !== 3 || wrong.length !== 2) fail("needs 3 different options");
     const answerIndex = randomInt(3);
-    const accepted = (Array.isArray(q.acceptedAnswers) ? q.acceptedAnswers : []).filter(filled).map((a) => a.trim());
-    return { question: question.trim(), options: wrong.toSpliced(answerIndex, 0, answer.trim()), answerIndex, acceptedAnswers: accepted.filter((a) => !wrong.includes(a)) };
+    const accepted = tidy(q.acceptedAnswers);
+    return { question: punctuate(question.trim(), language), options: wrong.toSpliced(answerIndex, 0, answer), answerIndex, acceptedAnswers: accepted.filter((a) => !wrong.includes(a)) };
   });
   const pages = book.pages.map((p: { text: string }) => ({ text: punctuate(p.text.trim(), language) }));
   const all = [book.title, ...pages.map((p: { text: string }) => p.text), ...quiz.map((q: QuizQuestion) => q.question)];
