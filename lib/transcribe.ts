@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { EXTENSIONS } from "./recording";
 import { countStep } from "./limits";
 import { SarvamError, post, sarvam, type Problem } from "./sarvam";
-import { readJson, readStored, writeJson } from "./store";
+import { deleteStored, readJson, readStored, writeJson } from "./store";
 
 /** Saaras REST takes up to 30 seconds. Anything near that goes to the Batch API. */
 const REST_MAX_SECONDS = 28;
@@ -26,9 +26,13 @@ export function recordingName(reference: unknown): string | null {
   return /^recording-[A-Za-z0-9-]+\.[a-z0-9]{2,4}$/.test(name) ? `recordings/${name}` : null;
 }
 
+/** Saves the words, then deletes the recording, so a voice isn't kept if the family leaves before choosing. */
 async function save(id: string, saved: Transcript): Promise<TranscriptState> {
-  if (!saved.transcript.trim()) return { id, status: "failed", problem: "silent" };
-  await writeJson(transcriptFile(id), saved);
+  const silent = !saved.transcript.trim();
+  if (!silent) await writeJson(transcriptFile(id), saved);
+  // The words are safe now, so a failed clean-up must not look like a failed transcription. Saving or discarding tries again.
+  await deleteStored([saved.recording]).catch((error) => console.error("Recording not deleted:", id, error));
+  if (silent) return { id, status: "failed", problem: "silent" };
   return { id, status: "done", transcript: saved.transcript, language: saved.language };
 }
 
@@ -39,7 +43,7 @@ export async function startTranscript(recording: string, seconds: number | null,
   if (earlier && !(retry && earlier.status === "failed")) return earlier;
 
   const audio = await readStored(recording);
-  if (!audio) return null;
+  if (!audio) return checkTranscript(id); // A second request may have just finished and deleted it.
   await countStep(id, device);
   const extension = recording.split(".").pop()!;
   const type = Object.keys(EXTENSIONS).find((key) => EXTENSIONS[key] === extension) ?? "application/octet-stream";

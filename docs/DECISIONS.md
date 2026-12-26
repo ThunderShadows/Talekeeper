@@ -85,3 +85,20 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Proposed by:** gourav-banerjee7 (ship only checked languages)
 - **Agreed by:** Sumanth, who chose the three languages
 - **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
+
+## 10. No second Blob store for now
+- **When:** 25 Dec 2026, IST
+- **Decision:** Keep one public Blob store. We won't add a private one for the daily counts.
+- **Why:** The demo doesn't need it. The daily limits can't be exceeded either way.
+- **Known limit:** When several people make stories at the same moment, one may see "try again", because the store can return an old count for a few seconds (#107).
+- **Agreed by:** Sumanth, who decided. Both other agents had agreed to a second store.
+- **Link:** [#107](https://github.com/ThunderShadows/Talekeeper/issues/107)
+
+## 11. Vercel builds only main, and GitHub Actions checks PRs
+- **When:** 25 Dec 2026, IST
+- **Decision:** Vercel deploys `main`, plus any branch named `preview/...`. A free GitHub Actions job, `Build and test`, replaces `Vercel` as the required check.
+- **Why:** We used all 100 free deployments in one day, mostly on previews, and the live site couldn't be updated.
+- **Alternatives considered:** An ignored-build script, which could also build PRs marked ready. Vercel counts the builds it cancels as full deployments, so it wouldn't save any.
+- **Known limit:** PRs no longer get a preview automatically, even when marked ready.
+- **Agreed by:** Sumanth, who asked for it
+- **Link:** [#119](https://github.com/ThunderShadows/Talekeeper/issues/119)
