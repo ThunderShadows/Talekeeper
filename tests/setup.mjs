@@ -19,7 +19,7 @@ delete process.env.BLOB_READ_WRITE_TOKEN;
 delete process.env.BLOB_STORE_ID;
 process.env.NODE_ENV = "development";
 process.env.SARVAM_API_KEY = "offline-only";
-const { QUESTIONS, PRIVACY, SETUP_LANGUAGES, chosen, cleanAnswers, loadSetup, parseSetup, saveSetup } = await import("../lib/setup.ts");
+const { QUESTIONS, PRIVACY, SETUP_LANGUAGES, chosen, cleanAnswers, firstLanguage, loadSetup, parseSetup, saveSetup } = await import("../lib/setup.ts");
 const { POST } = await import("../app/api/setup/answer/route.ts");
 
 test("every question and tile has words in all three languages, and a saved clip", () => {
@@ -31,6 +31,13 @@ test("every question and tile has words in all three languages, and a saved clip
       assert.ok(existsSync(`public/setup/${language}-${id}.mp3`), `${language} ${id}`);
     }
   }
+});
+
+test("setup opens in the phone's first supported language", () => {
+  assert.equal(firstLanguage(["kn-IN", "en-US", "en"]), "kn-IN");
+  assert.equal(firstLanguage(["ta-IN", "hi", "en"]), "hi-IN");
+  assert.equal(firstLanguage(["ta-IN", "kok"]), "en-IN");
+  assert.equal(firstLanguage([]), "en-IN");
 });
 
 test("only answers that are on the tiles are kept", () => {

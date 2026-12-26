@@ -6,6 +6,9 @@ export const SETUP_LIVE = false;
 
 export const SETUP_LANGUAGES = { "en-IN": "English", "hi-IN": "हिन्दी", "kn-IN": "ಕನ್ನಡ" } as const;
 export type SetupLanguage = keyof typeof SETUP_LANGUAGES;
+/** The first language on the phone's own list that setup speaks, or English. */
+export const firstLanguage = (phone: readonly string[]): SetupLanguage =>
+  phone.map((code) => (Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).find((ours) => ours.slice(0, 2) === code.toLowerCase().split("-")[0])).find((ours) => !!ours) ?? "en-IN";
 export type Words = Record<SetupLanguage, string>;
 
 type Choice = { value: string; picture: string; label: Words };

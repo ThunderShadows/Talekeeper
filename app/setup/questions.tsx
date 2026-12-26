@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
+import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, type Words, answered, chosen, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import styles from "./setup.module.css";
 import { type Trouble, useListen } from "./use-listen";
 
@@ -35,8 +35,6 @@ const TROUBLE: Record<Trouble, Words> = {
   over: say("Spoken answers are finished for today. Please tap a picture.", "आज बोलकर जवाब देना पूरा हो गया। कृपया चित्र दबाइए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
 };
 
-const phoneLanguage = (): SetupLanguage =>
-  (Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).find((code) => navigator.languages.some((l) => l.slice(0, 2) === code.slice(0, 2))) ?? "en-IN";
 const nextQuestion = (answers: Answers) => {
   const first = QUESTIONS.findIndex(({ id }) => !answered(answers, id));
   return first === -1 ? QUESTIONS.length : first;
@@ -56,7 +54,7 @@ export function SetupQuestions() {
   // The answers are only on this phone, so the server can't draw them.
   useEffect(() => {
     const saved = parseSetup(loadSetup());
-    setSetup({ ...saved, language: saved.language ?? phoneLanguage() });
+    setSetup({ ...saved, language: saved.language ?? firstLanguage(navigator.languages) });
     setAt(saved.finished ? QUESTIONS.length : nextQuestion(saved));
     setTwo((saved.stories?.length ?? 0) > 1);
   }, []);
