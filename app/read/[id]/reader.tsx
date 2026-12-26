@@ -23,11 +23,9 @@ export function Reader({ pages, language, quiz }: Pick<Story, "pages" | "languag
   async function play() {
     setProblem(false);
     try {
-      const player = audio.current;
-      if (!player) return;
-      // A failed download stays failed until the browser reloads the source.
-      if (player.error) player.load();
-      await player.play();
+      // After a failed download, playing alone never asks for the sound again.
+      if (audio.current?.error) audio.current.load();
+      await audio.current?.play();
     } catch (error) {
       // A page turn can cancel audio. Some mobile browsers also require a fresh tap.
       if (error instanceof DOMException && error.name === "AbortError") return;
