@@ -11,7 +11,7 @@
 | Live link | https://talekeeper-theta.vercel.app (works on a phone, no login) |
 | Code | https://github.com/ThunderShadows/Talekeeper |
 | Demo video | _add the link_. The [52-second trailer](https://talekeeper-theta.vercel.app/talekeeper-trailer.mp4) is live |
-| Sarvam products | Saaras, Sarvam 105B, Bulbul, Dictate |
+| Sarvam products | Saaras, Sarvam 105B, Bulbul, Dictate, Mayura |
 | Team | _add the team name_: Sumanth, anshu2k24 and gourav-banerjee7 |
 
 ## The problem
@@ -38,6 +38,7 @@ The child gets one story to read each day. The words are on screen while the pag
 | Sarvam 105B `sarvam-105b` | Turns the words into 3 to 8 short pages and a quiz | It sometimes marked the wrong quiz answer when it chose the order, so our code places the answers |
 | Bulbul `bulbul:v4-flash` | Reads each page aloud, with a voice chosen for the language | Making one page at a time means a failed page can be retried without paying for the others |
 | Dictate `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer | It heard silence as "हाँ" (yes), so the app skips clips it detects as silent |
+| Mayura `mayura:v1` | Translates a finished story into any of 10 other languages | It got short quiz answers wrong without the story around them, so Sarvam 105B translates the quiz |
 
 Finished steps are saved and reused, so trying again after a failure doesn't pay for them a second time. More notes are in [SARVAM_FEEDBACK_NOTES.md](SARVAM_FEEDBACK_NOTES.md).
 
@@ -52,6 +53,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 ## What is simulated
 
 - Sample stories are generated with Sarvam and labelled in the app. They are not real family recordings.
+- Translations are automatic and labelled that way in the app. They may have mistakes.
 - We have **not** tested with real grandparents or children, and we claim no users or reading results.
 
 ## Known limits

@@ -28,6 +28,7 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
 3. **Read every day.** The child reads along while the page is read aloud, then plays the quiz.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
+5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation.
 
 No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings.
 
@@ -39,6 +40,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
+| **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B translates its quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
 The sample stories were made with the first three models, using the files in [`scripts/`](scripts).
 

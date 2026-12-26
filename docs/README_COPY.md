@@ -10,17 +10,17 @@ Ready-to-paste text for the submission form, the demo's closing card and posts. 
 
 TaleKeeper helps children read more and remember it, by turning stories their grandparents tell aloud into narrated storybooks with a short quiz and a daily streak.
 
-## Short description (about 55 words)
+## Short description (about 65 words)
 
-A grandparent presses one big button and tells a story in their own language. TaleKeeper turns it into a narrated children's storybook. The child reads along each day, answers three easy questions, by tapping or speaking, and keeps a streak. It works on a phone, with no login. Built with Saaras, Sarvam 105B, Bulbul and Dictate.
+A grandparent presses one big button and tells a story in their own language. TaleKeeper turns it into a narrated children's storybook. The child reads along each day, answers three easy questions, by tapping or speaking, and keeps a streak. It works on a phone, with no login. Stories can be read in 11 languages. Built with Saaras, Sarvam 105B, Bulbul, Dictate and Mayura.
 
-## Longer description (about 130 words)
+## Longer description (about 145 words)
 
 Many family stories are only ever told aloud, often by people who don't type. Children, meanwhile, need a reason to open a book every day.
 
 TaleKeeper brings the two together. A grandparent records a story by voice, in their own language. Saaras writes it down, Sarvam 105B turns it into 3 to 8 short pages with a quiz, and Bulbul reads each page aloud. The family checks the book before saving it.
 
-The child gets one story to read each day, with the text on screen while it is read aloud. Three questions help them remember it. They can tap an answer or say it, and Dictate understands what they said. A streak grows with every day of reading. Saved stories collect on a family shelf that can be shared on WhatsApp.
+The child gets one story to read each day, with the text on screen while it is read aloud. Three questions help them remember it. They can tap an answer or say it, and Dictate understands what they said. A streak grows with every day of reading. Saved stories collect on a family shelf that can be shared on WhatsApp. Mayura translates a story for a child who reads a different language from the teller.
 
 ## Why it fits Read More Books
 
