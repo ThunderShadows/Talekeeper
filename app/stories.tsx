@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { suits } from "@/lib/genres";
+import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
@@ -26,7 +27,7 @@ function subscribe(update: () => void) {
     document.removeEventListener("visibilitychange", update);
   };
 }
-const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), loadSetup()]);
+const snapshot = () => JSON.stringify([indianDate(), loadReading(), loadShelf(), loadScores(), loadSetup(), loadPick()]);
 
 type Translate = (en: string, hi: string, kn: string) => string;
 
@@ -72,15 +73,15 @@ function List({ title, stories, t }: { title: string; stories: ShelfItem[]; t: T
 export function Stories({ stories }: { stories: ShelfItem[] }) {
   // The server doesn't know what this child has read, so today's story appears once the page has loaded.
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const [date, reading, shelf, quiz, setup]: string[] = saved === null ? ["", "", "", "", ""] : JSON.parse(saved);
+  const [date, reading, shelf, quiz, setup, pick]: string[] = saved === null ? ["", "", "", "", "", ""] : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
+  const prefs = parseSetup(setup);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
-  const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date);
+  const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => suits(story, prefs.stories));
   const others = (list: ShelfItem[]) => list.filter(({ id }) => id !== today?.id);
   const done = !!today && !!days[date]?.includes(today.id);
 
-  const prefs = parseSetup(setup);
   const [temporary, setTemporary] = useState<SetupLanguage>();
   const language = temporary ?? (prefs.language && Object.hasOwn(SETUP_LANGUAGES, prefs.language) ? prefs.language
     : saved === null ? "en-IN" : firstLanguage(navigator.languages));

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
 import { Reader } from "./reader";
 
@@ -22,7 +23,7 @@ const messages = {
 } satisfies Record<string, Message>;
 
 /** The reader, with a choice of other languages. The original is always what opens first. */
-export function Languages({ book, name, choices }: { book: Book; name: string; choices: Choice[] }) {
+export function Languages({ book, name, choices, samples }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[] }) {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
   const [step, setStep] = useState<keyof typeof steps>("translating");
@@ -104,7 +105,7 @@ export function Languages({ book, name, choices }: { book: Book; name: string; c
           <p className="label">Automatic translation by Sarvam. It may have mistakes. · <span lang="hi">अपने-आप किया गया अनुवाद। इसमें गलतियाँ हो सकती हैं।</span></p>
         </div>
       )}
-      <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} />
+      <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} />
       {translated ? <div className="languages">{back}</div> : (
         <details className="languages">
           <summary className="button quiet"><span lang="hi">दूसरी भाषा में पढ़ें</span><small>Read in another language</small></summary>
