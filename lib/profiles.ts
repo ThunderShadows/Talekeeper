@@ -1,0 +1,62 @@
+import { type ReadingDays, loadReading, parseReading } from "./reading";
+import { type Result, type Scores, loadScores, parseScores } from "./scores";
+import { type Answers, cleanAnswers, loadSetup, parseSetup, saveSetup } from "./setup";
+
+/** Links to sign-in from the app. While false, /parents still opens for anyone who types the address, for testing. */
+export const ACCOUNTS_LIVE = false;
+
+/** What a phone knows about a child: the days they read, their story checks, and what a parent chose in setup. */
+export type Progress = { days: ReadingDays; results: Scores; likes: Answers };
+export type Child = { id: string; name: string; age?: string; progress: Progress };
+export const CHILD_IDS = ["1", "2", "3", "4", "5", "6"];
+
+const KEY = "talekeeper-child";
+/** The child whose reading this phone saves, or null. */
+export function phoneChild(): { parent: string; id: string } | null {
+  try {
+    const { parent, id } = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return typeof parent === "string" && CHILD_IDS.includes(id) ? { parent, id } : null;
+  } catch { return null; }
+}
+export function setPhoneChild(child: { parent: string; id: string } | null) {
+  try { if (child) localStorage.setItem(KEY, JSON.stringify(child)); else localStorage.removeItem(KEY); } catch { /* Not linked. */ }
+}
+
+export const phoneProgress = (): Progress => ({ days: parseReading(loadReading()), results: parseScores(loadScores()), likes: cleanAnswers(parseSetup(loadSetup())) });
+
+/** Puts a child's progress on this phone. Shelf links and the menu language stay as they are. */
+export function putOnPhone({ days, results, likes }: Progress) {
+  try {
+    localStorage.setItem("talekeeper-reading", JSON.stringify(days));
+    localStorage.setItem("talekeeper-quiz", JSON.stringify(results));
+    localStorage.removeItem("talekeeper-tomorrow"); // It may be another child's pick.
+  } catch { /* Not remembered. */ }
+  const { language, finished } = parseSetup(loadSetup());
+  saveSetup({ ...likes, ...(language && { language }), ...(finished && { finished }) });
+}
+export const NOTHING: Progress = { days: {}, results: {}, likes: {} };
+
+/** Reads what was saved online. Damaged parts are left out. */
+export function parseProgress(saved: unknown): Progress {
+  try {
+    const { days, results, likes } = JSON.parse(String(saved)) ?? {};
+    return { days: parseReading(JSON.stringify(days ?? {})), results: parseScores(JSON.stringify(results ?? {})), likes: cleanAnswers(likes) };
+  } catch { return NOTHING; }
+}
+
+/** Joins two phones' progress for the same child. Doing it twice changes nothing. `online` holds the earlier first tries. */
+export function join(online: Progress, phone: Progress): Progress {
+  const days: ReadingDays = {};
+  for (const day of new Set([...Object.keys(online.days), ...Object.keys(phone.days)])) days[day] = [...new Set([...(online.days[day] ?? []), ...(phone.days[day] ?? [])])];
+  const results: Scores = {};
+  for (const id of new Set([...Object.keys(online.results), ...Object.keys(phone.results)])) {
+    const [a, b] = [online.results[id], phone.results[id]];
+    const floor = Math.max(a?.floor ?? 0, b?.floor ?? 0);
+    const asked = Array.from({ length: Math.max(a?.asked.length ?? 0, b?.asked.length ?? 0) }, (_, i): Result => {
+      const [x, y] = [a?.asked[i], b?.asked[i]];
+      return { ...y, ...x, first: (x ?? y)!.first, best: !!x?.best || !!y?.best };
+    });
+    results[id] = { asked, ...(floor && { floor }) };
+  }
+  return { days, results, likes: { ...online.likes, ...phone.likes } };
+}

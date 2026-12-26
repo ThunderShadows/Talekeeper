@@ -1,0 +1,28 @@
+rules_version = '2';
+// Paste into Firebase console > Firestore > Rules after any change. Tested by tests/firestore/rules.mjs.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /parents/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      allow read, delete: if mine();
+      // Holds only the time the parent agreed. Their email stays in Firebase's own sign-in records.
+      allow create: if mine() && request.resource.data.keys().hasOnly(['agreedAt']) && request.resource.data.agreedAt == request.time;
+
+      match /children/{child} {
+        function valid(data) {
+          return data.keys().hasAll(['name', 'data', 'savedAt']) && data.keys().hasOnly(['name', 'age', 'data', 'savedAt'])
+            && data.name is string && data.name.size() > 0 && data.name.size() <= 30
+            && (!('age' in data) || data.age in ['3-5', '6-8', '9-12'])
+            && data.data is string && data.data.size() < 200000
+            && data.savedAt == request.time;
+        }
+        allow read, delete: if mine();
+        // At most six children, and nothing is saved before the parent agrees.
+        allow create, update: if mine() && child in ['1', '2', '3', '4', '5', '6']
+          && exists(/databases/$(db)/documents/parents/$(uid)) && valid(request.resource.data);
+      }
+    }
+  }
+}
