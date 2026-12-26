@@ -11,13 +11,13 @@ export default function Privacy() {
       <p>TaleKeeper turns a family&apos;s spoken story into a book that a child can read and hear. It has no ads and no trackers, and we don&apos;t sell anyone&apos;s information. Last updated 27 December 2026.</p>
 
       <h2>What stays on your phone</h2>
-      <p>The days a child reads, story check answers, your family&apos;s shelf and any choices in parent setup are kept in this phone&apos;s browser. Clearing the browser&apos;s data for this site removes them.</p>
+      <p>The days a child reads, story check results, your family&apos;s shelf and any choices in parent setup are kept in this phone&apos;s browser. Clearing the browser&apos;s data for this site removes them.</p>
 
       <h2>What we store when you make a book</h2>
       <ul>
         <li><strong>The recording</strong> is uploaded so it can be turned into words. We delete it once the words are written down.</li>
         <li><strong>The saved book</strong> is kept online: its words, narration and questions, the words of the recording, and the storyteller&apos;s first name or nickname and relation, if given. If a parent filled in setup, the length, style and voice speed are kept too. The speed can depend on the child&apos;s age group. Translations are also kept.</li>
-        <li><strong>Books you don&apos;t save</strong>, and recordings left behind by a problem, are deleted after about a day, when someone next uploads a story.</li>
+        <li><strong>Books you don&apos;t save</strong>, and recordings left behind by a problem, are deleted after about a day, when someone next uploads a story. Each upload clears up to 50 of them, so a backlog can take a few.</li>
       </ul>
       <p><strong>Anyone who has a book&apos;s link can open it.</strong> Please don&apos;t put full names, addresses or phone numbers in a story.</p>
 
