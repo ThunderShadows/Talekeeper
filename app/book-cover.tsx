@@ -5,6 +5,7 @@ const samples = new Map([
   ["neela-siyar", { image: "jackal", alt: "A blue jackal stands in the moonlight" }],
   ["bandar-aur-magarmachh", { image: "jamun", alt: "A monkey leans from a jamun tree to greet a crocodile" }],
   ["elephants-and-mice", { image: "elephant", alt: "An elephant touches a little mouse’s nose with its trunk" }],
+  ["punyakoti", { image: "punyakoti", alt: "Punyakoti the cow gently touches noses with her calf" }],
 ]);
 const family = { image: "family", alt: "A grandmother tells a child a story by lamplight" };
 
