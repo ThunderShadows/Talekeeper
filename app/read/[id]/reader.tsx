@@ -18,7 +18,8 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
   const audio = useRef<HTMLAudioElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const turnedPage = useRef(false);
-  const finished = index === pages.length;
+  const [quickQuiz, setQuickQuiz] = useState(false);
+  const finished = index === pages.length || quickQuiz;
   const quizNext = index === pages.length - 1 && quiz.length > 0;
 
   async function play() {
@@ -36,6 +37,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
   }
 
   function goTo(next: number) {
+    setQuickQuiz(false);
     turnedPage.current = true;
     const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
@@ -57,8 +59,19 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
 
   const { id } = useParams<{ id: string }>();
   useEffect(() => {
-    if (finished) markRead(id);
-  }, [finished, id]);
+    if (finished && !quickQuiz) markRead(id);
+  }, [finished, quickQuiz, id]);
+
+  // Only act on the original story. Switching translation must stop the old audio.
+  useEffect(() => {
+    if (answersFrom !== id) return;
+    const action = location.hash;
+    if (action !== "#listen" && action !== "#quiz") return;
+    // Switching back to the original language must not repeat the shortcut.
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (action === "#listen") void play();
+    if (action === "#quiz" && quiz.length) setQuickQuiz(true);
+  }, [id, answersFrom, quiz.length]);
 
   const pick = <PickTomorrow id={id} samples={samples} />;
   return (
@@ -71,12 +84,14 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
             <><p className="done" ref={text} tabIndex={-1}><span lang="hi">कहानी पूरी हुई। शाबाश!</span><small>The end. Well done!</small></p>{pick}</>
           )}
           <button className="button quiet" onClick={() => goTo(0)}><span lang="hi">फिर से पढ़ें</span><small>Read again</small></button>
-          <Link className="button quiet" href="/"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>
+          <Link className="button quiet" href="/#books"><span lang="hi">सब कहानियाँ</span><small>All stories</small></Link>
         </>
       ) : (
         <>
-          <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={`Page ${index + 1} of ${pages.length}`}>{index + 1} / {pages.length}</p></div>
-          <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
+          <div className="leaf">
+            <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={`Page ${index + 1} of ${pages.length}`}>{index + 1} / {pages.length}</p></div>
+            <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
+          </div>
           {problem && <p className="problem" role="alert"><span lang="hi">आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।</span><small>The sound didn't play. Check the internet and press again.</small></p>}
           <div className="controls">
             {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" /><span lang="hi">पीछे</span><small>Back</small></button>}
