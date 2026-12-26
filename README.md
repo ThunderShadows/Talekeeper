@@ -72,7 +72,7 @@ Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 20.9 or newer. The unit tests (`npm test`) need Node 22.15 or newer, on macOS or Linux.
 
 ```
 git clone https://github.com/ThunderShadows/Talekeeper.git

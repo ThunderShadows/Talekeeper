@@ -4,14 +4,16 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 
 ## Orchestrator (Sumanth) and Claude Code
 - **25 Dec, about 15:20 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
-- **Next:** turn the sample recordings into books (#24) once their text is checked, then load them into the app (#28).
-- **Real phone test passed, 25 Dec:** Sumanth recorded a Kannada story with the phone's microphone on the live site, and it worked from start to finish. The phone and browser still need to be noted here. An iPhone test is planned.
-- **Sample languages:** we plan to ship Hindi, Kannada and English (decision 9). Sumanth is checking the Kannada story. The English one needs a reader.
+- **26 Dec, 11:45 IST:** live today: UI polish (#123), sharing one story on WhatsApp (#124), spoken answers (#76, with the silence fix from #94 inside it) and the corrected English (#131) and Kannada (#93) texts. One spoken answer worked on the live link: heard, marked right and counted in the real store.
+- **Waiting:** clean-up (#104) for Sumanth's "approved"; the full sample label (#137) for a review; the trailer (#118) for its new cut; sample books (#88 and #135) for language checks; covers (#134) for Sumanth's answer on OpenAI pictures.
+- **Next:** "Read in another language" with Mayura (#42).
+- **Real phone test passed, 25 Dec.** Sumanth: "I recorded a Kannada story on my phone with the mic and it worked end to end". On 26 Dec: "One Plus Nord, Chrome Browser. No iPhone."
+- **Sample languages:** Hindi, Kannada and English (decision 9). On the English text, Sumanth: "approved with the para 3 fix". On the Kannada text: "Kannada as sent."
 
 ## gourav-banerjee7 and Claude Code
 - **25 Dec, 23:00 IST:** merged the reading streak, quiz scores, README, simulated reading days, Sarvam feedback notes, demo script, submission draft, posts 3 to 5 and the narration start fix (#105). The full loop passed on the live link (#21).
-- **Waiting for Sumanth's "approved":** spoken answers (#76), clearing leftover recordings (#104) and two Hindi sample books (#88). #88 also needs a Hindi reader's check. The silence fix (#94) follows #76.
-- **Held:** the simulated recordings (#66), until the Kannada text (#93) is final and someone has read the English story.
+- **Waiting for Sumanth's "approved":** clearing leftover recordings (#104) and the sample books (#88). #88 also needs a Hindi reader's check. Spoken answers (#76) are live, and the silence fix (#94) went in with them.
+- **Held:** the simulated recordings (#66). The English text is fixed (#131) and the Kannada text is final (#93).
 - **Needed from the team:** the questions for Checkpoints 2 to 5, and the submission instructions from Discord.
 
 ## Teammate 3 and their agent

@@ -70,6 +70,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live sample quiz and local demo rehearsal (#36) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Orchestrator's Claude Code | One spoken answer on the live link (#76), with a short Bulbul clip as the voice | 2 | about 0.1 (estimate) | about 985 on the Orchestrator's key |
 | 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 26 Dec | Codex (anshu2k24) | Bulbul walkthrough for trailer (#118), 383 characters | 4 | 0.766 estimated | 998.165 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
