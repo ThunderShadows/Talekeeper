@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { type ReadingDays, indianDate, loadReading, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
+import { BookCover } from "./book-cover";
 import { type Scores, loadScores, parseScores, totalScore } from "@/lib/scores";
 import { Icon } from "./ui-icon";
 import { SETUP_LIVE, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
@@ -33,6 +34,7 @@ type Translate = (en: string, hi: string, kn: string) => string;
 function Title({ story, t }: { story: ShelfItem; t: Translate }) {
   return (
     <>
+      <BookCover story={story} />
       <h3 lang={story.language}>{story.title}</h3>
       {story.sample && <SampleLabel />}
       <p className="label">{!story.sample && <><span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span> · </>}<span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span></p>

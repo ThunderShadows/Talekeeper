@@ -7,6 +7,7 @@ import { madeFor } from "@/lib/setup";
 import { shelfItem } from "@/lib/shelf";
 import { wishesFor } from "@/lib/storybook";
 import { SampleLabel } from "../../sample-label";
+import { BookCover } from "../../book-cover";
 import { ShareStory } from "../../share-story";
 import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
@@ -38,6 +39,7 @@ export default async function ReadPage(props: Props) {
   return (
     <main className="reading">
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
+      <BookCover story={story} />
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
