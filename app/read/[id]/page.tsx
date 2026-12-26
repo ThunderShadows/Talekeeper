@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
+import { madeFor } from "@/lib/setup";
 import { shelfItem } from "@/lib/shelf";
+import { wishesFor } from "@/lib/storybook";
 import { SampleLabel } from "../../sample-label";
 import { ShareStory } from "../../share-story";
 import { otherLanguages, type Translation } from "@/lib/translate";
@@ -32,12 +34,14 @@ export default async function ReadPage(props: Props) {
   if (!story) notFound();
   const { translationOf } = story as Partial<Translation>;
   if (translationOf) redirect(`/read/${translationOf}`);
+  const made = story.sample ? null : madeFor((await wishesFor(story.id)) ?? {});
   return (
     <main className="reading">
       <Link className="back" href="/">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel />}
       {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
+      {made && <p className="label"><span lang="hi">पसंद के हिसाब से: {made.hi}</span><small>Made for: {made.en}</small></p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
       <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} />
       <ShareStory story={shelfItem(story)} />

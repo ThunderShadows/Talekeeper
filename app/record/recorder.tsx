@@ -7,10 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 import type { StoryPage } from "@/lib/story";
 import { ShareStory } from "../share-story";
+import { bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
-type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed" };
+type Reply = { id?: string; status: "working" | "done" | "failed"; draft?: { title: string; language: string; length?: string; style?: string; pace?: number }; pages?: StoryPage[]; problem?: "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed" };
 type Limit = "day-limit" | "device-limit";
 type Message = { hi: string; en: string };
 
@@ -227,7 +228,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       if (reply.status === "done") {
         setStep("making");
         failed = messages.makeFailed;
-        reply = await runJob("/api/storybooks", { id: reply.id, retry });
+        reply = await runJob("/api/storybooks", { id: reply.id, retry, wishes: bookWishes(parseSetup(loadSetup())) });
         if (!mounted.current) return;
         if (reply.status === "done" && reply.draft) {
           const { id, draft } = reply;
@@ -237,7 +238,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
           reply = await runJob(retry ? `${narration}?retry=true` : narration, {}, () => narration);
           if (!mounted.current) return;
           if (id && reply.status === "done" && reply.pages) {
-            setStory({ id, title: draft.title, language: draft.language, pages: reply.pages });
+            setStory({ id, title: draft.title, language: draft.language, pages: reply.pages, made: madeFor(draft) });
             return setStep("check");
           }
         }

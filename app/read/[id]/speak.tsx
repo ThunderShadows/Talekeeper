@@ -5,10 +5,10 @@ import styles from "./quiz.module.css";
 
 type Message = { hi: string; en: string };
 const messages = {
-  blocked: { hi: "माइक बंद है। ऊपर से जवाब चुनिए।", en: "The microphone is off. Tap an answer above." },
-  unclear: { hi: "ठीक से समझ नहीं आया। फिर से बोलिए या ऊपर से जवाब चुनिए।", en: "I didn't catch that. Say it again, or tap an answer above." },
-  failed: { hi: "अभी सुन नहीं पा रहे। ऊपर से जवाब चुनिए।", en: "I can't listen right now. Tap an answer above." },
-  over: { hi: "आज बोलकर जवाब देना पूरा हो गया। ऊपर से जवाब चुनिए।", en: "Spoken answers are finished for today. Tap an answer above." },
+  blocked: { hi: "माइक बंद है। जवाब दबाकर चुनिए।", en: "The microphone is off. Tap an answer." },
+  unclear: { hi: "ठीक से समझ नहीं आया। फिर से बोलिए या जवाब दबाकर चुनिए।", en: "I didn't catch that. Say it again, or tap an answer." },
+  failed: { hi: "अभी सुन नहीं पा रहे। जवाब दबाकर चुनिए।", en: "I can't listen right now. Tap an answer." },
+  over: { hi: "आज बोलकर जवाब देना पूरा हो गया। जवाब दबाकर चुनिए।", en: "Spoken answers are finished for today. Tap an answer." },
 } satisfies Record<string, Message>;
 
 const canRecord = () => typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia && FORMATS.find((f) => MediaRecorder.isTypeSupported(f.mime));

@@ -100,8 +100,35 @@ export function saveSetup(setup: Setup) {
   try { localStorage.setItem(KEY, JSON.stringify(setup)); } catch { /* Not remembered. */ }
 }
 
+/** What is sent with a new book. The nickname, favourite stories and quiz choice stay on the phone. */
+export type Wishes = Pick<Answers, "age" | "length" | "style">;
+export const bookWishes = ({ age, length, style }: Answers): Wishes => ({ ...(age && { age }), ...(length && { length }), ...(style && { style }) });
+
+const SLOW = 0.8;
+const PACES: Record<string, number> = { calm: 0.85, playful: 1, exciting: 1.1 };
+/** What a parent hears at each pace. The usual pace has no name. */
+const VOICES: Record<number, Words> = {
+  [SLOW]: words("Slow voice", "धीमी आवाज़", "ನಿಧಾನ ಧ್ವನಿ"),
+  [PACES.calm]: words("Gentle voice", "कोमल आवाज़", "ಮೃದು ಧ್ವನಿ"),
+  [PACES.exciting]: words("Lively voice", "फुर्तीली आवाज़", "ಉತ್ಸಾಹದ ಧ್ವನಿ"),
+};
+/** How fast to read aloud, or undefined for the usual pace. The youngest children always get the slow one. */
+export function readingPace({ age, style }: Wishes): number | undefined {
+  if (style === "slow" || age === "3-5") return SLOW;
+  return style ? PACES[style] : undefined;
+}
+
 export const answered = (answers: Answers, id: Question["id"]) => (id === "stories" ? !!answers.stories?.length : !!answers[id]);
 
 /** The labels of the chosen tiles, for showing a parent what was picked. */
 export const chosen = (answers: Answers, language: SetupLanguage) => QUESTIONS.flatMap(({ id, choices }) =>
   choices.filter(({ value }) => (id === "stories" ? answers.stories?.includes(value) : answers[id] === value)).map(({ label }) => label[language]));
+
+/** How a finished book was made to order, for example "Short · Playful · Slow voice". Empty for a book made without setup. */
+export function madeFor({ length, style, pace }: { length?: string; style?: string; pace?: number }): { hi: string; en: string } | null {
+  const label = (language: SetupLanguage) => [
+    ...chosen({ length, style: style === "slow" ? undefined : style }, language),
+    ...(pace && VOICES[pace] ? [VOICES[pace][language]] : []),
+  ].join(" · ");
+  return label("en-IN") ? { hi: label("hi-IN"), en: label("en-IN") } : null;
+}

@@ -16,6 +16,15 @@ export class SarvamError extends Error {
   }
 }
 
+/** An error whose message is ours, so it can't hold a family's words. */
+export class RejectedReply extends Error {}
+
+/** What is safe to log. Other messages can quote Sarvam's reply, and so a family's story. */
+export function errorKind(error: unknown): string {
+  if (error instanceof SarvamError) return `Sarvam ${error.status}`;
+  return error instanceof RejectedReply ? error.message : error instanceof Error ? error.name : "unknown error";
+}
+
 const MAX_WAIT_SECONDS = 20;
 
 /** How long Sarvam asked us to wait, in seconds, or null if it didn't say. */

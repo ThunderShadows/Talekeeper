@@ -101,6 +101,19 @@ test("sarvam-105b corrects each new translation once, before it is narrated", as
   assert.equal(count("/chat/completions"), 2, "opening it again must not review it again");
 });
 
+test("a family book made with a lively voice keeps it in another language", async (t) => {
+  const { calls } = sarvam(t);
+  const id = "9".repeat(32);
+  const story = JSON.parse(seed);
+  await writeJson(`stories/${id}.json`, { ...story, id, sample: false });
+  await writeJson(`storybooks/${id}/state.json`, { status: "done" });
+  await writeJson(`storybooks/${id}/draft.json`, { ...story, id, transcript: "", style: "exciting", pace: 1.1 });
+  await (await startTranslation(id, "kn-IN", false)).run();
+  assert.equal((await checkTranslation(id, "kn-IN")).status, "done");
+  const paces = calls.filter(({ path }) => path.includes("text-to-speech")).map(({ body }) => body.pace);
+  assert.ok(paces.length > 0 && paces.every((pace) => pace === 1.1), String(paces));
+});
+
 test("a page that loses a sentence keeps Mayura's words in the saved book and the narration", async (t) => {
   const { calls } = sarvam(t, { edit: ({ title, pages }) => ({ title, pages: pages.with(0, "ಹುಲಿ ಹಿಂತಿರುಗಿ ಬಂತು.").with(1, "ಒಂದು ಹೊಸ ಕಥೆ.") }) });
   const id = "3".repeat(32);

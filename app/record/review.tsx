@@ -4,7 +4,7 @@ import { useState } from "react";
 import { addToShelf } from "@/lib/shelf";
 import type { Story, StoryPage } from "@/lib/story";
 
-export type Book = { id: string; title: string; language: string; pages: StoryPage[] };
+export type Book = { id: string; title: string; language: string; pages: StoryPage[]; made?: { hi: string; en: string } | null };
 
 const TELLERS = [
   { hi: "दादी", en: "Dadi", relation: "Grandmother" },
@@ -56,6 +56,7 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (t
   return (
     <>
       <p className="done" role="status"><span lang="hi">आपकी किताब तैयार है! सुनकर देखिए।</span><small>Your book is ready! Have a listen.</small></p>
+      {book.made && <p className="hint"><span lang="hi">पसंद के हिसाब से: {book.made.hi}</span><small>Made for: {book.made.en}</small></p>}
       <section className="book">
         <h2 lang={book.language}>{book.title}</h2>
         <ol lang={book.language}>

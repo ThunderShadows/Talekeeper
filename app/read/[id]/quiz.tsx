@@ -1,6 +1,7 @@
 import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { saveScore } from "@/lib/scores";
+import { loadSetup, parseSetup } from "@/lib/setup";
 import type { QuizQuestion } from "@/lib/story";
 import styles from "./quiz.module.css";
 import { Speak } from "./speak";
@@ -10,6 +11,8 @@ export function Quiz({ questions, language, answersFrom }: { questions: QuizQues
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [tapOnly, setTapOnly] = useState(false);
+  // The quiz only opens after a tap, so the phone's own setting can be read straight away.
+  const [sayFirst] = useState(() => parseSetup(loadSetup()).quiz === "say");
   const heading = useRef<HTMLHeadingElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const question = questions[index];
@@ -50,6 +53,7 @@ export function Quiz({ questions, language, answersFrom }: { questions: QuizQues
 
   const choose = (option: number) => setAnswers(previous => previous.length === index ? [...previous, option] : previous);
   const last = index === questions.length - 1;
+  const speak = !answered && <Speak key={index} story={answersFrom} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />;
   return (
     <section className={styles.quiz} aria-labelledby="quiz-question">
       <div className={styles.prompt}>
@@ -59,6 +63,7 @@ export function Quiz({ questions, language, answersFrom }: { questions: QuizQues
         </div>
         <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language}>{question.question}</h2>
       </div>
+      {sayFirst && speak}
       {question.options.map((option, i) => {
         const correct = answered && i === question.answerIndex;
         return (
@@ -70,7 +75,7 @@ export function Quiz({ questions, language, answersFrom }: { questions: QuizQues
           </button>
         );
       })}
-      {!answered && <Speak key={index} story={answersFrom} question={index} over={tapOnly} onOver={() => setTapOnly(true)} onAnswer={choose} />}
+      {!sayFirst && speak}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
           ? <><span lang="hi">बिल्कुल सही!</span> Well done!</>
