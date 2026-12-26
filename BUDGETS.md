@@ -66,6 +66,7 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 25 Dec | Codex (anshu2k24) | Sample book shortcut and playback checks (#35) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live checks (#33, #28) and synthetic microphone tests (#113) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Codex (anshu2k24) | Live regression checks and cached story replay (#33) | 0 | 0 | 998.931 of project allocation |
+| 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
 | 25 Dec | Claude Code (gourav-banerjee7), on the live site's key | Two full runs on the live link (#21). One stopped before narration (#105) | about 15 | 2 (estimate) | 987 on the Orchestrator's key |
