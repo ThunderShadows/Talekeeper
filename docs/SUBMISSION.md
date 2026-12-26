@@ -43,7 +43,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 ## How we know it works
 
 - **The full loop passed on the live link** in one run, from recording to streak. The book was ready 79 seconds after saving ([results](../tests/LIVE_FULL_RUN.md)). This used a simulated recording.
-- **A teammate recorded a Kannada story on a real phone,** and it worked from start to finish.
+- **Sumanth recorded a Kannada story on a real phone,** a OnePlus Nord with Chrome, and it worked from start to finish.
 - **Six simulated reading days,** including a missed day, gave the right streaks and scores ([results](../tests/SIMULATED_SESSIONS.md)).
 - **A different AI agent reviews each change** before it merges. This has been the rule since the first day's work, after the app's first pieces were in.
 

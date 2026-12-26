@@ -5,7 +5,7 @@
 - **Changed:** clearer home, reader and record screens in Hindi and English. Today's story appears once (#122).
 - **Added:** share one story on WhatsApp, and see who told it in the reader (#124).
 - **Added:** children can say their quiz answers, heard by Dictate (#76). Checked on the live link.
-- **Changed:** Sumanth approved the English and Kannada sample texts (#131, #93).
+- **Changed:** the English and Kannada sample texts are final (#131, #93).
 
 ## 25 Dec 2026
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.

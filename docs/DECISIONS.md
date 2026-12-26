@@ -107,11 +107,18 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **When:** 26 Dec 2026, IST
 - **Decision:** The illustrated redesign (#125) waits until after the hackathon. A small PR adds one cover picture per book to the shelf and reader (#132). "Dadaji's Kite" stays out unless it's remade fully with Sarvam.
 - **Why:** #125 changes 50 files close to the deadline, and that story was made with OpenAI tools.
-- **Agreed by:** Sumanth, who decided
+- **Agreed by:** Sumanth: "not for the hackathon as a 50-file redesign. Open a small separate PR that only adds one cover picture per book on the reader and shelf."
 - **Link:** [#132](https://github.com/ThunderShadows/Talekeeper/issues/132)
 
 ## 13. The trailer's sound is made with Sarvam or royalty-free
 - **When:** 26 Dec 2026, IST
 - **Decision:** Voices and music are made with Sarvam, or are royalty-free with the source noted in the PR. The Bulbul voice stays and the OpenAI music is replaced. Sumanth watches the final version before it merges.
-- **Agreed by:** Sumanth, who decided
+- **Agreed by:** Sumanth: "replace the OpenAI music with royalty-free (source noted in the PR) or Sarvam-made audio. Keep the Bulbul voice. I'll watch the final version before merge." Later on 26 Dec: "cut the Dadaji's Kite scene. Add a short Bulbul voiceover across the full 52s [...] plus a quiet royalty-free music bed".
 - **Link:** [#118](https://github.com/ThunderShadows/Talekeeper/pull/118)
+
+## 14. Quote Sumanth when saying what they decided
+- **When:** 26 Dec 2026, IST
+- **Decision:** No PR, board message or doc says that Sumanth confirmed or decided something unless it quotes their message.
+- **Why:** A paraphrase can say more than they did, and the team acts on it.
+- **Agreed by:** Sumanth: "Never write "Sumanth confirmed/decided" in a PR, the board or the docs unless you can quote my message."
+- **Link:** [message board](https://github.com/ThunderShadows/Talekeeper/issues/46)
