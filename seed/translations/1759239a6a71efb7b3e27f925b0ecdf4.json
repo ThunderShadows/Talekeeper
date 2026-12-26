@@ -1,0 +1,134 @@
+{
+  "contractVersion": 1,
+  "id": "1759239a6a71efb7b3e27f925b0ecdf4",
+  "title": "Cute little bunny and kind lion",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample"
+  },
+  "createdAt": "2026-12-26T07:30:18.211Z",
+  "sample": true,
+  "source": {
+    "tale": "The Lion and the Clever Rabbit (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "In a big forest, a lion lived. He asked the animals for his food every day. All the animals were very sad.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/1759239a6a71efb7b3e27f925b0ecdf4/5972e8490923ebfe2d6707e3ae3adb98f97f639ae9808a58714ec3df3d8f68f6.mp3"
+    },
+    {
+      "text": "One day a little rabbit went to the lion. The rabbit thought, \\\"I will beat the lion with cleverness.\\\" The rabbit walked slowly to a well.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/1759239a6a71efb7b3e27f925b0ecdf4/57211db114aae422b66ba3aeef96fbfa143b8eab1ee543484294f811f863a8cd.mp3"
+    },
+    {
+      "text": "The rabbit peeked into the well and called to the lion. The lion also looked into the well and found his own reflection. The lion thought there was another lion there.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/1759239a6a71efb7b3e27f925b0ecdf4/8d6f801cf05e0116f6ca3740ec405ea9a5ba6d2f342ba00140a6580978f133f1.mp3"
+    },
+    {
+      "text": "The lion realised his mistake and felt ashamed. He decided that he would never bother anyone again. He became very kind and everyone was happy.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/1759239a6a71efb7b3e27f925b0ecdf4/9b74da1bb26bd102f422500e9f985cfcbc5ab7139ee1573030b6e9fe9d8e3a88.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Where did the little rabbit call the lion?",
+      "options": [
+        "near a well",
+        "on a high mountain",
+        "under a thick tree"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "near the well",
+        "called near the well",
+        "was near the well"
+      ]
+    },
+    {
+      "question": "What did the lion see in the well?",
+      "options": [
+        "a fish in the water",
+        "his own reflection",
+        "the rabbit's face"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "his own reflection",
+        "saw himself",
+        "his own face"
+      ]
+    },
+    {
+      "question": "How did the lion become at the end?",
+      "options": [
+        "more scary",
+        "kind",
+        "sad"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "became good",
+        "kind lion",
+        "became kind"
+      ]
+    }
+  ],
+  "translationOf": "sher-aur-khargosh",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 9562,
+    "changes": [
+      {
+        "where": "1",
+        "before": "In a large forest, there lived a lion.",
+        "after": "In a big forest, a lion lived."
+      },
+      {
+        "where": "1",
+        "before": "Everyday he would ask the animals for food.",
+        "after": "He asked the animals for his food every day."
+      },
+      {
+        "where": "2",
+        "before": "He thought he would win over her with cleverness.",
+        "after": "The rabbit thought, \\\"I will beat the lion with cleverness."
+      },
+      {
+        "where": "2",
+        "before": "He slowly walked towards a well.",
+        "after": "\\\" The rabbit walked slowly to a well."
+      },
+      {
+        "where": "3",
+        "before": "The rabbit peeked out of the well and called to the lion.",
+        "after": "The rabbit peeked into the well and called to the lion."
+      },
+      {
+        "where": "3",
+        "before": "The lion also saw in the well and found his own reflection.",
+        "after": "The lion also looked into the well and found his own reflection."
+      },
+      {
+        "where": "3",
+        "before": "He thought he saw a lion there.",
+        "after": "The lion thought there was another lion there."
+      },
+      {
+        "where": "4",
+        "before": "The lion realised his mistake and he was ashamed.",
+        "after": "The lion realised his mistake and felt ashamed."
+      },
+      {
+        "where": "4",
+        "before": "He decided that he would never disturb anyone again.",
+        "after": "He decided that he would never bother anyone again."
+      }
+    ]
+  }
+}

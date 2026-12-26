@@ -29,7 +29,7 @@ The free plan includes 1 GB of storage, 10 GB of downloads, 10,000 simple operat
 **How we stay under**
 - Recordings use low speech bitrates (24 to 48 kbps, about 0.2 to 0.4 MB a minute) and stop at 10 minutes.
 - The server refuses files over 10 MB, and stops new uploads at 700 MB stored.
-- Seed stories are served from the repo, not Blob.
+- Seed stories are served from the repo, not Blob. The narration of their 50 translations is in Blob under `translations/`: 280 clips, 24.5 MB, uploaded once on 26 Dec. That used about 280 of the month's advanced operations, so don't upload them again.
 - The raw recording is deleted as soon as its words are written down. Discarding a book deletes the words and the book too.
 
 **Stop and ask at 80%:** 800 MB stored, 8 GB downloaded, 8,000 simple operations or 1,600 advanced operations. Check the Usage page in Vercel.

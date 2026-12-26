@@ -112,6 +112,22 @@ for (const story of stories) {
   }));
 }
 
+const translationsDir = new URL("../seed/translations/", import.meta.url);
+const translations = readdirSync(translationsDir).map((file) => JSON.parse(readFileSync(new URL(file, translationsDir), "utf8")));
+checks[`all ${translations.length} sample translations open at once`] = () => Promise.all(translations.map(async ({ translationOf, language, title, pages }) => {
+  const response = await get(`/api/stories/${translationOf}/translation?language=${language}`);
+  const reply = await response.json();
+  need(reply.status === "done", `${translationOf} in ${language}: ${response.status} ${reply.status ?? reply.problem}`);
+  need(reply.story.title === title && reply.story.pages.length === pages.length, `${translationOf} in ${language}: wrong book`);
+}));
+// One clip per book keeps the check light on Blob's monthly limits.
+checks["sample translations have sound"] = () => Promise.all(stories.map(async ({ id }) => {
+  const { language, pages } = translations.find(({ translationOf }) => translationOf === id);
+  const response = await get(pages[0].audio, { headers: { Range: "bytes=0-1023" } });
+  await response.body?.cancel();
+  need(response.status === 206 && response.headers.get("content-type")?.startsWith("audio/"), `${id} in ${language}: got ${response.status}`);
+}));
+
 console.log(`Checking ${base.origin}`);
 const results = await Promise.all(Object.entries(checks).map(async ([name, check]) => {
   try { await check(); return { name }; } catch (error) { return { name, problem: error.cause?.code ?? error.message }; }

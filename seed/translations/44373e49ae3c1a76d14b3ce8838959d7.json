@@ -1,0 +1,146 @@
+{
+  "contractVersion": 1,
+  "id": "44373e49ae3c1a76d14b3ce8838959d7",
+  "title": "ਜਾਮਨ",
+  "language": "pa-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-26T07:22:45.417Z",
+  "sample": true,
+  "source": {
+    "tale": "The Monkey and the Crocodile (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "ਨਦੀ ਦੇ ਕਿਨਾਰੇ ਇੱਕ ਵੱਡਾ ਜਾਮਣ ਦਾ ਦਰੱਖਤ ਸੀ। ਉਸ ਦਰੱਖਤ ਉੱਤੇ ਇੱਕ ਬਾਂਦਰ ਰਹਿੰਦਾ ਸੀ। ਉੱਥੇ ਬਹੁਤ ਮਿੱਠੇ ਜਾਮਣ ਲੱਗਦੇ ਸਨ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/2f38a2fa70ea005936ce8e6f9b19c05d4fbe712dc7ba021a38d23c406859ce26.mp3"
+    },
+    {
+      "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਮਗਰਮੱਛ ਉੱਥੇ ਆਇਆ। ਬਾਂਦਰ ਨੇ ਉਸਨੂੰ ਮਿੱਠੇ ਜਾਮਣ ਖੁਆਏ। ਦੋਵੇਂ ਬਹੁਤ ਚੰਗੇ ਦੋਸਤ ਬਣ ਗਏ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/ab5fdfdd8645558b1394695c7f9da97d287f50954eda076c1a6333f3c3f230b2.mp3"
+    },
+    {
+      "text": "ਕੁਝ ਦਿਨਾਂ ਬਾਅਦ ਮਗਰਮੱਛ ਦੀ ਪਤਨੀ ਨੂੰ ਬਾਂਦਰ ਦਾ ਦਿਲ ਖਾਣ ਦੀ ਇੱਛਾ ਹੋਈ। ਮਗਰਮੱਛ ਨੇ ਆਪਣੇ ਦੋਸਤ ਨੂੰ ਕਿਹਾ, ਆਓ, ਮੇਰੀ ਪਿੱਠ 'ਤੇ ਬੈਠੋ, ਮੈਂ ਤੁਹਾਨੂੰ ਨਦੀ ਦੀ ਸੈਰ 'ਤੇ ਲੈ ਜਾਵਾਂਗਾ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/5ff3ec02fb0091d05201086ac0cb2051d427445edd2beaf571341ce847e5e6e8.mp3"
+    },
+    {
+      "text": "ਨਦੀ ਦੇ ਵਿਚਕਾਰ ਮਗਰਮੱਛ ਨੇ ਸੱਚ ਦੱਸ ਦਿੱਤਾ। ਬਾਂਦਰ ਨੂੰ ਕੋਈ ਚਿੰਤਾ ਨਹੀਂ ਸੀ। ਬਾਂਦਰ ਨੇ ਕਿਹਾ ਕਿ ਮੇਰਾ ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਹੀ ਛੱਡਿਆ ਗਿਆ ਸੀ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/ade3cccc286a474c254be3ac7305ff3bcf41da69e0efc05e91362863edf06326.mp3"
+    },
+    {
+      "text": "ਉਹ ਦੋਵੇਂ ਦਰੱਖਤ ਵੱਲ ਵਾਪਸ ਗਏ। ਬਾਂਦਰ ਹੌਲੀ ਹੌਲੀ ਆਪਣੀ ਡਾਲ 'ਤੇ ਪਹੁੰਚ ਗਿਆ। ਮਗਰਮੱਛ ਨੂੰ ਆਪਣੀ ਗਲਤੀ ਦਾ ਅਹਿਸਾਸ ਹੋਇਆ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/cda3b9f0493d1c280cabd56c3482693c64a440c5ed70032eac45c2e972c1b01c.mp3"
+    },
+    {
+      "text": "ਮਗਰਮੱਛ ਨੇ ਮੁਆਫ਼ੀ ਮੰਗੀ। ਕਿਸੇ ਨੂੰ ਵੀ ਆਪਣੇ ਸੱਚੇ ਦੋਸਤਾਂ ਨੂੰ ਧੋਖਾ ਨਹੀਂ ਦੇਣਾ ਚਾਹੀਦਾ।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/44373e49ae3c1a76d14b3ce8838959d7/19989368e371fcbbc09b48b12635cbf2751210b8573182b1190a900101556df8.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ਬਾਂਦਰ ਕਿੱਥੇ ਰਹਿੰਦਾ ਸੀ?",
+      "options": [
+        "ਦਰੱਖਤ ਉੱਤੇ",
+        "ਨਦੀ ਵਿੱਚ",
+        "ਘਰ ਵਿੱਚ"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "ਦਰੱਖਤ ਉੱਤੇ",
+        "ਦਰੱਖਤ 'ਤੇ"
+      ]
+    },
+    {
+      "question": "ਬਾਂਦਰ ਨੇ ਮਗਰਮੱਛ ਨੂੰ ਕੀ ਖੁਆਇਆ?",
+      "options": [
+        "ਜਾਮਣ",
+        "ਮੱਛੀ",
+        "ਸੇਬ"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "ਜਾਮਣ",
+        "ਮਿੱਠੇ ਜਾਮਣ"
+      ]
+    },
+    {
+      "question": "ਵਾਪਸ ਜਾਣ ਦਾ ਕੀ ਕਾਰਨ ਦੱਸਿਆ?",
+      "options": [
+        "ਉਸਨੂੰ ਭੁੱਖ ਲੱਗੀ ਸੀ",
+        "ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਛੱਡਿਆ ਗਿਆ ਸੀ",
+        "ਉਸਨੂੰ ਨੀਂਦ ਆ ਰਹੀ ਸੀ"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਛੱਡਿਆ ਗਿਆ ਸੀ",
+        "ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਹੀ ਛੱਡਿਆ ਗਿਆ ਸੀ"
+      ]
+    }
+  ],
+  "translationOf": "bandar-aur-magarmachh",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 7120,
+    "changes": [
+      {
+        "where": "1",
+        "before": "ਉੱਥੇ ਜਾਮਣ ਬਹੁਤ ਮਿੱਠੇ ਸਨ।",
+        "after": "ਉੱਥੇ ਬਹੁਤ ਮਿੱਠੇ ਜਾਮਣ ਲੱਗਦੇ ਸਨ।"
+      },
+      {
+        "where": "2",
+        "before": "ਬਾਂਦਰ ਨੇ ਉਸ ਨੂੰ ਮਿੱਠੇ ਬੇਰੀਆਂ ਪੇਸ਼ ਕੀਤੀਆਂ।",
+        "after": "ਬਾਂਦਰ ਨੇ ਉਸਨੂੰ ਮਿੱਠੇ ਜਾਮਣ ਖੁਆਏ।"
+      },
+      {
+        "where": "2",
+        "before": "ਦੋਵੇਂ ਜਲਦੀ ਦੋਸਤ ਬਣ ਗਏ।",
+        "after": "ਦੋਵੇਂ ਬਹੁਤ ਚੰਗੇ ਦੋਸਤ ਬਣ ਗਏ।"
+      },
+      {
+        "where": "3",
+        "before": "ਕੁਝ ਦਿਨਾਂ ਬਾਅਦ, ਮਗਰਮੱਛ ਦੀ ਪਤਨੀ ਇੱਕ ਬਾਂਦਰ ਦਾ ਦਿਲ ਖਾਣਾ ਚਾਹੁੰਦੀ ਸੀ।",
+        "after": "ਕੁਝ ਦਿਨਾਂ ਬਾਅਦ ਮਗਰਮੱਛ ਦੀ ਪਤਨੀ ਨੂੰ ਬਾਂਦਰ ਦਾ ਦਿਲ ਖਾਣ ਦੀ ਇੱਛਾ ਹੋਈ।"
+      },
+      {
+        "where": "3",
+        "before": "ਮਗਰਮੱਛ ਨੇ ਆਪਣੇ ਦੋਸਤ ਨੂੰ ਕਿਹਾ, ਆਓ, ਮੇਰੇ ਪਿੱਠ 'ਤੇ ਬੈਠ ਜਾਓ, ਮੈਂ ਤੁਹਾਨੂੰ ਨਦੀ 'ਤੇ ਸਵਾਰੀ ਲਈ ਲੈ ਜਾਵਾਂਗਾ।",
+        "after": "ਮਗਰਮੱਛ ਨੇ ਆਪਣੇ ਦੋਸਤ ਨੂੰ ਕਿਹਾ, ਆਓ, ਮੇਰੀ ਪਿੱਠ 'ਤੇ ਬੈਠੋ, ਮੈਂ ਤੁਹਾਨੂੰ ਨਦੀ ਦੀ ਸੈਰ 'ਤੇ ਲੈ ਜਾਵਾਂਗਾ।"
+      },
+      {
+        "where": "4",
+        "before": "ਨਦੀ ਦੇ ਵਿਚਕਾਰ, ਮਗਰਮੱਛ ਨੇ ਸੱਚ ਦੱਸਿਆ।",
+        "after": "ਨਦੀ ਦੇ ਵਿਚਕਾਰ ਮਗਰਮੱਛ ਨੇ ਸੱਚ ਦੱਸ ਦਿੱਤਾ।"
+      },
+      {
+        "where": "4",
+        "before": "ਉਸ ਨੇ ਕਿਹਾ ਕਿ ਮੇਰਾ ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਛੱਡਿਆ ਗਿਆ ਹੈ।",
+        "after": "ਬਾਂਦਰ ਨੇ ਕਿਹਾ ਕਿ ਮੇਰਾ ਦਿਲ ਦਰੱਖਤ 'ਤੇ ਹੀ ਛੱਡਿਆ ਗਿਆ ਸੀ।"
+      },
+      {
+        "where": "5",
+        "before": "ਉਹ ਦਰੱਖਤ ਕੋਲ ਵਾਪਸ ਚਲਾ ਗਿਆ।",
+        "after": "ਉਹ ਦੋਵੇਂ ਦਰੱਖਤ ਵੱਲ ਵਾਪਸ ਗਏ।"
+      },
+      {
+        "where": "5",
+        "before": "ਬਾਂਦਰ ਹੌਲੀ ਹੌਲੀ ਆਪਣੇ ਪਿੰਜਰੇ ਤੱਕ ਪਹੁੰਚ ਗਿਆ।",
+        "after": "ਬਾਂਦਰ ਹੌਲੀ ਹੌਲੀ ਆਪਣੀ ਡਾਲ 'ਤੇ ਪਹੁੰਚ ਗਿਆ।"
+      },
+      {
+        "where": "5",
+        "before": "ਮਗਰਮੱਛ ਨੇ ਆਪਣੀ ਗਲਤੀ ਦਾ ਅਹਿਸਾਸ ਕੀਤਾ।",
+        "after": "ਮਗਰਮੱਛ ਨੂੰ ਆਪਣੀ ਗਲਤੀ ਦਾ ਅਹਿਸਾਸ ਹੋਇਆ।"
+      }
+    ]
+  }
+}
