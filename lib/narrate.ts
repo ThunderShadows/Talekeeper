@@ -107,6 +107,16 @@ export async function checkNarration(id: string): Promise<State | null> {
   return currentState(await readJson<State>(stateFile(id)));
 }
 
+/**
+ * For a phone that is waiting. Storage can say "not found" for a few seconds after narration starts, so a finished
+ * book without a readable status counts as "nothing narrated yet". Returns null only if there is no such book.
+ */
+export async function narrationProgress(id: string): Promise<State | { status: "working"; completed: 0 } | null> {
+  const state = await checkNarration(id);
+  if (state) return state;
+  return (await checkStorybook(id))?.status === "done" ? { status: "working", completed: 0 } : null;
+}
+
 function currentState(state: State | null): State | null {
   // The server stops a job after five minutes. Allow a manual resume if it died mid-page.
   if (state?.status === "working" && Date.now() - state.at > 360_000) return { status: "failed", problem: "failed" };
