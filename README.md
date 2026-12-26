@@ -33,7 +33,7 @@ The sample stories were made with the same models, using the files in [`scripts/
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 20.9 or newer.
+You need [Node.js](https://nodejs.org) 20.9 or newer. The unit tests (`npm test`) need Node 22.15 or newer, on macOS or Linux.
 
 ```
 git clone https://github.com/ThunderShadows/Talekeeper.git

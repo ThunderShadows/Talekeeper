@@ -1,5 +1,10 @@
 # Changelog
 
+## 26 Dec 2026
+- **Fixed:** the Listen button resets on every page turn, so it never says Pause in silence (#122).
+- **Changed:** clearer home, reader and record screens in Hindi and English. Today's story appears once (#122).
+- **Changed:** Sumanth corrected and approved the English sample story (#131).
+
 ## 25 Dec 2026
 - **Added:** app skeleton, story contract and checker, one sample story, team rules, budgets, decision log and issue tracker.
 - **Fixed:** a step no longer fails to start because an old "not found" hides what the last step just saved (#105).

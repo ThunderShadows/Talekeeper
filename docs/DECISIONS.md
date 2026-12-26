@@ -102,3 +102,16 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** PRs no longer get a preview automatically, even when marked ready.
 - **Agreed by:** Sumanth, who asked for it
 - **Link:** [#119](https://github.com/ThunderShadows/Talekeeper/issues/119)
+
+## 12. No full redesign for the hackathon, but one cover picture per book
+- **When:** 26 Dec 2026, IST
+- **Decision:** The illustrated redesign (#125) waits until after the hackathon. A small PR adds one cover picture per book to the shelf and reader (#132). "Dadaji's Kite" stays out unless it's remade fully with Sarvam.
+- **Why:** #125 changes 50 files close to the deadline, and that story was made with OpenAI tools.
+- **Agreed by:** Sumanth, who decided
+- **Link:** [#132](https://github.com/ThunderShadows/Talekeeper/issues/132)
+
+## 13. The trailer's sound is made with Sarvam or royalty-free
+- **When:** 26 Dec 2026, IST
+- **Decision:** Voices and music are made with Sarvam, or are royalty-free with the source noted in the PR. The Bulbul voice stays and the OpenAI music is replaced. Sumanth watches the final version before it merges.
+- **Agreed by:** Sumanth, who decided
+- **Link:** [#118](https://github.com/ThunderShadows/Talekeeper/pull/118)

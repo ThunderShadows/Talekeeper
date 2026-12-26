@@ -4,9 +4,10 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 
 ## Orchestrator (Sumanth) and Claude Code
 - **25 Dec, about 15:20 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
+- **26 Dec, about 11:30 IST:** the UI polish (#123) is live. Waiting: spoken answers (#76) for Sumanth's "approved", clean-up (#104) for the Discard fix (#126), and the trailer (#118) for new music.
 - **Next:** turn the sample recordings into books (#24) once their text is checked, then load them into the app (#28).
-- **Real phone test passed, 25 Dec:** Sumanth recorded a Kannada story with the phone's microphone on the live site, and it worked from start to finish. The phone and browser still need to be noted here. An iPhone test is planned.
-- **Sample languages:** we plan to ship Hindi, Kannada and English (decision 9). Sumanth is checking the Kannada story. The English one needs a reader.
+- **Real phone test passed, 25 Dec:** Sumanth recorded a Kannada story with the phone's microphone on the live site, and it worked from start to finish. The phone and browser still need to be noted here. Nobody on the team has an iPhone to test with.
+- **Sample languages:** we plan to ship Hindi, Kannada and English (decision 9). Sumanth approved the English story on 26 Dec. The Kannada text (#93) still needs their OK.
 
 ## gourav-banerjee7 and Claude Code
 - **25 Dec, 23:00 IST:** merged the reading streak, quiz scores, README, simulated reading days, Sarvam feedback notes, demo script, submission draft, posts 3 to 5 and the narration start fix (#105). The full loop passed on the live link (#21).
