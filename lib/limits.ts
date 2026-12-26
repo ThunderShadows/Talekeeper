@@ -39,7 +39,7 @@ function reached(usage: Usage, device: string | null): Limit | null {
   return device && (usage.devices[device] ?? 0) >= STORIES_PER_DEVICE ? "device-limit" : null;
 }
 
-// Stored files have public addresses, so the counter keeps a hash and never the cookie itself.
+// Stored files have public addresses, so the counter keeps hashes. A cookie must stay private, and a book's id is enough to open it.
 const hash = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 16);
 
 async function knownDevice() {
@@ -62,9 +62,10 @@ export async function currentLimit(): Promise<Limit | null> {
 
 /** Counts a paid step. Call just before spending credits. Throws LimitError if a new story is not allowed. */
 export async function countStep(story: string, device: string) {
+  const key = hash(story);
   await updateJson<Usage>(usageFile(), EMPTY, (usage) => {
-    const steps = usage.steps[story] ?? 0;
-    const next = { ...usage, steps: { ...usage.steps, [story]: steps + 1 } };
+    const steps = usage.steps[key] ?? 0;
+    const next = { ...usage, steps: { ...usage.steps, [key]: steps + 1 } };
     if (steps % STEPS_PER_STORY !== 0) return next;
     const limit = reached(usage, device);
     if (limit) throw new LimitError(limit);
