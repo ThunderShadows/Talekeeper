@@ -16,7 +16,7 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 1:08–1:18 | On the saved-book confirmation, tap **Back**. Show the new book under **Today's story** | "Now it's today's story." |
 | 1:18–1:42 | Tap **Listen** on today's story. The book opens and starts reading. Let one full page play, then turn to the next | "The child reads along while each page is read aloud." Then let the narration play. |
 | 1:42–2:00 | Cut to the last page and tap **Start the quiz**. Tap a wrong answer, then **Next question**. Answer the second one right with **Say your answer**, then tap **See my stars** | "Two easy questions help them remember it. They can tap an answer, or say it, and Dictate understands. Even a try earns a star." |
-| 2:00–2:12 | Tap **All stories**, then **Progress** in the bottom bar. Show one marigold, one story finished and 3 stars. Then tap **My library**, **Family** | "Reading on consecutive days builds a streak, and stars let the child pick tomorrow's story. This browser keeps the family's saved books on its shelf." |
+| 2:00–2:12 | Tap **See my progress**. Show one marigold, one story finished and 3 stars. Then tap **My library**, **Family** | "Reading on consecutive days builds a streak, and stars let the child pick tomorrow's story. This browser keeps the family's saved books on its shelf." |
 | 2:12–2:22 | Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. All 10 are ready for every sample | "No story yet? Start with a Sarvam sample. Mayura translates any story into 10 other languages." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
