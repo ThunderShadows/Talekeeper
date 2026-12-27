@@ -220,7 +220,8 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
   .mast { gap: .35rem; }
   .brand { font-size: 1rem; }
   .mast nav a { font-size: .8rem; }
-  .chip { padding-inline: .6rem; gap: .35rem; }
+  .chip { padding-inline: .6rem; }
+  .chip span + span { display: none; }
   .section-title h2 { font-size: 1.23rem; }
 }
 .art-credit { color: var(--muted); font-size: .875rem; margin: 0; }
