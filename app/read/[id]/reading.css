@@ -11,7 +11,7 @@
 .reading .page .now { background: #ffe3a3; border-radius: 0.3rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (prefers-reduced-motion: no-preference) {
   .reading .page.turn { animation: turn .2s ease-out; }
-  .reading .page.back { --from: -14px; }
+  .reading .page.turn-back { --from: -14px; }
 }
 @keyframes turn { from { transform: translateX(var(--from, 14px)); opacity: 0; } }
 .reading .how { max-width: 32rem; margin: 1.25rem auto 0; font-size: 1rem; }
