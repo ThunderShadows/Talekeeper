@@ -157,6 +157,11 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .filters { flex-wrap: wrap; margin-bottom: 1.4rem; }
 .filters button { font: inherit; font-size: 1rem; font-weight: 750; padding: .5rem 1rem; min-height: 44px; border: 1px solid var(--line); border-radius: 2rem; background: #fffefa; color: inherit; cursor: pointer; }
 .filters [aria-pressed=true] { color: white; background: var(--green); }
+.welcome { position: relative; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
+.welcome h2 { margin: 0 3rem .8rem 0; font-size: 1.3rem; }
+.welcome .filters { margin-bottom: .9rem; }
+.welcome .filters button { min-height: 48px; }
+.welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
 .milestone { margin-top: 1.25rem; padding: 2rem 1rem; background: #fff0ce; border-radius: 1.4rem; text-align: center; }
 .garland { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 29rem; list-style: none; margin: auto; padding: 0; }
 .garland li { font-size: clamp(.72rem, 3vw, 1rem); font-weight: 700; color: #6b5046; }
