@@ -11,7 +11,10 @@ import "./recording.css";
 export const metadata: Metadata = { title: "Tell a story · TaleKeeper" };
 export const dynamic = "force-dynamic";
 
-export default async function RecordPage() {
+/** `invite` is the link sent to a grandparent: only the recorder, in the language the family chose. */
+export default async function RecordPage({ searchParams }: { searchParams: Promise<{ invite?: string; lang?: string }> }) {
+  const { invite, lang } = await searchParams;
+  const invited = invite === "1";
   const storage = storageMode();
   // If the count can't be read, let people record. The server checks again before spending.
   const [limit, stories] = await Promise.all([
@@ -25,9 +28,9 @@ export default async function RecordPage() {
   const samples = stories.filter((story) => story.sample);
   const sample = samples.find((story) => story.transcript?.trim()) ?? samples[0];
   return (
-    <main className="record-page">
+    <main className={invited ? "record-page invited" : "record-page"}>
       <h1><Say words={R.title} /></h1>
-      <Recorder storage={storage} limit={limit} sampleId={sample?.id} />
+      <Recorder storage={storage} limit={limit} sampleId={invited ? undefined : sample?.id} invited={invited} lang={lang} />
       <p className="art-credit"><Say words={W.illustration} /></p>
     </main>
   );

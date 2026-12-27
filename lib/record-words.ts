@@ -5,6 +5,9 @@ const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-I
 /** Words used while telling, checking and saving a story, in the three menu languages. */
 export const R = {
   leave: say("Your story isn't saved yet. Leave and lose it?", "आपकी कहानी अभी सेव नहीं हुई है। क्या इसे छोड़कर जाना है?", "ನಿಮ್ಮ ಕಥೆ ಇನ್ನೂ ಸೇವ್ ಆಗಿಲ್ಲ. ಇದನ್ನು ಬಿಟ್ಟು ಹೋಗಬೇಕೆ?"),
+  ask: say("Ask a grandparent to tell a story", "दादा-दादी या नाना-नानी से कहानी माँगें", "ಅಜ್ಜ ಅಥವಾ ಅಜ್ಜಿಗೆ ಕಥೆ ಹೇಳಲು ಕೇಳಿ"),
+  invitation: say("We'd love to hear one of your stories! Open this link, press the button and speak. We'll turn it into a book for the children.", "हमें आपकी एक कहानी सुननी है! यह लिंक खोलिए, बटन दबाइए और बोलिए। वह बच्चों के लिए किताब बन जाएगी।", "ನಿಮ್ಮ ಒಂದು ಕಥೆ ಕೇಳಲು ನಮಗೆ ಆಸೆ! ಈ ಲಿಂಕ್ ತೆರೆಯಿರಿ, ಬಟನ್ ಒತ್ತಿ, ಮಾತನಾಡಿ. ಅದು ಮಕ್ಕಳಿಗಾಗಿ ಪುಸ್ತಕವಾಗುತ್ತದೆ."),
+  invited: say("Your family wants to hear your story.", "आपका परिवार आपकी कहानी सुनना चाहता है।", "ನಿಮ್ಮ ಕುಟುಂಬ ನಿಮ್ಮ ಕಥೆ ಕೇಳಲು ಬಯಸುತ್ತದೆ."),
   title: say("Tell a story", "कहानी सुनाइए", "ಕಥೆ ಹೇಳಿ"),
   steps: say("Record → we make the book → it's on your shelf", "रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर", "ರೆಕಾರ್ಡ್ ಮಾಡಿ → ನಾವು ಪುಸ್ತಕ ಮಾಡುತ್ತೇವೆ → ಅದು ನಿಮ್ಮ ಶೆಲ್ಫ್‌ನಲ್ಲಿ"),
   start: say("Start recording", "बोलना शुरू करें", "ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ"),
