@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { Icon } from "../ui-icon";
 import { useLanguage } from "../use-language";
@@ -166,7 +166,7 @@ export function SetupQuestions() {
       </div>
 
       {question ? (
-        <>
+        <Fragment key={at}>
           <div className={styles.progress}>
             <div className={styles.step} role="progressbar" aria-label={t(TEXT.title)} aria-valuenow={at + 1} aria-valuemin={1} aria-valuemax={QUESTIONS.length}>
               {QUESTIONS.map(({ id }, i) => <span key={id} className={i === at ? styles.current : i < at ? styles.past : undefined} />)}
@@ -210,7 +210,7 @@ export function SetupQuestions() {
             </>
           )}
           {at === 0 && <p className={styles.privacy}>{t(PRIVACY)}</p>}
-        </>
+        </Fragment>
       ) : (
         <>
           <h1 ref={heading} tabIndex={-1}>{t(TEXT.ready)}</h1>

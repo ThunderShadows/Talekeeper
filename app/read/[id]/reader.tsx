@@ -24,6 +24,8 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
   const audio = useRef<HTMLAudioElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const turnedPage = useRef(false);
+  /** Which way the page just turned, so it slides in from that side. */
+  const [turn, setTurn] = useState("");
   const [quickQuiz, setQuickQuiz] = useState(false);
   const finished = index === pages.length || quickQuiz;
   const quizNext = index === pages.length - 1 && quiz.length > 0;
@@ -49,6 +51,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setHeard(null);
+    setTurn(next < index ? " turn back" : " turn");
     setIndex(next);
     const player = audio.current;
     if (!player) return;
@@ -97,7 +100,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
         <>
           <div className="leaf">
             <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={t(pageOf(index + 1, pages.length))}>{index + 1} / {pages.length}</p></div>
-            <p className="page" lang={language} ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
+            <p key={index} className={`page${turn}`} lang={language} ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
           </div>
           {problem && <p className="problem" role="alert">{t(W.noSound)}</p>}
           <div className="controls">

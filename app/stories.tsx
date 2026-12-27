@@ -170,6 +170,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
+      {section === "home" && <p className="about">{t("Family stories, told by voice and read every day.", "परिवार की कहानियाँ, आवाज़ में सुनाई गईं, हर दिन पढ़ी गईं।", "ಕುಟುಂಬದ ಕಥೆಗಳು: ಬಾಯಿಂದ ಹೇಳಿ, ಪ್ರತಿದಿನ ಓದಿ.")}</p>}
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
           <Marigold />

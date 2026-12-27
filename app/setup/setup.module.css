@@ -30,3 +30,7 @@
 .answers strong { display: block; color: var(--green); font-size: 1.125rem; }
 .nickname summary { min-height: 56px; padding: 0.6rem 0; color: var(--green); font-weight: 700; cursor: pointer; }
 .nickname input { width: 100%; min-height: 3.5rem; margin-bottom: 0.4rem; padding: 0 0.9rem; border: 2px solid #6b768c; border-radius: 0.9rem; font: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .ask, .tiles, .answers, .confirm { animation: fade 0.17s ease-out; }
+}
+@keyframes fade { from { opacity: 0; } }
