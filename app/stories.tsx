@@ -4,7 +4,7 @@ import { BookCover } from "./book-cover";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
-import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, pickForTomorrow, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
@@ -132,9 +132,12 @@ export function Stories({ stories }: { stories: Book[] }) {
   const prefs = parseSetup(setup);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
   const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days));
-  // After today's story, the way forward is one they haven't read today.
+  // After today's story, the way forward is one they haven't read today. A book they chose for tomorrow waits, unless it's the only one left.
+  const later = saved === null ? null : pickForTomorrow(parsePick(pick), days, date);
+  const unread = [...family, ...stories].filter(({ id }) => !days[date]?.includes(id));
+  const others = unread.filter(({ id }) => id !== later);
   const next = saved === null || !days[date]?.length ? undefined
-    : todaysStory([...family, ...stories].filter(({ id }) => !days[date].includes(id)), days, date, null, (story) => interest(story, prefs.stories, days));
+    : todaysStory(others.length ? others : unread, days, date, null, (story) => interest(story, prefs.stories, days));
   const done = !!today && !!days[date]?.includes(today.id);
 
   const [temporary, setTemporary] = useState<SetupLanguage>();
@@ -213,7 +216,7 @@ export function Stories({ stories }: { stories: Book[] }) {
         <div className="milestone">
           <ReadingWeek days={days} date={date} language={language} t={t} />
           <h3>{streak} {t(streak === 1 ? "day in a row" : "days in a row", "दिन लगातार", "ದಿನಗಳು ಸತತವಾಗಿ")}</h3>
-          <p>{days[date]?.length ? t("You read today! Come back tomorrow.", "शाबाश! कल फिर पढ़ना।", "ಇಂದು ಓದಿದ್ದೀರಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.") : t("Finish a book to grow your streak.", "एक कहानी पूरी करें।", "ಒಂದು ಕಥೆ ಓದಿ ಮುಗಿಸಿ.")}</p>
+          <p>{days[date]?.length ? (next ? t("You read today! Want another?", "आज आपने पढ़ लिया! एक और पढ़ेंगे?", "ಇಂದು ಓದಿದ್ದೀರಿ! ಇನ್ನೊಂದು ಓದುವಿರಾ?") : t("You read today! Come back tomorrow.", "शाबाश! कल फिर पढ़ना।", "ಇಂದು ಓದಿದ್ದೀರಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.")) : t("Finish a book to grow your streak.", "एक कहानी पूरी करें।", "ಒಂದು ಕಥೆ ಓದಿ ಮುಗಿಸಿ.")}</p>
           {next ? <Link className="pill" href={`/read/${next.id}`}>{t("Read the next story", "अगली कहानी पढ़ें", "ಮುಂದಿನ ಕಥೆ ಓದಿ")} <Icon name="next" /></Link>
             : <a className="pill" href="#home">{t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")} <Icon name="next" /></a>}
           {child && <p><Link href="/parents">{t("For parents: what your child remembers", "माता-पिता के लिए: बच्चे को क्या याद रहा", "ಪೋಷಕರಿಗಾಗಿ: ಮಗುವಿಗೆ ಏನು ನೆನಪಿದೆ")} <Icon name="next" size={18} /></Link></p>}
