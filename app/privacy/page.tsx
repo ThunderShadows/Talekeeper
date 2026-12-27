@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Privacy · TaleKeeper", description:
 
 export default function Privacy() {
   return (
-    <main lang="en">
+    <main className="plain" lang="en">
       <h1>Privacy</h1>
       <p>TaleKeeper turns a family&apos;s spoken story into a book that a child can read and hear. It has no ads and no trackers, and we don&apos;t sell anyone&apos;s information. Last updated 27 December 2026.</p>
 
