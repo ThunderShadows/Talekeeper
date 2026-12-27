@@ -47,6 +47,17 @@ export const W = {
   cantListen: say("I can't listen right now. Tap an answer.", "अभी सुन नहीं पा रहे। जवाब दबाकर चुनिए।", "ಈಗ ಕೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
   spokenOver: say("Spoken answers are finished for today. Tap an answer.", "आज बोलकर जवाब देना पूरा हो गया। जवाब दबाकर चुनिए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
 
+  howMade: say("How Sarvam made this book", "Sarvam ने यह किताब कैसे बनाई", "Sarvam ಈ ಪುಸ್ತಕವನ್ನು ಹೇಗೆ ಮಾಡಿತು"),
+  saaras: say("listened to the recording and wrote down the words.", "ने रिकॉर्डिंग सुनकर शब्द लिखे।", "ರೆಕಾರ್ಡಿಂಗ್ ಕೇಳಿ ಮಾತುಗಳನ್ನು ಬರೆಯಿತು."),
+  saarasSample: say("wrote down the words of a simulated recording, made for this sample.", "ने इस नमूने के लिए बनाई गई नकली रिकॉर्डिंग के शब्द लिखे।", "ಈ ಮಾದರಿಗಾಗಿ ಮಾಡಿದ ಕೃತಕ ರೆಕಾರ್ಡಿಂಗ್‌ನ ಮಾತುಗಳನ್ನು ಬರೆಯಿತು."),
+  shaped: say("shaped them into short pages for children and wrote the questions.", "ने उन्हें बच्चों के लिए छोटे पन्नों में ढाला और सवाल लिखे।", "ಅವುಗಳನ್ನು ಮಕ್ಕಳಿಗಾಗಿ ಚಿಕ್ಕ ಪುಟಗಳಾಗಿ ಮಾಡಿ, ಪ್ರಶ್ನೆಗಳನ್ನು ಬರೆಯಿತು."),
+  wroteSample: say("retold this folk tale in short pages and wrote the questions.", "ने यह लोककथा छोटे पन्नों में सुनाई और सवाल लिखे।", "ಈ ಜಾನಪದ ಕಥೆಯನ್ನು ಚಿಕ್ಕ ಪುಟಗಳಲ್ಲಿ ಹೇಳಿ, ಪ್ರಶ್ನೆಗಳನ್ನು ಬರೆಯಿತು."),
+  compared: say("then compared the book with what was said, event by event.", "ने फिर किताब को सुनाई गई बातों से, एक-एक घटना करके मिलाया।", "ನಂತರ ಪುಸ್ತಕವನ್ನು ಹೇಳಿದ ಮಾತುಗಳೊಂದಿಗೆ, ಒಂದೊಂದು ಘಟನೆಯಾಗಿ ಹೋಲಿಸಿತು."),
+  mayura: say("translated it into this language.", "ने इस भाषा में अनुवाद किया।", "ಈ ಭಾಷೆಗೆ ಅನುವಾದಿಸಿತು."),
+  bulbul: say("reads every page aloud.", "हर पन्ना पढ़कर सुनाता है।", "ಪ್ರತಿ ಪುಟವನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ."),
+  dictate: say("listens when you say a quiz answer.", "बोलकर दिए गए जवाब सुनता है।", "ನೀವು ಮಾತಿನಲ್ಲಿ ಕೊಡುವ ಉತ್ತರವನ್ನು ಕೇಳುತ್ತದೆ."),
+  staysTrue: say("Story stays true", "कहानी सच्ची रही", "ಕಥೆ ಬದಲಾಗಿಲ್ಲ"),
+
   shareStory: say("Send on WhatsApp", "WhatsApp पर भेजें", "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
   sendToFamily: say("Send this book to your family on WhatsApp", "यह किताब WhatsApp पर परिवार को भेजें", "ಈ ಪುಸ್ತಕವನ್ನು WhatsApp ನಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಿ"),
   anyoneOpens: say("Anyone with the link can open this story.", "जिसके पास लिंक होगा, वह कहानी खोल सकता है।", "ಲಿಂಕ್ ಇರುವ ಯಾರಾದರೂ ಈ ಕಥೆಯನ್ನು ತೆರೆಯಬಹುದು."),
@@ -77,4 +88,5 @@ export const W = {
 
 export const pageOf = (page: number, pages: number) => say(`Page ${page} of ${pages}`, `पन्ना ${page}, कुल ${pages}`, `ಪುಟ ${page}, ಒಟ್ಟು ${pages}`);
 export const unlocksAt = (stars: number) => say(`Picking tomorrow's story unlocks at ${stars} stars.`, `${stars} सितारे होने पर कल की कहानी आप चुनेंगे।`, `${stars} ನಕ್ಷತ್ರಗಳಾದಾಗ ನಾಳೆಯ ಕಥೆಯನ್ನು ನೀವು ಆರಿಸಬಹುದು.`);
+export const eventsChecked = (teller: string) => say(`Checked against ${teller}'s telling, event by event.`, `${teller} की सुनाई कहानी से एक-एक घटना मिलाई गई।`, `${teller} ಹೇಳಿದ ಕಥೆಯೊಂದಿಗೆ ಒಂದೊಂದು ಘಟನೆಯನ್ನೂ ಹೋಲಿಸಲಾಗಿದೆ.`);
 export const toldBy = (name: string) => say(`Told by ${name}`, `${name} की कहानी`, `${name} ಹೇಳಿದ ಕಥೆ`);

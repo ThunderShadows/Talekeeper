@@ -7,6 +7,7 @@ import { SETUP_LANGUAGES, type SetupLanguage, type Words, loadSetup, parseSetup 
 import { W } from "@/lib/words";
 import { ShareStory } from "../../share-story";
 import { currentLanguage, setLanguage, useLanguage } from "../../use-language";
+import { HowMade, type Made } from "./how-made";
 import { Reader } from "./reader";
 
 type Book = Pick<Story, "id" | "title" | "language" | "pages" | "quiz">;
@@ -23,7 +24,7 @@ const place = ({ code }: Choice) => (FIRST.includes(code) ? FIRST.indexOf(code) 
  * makes one. Only choosing a language does, because that costs credits. `labels` go under the title.
  * `titles` are a sample's titles on the home screen, so the book keeps the same name here.
  */
-export function Languages({ book, name, choices, samples, labels, picture, titles, shelf }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words; shelf: ShelfItem }) {
+export function Languages({ book, name, choices, samples, labels, picture, titles, shelf, how }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words; shelf: ShelfItem; how: Made }) {
   const { language, t } = useLanguage();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
@@ -158,6 +159,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
           </div>
         </>
       )}
+      <HowMade made={how} translated={!!translated} quiz={shown.quiz.length > 0} />
       <ShareStory story={{ ...shelf, title, language: shown.language }} />
     </>
   );
