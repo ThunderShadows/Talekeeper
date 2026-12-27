@@ -164,6 +164,9 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .filters [aria-pressed=true] { color: white; background: var(--green); }
 .welcome { position: relative; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
 .welcome h2 { margin: 0 3rem .8rem 0; font-size: 1.3rem; }
+/* One button per line, so long Kannada labels fit. */
+.welcome .actions { flex-direction: column; }
+.welcome .actions .pill { width: 100%; text-align: center; }
 .welcome .filters { margin-bottom: .9rem; }
 .welcome .filters button { min-height: 48px; }
 .welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
