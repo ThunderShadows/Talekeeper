@@ -4,6 +4,8 @@ import { storyCheck } from "@/lib/check";
 import { saveScore, starsFor } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
 import type { QuizQuestion } from "@/lib/story";
+import { W } from "@/lib/words";
+import { useLanguage } from "../../use-language";
 import styles from "./quiz.module.css";
 import { Speak } from "./speak";
 
@@ -11,6 +13,7 @@ import { Speak } from "./speak";
 export function Quiz({ questions: all, language, answersFrom, children }: { questions: QuizQuestion[]; language: string; answersFrom: string; children?: ReactNode }) {
   const { id } = useParams<{ id: string }>();
   const questions = storyCheck(id, all);
+  const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
   const [tapOnly, setTapOnly] = useState(false);
@@ -36,14 +39,13 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
         <div className={styles.result}>
           <div aria-hidden="true">{results.map(({ right }) => (right ? "★★" : "★☆"))}</div>
           <h2 ref={heading} tabIndex={-1}>
-            <span lang="hi">{perfect ? "वाह! सारे जवाब सही!" : "शाबाश! आपने कोशिश की।"}</span>
-            <small>{perfect ? "You got them all!" : "Thanks for playing!"}</small>
+            <span className={styles.praise}>{t(perfect ? W.allRight : W.tried)}</span>
             {starsFor(results.map(({ right }) => ({ best: right })))} / {questions.length * 2} ★
           </h2>
         </div>
         {children}
         <button className="button quiet" onClick={() => { setAnswers([]); setIndex(0); }}>
-          <span lang="hi">फिर से खेलें</span><small>Play again</small>
+          {t(W.playAgain)}
         </button>
       </section>
     );
@@ -56,7 +58,7 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
     <section className={styles.quiz} aria-labelledby="quiz-question">
       <div className={styles.prompt}>
         <div className={styles.count}>
-          <span><span lang="hi">कहानी का खेल</span> · Story check</span>
+          <span>{t(W.storyCheck)}</span>
           <span>{index + 1} / {questions.length}</span>
         </div>
         <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language}>{question.question}</h2>
@@ -76,8 +78,8 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
       {!sayFirst && speak}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
-          ? <><span lang="hi">बिल्कुल सही!</span> Well done! <strong>+2 ★</strong></>
-          : <><span lang="hi">सही जवाब</span> · Answer <strong lang={language}>{question.options[question.answerIndex]}</strong><span lang="hi">कोशिश के लिए</span> · For trying <strong>+1 ★</strong></>)}
+          ? <>{t(W.right)} <strong>+2 ★</strong></>
+          : <>{t(W.answer)} <strong lang={language}>{question.options[question.answerIndex]}</strong>{t(W.forTrying)} <strong>+1 ★</strong></>)}
       </div>
       {answered && (
         <button ref={next} aria-describedby="quiz-feedback" className="button" onClick={() => {
@@ -85,8 +87,7 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
           if (last) saveScore(id, results);
           setIndex(index + 1);
         }}>
-          <span lang="hi">{last ? "नतीजा देखें" : "अगला सवाल"}</span>
-          <small>{last ? "See my stars" : "Next question"}</small>
+          {t(last ? W.seeStars : W.nextQuestion)}
         </button>
       )}
     </section>
