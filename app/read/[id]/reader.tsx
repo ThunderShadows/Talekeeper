@@ -12,8 +12,8 @@ import { W, pageOf } from "@/lib/words";
 import { useLanguage } from "../../use-language";
 import { Quiz } from "./quiz";
 
-/** `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
-export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[] }) {
+/** `waiting` stops anything being pressed until the right language is known. `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
+export function Reader({ pages, language, quiz, answersFrom, samples, waiting }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[]; waiting: boolean }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -66,16 +66,16 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
     if (finished && !quickQuiz) markRead(id);
   }, [finished, quickQuiz, id]);
 
-  // Only act on the original story. Switching translation must stop the old audio.
+  // Home can open a book straight to listening or the quiz, once the right language is in.
   useEffect(() => {
-    if (answersFrom !== id) return;
+    if (waiting) return;
     const action = location.hash;
     if (action !== "#listen" && action !== "#quiz") return;
-    // Switching back to the original language must not repeat the shortcut.
+    // Switching language must not repeat the shortcut.
     history.replaceState(history.state, "", location.pathname + location.search);
     if (action === "#listen") void play();
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
-  }, [id, answersFrom, quiz.length]);
+  }, [waiting, quiz.length]);
 
   // Shown once the story check is done. The next step is always forward.
   const pick = <>
@@ -83,7 +83,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples }: Pick<Sto
     <Link className="button" href="/#progress">{t(W.seeProgress)}</Link>
   </>;
   return (
-    <div className="reader">
+    <div className="reader" inert={waiting}>
       <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setProblem(true)} />
 
       {finished ? (

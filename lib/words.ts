@@ -46,6 +46,8 @@ export const W = {
   pickLost: say("This phone couldn't remember your pick.", "यह फ़ोन आपकी पसंद याद नहीं रख सका।", "ಈ ಫೋನ್ ನಿಮ್ಮ ಆಯ್ಕೆಯನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲಿಲ್ಲ."),
 
   otherLanguage: say("Read in another language", "दूसरी भाषा में पढ़ें", "ಬೇರೆ ಭಾಷೆಯಲ್ಲಿ ಓದಿ"),
+  notYet: say("This story isn't in English yet.", "यह कहानी अभी हिन्दी में नहीं है।", "ಈ ಕಥೆ ಇನ್ನೂ ಕನ್ನಡದಲ್ಲಿಲ್ಲ."),
+  translateIt: say("Translate it with Sarvam", "Sarvam से अनुवाद करें", "Sarvam ನಿಂದ ಅನುವಾದಿಸಿ"),
   original: say("Back to the original", "मूल कहानी पर वापस", "ಮೂಲ ಕಥೆಗೆ ಹಿಂತಿರುಗಿ"),
   automatic: say("Automatic translation by Sarvam. It may have mistakes.", "Sarvam का अपने-आप किया गया अनुवाद। इसमें गलतियाँ हो सकती हैं।", "Sarvam ಮಾಡಿದ ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದ. ಇದರಲ್ಲಿ ತಪ್ಪುಗಳಿರಬಹುದು."),
   translating: say("Translating with Sarvam… about a minute", "Sarvam से अनुवाद हो रहा है… लगभग एक मिनट", "Sarvam ಅನುವಾದಿಸುತ್ತಿದೆ… ಸುಮಾರು ಒಂದು ನಿಮಿಷ"),

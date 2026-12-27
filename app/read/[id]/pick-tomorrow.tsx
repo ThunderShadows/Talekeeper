@@ -6,6 +6,7 @@ import { indianDate, loadPick, loadReading, parsePick, parseReading, pickForTomo
 import { PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
+import { sampleTitle } from "@/lib/titles";
 import { W, unlocksAt } from "@/lib/words";
 import { useLanguage } from "../../use-language";
 import styles from "./pick-tomorrow.module.css";
@@ -20,7 +21,7 @@ export function PickTomorrow({ id, samples }: { id: string; samples: ShelfItem[]
     const others = [...parseShelf(loadShelf()), ...samples].filter((story) => story.id !== id);
     return { waiting: pickForTomorrow(pick, days, indianDate()), choices: tomorrowsChoices(others, days, indianDate(), pick, (story) => interest(story, liked, days)) };
   });
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [stars] = useState(() => totalStars(parseScores(loadScores())));
   const [picked, setPicked] = useState(waiting);
   const [lost, setLost] = useState(false);
@@ -42,9 +43,12 @@ export function PickTomorrow({ id, samples }: { id: string; samples: ShelfItem[]
       {count}
       <h2 id="tomorrow">{t(W.pickTomorrow)}</h2>
       <div className={styles.covers}>
-        {choices.map((story) => (
-          <button key={story.id} lang={story.language} aria-pressed={story.id === picked} onClick={() => { const kept = savePick(story.id); setLost(!kept); if (kept) setPicked(story.id); }}>{story.title}</button>
-        ))}
+        {choices.map((story) => {
+          const title = sampleTitle(story);
+          return (
+            <button key={story.id} lang={title ? language : story.language} aria-pressed={story.id === picked} onClick={() => { const kept = savePick(story.id); setLost(!kept); if (kept) setPicked(story.id); }}>{title ? t(title) : story.title}</button>
+          );
+        })}
       </div>
       <p role="status">{lost ? t(W.pickLost) : choices.some((story) => story.id === picked) && t(W.picked)}</p>
     </section>

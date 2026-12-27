@@ -9,6 +9,7 @@ import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { LanguageButton } from "./language-button";
 import { type Translate, useLanguage } from "./use-language";
+import { sampleTitle } from "@/lib/titles";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
 import { SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
@@ -50,22 +51,14 @@ function bookmarks(): string[] {
   } catch { return []; }
 }
 
-const titles = new Map([
-  ["bandar-aur-magarmachh", ["The Jamun Tree", "जामुन का पेड़", "ಜಾಮೂನು ಮರ"]],
-  ["sher-aur-khargosh", ["The Lion and the Rabbit", "प्यारा खरगोश और दयालु शेर", "ಮುದ್ದಾದ ಚಿಕ್ಕ ಮೊಲ ಮತ್ತು ದಯಾಳು ಸಿಂಹ"]],
-  ["neela-siyar", ["The Blue Jackal", "नीला सियार", "ನೀಲಿ ನರಿ"]],
-  ["elephants-and-mice", ["The Kind Elephants and the Little Mice", "दयालु हाथी और छोटे चूहे", "ದಯೆಯ ಆನೆಗಳು ಮತ್ತು ಚಿಕ್ಕ ಇಲಿಗಳು"]],
-  ["punyakoti", ["Punyakoti the Cow", "पुण्यकोटी गाय की सच्चाई", "ಪುಣ್ಯಕೋಟಿ ಹಸುವಿನ ಸತ್ಯ"]],
-]);
-
 function Title({ story, t }: { story: Book; t: Translate }) {
-  const names = story.sample && titles.get(story.id);
+  const names = sampleTitle(story);
   const language = t("en-IN", "hi-IN", "kn-IN");
   const original = <span lang={story.language}>{story.title}</span>;
-  const primary = names && language !== story.language && t(names[0], names[1], names[2]);
+  const primary = names && language !== story.language && t(names);
   return (
     <>
-      <h3>{primary ? <>{primary}<small>{original}</small></> : <>{original}{names && language !== "en-IN" && <small lang="en">{names[0]}</small>}</>}</h3>
+      <h3>{primary ? <>{primary}<small>{original}</small></> : <>{original}{names && language !== "en-IN" && <small lang="en">{names["en-IN"]}</small>}</>}</h3>
       <p className="details">
         {!story.sample && <span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span>}
         <span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span>
