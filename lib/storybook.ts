@@ -21,6 +21,8 @@ export type Draft = {
   length?: string;
   style?: string;
   pace?: number;
+  /** The finished book was compared with the transcript, and any differences found were corrected. Missing if that didn't run or failed. */
+  eventsChecked?: true;
 };
 
 export type StorybookState =
@@ -185,9 +187,9 @@ export function fewerExclamations(text: string, most: number, language: string) 
 /**
  * Compares a made-to-order book with what the teller said, because shortening or stretching a story sometimes lost a
  * promise or changed who was speaking. The quiz is checked in the same pass, so it always matches the corrected pages.
- * Returns the same book if the check fails.
+ * If the check fails, returns the same book without `eventsChecked`, so nobody is told it was checked.
  */
-export async function checkEvents(transcript: string, book: Words, language: string): Promise<Words> {
+export async function checkEvents(transcript: string, book: Words, language: string): Promise<Words & Pick<Draft, "eventsChecked">> {
   try {
     const reply = await post("/v2/chat/completions", {
       model: "sarvam-105b",
@@ -218,7 +220,7 @@ Reply with the whole book. ${LAYOUT}` },
     const size = ({ pages }: Words) => pages.reduce((total, { text }) => total + text.length, 0);
     const change = size(checked) / size(book);
     if (checked.pages.length !== book.pages.length || change < 0.8 || change > 1.4) throw new RejectedReply("the check changed too much");
-    return checked;
+    return { ...checked, eventsChecked: true };
   } catch (error) {
     console.error("Book not compared with the transcript:", errorKind(error));
     return book;
@@ -265,7 +267,7 @@ async function write(id: string, source: Transcript, wishes: Wishes) {
   const language = storyLanguage(source.language, source.transcript);
   try {
     const first = await draftOrRetry(id, source, language, wishes);
-    const book = Object.keys(wishes).length ? await checkEvents(source.transcript, first, language) : first;
+    const book: Words & Pick<Draft, "eventsChecked"> = Object.keys(wishes).length ? await checkEvents(source.transcript, first, language) : first;
     if (wishes.style) book.pages = book.pages.map(({ text }) => ({ text: fewerExclamations(text, wishes.style === "calm" ? 0 : 2, language) }));
     const { length, style } = wishes;
     const pace = readingPace(wishes);
@@ -290,8 +292,8 @@ export async function checkStorybook(id: string, justSaved = false): Promise<Sto
   return Date.now() - marker.at > STALE_MS ? { id, status: "failed", problem: "failed" } : { id, status: "working" };
 }
 
-/** How a saved family book was made to order, or null. Kept beside the book, so the story contract doesn't change. */
-export async function wishesFor(id: string): Promise<Pick<Draft, "length" | "style" | "pace"> | null> {
+/** How a saved family book was made to order and whether its events were checked, or null. Kept beside the book, so the story contract doesn't change. */
+export async function wishesFor(id: string): Promise<Pick<Draft, "length" | "style" | "pace" | "eventsChecked"> | null> {
   try {
     const book = await checkStorybook(id, true);
     return book?.status === "done" ? book.draft : null;

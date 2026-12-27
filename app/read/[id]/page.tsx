@@ -11,7 +11,7 @@ import { W, toldBy } from "@/lib/words";
 import { LanguageButton } from "../../language-button";
 import { Say } from "../../say";
 import { SampleLabel } from "../../sample-label";
-import { BookCover } from "../../book-cover";
+import { BookCover, previewImage } from "../../book-cover";
 import { ShareStory } from "../../share-story";
 import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
@@ -24,6 +24,9 @@ const languageName = (code: string) => {
   return new Intl.DisplayNames([short], { type: "language" }).of(short) ?? short;
 };
 
+/** The first words of a story, cut at a space so no letter is split. */
+const opening = (text: string) => text.length <= 140 ? text : `${text.slice(0, text.lastIndexOf(" ", 139))}…`;
+
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateStaticParams() {
@@ -32,7 +35,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const story = await findStory((await props.params).id);
-  return { title: story ? `${story.title} · TaleKeeper` : "TaleKeeper" };
+  if (!story) return { title: "TaleKeeper" };
+  // A sample shows its opening words. A family's own words stay out of the preview, because chats show it to everyone in them.
+  const description = story.sample ? opening(story.pages[0]?.text ?? "")
+    : story.language === "hi-IN" ? `${story.teller.name} की कहानी` : `Told by ${story.teller.name}`;
+  return {
+    title: `${story.title} · TaleKeeper`,
+    description,
+    openGraph: { type: "article", siteName: "TaleKeeper", title: story.title, description, images: [previewImage(story)] },
+  };
 }
 
 export default async function ReadPage(props: Props) {

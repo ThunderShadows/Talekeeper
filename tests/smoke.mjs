@@ -55,6 +55,18 @@ const checks = {
       need(card.includes(sampleLabel) === sample, `${id}: incorrect shelf label`);
     }
   },
+  "links show a title, words and a picture on WhatsApp": async () => {
+    for (const [path, title] of [["/", "TaleKeeper"], ...stories.map((story) => [`/read/${story.id}`, story.title])]) {
+      const response = await get(path, { headers: { "User-Agent": "WhatsApp/2.24.1" } });
+      const head = (await response.text()).split("</head>")[0];
+      const tag = (name) => head.match(new RegExp(`<meta property="og:${name}" content="([^"]*)"`))?.[1];
+      need(tag("title") === escapeHtml(title), `${path}: wrong preview title: ${tag("title")}`);
+      need(tag("description"), `${path}: the preview has no description`);
+      need(tag("image")?.startsWith("http"), `${path}: the preview needs a picture with a full address`);
+      const picture = await get(tag("image"));
+      need(picture.status === 200 && picture.headers.get("content-type") === "image/jpeg", `${path}: the preview picture doesn't open`);
+    }
+  },
   "recording screen opens and can save": async () => {
     const html = await page("/record");
     need(!html.includes("made all of today"), "today's limit for new stories is reached, so nobody can record until midnight IST");
