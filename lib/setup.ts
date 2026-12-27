@@ -6,6 +6,8 @@ export const SETUP_LIVE = true;
 
 export const SETUP_LANGUAGES = { "en-IN": "English", "hi-IN": "हिन्दी", "kn-IN": "ಕನ್ನಡ" } as const;
 export type SetupLanguage = keyof typeof SETUP_LANGUAGES;
+/** For anything from a link or from storage. A name every object has, like "constructor", is not a language. */
+export const isSetupLanguage = (value: unknown): value is SetupLanguage => typeof value === "string" && Object.hasOwn(SETUP_LANGUAGES, value);
 /** The first language on the phone's own list that setup speaks, or English. */
 export const firstLanguage = (phone: readonly string[]): SetupLanguage =>
   phone.map((code) => (Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).find((ours) => ours.slice(0, 2) === code.toLowerCase().split("-")[0])).find((ours) => !!ours) ?? "en-IN";
@@ -88,7 +90,7 @@ export function parseSetup(saved: string): Setup {
     const { language, nickname, finished, choosingTwo } = from as Record<string, unknown>;
     return {
       ...cleanAnswers(from),
-      ...(typeof language === "string" && language in SETUP_LANGUAGES && { language: language as SetupLanguage }),
+      ...(isSetupLanguage(language) && { language }),
       ...(typeof nickname === "string" && nickname.trim() && { nickname: nickname.trim().slice(0, 30) }),
       ...(finished === true && { finished: true }),
       ...(choosingTwo === true && { choosingTwo: true }),
