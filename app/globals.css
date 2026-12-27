@@ -112,6 +112,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .mast nav a:is(:hover,[aria-current]) { color: var(--green); }
 .mast nav [aria-current]::after { content: ""; position: absolute; inset: auto 0 0; background: var(--green); height: 4px; border-radius: 4px; }
 .locale { height: auto; min-height: 48px; min-width: 48px; padding-inline: .4rem; margin-left: auto; flex: none; white-space: nowrap; }
+.screen-top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
 .locale select { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .locale:focus-within { outline: 3px solid var(--gold); }
 .pill { width: fit-content; justify-content: center; background: var(--green); color: white; border-radius: 3rem;
