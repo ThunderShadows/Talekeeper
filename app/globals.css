@@ -111,6 +111,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .mast nav a, .locale { color: #584656; position: relative; min-height: 44px; height: 100%; font-size: 1rem; font-weight: 800; }
 .mast nav a:is(:hover,[aria-current]) { color: var(--green); }
 .mast nav [aria-current]::after { content: ""; position: absolute; inset: auto 0 0; background: var(--green); height: 4px; border-radius: 4px; }
+.locale { height: auto; min-height: 48px; min-width: 48px; padding-inline: .4rem; margin-left: auto; flex: none; white-space: nowrap; }
 .locale select { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .locale:focus-within { outline: 3px solid var(--gold); }
 .pill { width: fit-content; justify-content: center; background: var(--green); color: white; border-radius: 3rem;
@@ -175,7 +176,6 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
     gap: 0; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   .mast nav a { flex-direction: column; flex: 1; justify-content: center; font-size: .88rem; gap: .18rem; min-height: 66px; }
   .mast nav [aria-current]::after { inset: 0 32% auto; }
-  .locale { margin-left: auto; }
   .actions .pill { min-width: 0; padding-inline: 1rem; flex: 1; }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .cover { scroll-margin-bottom: 6rem; }

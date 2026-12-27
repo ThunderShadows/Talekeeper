@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import type { Parent } from "@/lib/account";
 import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "@/lib/profiles";
 import { parentView } from "@/lib/parent-view";
-import { QUESTIONS, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup } from "@/lib/setup";
+import { QUESTIONS, loadSetup, parseSetup } from "@/lib/setup";
+import { LanguageButton } from "../language-button";
+import { useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
 type Account = typeof import("@/lib/account");
@@ -14,7 +16,7 @@ const GENRE_NAMES = QUESTIONS[1].choices;
 
 /** Optional sign-in for a parent, to keep a child's reading across phones. */
 export default function Parents() {
-  const [language, setLanguage] = useState<SetupLanguage>("en-IN");
+  const { language, t } = useLanguage();
   const [account, setAccount] = useState<Account>();
   // undefined while finding out
   const [parent, setParent] = useState<Parent | null>();
@@ -33,7 +35,6 @@ export default function Parents() {
   const [age, setAge] = useState<string>();
   /** A child's id, or "all". Deleting always asks first. */
   const [deleting, setDeleting] = useState<string>();
-  const t = (en: string, hi: string, kn: string) => ({ "en-IN": en, "hi-IN": hi, "kn-IN": kn })[language];
 
   /** Who is signed in now. An answer that arrives after they have changed is dropped. */
   const current = useRef<string>(undefined);
@@ -50,7 +51,6 @@ export default function Parents() {
   }
 
   useEffect(() => {
-    setLanguage(parseSetup(loadSetup()).language ?? firstLanguage(navigator.languages));
     let stop = () => {};
     let gone = false;
     // Loaded before the button works, because browsers block a sign-in window that opens long after the tap.
@@ -156,11 +156,11 @@ export default function Parents() {
   return (
     <main lang={language}>
       <div className={styles.setup}>
-        <Link className="back" href="/">← {t("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು")}</Link>
+        <div className={styles.top}>
+          <Link className="back" href="/">← {t("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು")}</Link>
+          <LanguageButton />
+        </div>
         <h1>{t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</h1>
-        <select value={language} aria-label="Language" onChange={(event) => setLanguage(event.target.value as SetupLanguage)}>
-          {Object.entries(SETUP_LANGUAGES).map(([code, label]) => <option key={code} value={code} lang={code}>{label}</option>)}
-        </select>
         {!ACCOUNTS_LIVE && <p className={styles.confirm}>{t("We're still testing this page. Please use a made-up name.", "यह पन्ना अभी परखा जा रहा है। कृपया बनावटी नाम लिखें।", "ಈ ಪುಟವನ್ನು ಇನ್ನೂ ಪರೀಕ್ಷಿಸುತ್ತಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ಕಾಲ್ಪನಿಕ ಹೆಸರು ಬಳಸಿ.")}</p>}
         {problem && <p className={styles.trouble} role="alert">{problem === "browser"
           ? t("Google sign-in can't open here. Open this page in Chrome or Safari.", "यहाँ Google साइन-इन नहीं खुल सकता। यह पन्ना Chrome या Safari में खोलें।", "ಇಲ್ಲಿ Google ಸೈನ್-ಇನ್ ತೆರೆಯುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome ಅಥವಾ Safari ನಲ್ಲಿ ತೆರೆಯಿರಿ.")

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { previewImage } from "./book-cover";
 import { KeepProfile } from "./keep-profile";
+import { PageLanguage } from "./language-button";
 
 const title = "TaleKeeper";
 const description = "Family stories, told by voice and read every day.";
@@ -20,7 +21,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}<KeepProfile /></body>
+      <body>{children}<KeepProfile /><PageLanguage /></body>
     </html>
   );
 }

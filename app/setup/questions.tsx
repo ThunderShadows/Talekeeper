@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, type Words, answered, chosen, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
+import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { Icon } from "../ui-icon";
+import { LanguageButton } from "../language-button";
+import { useLanguage } from "../use-language";
 import styles from "./setup.module.css";
 import { type Trouble, useListen } from "./use-listen";
 
@@ -41,7 +43,6 @@ const pictures: Record<string, React.ReactNode> = {
 
 const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-IN": hi, "kn-IN": kn });
 const TEXT = {
-  language: say("Language", "भाषा", "ಭಾಷೆ"),
   title: say("Made for your child", "आपके बच्चे के लिए", "ನಿಮ್ಮ ಮಗುವಿಗಾಗಿ"),
   skip: say("Skip", "छोड़ें", "ಬಿಟ್ಟುಬಿಡಿ"),
   back: say("Back", "वापस", "ಹಿಂದೆ"),
@@ -84,11 +85,12 @@ export function SetupQuestions() {
   const heading = useRef<HTMLHeadingElement | null>(null);
   const moved = useRef(false);
   const listen = useListen(setHeard);
+  const { language, t } = useLanguage();
 
   // The answers are only on this phone, so the server can't draw them.
   useEffect(() => {
     const saved = parseSetup(loadSetup());
-    setSetup({ ...saved, language: saved.language ?? firstLanguage(navigator.languages) });
+    setSetup(saved);
     // A reload while choosing two favourites comes back to that question.
     const choosing = !saved.finished && !!saved.choosingTwo;
     setAt(saved.finished ? QUESTIONS.length : choosing ? QUESTIONS.findIndex(({ id }) => id === "stories") : nextQuestion(saved));
@@ -100,13 +102,11 @@ export function SetupQuestions() {
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [at]);
 
   if (!setup) return <p className={styles.waiting} role="status">TaleKeeper</p>;
-  const language = setup.language ?? "en-IN";
-  const t = (text: Words) => text[language];
   const question = QUESTIONS[at];
 
   function keep(next: Setup) {
     setSetup(next);
-    saveSetup(next);
+    saveSetup({ ...next, language });
   }
   function go(to: number) {
     audio.current?.pause();
@@ -155,18 +155,7 @@ export function SetupQuestions() {
           <Icon name="back" />
         </button>
         <strong>{t(TEXT.title)}</strong>
-        <label className={styles.sound}>
-          <Icon name="language" />
-          <select aria-label={t(TEXT.language)} value={language} onChange={(event) => {
-            audio.current?.pause();
-            listen.cancel();
-            keep({ ...setup, language: event.target.value as SetupLanguage });
-          }}>
-            {(Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).map((code) =>
-              <option key={code} value={code} lang={code}>{SETUP_LANGUAGES[code]}</option>
-            )}
-          </select>
-        </label>
+        <LanguageButton onChange={() => { audio.current?.pause(); listen.cancel(); }} />
       </div>
 
       {question ? (
