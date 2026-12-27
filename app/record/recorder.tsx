@@ -265,6 +265,13 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
     router.refresh(); // Checks the daily limit again before the next story.
   }
 
+  const upload = (
+    <label className="button quiet">
+      <Both hi="या रिकॉर्डिंग अपलोड करें" en="Or upload a recording" />
+      <input type="file" accept="audio/*" onClick={cancelPendingMic}
+        onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
+    </label>
+  );
   const sample = sampleId && (
     <Link className="button quiet" href={`/read/${sampleId}`}>
       <Both hi="Sarvam से बनी नमूना किताब खोलें" en="Open a sample book generated with Sarvam" />
@@ -288,6 +295,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
 
       {(step === "ready" || step === "asking") && (
         <>
+          {problem && upload}
           {problem && sample}
           <p className="hint"><Both hi="रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर" en="Record → we make the book → it's on your shelf" /></p>
           <button className="record" onClick={start} disabled={step === "asking"}>
@@ -295,11 +303,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
             {step === "asking" ? <Both hi="माइक की अनुमति दें" en="Allow the microphone" /> : <Both hi="बोलना शुरू करें" en="Start recording" />}
           </button>
           <p className="hint"><Both hi="बटन दबाइए और अपनी भाषा में कहानी सुनाइए। 10 मिनट तक बोल सकते हैं।" en="Press the button and tell your story in your own language, for up to 10 minutes." /></p>
-          <label className="button quiet">
-            <Both hi="या रिकॉर्डिंग अपलोड करें" en="Or upload a recording" />
-            <input type="file" accept="audio/*" onClick={cancelPendingMic}
-              onChange={(event) => { chooseFile(event.target.files?.[0]); event.target.value = ""; }} />
-          </label>
+          {!problem && upload}
           {!problem && sample}
         </>
       )}
