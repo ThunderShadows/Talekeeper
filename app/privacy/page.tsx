@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacy · TaleKeeper", description: "What TaleKeeper stores, where, and for how long." };
 
 export default function Privacy() {
   return (
     <main lang="en">
-      <Link className="back" href="/">← All stories</Link>
       <h1>Privacy</h1>
       <p>TaleKeeper turns a family&apos;s spoken story into a book that a child can read and hear. It has no ads and no trackers, and we don&apos;t sell anyone&apos;s information. Last updated 27 December 2026.</p>
 

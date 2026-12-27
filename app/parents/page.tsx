@@ -7,7 +7,6 @@ import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, type Progress, phoneChil
 import { parentView } from "@/lib/parent-view";
 import { indianDate, readingStreak } from "@/lib/reading";
 import { QUESTIONS, type Setup, chosen, loadSetup, parseSetup } from "@/lib/setup";
-import { LanguageButton } from "../language-button";
 import { useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
@@ -171,10 +170,6 @@ export default function Parents() {
   return (
     <main lang={language}>
       <div className={styles.setup}>
-        <div className={styles.top}>
-          <Link className="back" href="/">← {t("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು")}</Link>
-          <LanguageButton />
-        </div>
         <h1>{t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</h1>
         <section className={styles.confirm}>
           <strong>{phone?.setup.nickname || t("On this phone", "इस फ़ोन पर", "ಈ ಫೋನ್‌ನಲ್ಲಿ")}</strong>

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { currentLimit } from "@/lib/limits";
 import { getSeedStories } from "@/lib/seed";
 import { storageMode } from "@/lib/storage-mode";
 import { R } from "@/lib/record-words";
 import { W } from "@/lib/words";
-import { LanguageButton } from "../language-button";
 import { Say } from "../say";
 import { Recorder } from "./recorder";
 import "./recording.css";
@@ -28,7 +26,6 @@ export default async function RecordPage() {
   const sample = samples.find((story) => story.transcript?.trim()) ?? samples[0];
   return (
     <main className="record-page">
-      <div className="screen-top"><Link className="back" href="/">← <Say words={R.back} /></Link><LanguageButton /></div>
       <h1><Say words={R.title} /></h1>
       <Recorder storage={storage} limit={limit} sampleId={sample?.id} />
       <p className="art-credit"><Say words={W.illustration} /></p>

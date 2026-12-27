@@ -1,0 +1,70 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
+import { indianDate, loadReading, parseReading, readingStreak } from "@/lib/reading";
+import { loadScores, parseScores, totalStars } from "@/lib/scores";
+import { LanguageButton } from "./language-button";
+import { Icon } from "./ui-icon";
+import { useLanguage } from "./use-language";
+
+/** The screen a book was opened from, so its Back button can return there. Forgotten when the tab closes. */
+const FROM = "talekeeper-from";
+const from = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
+
+const EVENTS = ["hashchange", "popstate", "storage", "shelf-change", "visibilitychange"];
+function subscribe(update: () => void) {
+  EVENTS.forEach((name) => addEventListener(name, update));
+  return () => EVENTS.forEach((name) => removeEventListener(name, update));
+}
+const read = () => JSON.stringify({
+  hash: location.hash, back: from() ?? "/#books", stars: totalStars(parseScores(loadScores())), streak: readingStreak(parseReading(loadReading()), indianDate()),
+});
+const empty = JSON.stringify({ hash: "", back: "/#books", stars: 0, streak: 0 });
+
+/** The same header on every screen, with four tabs. Inside a book there is only a small bar, so the story has the room. */
+export function Shell() {
+  const path = usePathname();
+  const { t } = useLanguage();
+  const { hash, back, stars, streak } = JSON.parse(useSyncExternalStore(subscribe, read, () => empty)) as { hash: string; back: string; stars: number; streak: number };
+  const inBook = path.startsWith("/read/");
+
+  useEffect(() => {
+    if (!inBook) try { sessionStorage.setItem(FROM, path + location.search + hash); } catch { /* Back goes to the shelf. */ }
+    dispatchEvent(new Event("shelf-change")); // The address can change just after the page does.
+  }, [path, hash, inBook]);
+
+  const today = t("Today", "आज", "ಇಂದು");
+  if (inBook) {
+    return (
+      <header className="bar">
+        <Link href={back}><Icon name="back" size={21} />{t("Back", "वापस", "ಹಿಂದೆ")}</Link>
+        <Link href="/"><Icon name="home" size={21} />{today}</Link>
+        <LanguageButton />
+      </header>
+    );
+  }
+
+  const home = path === "/";
+  // On the home screen these only change the part after #, and a plain link tells the page about it.
+  const go = (part: string, children: React.ReactNode, more: { className?: string; current?: boolean; label?: string } = {}) => {
+    const props = { className: more.className, "aria-label": more.label, "aria-current": more.current ? "page" as const : undefined, onClick: () => scrollTo(0, 0) };
+    return home ? <a href={`#${part}`} {...props}>{children}</a> : <Link href={part === "home" ? "/" : `/#${part}`} {...props}>{children}</Link>;
+  };
+  const Name = home ? "h1" : "p";
+  return (
+    <header className="mast">
+      <Name className="brand">{go("home", <><Icon name="brand" size={50} /><span lang="en">TaleKeeper</span></>)}</Name>
+      <nav aria-label={t("Main menu", "मुख्य मेनू", "ಮುಖ್ಯ ಮೆನು")}>
+        {go("home", <><Icon name="sun" size={21} />{today}</>, { current: home && hash !== "#books" && hash !== "#progress" })}
+        {go("books", <><Icon name="shelf" size={21} />{t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</>, { current: home && hash === "#books" })}
+        <Link href="/record" aria-current={path === "/record" ? "page" : undefined}><Icon name="mic" size={21} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
+        <Link href="/parents" aria-current={path === "/parents" || path === "/setup" ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}</Link>
+      </nav>
+      {go("progress", <><span>★ {stars}</span>{streak > 0 && <span><Icon name="streak" size={18} />{streak}</span>}</>,
+        { className: "chip", current: home && hash === "#progress", label: t(`My progress: ${stars} stars, ${streak} days in a row`, `मेरी प्रगति: ${stars} सितारे, लगातार ${streak} दिन`, `ನನ್ನ ಪ್ರಗತಿ: ${stars} ನಕ್ಷತ್ರ, ಸತತ ${streak} ದಿನ`) })}
+      <LanguageButton />
+    </header>
+  );
+}

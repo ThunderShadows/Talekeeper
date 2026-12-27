@@ -40,6 +40,9 @@ const checks = {
     need((await page("/parents")).includes('href="/setup?from=parents"'), "the parents page has no link to setup");
     await page("/setup?from=parents");
   },
+  "every main screen can reach Today": async () => {
+    for (const path of ["/record", "/parents", "/setup", "/privacy", `/read/${stories[0].id}`]) need((await page(path)).includes('href="/"'), `${path} has no way to Today`);
+  },
   "a fresh shelf shows only the expected stories with correct labels": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");
