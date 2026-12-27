@@ -17,5 +17,5 @@
 .feedback strong { display: block; }
 .result { background: #e6f6ec; }
 .result > div { color: #975700; font-size: 2.25rem; letter-spacing: 0.15em; }
-.result small { margin: 0.25rem 0 0.75rem; }
+.praise { display: block; margin-bottom: 0.5rem; }
 .feedback small { display: block; }
