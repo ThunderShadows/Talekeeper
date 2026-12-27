@@ -3,9 +3,10 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
-import type { Words } from "@/lib/setup";
+import { SETUP_LANGUAGES, type SetupLanguage, type Words, loadSetup, parseSetup } from "@/lib/setup";
 import { W } from "@/lib/words";
-import { currentLanguage, useLanguage } from "../../use-language";
+import { ShareStory } from "../../share-story";
+import { currentLanguage, setLanguage, useLanguage } from "../../use-language";
 import { Reader } from "./reader";
 
 type Book = Pick<Story, "id" | "title" | "language" | "pages" | "quiz">;
@@ -22,7 +23,7 @@ const place = ({ code }: Choice) => (FIRST.includes(code) ? FIRST.indexOf(code) 
  * makes one. Only choosing a language does, because that costs credits. `labels` go under the title.
  * `titles` are a sample's titles on the home screen, so the book keeps the same name here.
  */
-export function Languages({ book, name, choices, samples, labels, picture, titles }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words }) {
+export function Languages({ book, name, choices, samples, labels, picture, titles, shelf }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words; shelf: ShelfItem }) {
   const { language, t } = useLanguage();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
@@ -33,13 +34,24 @@ export function Languages({ book, name, choices, samples, labels, picture, title
   const [missing, setMissing] = useState<Choice | null>(null);
   // Changes when another language is chosen or the page closes, so a late reply is ignored.
   const turn = useRef(0);
+  const link = useRef<{ lang: string | null; app: string } | null>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const mine = ++turn.current;
     // Read again here, because the first drawing on a phone still has the server's English.
-    const wanted = choices.find(({ code }) => code === currentLanguage());
+    // A shared link names the version that was being read. Choosing an app language after that takes over.
+    if (link.current === undefined) {
+      const lang = new URLSearchParams(location.search).get("lang");
+      // Someone new gets the buttons in that language too.
+      if (lang && lang in SETUP_LANGUAGES && !parseSetup(loadSetup()).language) setLanguage(lang as SetupLanguage);
+      link.current = { lang, app: currentLanguage() };
+    }
+    const app = currentLanguage();
+    if (link.current && link.current.app !== app) link.current = null;
+    const shared = [book.language, ...choices.map(({ code }) => code)].find((code) => code === link.current?.lang);
+    const wanted = choices.find(({ code }) => code === (shared ?? app));
     reset();
     if (!wanted) return setLooking(false);
     setLooking(true);
@@ -49,7 +61,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
       .then((reply) => {
         if (mine !== turn.current) return;
         if (reply?.status === "done" && reply.story) setTranslated(reply.story);
-        else setMissing(wanted);
+        else if (wanted.code === app) setMissing(wanted);
         setLooking(false);
       });
     return () => { turn.current++; };
@@ -146,6 +158,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
           </div>
         </>
       )}
+      <ShareStory story={{ ...shelf, title, language: shown.language }} />
     </>
   );
 }
