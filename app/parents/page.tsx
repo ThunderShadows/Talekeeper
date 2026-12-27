@@ -182,7 +182,9 @@ export default function Parents() {
           <p>{t("Chosen for your child", "बच्चे के लिए चुना गया", "ಮಗುವಿಗಾಗಿ ಆರಿಸಿದ್ದು")}: {(phone && chosen(phone.setup, language).join(" · ")) || t("nothing yet", "अभी कुछ नहीं", "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ")}</p>
           <Link className="button" href="/setup?from=parents">{phone?.setup.finished ? t("Change these choices", "ये पसंद बदलें", "ಈ ಆಯ್ಕೆಗಳನ್ನು ಬದಲಿಸಿ") : t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
           <Link className="button quiet" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link>
-          <p className={styles.privacy}>{t("This stays on this phone.", "यह इसी फ़ोन में रहता है।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.")}</p>
+          <p className={styles.privacy}>{phone && phoneChild()
+            ? t("This is saved on this phone, and in the account of the parent who agreed to it.", "यह इस फ़ोन में सेव है, और सहमति देने वाले माता-पिता के खाते में भी।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮತ್ತು ಒಪ್ಪಿಗೆ ನೀಡಿದ ಪೋಷಕರ ಖಾತೆಯಲ್ಲಿ ಉಳಿದಿದೆ.")
+            : t("This is saved only on this phone.", "यह सिर्फ़ इसी फ़ोन में सेव है।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿದಿದೆ.")}</p>
         </section>
 
         <h2>{t("Keep it on every phone (optional)", "हर फ़ोन पर रखें (ज़रूरी नहीं)", "ಎಲ್ಲಾ ಫೋನ್‌ಗಳಲ್ಲಿ ಇರಿಸಿ (ಬೇಕಿದ್ದರೆ)")}</h2>
