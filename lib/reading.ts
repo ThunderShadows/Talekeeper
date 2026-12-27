@@ -78,6 +78,14 @@ export function todaysStory<T extends { id: string }>(stories: T[], days: Readin
   return stories.find((story) => story.id === waiting) ?? inOrder(stories, days, today, likes)[0];
 }
 
+/** The way on after a story: one they haven't read today. The book they chose for tomorrow waits, unless it's the only one left. */
+export function nextStory<T extends { id: string }>(stories: T[], days: ReadingDays, today: string, pick: Pick | null, likes: Likes<T>): T | undefined {
+  const unread = stories.filter(({ id }) => !days[today]?.includes(id));
+  const waiting = pickForTomorrow(pick, days, today);
+  const others = unread.filter(({ id }) => id !== waiting);
+  return inOrder(others.length ? others : unread, days, today, likes)[0];
+}
+
 /** Two stories for a child to choose between for tomorrow. The one they'd get anyway is always there, and an earlier pick still waiting is that one. */
 export function tomorrowsChoices<T extends { id: string }>(stories: T[], days: ReadingDays, today: string, pick: Pick | null, likes: Likes<T>): T[] {
   const [first, second, ...rest] = inOrder(stories, days, dayAfter(today), likes);

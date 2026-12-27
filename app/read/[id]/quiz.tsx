@@ -3,14 +3,16 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { storyCheck } from "@/lib/check";
 import { saveScore, starsFor } from "@/lib/scores";
 import { loadSetup, parseSetup } from "@/lib/setup";
+import type { ShelfItem } from "@/lib/shelf";
 import type { QuizQuestion } from "@/lib/story";
 import { W } from "@/lib/words";
 import { useLanguage } from "../../use-language";
+import { NextSteps } from "./next-steps";
 import styles from "./quiz.module.css";
 import { Speak } from "./speak";
 
-/** `children` show under the score. */
-export function Quiz({ questions: all, language, answersFrom, children }: { questions: QuizQuestion[]; language: string; answersFrom: string; children?: ReactNode }) {
+/** `readAgain` goes back to the first page. It is the last choice on every screen here. */
+export function Quiz({ questions: all, language, answersFrom, samples, readAgain }: { questions: QuizQuestion[]; language: string; answersFrom: string; samples: ShelfItem[]; readAgain: ReactNode }) {
   const { id } = useParams<{ id: string }>();
   const questions = storyCheck(id, all);
   const { t } = useLanguage();
@@ -43,10 +45,10 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
             {starsFor(results.map(({ right }) => ({ best: right })))} / {questions.length * 2} ★
           </h2>
         </div>
-        {children}
-        <button className="button quiet" onClick={() => { setAnswers([]); setIndex(0); }}>
-          {t(W.playAgain)}
-        </button>
+        <NextSteps id={id} samples={samples}>
+          <button className="button quiet" onClick={() => { setAnswers([]); setIndex(0); }}>{t(W.playAgain)}</button>
+          {readAgain}
+        </NextSteps>
       </section>
     );
   }
@@ -90,6 +92,7 @@ export function Quiz({ questions: all, language, answersFrom, children }: { ques
           {t(last ? W.seeStars : W.nextQuestion)}
         </button>
       )}
+      {readAgain}
     </section>
   );
 }

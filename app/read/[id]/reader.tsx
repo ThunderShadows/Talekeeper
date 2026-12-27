@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
 import type { Story } from "@/lib/story";
 import { Icon } from "../../ui-icon";
 import type { ShelfItem } from "@/lib/shelf";
-import { PickTomorrow } from "./pick-tomorrow";
+import { NextSteps } from "./next-steps";
 import { W, pageOf } from "@/lib/words";
 import { useLanguage } from "../../use-language";
 import { Quiz } from "./quiz";
+import styles from "./quiz.module.css";
 
 /** `waiting` stops anything being pressed until the right language is known. `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
 export function Reader({ pages, language, quiz, answersFrom, samples, waiting }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[]; waiting: boolean }) {
@@ -77,22 +77,15 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
   }, [waiting, quiz.length]);
 
-  // Shown once the story check is done. The next step is always forward.
-  const pick = <>
-    <PickTomorrow id={id} samples={samples} />
-    <Link className="button" href="/#progress">{t(W.seeProgress)}</Link>
-  </>;
+  const readAgain = <button className="button quiet" onClick={() => goTo(0)}>{t(W.readAgain)}</button>;
   return (
     <div className="reader" inert={waiting}>
       <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setProblem(true)} />
 
       {finished ? (
-        <>
-          {quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom}>{pick}</Quiz> : (
-            <><p className="done" ref={text} tabIndex={-1}>{t(W.theEnd)}</p>{pick}</>
-          )}
-          <button className="button quiet" style={{ gridColumn: "1 / -1" }} onClick={() => goTo(0)}>{t(W.readAgain)}</button>
-        </>
+        quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom} samples={samples} readAgain={readAgain} /> : (
+            <section className={styles.quiz}><p className="done" ref={text} tabIndex={-1}>{t(W.theEnd)}</p><NextSteps id={id} samples={samples}>{readAgain}</NextSteps></section>
+        )
       ) : (
         <>
           <div className="leaf">

@@ -12,7 +12,7 @@ import { useLanguage } from "../../use-language";
 import styles from "./pick-tomorrow.module.css";
 
 /** Two books to choose from after the quiz, once a child has enough stars. Doing nothing leaves tomorrow's story to the app, as before. */
-export function PickTomorrow({ id, samples }: { id: string; samples: ShelfItem[] }) {
+export function PickTomorrow({ id, samples, onPick }: { id: string; samples: ShelfItem[]; onPick: () => void }) {
   // This only shows after a book is finished, so the phone's own storage can be read straight away.
   const [{ choices, waiting }] = useState(() => {
     const { stories: liked } = parseSetup(loadSetup());
@@ -46,7 +46,7 @@ export function PickTomorrow({ id, samples }: { id: string; samples: ShelfItem[]
         {choices.map((story) => {
           const title = sampleTitle(story);
           return (
-            <button key={story.id} lang={title ? language : story.language} aria-pressed={story.id === picked} onClick={() => { const kept = savePick(story.id); setLost(!kept); if (kept) setPicked(story.id); }}>{title ? t(title) : story.title}</button>
+            <button key={story.id} lang={title ? language : story.language} aria-pressed={story.id === picked} onClick={() => { const kept = savePick(story.id); setLost(!kept); if (kept) { setPicked(story.id); onPick(); } }}>{title ? t(title) : story.title}</button>
           );
         })}
       </div>

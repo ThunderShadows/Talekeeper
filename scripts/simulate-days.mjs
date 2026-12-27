@@ -94,6 +94,7 @@ try {
   };
 
   /** Reads every page with its sound, then answers the quiz. Returns the score and what was heard, if spoken. */
+  // "Read again" is always the last button, so the one that moves on is just before it.
   const read = async (id, right, aloud) => {
     const story = stories[id];
     // The book opens in the app's language, so use the one the story was written in.
@@ -112,15 +113,15 @@ try {
       await until(`document.querySelector('#quiz-question')?.innerText === ${JSON.stringify(question)}`, `question ${i + 1}`);
       if (aloud && i === asked.length - 1) {
         await run(`{ const send = fetch; window.fetch = async (...a) => { const r = await send(...a); if (String(a[0]).includes("/answer")) window.reply = await r.clone().json(); return r; }; }`);
-        await click("section button.button", -1);
+        await click("section button.button", -2);
         await wait(4000);
-        await click("section button.button", -1);
+        await click("section button.button", -2);
         const reply = await until("window.reply", "the spoken answer");
         assert.equal(reply.option, answerIndex, `spoken answer, reply was ${JSON.stringify(reply)}`);
         heard = reply.heard;
       } else await click("section button[data-selected]", i < right ? answerIndex : (answerIndex + 1) % 3);
       await until("document.querySelector('#quiz-feedback').innerText", "the answer to be marked");
-      await click("section button.button", -1);
+      await click("section button.button", -2);
     }
     const score = await until("document.querySelector('section h2')?.innerText.match(/\\d \\/ \\d/)?.[0]", "the score");
     return { score, heard };

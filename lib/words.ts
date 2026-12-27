@@ -4,13 +4,17 @@ const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-I
 
 /** Words used on the reading screens, in the three menu languages. One list, so a reader of each language can check it. */
 export const W = {
-  allStories: say("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು"),
   tryAgain: say("Try again", "फिर से कोशिश करें", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"),
   allowMic: say("Allow the microphone", "माइक की अनुमति दें", "ಮೈಕ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"),
   illustration: say("Illustration: OpenAI image generator", "चित्र: OpenAI image generator", "ಚಿತ್ರ: OpenAI image generator"),
   /** Added after the English label from decision 8, which always shows. */
   sample: say("", " · नमूना कहानी", " · ಮಾದರಿ ಕಥೆ"),
   madeFor: say("Made for: ", "पसंद के हिसाब से: ", "ಆಯ್ಕೆಗೆ ತಕ್ಕಂತೆ: "),
+
+  notFound: say("We can't find this page", "यह पन्ना नहीं मिला", "ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ"),
+  notFoundWhy: say("The link may be old or cut short.", "लिंक पुराना या अधूरा हो सकता है।", "ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು ಅಥವಾ ಅರ್ಧವಾಗಿರಬಹುದು."),
+  toToday: say("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ"),
+  toShelf: say("Go to the shelf", "शेल्फ़ पर जाएँ", "ಶೆಲ್ಫ್‌ಗೆ ಹೋಗಿ"),
 
   back: say("Back", "पीछे", "ಹಿಂದೆ"),
   next: say("Next", "आगे", "ಮುಂದೆ"),
@@ -19,6 +23,8 @@ export const W = {
   startQuiz: say("Start the quiz", "क्विज़ शुरू करें", "ಪ್ರಶ್ನೆ ಆಟ ಆರಂಭಿಸಿ"),
   noSound: say("The sound didn't play. Check the internet and press again.", "आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।", "ಧ್ವನಿ ಕೇಳಿಸಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಒತ್ತಿ."),
   theEnd: say("The end. Well done!", "कहानी पूरी हुई। शाबाश!", "ಕಥೆ ಮುಗಿಯಿತು. ಶಭಾಷ್!"),
+  nextStory: say("Next story", "अगली कहानी", "ಮುಂದಿನ ಕಥೆ"),
+  backToShelf: say("Back to Shelf", "शेल्फ़ पर वापस", "ಶೆಲ್ಫ್‌ಗೆ ಹಿಂತಿರುಗಿ"),
   readAgain: say("Read again", "फिर से पढ़ें", "ಮತ್ತೆ ಓದಿ"),
   seeProgress: say("See my progress", "मेरी प्रगति देखें", "ನನ್ನ ಪ್ರಗತಿ ನೋಡಿ"),
 
