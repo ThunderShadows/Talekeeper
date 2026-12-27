@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Tell a story · TaleKeeper" };
 export const dynamic = "force-dynamic";
 
 /** `invite` is the link sent to a grandparent: only the recorder, in the language the family chose. */
-export default async function RecordPage({ searchParams }: { searchParams: Promise<{ invite?: string; lang?: string }> }) {
+export default async function RecordPage({ searchParams }: { searchParams: Promise<{ invite?: string | string[]; lang?: string | string[] }> }) {
   const { invite, lang } = await searchParams;
   const invited = invite === "1";
   const storage = storageMode();
