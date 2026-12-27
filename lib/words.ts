@@ -17,7 +17,7 @@ export const W = {
   toToday: say("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ"),
   toShelf: say("Go to the shelf", "शेल्फ़ पर जाएँ", "ಶೆಲ್ಫ್‌ಗೆ ಹೋಗಿ"),
 
-  back: say("Back", "पीछे", "ಹಿಂದೆ"),
+  previous: say("Previous", "पिछला पन्ना", "ಹಿಂದಿನ ಪುಟ"),
   next: say("Next", "आगे", "ಮುಂದೆ"),
   listen: say("Listen", "सुनें", "ಕೇಳಿ"),
   pause: say("Pause", "रोकें", "ನಿಲ್ಲಿಸಿ"),

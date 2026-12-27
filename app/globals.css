@@ -163,12 +163,14 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .filters button { font: inherit; font-size: 1rem; font-weight: 750; padding: .5rem 1rem; min-height: 44px; border: 1px solid var(--line); border-radius: 2rem; background: #fffefa; color: inherit; cursor: pointer; }
 .filters [aria-pressed=true] { color: white; background: var(--green); }
 .about { margin: 0 0 1rem; color: var(--muted); font-weight: 700; text-align: center; text-wrap: balance; }
-.welcome { position: relative; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
-.welcome h2 { margin: 0 3rem .8rem 0; font-size: 1.3rem; }
+.welcome { position: relative; margin-bottom: 1rem; padding: .8rem 1rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
+.welcome h2 { margin: 0 2.5rem 0 0; font-size: 1.2rem; }
+.welcome .about { margin: .2rem 0 .6rem; font-size: 1rem; text-align: start; }
 /* One button per line, so long Kannada labels fit. */
-.welcome .actions { flex-direction: column; }
-.welcome .actions .pill { width: 100%; text-align: center; }
-.welcome .filters { margin-bottom: .9rem; }
+.welcome .actions { margin: 0; gap: .6rem; flex-wrap: wrap; }
+.welcome .actions .pill { flex: 1 1 100%; min-height: 48px; font-size: 1.125rem; text-align: center; }
+@media (min-width: 44rem) { .welcome .actions .pill { flex: 0 1 20rem; } }
+.welcome .filters { margin-bottom: .7rem; }
 .welcome .filters button { min-height: 48px; }
 .welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
 .milestone { margin-top: 1.25rem; padding: 2rem 1rem; background: #fff0ce; border-radius: 1.4rem; text-align: center; }
@@ -227,6 +229,8 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
   .mast { gap: .35rem; padding-inline: .6rem; }
   .brand { font-size: 1rem; }
   .chip { padding-inline: .6rem; gap: .35rem; }
+  .filters { gap: .35rem; }
+  .filters button { padding-inline: .5rem; }
 }
 @media (max-width: 22.25rem) {
   .mast .brand svg { display: none; }

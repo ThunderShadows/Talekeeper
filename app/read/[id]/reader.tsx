@@ -104,7 +104,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
           </div>
           {problem && <p className="problem" role="alert">{t(W.noSound)}</p>}
           <div className="controls">
-            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" />{t(W.back)}</button>}
+            {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" />{t(W.previous)}</button>}
             <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
               <Icon name={playing ? "pause" : "speaker"} />
               {t(playing ? W.pause : W.listen)}
