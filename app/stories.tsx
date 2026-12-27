@@ -7,9 +7,11 @@ import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, pickForTomorrow, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
+import { LanguageButton } from "./language-button";
+import { type Translate, useLanguage } from "./use-language";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
-import { SETUP_LIVE, SETUP_LANGUAGES, type SetupLanguage, firstLanguage, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
+import { SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
 import { phoneChild } from "@/lib/profiles";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
@@ -38,8 +40,6 @@ const shelfState = () => ({
 
 type ShelfState = ReturnType<typeof shelfState>;
 const snapshot = () => JSON.stringify(shelfState());
-
-type Translate = (en: string, hi: string, kn: string) => string;
 
 type Book = ShelfItem & { pageCount?: number };
 const SAVED = "talekeeper-bookmarks";
@@ -140,10 +140,7 @@ export function Stories({ stories }: { stories: Book[] }) {
     : todaysStory(others.length ? others : unread, days, date, null, (story) => interest(story, prefs.stories, days));
   const done = !!today && !!days[date]?.includes(today.id);
 
-  const [temporary, setTemporary] = useState<SetupLanguage>();
-  const language = temporary ?? (prefs.language && Object.hasOwn(SETUP_LANGUAGES, prefs.language) ? prefs.language
-    : saved === null ? "en-IN" : firstLanguage(navigator.languages));
-  const t: Translate = (en, hi, kn) => language === "hi-IN" ? hi : language === "kn-IN" ? kn : en;
+  const { language, t } = useLanguage();
   const streak = saved === null ? 0 : readingStreak(days, date);
   const section = hash === "#books" ? "books" : hash === "#progress" ? "progress" : "home";
   const [filter, setFilter] = useState("all");
@@ -177,19 +174,7 @@ export function Stories({ stories }: { stories: Book[] }) {
             </a>
           ))}
         </nav>
-        <label className="locale">
-          <Icon name="language" /> {SETUP_LANGUAGES[language]}
-          <select value={language} aria-label={t("Shelf language", "शेल्फ़ की भाषा", "ಪುಸ್ತಕದ ಕಪಾಟಿನ ಭಾಷೆ")}
-            onChange={(event) => {
-              const language = event.target.value as SetupLanguage;
-              saveSetup({ ...parseSetup(loadSetup()), language });
-              // A change in this tab does not emit a storage event. Re-read the shelf immediately.
-              setTemporary(parseSetup(loadSetup()).language === language ? undefined : language);
-              window.dispatchEvent(new Event("shelf-change"));
-            }}>
-            {Object.entries(SETUP_LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
-          </select>
-        </label>
+        <LanguageButton />
         <Link className="pill tell" href="/record"><Icon name="mic" size={26} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
       </header>
       {section === "home" && today && (
