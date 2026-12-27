@@ -56,6 +56,8 @@ test("answers survive a reload, and damaged or blocked storage counts as no setu
   saveSetup(setup);
   assert.deepEqual(parseSetup(loadSetup()), setup);
   for (const damaged of ["", "{", "null", "[]", '"x"']) assert.deepEqual(parseSetup(damaged), {});
+  assert.deepEqual(parseSetup('{"language":"constructor"}'), {});
+  assert.deepEqual(parseSetup('{"language":"kn-IN"}'), { language: "kn-IN" });
   assert.deepEqual(parseSetup('{"language":"xx","nickname":7,"finished":"yes"}'), {});
   globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
   saveSetup(setup);
