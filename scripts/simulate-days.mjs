@@ -96,6 +96,8 @@ try {
   /** Reads every page with its sound, then answers the quiz. Returns the score and what was heard, if spoken. */
   const read = async (id, right, aloud) => {
     const story = stories[id];
+    // The book opens in the app's language, so use the one the story was written in.
+    await run(`localStorage.setItem("talekeeper-setup", JSON.stringify({ ...JSON.parse(localStorage.getItem("talekeeper-setup") ?? "{}"), language: ${JSON.stringify(story.language)} }))`);
     await open(`/read/${id}`);
     await until("document.querySelector('.controls') && document.querySelector('audio').readyState > 1", "the first page");
     await wait(300);

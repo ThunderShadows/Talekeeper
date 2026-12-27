@@ -94,8 +94,6 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .languages div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
 .translating { display: grid; gap: 1rem; }
 .translating p { margin: 0; }
-.translated h2 { margin: 1rem 0 0; }
-.translated h2:focus { outline: none; }
 
 /* Storybook shelf */
 .shelf { max-width: 76rem; padding: 0 1.25rem 4rem; }

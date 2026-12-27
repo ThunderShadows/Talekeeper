@@ -3,6 +3,12 @@
 .reading h1 { margin: 0 0 0.25rem; text-align: center; font-size: clamp(1.55rem, 4vw, 2.25rem); }
 .reading .label { margin: 0.25rem 0; text-align: center; font-size: 0.9rem; }
 .reading .spread { max-width: 36rem; margin: 1rem auto 0; }
+.reading h1:focus { outline: none; }
+.reading .reader[inert] .page, .reading h1[aria-busy="true"] { opacity: 0.3; }
+.reading .languages summary { width: fit-content; min-height: 48px; margin-inline: auto; padding: 0.4rem 1.1rem; }
+.reading .languages .button { min-height: 48px; }
+.reading .missing { margin: 0.25rem auto; max-width: 32rem; text-align: center; font-size: 1rem; }
+.reading .missing button { min-height: 48px; padding: 0 0.4rem; border: 0; background: none; font: inherit; font-weight: 800; color: var(--green); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .reading .controls, .reading .share-story, .reading .languages, .reading .translating {
   width: 100%; max-width: 32rem; margin: 0.75rem auto 0;
 }
@@ -54,6 +60,5 @@
     border-top: 1px solid var(--line); border-left: none; border-radius: 0 1.5rem 1.5rem 0;
     box-shadow: inset 20px 0 22px -22px #70482760, 0 4px #f9ebdb, 0 6px #e9d9c5;
   }
-  .reading .translated { grid-row: 1; margin-bottom: 1rem; text-align: center; }
-  .reading :is(.translated, .controls, .problem, .languages) { grid-column: 1 / -1; }
+  .reading :is(.controls, .problem) { grid-column: 1 / -1; }
 }

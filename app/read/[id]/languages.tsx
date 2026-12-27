@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
 import type { Words } from "@/lib/setup";
 import { W } from "@/lib/words";
-import { useLanguage } from "../../use-language";
+import { currentLanguage, useLanguage } from "../../use-language";
 import { Reader } from "./reader";
 
 type Book = Pick<Story, "id" | "title" | "language" | "pages" | "quiz">;
@@ -13,25 +13,62 @@ type Choice = { code: string; name: string };
 type Reply = { status: "working" | "done" | "failed"; story?: Book; problem?: string; step?: keyof typeof steps };
 const steps = { translating: W.translating, checking: W.checkingTranslation, narrating: W.narrating };
 
-/** The reader, with a choice of other languages. The original is always what opens first. */
-export function Languages({ book, name, choices, samples }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[] }) {
-  const { t } = useLanguage();
+/** Menu languages first, because those are the ones a family has chosen from before. */
+const FIRST = ["hi-IN", "kn-IN", "en-IN"];
+const place = ({ code }: Choice) => (FIRST.includes(code) ? FIRST.indexOf(code) : FIRST.length);
+
+/**
+ * The book in the app's language when that version is already made, and a choice of others. Looking for a version never
+ * makes one. Only choosing a language does, because that costs credits. `labels` go under the title.
+ * `titles` are a sample's titles on the home screen, so the book keeps the same name here.
+ */
+export function Languages({ book, name, choices, samples, labels, picture, titles }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words }) {
+  const { language, t } = useLanguage();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
   const [step, setStep] = useState<keyof typeof steps>("translating");
   const [problem, setProblem] = useState<Words | null>(null);
+  /** Until we know which version to open, nothing can be pressed or played. */
+  const [looking, setLooking] = useState(true);
+  const [missing, setMissing] = useState<Choice | null>(null);
   // Changes when another language is chosen or the page closes, so a late reply is ignored.
   const turn = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => () => { turn.current++; }, []);
-  useEffect(() => { if (translated) heading.current?.focus(); }, [translated]);
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const mine = ++turn.current;
+    // Read again here, because the first drawing on a phone still has the server's English.
+    const wanted = choices.find(({ code }) => code === currentLanguage());
+    reset();
+    if (!wanted) return setLooking(false);
+    setLooking(true);
+    fetch(`/api/stories/${book.id}/translation?language=${wanted.code}`, { cache: "no-store", signal: AbortSignal.timeout(6000) })
+      .then((reply) => reply.json() as Promise<Reply>)
+      .catch((error) => { console.error(error); return null; })
+      .then((reply) => {
+        if (mine !== turn.current) return;
+        if (reply?.status === "done" && reply.story) setTranslated(reply.story);
+        else setMissing(wanted);
+        setLooking(false);
+      });
+    return () => { turn.current++; };
+  }, [language, book.id]); // `choices` is a new list on every drawing, but never changes for a book.
+
+  function reset() {
+    setChoice(null);
+    setTranslated(null);
+    setProblem(null);
+    setMissing(null);
+  }
 
   async function open(next: Choice, retry = false) {
     const mine = ++turn.current;
     const url = `/api/stories/${book.id}/translation?language=${next.code}`;
+    if (menu.current) menu.current.open = false;
+    reset();
+    setLooking(false);
     setChoice(next);
-    setTranslated(null);
-    setProblem(null);
     setStep("translating");
     try {
       let reply = (await (await fetch(retry ? `${url}&retry=true` : url, { method: "POST" })).json()) as Reply;
@@ -52,7 +89,10 @@ export function Languages({ book, name, choices, samples }: { book: Book; name: 
         }
       }
       if (mine !== turn.current) return;
-      if (reply.status === "done" && reply.story) return setTranslated(reply.story);
+      if (reply.status === "done" && reply.story) {
+        setTranslated(reply.story);
+        return heading.current?.focus();
+      }
       setProblem(reply.problem === "day-limit" ? W.translationsOver : reply.problem === "credits" || reply.problem === "setup" ? W.translationPaused : W.translationFailed);
     } catch (error) {
       console.error(error);
@@ -62,49 +102,49 @@ export function Languages({ book, name, choices, samples }: { book: Book; name: 
 
   function original() {
     turn.current++;
-    setChoice(null);
-    setTranslated(null);
-    setProblem(null);
-  }
-
-  const back = <button className="button quiet" onClick={original}>{t(W.original)}<small lang={book.language}>{name}</small></button>;
-
-  if (choice && !translated) {
-    return (
-      <div className="translating">
-        {problem ? (
-          <>
-            <p className="problem" role="alert">{t(problem)}</p>
-            {problem !== W.translationsOver && <button className="button" onClick={() => void open(choice, true)}>{t(W.tryAgain)}</button>}
-          </>
-        ) : (
-          <div className="working" role="status">
-            <span className="pulse" aria-hidden="true" />
-            <p className="hint"><strong lang={choice.code}>{choice.name}</strong><br />{t(steps[step])}</p>
-          </div>
-        )}
-        {back}
-      </div>
-    );
+    if (menu.current) menu.current.open = false;
+    reset();
+    setLooking(false);
+    heading.current?.focus();
   }
 
   const shown = translated ?? book;
+  const title = titles?.[shown.language as keyof Words] ?? shown.title;
+  const others = [{ code: book.language, name }, ...choices].filter(({ code }) => code !== shown.language).sort((a, b) => place(a) - place(b));
   return (
     <>
-      {translated && (
-        <div className="translated">
-          <h2 lang={translated.language} ref={heading} tabIndex={-1}>{translated.title}</h2>
-          <p className="label">{t(W.automatic)}</p>
+      <h1 lang={shown.language} ref={heading} tabIndex={-1} aria-busy={looking}>{title}</h1>
+      {labels}
+      {translated && <p className="label">{t(W.automatic)}</p>}
+      {choice && !translated ? (
+        <div className="translating">
+          {problem ? (
+            <>
+              <p className="problem" role="alert">{t(problem)}</p>
+              {problem !== W.translationsOver && <button className="button" onClick={() => void open(choice, true)}>{t(W.tryAgain)}</button>}
+            </>
+          ) : (
+            <div className="working" role="status">
+              <span className="pulse" aria-hidden="true" />
+              <p className="hint"><strong lang={choice.code}>{choice.name}</strong><br />{t(steps[step])}</p>
+            </div>
+          )}
+          <button className="button quiet" onClick={original}>{t(W.original)}</button>
         </div>
-      )}
-      <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} />
-      {translated ? <div className="languages">{back}</div> : (
-        <details className="languages">
-          <summary className="button quiet">{t(W.otherLanguage)}</summary>
-          <div>
-            {choices.map((one) => <button key={one.code} className="button quiet" lang={one.code} onClick={() => void open(one)}>{one.name}</button>)}
+      ) : (
+        <>
+          {missing && <p className="missing">{t(W.notYet)} <button onClick={() => void open(missing)}>{t(W.translateIt)}</button></p>}
+          <details className="languages" ref={menu}>
+            <summary className="button quiet">{t(W.otherLanguage)}</summary>
+            <div>
+              {others.map((one) => <button key={one.code} className="button quiet" lang={one.code} onClick={() => (one.code === book.language ? original() : void open(one))}>{one.name}</button>)}
+            </div>
+          </details>
+          <div className="spread">
+            {picture}
+            <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} waiting={looking} />
           </div>
-        </details>
+        </>
       )}
     </>
   );
