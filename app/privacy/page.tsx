@@ -40,11 +40,11 @@ export default function Privacy() {
       <p>Signing in is optional and still being tested. Please use a made-up name for a child for now. Nobody needs it to read, record or make a book.</p>
       <ul>
         <li><strong>From Google</strong> we get your email address, name, profile picture and an account ID. This happens as soon as you sign in.</li>
-        <li><strong>After you tick the box and agree,</strong> we save when you agreed and, for each child you add, a first name or nickname, an age group, the days and stories they read, their story check results and your setup choices. We use these to choose stories and to show you how the reading is going.</li>
+        <li><strong>After you tick the box and agree,</strong> we save when you agreed and, for each child you add, a first name or nickname, an age group if you choose one, the days and stories they read, their story check results and your setup choices. We use these to choose stories and to show you how the reading is going.</li>
         <li><strong>We never save a child&apos;s voice</strong> with their profile.</li>
         <li><strong>Only your account can open your children&apos;s profiles in the app.</strong> The people who run TaleKeeper can reach the database, to look after it.</li>
-        <li><strong>To delete it,</strong> use &quot;Delete my child&apos;s data&quot; or &quot;Delete my account&quot; on the parents page. Other phones that saved that child clear their copy the next time they open the home screen while signed in.</li>
-        <li><strong>If you don&apos;t agree,</strong> tap &quot;No, sign me out&quot; and we delete your sign-in record too. If you signed in a while before tapping it, Google may not let us. Sign in again and tap it straight away to remove it.</li>
+        <li><strong>To delete it,</strong> use &quot;Delete my child&apos;s data&quot; or &quot;Delete my account&quot; on the parents page. If you delete one child, other phones that saved them clear their copy the next time they open the home screen while signed in. If you delete your account, clear this site&apos;s data in the browser on any other phone you used.</li>
+        <li><strong>If you don&apos;t agree,</strong> tap &quot;No, sign me out&quot; and we sign you out. If you haven&apos;t agreed on another device, we also try to remove your sign-in record. This can fail if you signed in a while ago. If so, sign in again and tap it straight away.</li>
       </ul>
       <p>Google Firebase keeps this for us. After a sign-in is deleted, Google can take up to 180 days to clear it from its backups. It also keeps internet addresses for a few weeks. See <a href="https://firebase.google.com/support/privacy">Firebase&apos;s privacy page</a>.</p>
 
