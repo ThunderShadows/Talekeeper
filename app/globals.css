@@ -29,7 +29,7 @@ a { color: var(--green); }
 .button, .record { border: 0; font: inherit; font-weight: 700; line-height: 1.35; text-align: center; cursor: pointer; }
 .button { display: block; align-content: center; width: 100%; min-height: 56px; padding: 0.9rem 1rem; border-radius: 1.125rem; box-shadow: 0 3px #421c5b; background: var(--green); color: #fff; text-decoration: none; }
 .button.quiet { background: #fffdf7; color: var(--green); border: 1.5px solid #c9b89c; box-shadow: none; }
-.button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.button input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
 .record { display: grid; place-content: center; justify-items: center; gap: 0.5rem; width: 13.5rem; height: 13.5rem; padding: 1.25rem; border-radius: 50%; background: var(--rose); color: #fff; box-shadow: 0 0 0 7px #f7d6b9; }
 .record.on { background: #1d2433; }
 .square { width: 2.25rem; height: 2.25rem; background: #fff; }
@@ -218,12 +218,19 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
   .cover h3 { font-size: 1.3rem; }
   .filters button { padding-inline: .72rem; font-size: .9rem; }
 }
+/* A long streak and many stars still fit beside the logo and the language. */
+@media (max-width: 25rem) {
+  .mast { gap: .35rem; padding-inline: .6rem; }
+  .brand { font-size: 1rem; }
+  .chip { padding-inline: .6rem; gap: .35rem; }
+}
+@media (max-width: 22.25rem) {
+  .mast .brand svg { display: none; }
+  .mast .locale { padding-inline: 0; }
+}
 @media (max-width: 23rem) {
   .shelf, .mast, .bar { padding-inline: .6rem; }
-  .mast { gap: .35rem; }
-  .brand { font-size: 1rem; }
   .mast nav a { font-size: .8rem; }
-  .chip { padding-inline: .6rem; gap: .35rem; }
   .section-title h2 { font-size: 1.23rem; }
 }
 .art-credit { color: var(--muted); font-size: .875rem; margin: 0; }
