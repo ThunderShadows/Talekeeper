@@ -165,6 +165,9 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .about { margin: 0 0 1rem; color: var(--muted); font-weight: 700; text-align: center; text-wrap: balance; }
 .welcome { position: relative; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
 .welcome h2 { margin: 0 3rem .8rem 0; font-size: 1.3rem; }
+/* One button per line, so long Kannada labels fit. */
+.welcome .actions { flex-direction: column; }
+.welcome .actions .pill { width: 100%; text-align: center; }
 .welcome .filters { margin-bottom: .9rem; }
 .welcome .filters button { min-height: 48px; }
 .welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
@@ -219,13 +222,19 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
   .cover h3 { font-size: 1.3rem; }
   .filters button { padding-inline: .72rem; font-size: .9rem; }
 }
+/* A long streak and many stars still fit beside the logo and the language. */
+@media (max-width: 25rem) {
+  .mast { gap: .35rem; padding-inline: .6rem; }
+  .brand { font-size: 1rem; }
+  .chip { padding-inline: .6rem; gap: .35rem; }
+}
+@media (max-width: 22.25rem) {
+  .mast .brand svg { display: none; }
+  .mast .locale { padding-inline: 0; }
+}
 @media (max-width: 23rem) {
   .shelf, .mast, .bar { padding-inline: .6rem; }
-  .mast { gap: .35rem; }
-  .brand { font-size: 1rem; }
   .mast nav a { font-size: .8rem; }
-  .chip { padding-inline: .6rem; }
-  .chip span + span { display: none; }
   .section-title h2 { font-size: 1.23rem; }
 }
 .art-credit { color: var(--muted); font-size: .875rem; margin: 0; }
