@@ -56,12 +56,9 @@ function bookmarks(): string[] {
 
 function Title({ story, t }: { story: Book; t: Translate }) {
   const names = sampleTitle(story);
-  const language = t("en-IN", "hi-IN", "kn-IN");
-  const original = <span lang={story.language}>{story.title}</span>;
-  const primary = names && language !== story.language && t(names);
   return (
     <>
-      <h3>{primary ? <>{primary}<small>{original}</small></> : <>{original}{names && language !== "en-IN" && <small lang="en">{names["en-IN"]}</small>}</>}</h3>
+      <h3>{names ? t(names) : <span lang={story.language}>{story.title}</span>}</h3>
       <p className="details">
         {!story.sample && <span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span>}
         <span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span>

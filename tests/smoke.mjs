@@ -12,6 +12,11 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
+/** A first visit is in English, so the shelf shows these. The same names are in lib/titles.ts. */
+const englishTitles = {
+  "bandar-aur-magarmachh": "The Jamun Tree", "sher-aur-khargosh": "The Lion and the Rabbit", "neela-siyar": "The Blue Jackal",
+  "elephants-and-mice": "The Kind Elephants and the Little Mice", punyakoti: "Punyakoti the Cow",
+};
 const sampleLabel = "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
@@ -54,7 +59,7 @@ const checks = {
       `expected ${stories.length} seed stories, found ${cards.length} cards and ${links.length} reader links`);
     for (const { id, title, sample } of stories) {
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
-      need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);
+      need(card?.includes(`>${escapeHtml(englishTitles[id] ?? title)}<`), `${id}: missing or mismatched shelf link`);
       need(card.includes(sampleLabel) === sample, `${id}: incorrect shelf label`);
     }
   },
