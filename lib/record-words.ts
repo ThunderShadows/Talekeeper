@@ -68,13 +68,3 @@ export const LIMITS = {
   "device-limit": say("You've told 5 stories today. Wonderful! Please come back tomorrow for the next one.", "आज आपने 5 कहानियाँ सुना दीं, बहुत बढ़िया! अगली कहानी कल सुनाइए।", "ಇಂದು ನೀವು 5 ಕಥೆ ಹೇಳಿದ್ದೀರಿ. ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ! ಮುಂದಿನ ಕಥೆಯನ್ನು ನಾಳೆ ಹೇಳಿ."),
   "day-limit": say("We've made all of today's new stories. Please come back tomorrow.", "आज की सभी नई कहानियाँ पूरी हो गईं। कृपया कल फिर आइए।", "ಇಂದಿನ ಎಲ್ಲಾ ಹೊಸ ಕಥೆಗಳು ಮುಗಿದಿವೆ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ."),
 } satisfies Record<string, Words>;
-
-/** The word tapped is the name saved with the book. Kannada has one word for both grandmothers and one for both grandfathers. */
-export const TELLERS: { name: Words; relation: string }[] = [
-  { name: say("Dadi", "दादी", "ಅಜ್ಜಿ"), relation: "Grandmother" },
-  { name: say("Dada", "दादा", "ಅಜ್ಜ"), relation: "Grandfather" },
-  { name: say("Nani", "नानी", "ಅಜ್ಜಿ"), relation: "Grandmother" },
-  { name: say("Nana", "नाना", "ಅಜ್ಜ"), relation: "Grandfather" },
-  { name: say("Mother", "माँ", "ಅಮ್ಮ"), relation: "Mother" },
-  { name: say("Father", "पापा", "ಅಪ್ಪ"), relation: "Father" },
-];

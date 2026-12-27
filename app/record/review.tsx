@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { PROBLEMS, R, TELLERS } from "@/lib/record-words";
+import { PROBLEMS, R } from "@/lib/record-words";
+import { TELLERS } from "@/lib/words";
 import type { Words } from "@/lib/setup";
 import { W, pageOf } from "@/lib/words";
 import { useLanguage } from "../use-language";

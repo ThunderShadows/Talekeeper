@@ -10,6 +10,7 @@ import { AskGrandparent } from "./ask-grandparent";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
+import { toldBy } from "@/lib/words";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
 import { SETUP_LANGUAGES, SETUP_LIVE, type SetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
@@ -60,7 +61,7 @@ function Title({ story, t }: { story: Book; t: Translate }) {
     <>
       <h3>{names ? t(names) : <span lang={story.language}>{story.title}</span>}</h3>
       <p className="details">
-        {!story.sample && <span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span>}
+        {!story.sample && <span>{t(toldBy(story.teller.name))}</span>}
         <span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span>
         {story.pageCount && <span>{story.pageCount} {t("pages", "पन्ने", "ಪುಟಗಳು")}</span>}
       </p>

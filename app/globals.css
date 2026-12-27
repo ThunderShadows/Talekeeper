@@ -171,7 +171,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .welcome .actions .pill { flex: 1 1 100%; min-height: 48px; font-size: 1.125rem; text-align: center; }
 @media (min-width: 44rem) { .welcome .actions .pill { flex: 0 1 20rem; } }
 .welcome .filters { margin-bottom: .7rem; }
-.welcome .filters button { min-height: 48px; }
+.welcome .filters button { min-height: 48px; min-width: 48px; }
 .welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
 .milestone { margin-top: 1.25rem; padding: 2rem 1rem; background: #fff0ce; border-radius: 1.4rem; text-align: center; }
 .garland { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 29rem; list-style: none; margin: auto; padding: 0; }

@@ -11,7 +11,7 @@ import { useLanguage } from "./use-language";
 
 /** The screen a book was opened from, so its Back button can return there. Forgotten when the tab closes. */
 const FROM = "talekeeper-from";
-const from = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
+export const from = () => { try { return sessionStorage.getItem(FROM); } catch { return null; } };
 
 const EVENTS = ["hashchange", "popstate", "storage", "shelf-change", "visibilitychange"];
 function subscribe(update: () => void) {
