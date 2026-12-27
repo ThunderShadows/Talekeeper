@@ -100,7 +100,7 @@ test("a broken reply is never copied into the logs", async (t) => {
 
 test("the reader can say how a book was made, and a missing or plain book says nothing", async (t) => {
   await make(t, { style: "exciting" }, book());
-  assert.equal(madeFor(await wishesFor("c".repeat(32))).en, "Exciting · Lively voice");
+  assert.equal(madeFor(await wishesFor("c".repeat(32)))["en-IN"], "Exciting · Lively voice");
   assert.equal(await wishesFor("e".repeat(32)), null);
 });
 
@@ -122,10 +122,10 @@ test("wishes that aren't on the tiles are ignored", async (t) => {
 test("pace, what is sent, and the Made for line", () => {
   assert.deepEqual([{ style: "slow" }, { age: "3-5", style: "exciting" }, { style: "calm" }, { style: "playful" }, { age: "6-8", style: "exciting" }, { age: "9-12" }, {}].map(readingPace), [0.8, 0.8, 0.85, 1, 1.1, undefined, undefined]);
   assert.deepEqual(bookWishes({ age: "6-8", stories: ["funny"], length: "short", style: "calm", quiz: "say" }), { age: "6-8", length: "short", style: "calm" });
-  assert.equal(madeFor({ length: "short", style: "playful", pace: 0.8 }).en, "Short · Playful · Slow voice");
-  assert.equal(madeFor({ style: "slow", pace: 0.8 }).en, "Slow voice");
-  assert.equal(madeFor({ length: "long", style: "exciting", pace: 1.1 }).en, "Long · Exciting · Lively voice");
-  assert.equal(madeFor({ style: "calm", pace: 0.85 }).en, "Calm · Gentle voice");
+  assert.equal(madeFor({ length: "short", style: "playful", pace: 0.8 })["en-IN"], "Short · Playful · Slow voice");
+  assert.equal(madeFor({ style: "slow", pace: 0.8 })["en-IN"], "Slow voice");
+  assert.equal(madeFor({ length: "long", style: "exciting", pace: 1.1 })["en-IN"], "Long · Exciting · Lively voice");
+  assert.equal(madeFor({ style: "calm", pace: 0.85 })["en-IN"], "Calm · Gentle voice");
   assert.equal(madeFor({}), null);
 });
 

@@ -3,31 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
+import type { Words } from "@/lib/setup";
+import { W } from "@/lib/words";
+import { useLanguage } from "../../use-language";
 import { Reader } from "./reader";
 
 type Book = Pick<Story, "id" | "title" | "language" | "pages" | "quiz">;
 type Choice = { code: string; name: string };
 type Reply = { status: "working" | "done" | "failed"; story?: Book; problem?: string; step?: keyof typeof steps };
-type Message = { hi: string; en: string };
-
-const steps = {
-  translating: { hi: "Sarvam से अनुवाद हो रहा है… लगभग एक मिनट", en: "Translating with Sarvam… about a minute" },
-  checking: { hi: "अनुवाद जाँचा जा रहा है…", en: "Checking the translation against the story…" },
-  narrating: { hi: "किताब की आवाज़ बन रही है… बस हो ही गया", en: "Adding the narration… nearly done" },
-} satisfies Record<string, Message>;
-
-const messages = {
-  limit: { hi: "आज के नए अनुवाद पूरे हो गए। कल फिर कोशिश करें।", en: "Today's new translations are finished. Please try again tomorrow." },
-  paused: { hi: "अभी अनुवाद नहीं हो सकता। थोड़ी देर बाद कोशिश करें।", en: "We can't translate right now. Please try again later." },
-  failed: { hi: "अनुवाद नहीं हो सका। इंटरनेट देखकर दोबारा कोशिश करें।", en: "The translation didn't work. Check the internet and try again." },
-} satisfies Record<string, Message>;
+const steps = { translating: W.translating, checking: W.checkingTranslation, narrating: W.narrating };
 
 /** The reader, with a choice of other languages. The original is always what opens first. */
 export function Languages({ book, name, choices, samples }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[] }) {
+  const { t } = useLanguage();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
   const [step, setStep] = useState<keyof typeof steps>("translating");
-  const [problem, setProblem] = useState<Message | null>(null);
+  const [problem, setProblem] = useState<Words | null>(null);
   // Changes when another language is chosen or the page closes, so a late reply is ignored.
   const turn = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -61,10 +53,10 @@ export function Languages({ book, name, choices, samples }: { book: Book; name: 
       }
       if (mine !== turn.current) return;
       if (reply.status === "done" && reply.story) return setTranslated(reply.story);
-      setProblem(reply.problem === "day-limit" ? messages.limit : reply.problem === "credits" || reply.problem === "setup" ? messages.paused : messages.failed);
+      setProblem(reply.problem === "day-limit" ? W.translationsOver : reply.problem === "credits" || reply.problem === "setup" ? W.translationPaused : W.translationFailed);
     } catch (error) {
       console.error(error);
-      if (mine === turn.current) setProblem(messages.failed);
+      if (mine === turn.current) setProblem(W.translationFailed);
     }
   }
 
@@ -75,20 +67,20 @@ export function Languages({ book, name, choices, samples }: { book: Book; name: 
     setProblem(null);
   }
 
-  const back = <button className="button quiet" onClick={original}><span lang={book.language}>{name}</span><small>Back to the original</small></button>;
+  const back = <button className="button quiet" onClick={original}>{t(W.original)}<small lang={book.language}>{name}</small></button>;
 
   if (choice && !translated) {
     return (
       <div className="translating">
         {problem ? (
           <>
-            <p className="problem" role="alert"><span lang="hi">{problem.hi}</span><small>{problem.en}</small></p>
-            {problem !== messages.limit && <button className="button" onClick={() => void open(choice, true)}><span lang="hi">फिर से कोशिश करें</span><small>Try again</small></button>}
+            <p className="problem" role="alert">{t(problem)}</p>
+            {problem !== W.translationsOver && <button className="button" onClick={() => void open(choice, true)}>{t(W.tryAgain)}</button>}
           </>
         ) : (
           <div className="working" role="status">
             <span className="pulse" aria-hidden="true" />
-            <p className="hint"><strong lang={choice.code}>{choice.name}</strong><br /><span lang="hi">{steps[step].hi}</span><small>{steps[step].en}</small></p>
+            <p className="hint"><strong lang={choice.code}>{choice.name}</strong><br />{t(steps[step])}</p>
           </div>
         )}
         {back}
@@ -102,13 +94,13 @@ export function Languages({ book, name, choices, samples }: { book: Book; name: 
       {translated && (
         <div className="translated">
           <h2 lang={translated.language} ref={heading} tabIndex={-1}>{translated.title}</h2>
-          <p className="label">Automatic translation by Sarvam. It may have mistakes. · <span lang="hi">अपने-आप किया गया अनुवाद। इसमें गलतियाँ हो सकती हैं।</span></p>
+          <p className="label">{t(W.automatic)}</p>
         </div>
       )}
       <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} />
       {translated ? <div className="languages">{back}</div> : (
         <details className="languages">
-          <summary className="button quiet"><span lang="hi">दूसरी भाषा में पढ़ें</span><small>Read in another language</small></summary>
+          <summary className="button quiet">{t(W.otherLanguage)}</summary>
           <div>
             {choices.map((one) => <button key={one.code} className="button quiet" lang={one.code} onClick={() => void open(one)}>{one.name}</button>)}
           </div>

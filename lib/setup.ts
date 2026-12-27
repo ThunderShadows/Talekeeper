@@ -125,10 +125,10 @@ export const chosen = (answers: Answers, language: SetupLanguage) => QUESTIONS.f
   choices.filter(({ value }) => (id === "stories" ? answers.stories?.includes(value) : answers[id] === value)).map(({ label }) => label[language]));
 
 /** How a finished book was made to order, for example "Short · Playful · Slow voice". Empty for a book made without setup. */
-export function madeFor({ length, style, pace }: { length?: string; style?: string; pace?: number }): { hi: string; en: string } | null {
+export function madeFor({ length, style, pace }: { length?: string; style?: string; pace?: number }): Words | null {
   const label = (language: SetupLanguage) => [
     ...chosen({ length, style: style === "slow" ? undefined : style }, language),
     ...(pace && VOICES[pace] ? [VOICES[pace][language]] : []),
   ].join(" · ");
-  return label("en-IN") ? { hi: label("hi-IN"), en: label("en-IN") } : null;
+  return label("en-IN") ? { "en-IN": label("en-IN"), "hi-IN": label("hi-IN"), "kn-IN": label("kn-IN") } : null;
 }

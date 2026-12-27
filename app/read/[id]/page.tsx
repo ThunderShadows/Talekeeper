@@ -6,6 +6,8 @@ import { getSeedStories } from "@/lib/seed";
 import { madeFor } from "@/lib/setup";
 import { shelfItem } from "@/lib/shelf";
 import { wishesFor } from "@/lib/storybook";
+import { W, toldBy } from "@/lib/words";
+import { Say } from "../../say";
 import { SampleLabel } from "../../sample-label";
 import { BookCover } from "../../book-cover";
 import { ShareStory } from "../../share-story";
@@ -39,16 +41,16 @@ export default async function ReadPage(props: Props) {
   const made = story.sample ? null : madeFor((await wishesFor(story.id)) ?? {});
   return (
     <main className="reading">
-      <Link className="back" href="/#books">← <span lang="hi">सब कहानियाँ</span> · All stories</Link>
+      <Link className="back" href="/#books">← <Say words={W.allStories} /></Link>
       <h1 lang={story.language}>{story.title}</h1>
       {story.sample && <SampleLabel />}
-      {!story.sample && <p className="label"><span lang="hi">{story.teller.name} की कहानी</span> · Told by {story.teller.name}</p>}
-      {made && <p className="label"><span lang="hi">पसंद के हिसाब से: {made.hi}</span><small>Made for: {made.en}</small></p>}
+      {!story.sample && <p className="label"><Say words={toldBy(story.teller.name)} /></p>}
+      {made && <p className="label"><Say words={W.madeFor} /><Say words={made} /></p>}
       {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
       <div className="spread">
         <figure>
           <BookCover story={story} />
-          <figcaption lang="en">Illustration: OpenAI image generator</figcaption>
+          <figcaption><Say words={W.illustration} /></figcaption>
         </figure>
         <Languages book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }} name={languageName(story.language)} choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))} samples={(await getSeedStories()).map(shelfItem)} />
       </div>
