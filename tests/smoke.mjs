@@ -35,6 +35,11 @@ const checks = {
     need(html.includes("width=device-width"), "the mobile viewport tag is missing");
     need(html.includes('href="/record"'), "there is no link to the recording screen");
   },
+  "a first-time visitor can reach Parents and setup from Home": async () => {
+    need((await page("/")).includes('href="/parents"'), "Home has no link to the parents page");
+    need((await page("/parents")).includes('href="/setup?from=parents"'), "the parents page has no link to setup");
+    await page("/setup?from=parents");
+  },
   "a fresh shelf shows only the expected stories with correct labels": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");

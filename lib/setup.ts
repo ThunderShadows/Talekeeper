@@ -1,8 +1,8 @@
 // What a parent said about the books their child likes, kept only in this phone's browser.
 const KEY = "talekeeper-setup";
 
-/** Shows the way in on the home screen. While false, /setup still opens for anyone who types the address, for testing. */
-export const SETUP_LIVE = false;
+/** Shows the ways in on the home screen: the first-visit card and the parents link. */
+export const SETUP_LIVE = true;
 
 export const SETUP_LANGUAGES = { "en-IN": "English", "hi-IN": "हिन्दी", "kn-IN": "ಕನ್ನಡ" } as const;
 export type SetupLanguage = keyof typeof SETUP_LANGUAGES;

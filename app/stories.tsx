@@ -8,12 +8,11 @@ import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseRe
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { LanguageButton } from "./language-button";
-import { type Translate, useLanguage } from "./use-language";
+import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
-import { SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
-import { phoneChild } from "@/lib/profiles";
+import { SETUP_LANGUAGES, SETUP_LIVE, type SetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 const LANGUAGES: Record<string, string> = {
@@ -36,7 +35,7 @@ function subscribe(update: () => void) {
 }
 const shelfState = () => ({
   date: indianDate(), reading: loadReading(), shelf: loadShelf(), quiz: loadScores(),
-  setup: loadSetup(), pick: loadPick(), hash: location.hash, marked: bookmarks(), child: !!phoneChild(),
+  setup: loadSetup(), pick: loadPick(), hash: location.hash, marked: bookmarks(), welcomed: welcomed(),
 });
 
 type ShelfState = ReturnType<typeof shelfState>;
@@ -44,6 +43,10 @@ const snapshot = () => JSON.stringify(shelfState());
 
 type Book = ShelfItem & { pageCount?: number };
 const SAVED = "talekeeper-bookmarks";
+const WELCOMED = "talekeeper-welcomed";
+function welcomed() {
+  try { return localStorage.getItem(WELCOMED) !== null; } catch { return false; }
+}
 function bookmarks(): string[] {
   try {
     const ids = JSON.parse(localStorage.getItem(SAVED) ?? "[]");
@@ -117,8 +120,8 @@ function ReadingWeek({ days, date, language, t }: { days: ReadingDays; date: str
 export function Stories({ stories }: { stories: Book[] }) {
   // The server doesn't know what this child has read, so today's story appears once the page has loaded.
   const saved = useSyncExternalStore(subscribe, snapshot, () => null);
-  const { date, reading, shelf, quiz, setup, pick, hash, marked, child }: ShelfState = saved === null
-    ? { date: "", reading: "", shelf: "", quiz: "", setup: "", pick: "", hash: "", marked: [], child: false }
+  const { date, reading, shelf, quiz, setup, pick, hash, marked, welcomed: seen }: ShelfState = saved === null
+    ? { date: "", reading: "", shelf: "", quiz: "", setup: "", pick: "", hash: "", marked: [], welcomed: false }
     : JSON.parse(saved);
   const days = parseReading(reading);
   const family = parseShelf(shelf);
@@ -138,6 +141,7 @@ export function Stories({ stories }: { stories: Book[] }) {
   const section = hash === "#books" ? "books" : hash === "#progress" ? "progress" : "home";
   const [filter, setFilter] = useState("all");
   const [storageError, setStorageError] = useState(false);
+  const [closed, setClosed] = useState(false);
   const all = [...family.slice().reverse(), ...stories];
   const books = section === "home" ? all.filter(book => book.id !== today?.id).slice(0, 3)
     : all.filter(book => filter === "saved" ? marked.includes(book.id) : filter === "family" ? !book.sample : true);
@@ -146,6 +150,10 @@ export function Stories({ stories }: { stories: Book[] }) {
     ["books", "shelf", t("My library", "मेरी किताबें", "ನನ್ನ ಪುಸ್ತಕಗಳು")],
     ["progress", "trophy", t("Progress", "मेरी प्रगति", "ಪ್ರಗತಿ")],
   ] as const;
+  function dismiss() {
+    try { localStorage.setItem(WELCOMED, "yes"); } catch { /* It shows again next time. */ }
+    setClosed(true);
+  }
   function toggle(id: string) {
     try {
       const ids = bookmarks();
@@ -170,6 +178,20 @@ export function Stories({ stories }: { stories: Book[] }) {
         <LanguageButton />
         <Link className="pill tell" href="/record"><Icon name="mic" size={26} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
       </header>
+      {SETUP_LIVE && section === "home" && today && !prefs.finished && !Object.keys(days).length && !seen && !closed && (
+        <section className="welcome" aria-labelledby="welcome">
+          <h2 id="welcome">{t("Welcome! Choose your language", "नमस्ते! अपनी भाषा चुनें", "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ")}</h2>
+          <button className="close" aria-label={t("Close", "बंद करें", "ಮುಚ್ಚಿ")} onClick={dismiss}><span aria-hidden="true">×</span></button>
+          <div className="filters">
+            {(Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).map((code) =>
+              <button key={code} lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>{SETUP_LANGUAGES[code]}</button>)}
+          </div>
+          <div className="actions">
+            <Link className="pill" href="/setup">{t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
+            <Link className="pill golden" href={`/read/${today.id}`} onClick={dismiss}>{t("Start reading", "पढ़ना शुरू करें", "ಓದಲು ಆರಂಭಿಸಿ")}</Link>
+          </div>
+        </section>
+      )}
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
           <Marigold />
@@ -197,7 +219,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           <p>{days[date]?.length ? (next ? t("You read today! Want another?", "आज आपने पढ़ लिया! एक और पढ़ेंगे?", "ಇಂದು ಓದಿದ್ದೀರಿ! ಇನ್ನೊಂದು ಓದುವಿರಾ?") : t("You read today! Come back tomorrow.", "शाबाश! कल फिर पढ़ना।", "ಇಂದು ಓದಿದ್ದೀರಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.")) : t("Finish a book to grow your streak.", "एक कहानी पूरी करें।", "ಒಂದು ಕಥೆ ಓದಿ ಮುಗಿಸಿ.")}</p>
           {next ? <Link className="pill" href={`/read/${next.id}`}>{t("Read the next story", "अगली कहानी पढ़ें", "ಮುಂದಿನ ಕಥೆ ಓದಿ")} <Icon name="next" /></Link>
             : <a className="pill" href="#home">{t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")} <Icon name="next" /></a>}
-          {child && <p><Link href="/parents">{t("For parents: what your child remembers", "माता-पिता के लिए: बच्चे को क्या याद रहा", "ಪೋಷಕರಿಗಾಗಿ: ಮಗುವಿಗೆ ಏನು ನೆನಪಿದೆ")} <Icon name="next" size={18} /></Link></p>}
+          {SETUP_LIVE && <p><Link href="/parents">{t("For parents: what your child remembers", "माता-पिता के लिए: बच्चे को क्या याद रहा", "ಪೋಷಕರಿಗಾಗಿ: ಮಗುವಿಗೆ ಏನು ನೆನಪಿದೆ")} <Icon name="next" size={18} /></Link></p>}
         </div>
       ) : (
         <section>
@@ -222,7 +244,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           {section === "books" && filter === "family" && !!family.length && <div lang="en"><ShareShelf stories={family} /></div>}
         </section>
       )}
-      {SETUP_LIVE && saved !== null && <Link className="back" href="/setup"><Icon name="parent" /> {t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</Link>}
+      {SETUP_LIVE && <Link className="back" href="/parents"><Icon name="parent" /> {t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</Link>}
     </div>
   );
 }

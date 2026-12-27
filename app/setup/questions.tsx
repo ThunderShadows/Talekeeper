@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
@@ -61,6 +62,8 @@ const TEXT = {
   none: say("Not chosen", "नहीं चुना", "ಆರಿಸಿಲ್ಲ"),
   nickname: say("Add a nickname (optional)", "प्यार का नाम जोड़ें (ज़रूरी नहीं)", "ಅಕ್ಕರೆಯ ಹೆಸರು ಸೇರಿಸಿ (ಬೇಕಿದ್ದರೆ)"),
   nicknameNote: say("It stays on this phone.", "यह इसी फ़ोन में रहता है।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ."),
+  saved: say("Done", "हो गया", "ಮುಗಿಯಿತು"),
+  parents: say("See how the reading is going", "पढ़ाई कैसी चल रही है, देखें", "ಓದು ಹೇಗೆ ಸಾಗುತ್ತಿದೆ ನೋಡಿ"),
   done: say("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ"),
 };
 const TROUBLE: Record<Trouble, Words> = {
@@ -80,6 +83,9 @@ export function SetupQuestions() {
   const [setup, setSetup] = useState<Setup | null>(null);
   const [at, setAt] = useState(0);
   const [two, setTwo] = useState(false);
+  /** Opened from the parents page, so finishing or leaving goes back there. */
+  const [fromParents, setFromParents] = useState(false);
+  const leave = () => router.push(fromParents ? "/parents" : "/");
   const [heard, setHeard] = useState<{ heard: string; answers: Answers } | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const heading = useRef<HTMLHeadingElement | null>(null);
@@ -91,6 +97,7 @@ export function SetupQuestions() {
   useEffect(() => {
     const saved = parseSetup(loadSetup());
     setSetup(saved);
+    setFromParents(new URLSearchParams(location.search).get("from") === "parents");
     // A reload while choosing two favourites comes back to that question.
     const choosing = !saved.finished && !!saved.choosingTwo;
     setAt(saved.finished ? QUESTIONS.length : choosing ? QUESTIONS.findIndex(({ id }) => id === "stories") : nextQuestion(saved));
@@ -135,7 +142,7 @@ export function SetupQuestions() {
     listen.cancel();
     // Skipping leaves the app exactly as it was, so half-given answers go too.
     if (!setup?.finished) saveSetup({ language, finished: true });
-    router.push("/");
+    leave();
   }
   function play() {
     listen.cancel();
@@ -150,7 +157,7 @@ export function SetupQuestions() {
         <button className={styles.sound} aria-label={t(TEXT.back)}
           onClick={() => {
             if (question && (at > 0 || setup.finished)) go(setup.finished ? QUESTIONS.length : at - 1);
-            else router.push("/");
+            else leave();
           }}>
           <Icon name="back" />
         </button>
@@ -218,7 +225,8 @@ export function SetupQuestions() {
             <input aria-label={t(TEXT.nickname)} maxLength={30} autoComplete="off" value={setup.nickname ?? ""} onChange={(event) => keep({ ...setup, nickname: event.target.value })} />
             <p>{t(TEXT.nicknameNote)}</p>
           </details>
-          <button className="button" onClick={() => router.push("/")}>{t(TEXT.done)}</button>
+          <button className="button" onClick={leave}>{t(fromParents ? TEXT.saved : TEXT.done)}</button>
+          {!fromParents && <Link className="button quiet" href="/parents">{t(TEXT.parents)}</Link>}
           <p className={styles.privacy}>{t(PRIVACY)}</p>
         </>
       )}
