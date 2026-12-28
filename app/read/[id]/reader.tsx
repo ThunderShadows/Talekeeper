@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import { markRead } from "@/lib/reading";
 import { useEffect, useRef, useState } from "react";
+import { sentenceAt, sentences } from "@/lib/sentences";
 import type { Story } from "@/lib/story";
 import { Icon } from "../../ui-icon";
 import type { ShelfItem } from "@/lib/shelf";
@@ -18,6 +19,8 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
+  /** How much of the page has been read aloud, from 0 to 1, or null when it isn't being read. */
+  const [heard, setHeard] = useState<number | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
   const text = useRef<HTMLParagraphElement>(null);
   const turnedPage = useRef(false);
@@ -45,6 +48,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     turnedPage.current = true;
     const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
+    setHeard(null);
     setIndex(next);
     const player = audio.current;
     if (!player) return;
@@ -77,10 +81,13 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
   }, [waiting, quiz.length]);
 
+  const parts = heard === null ? null : sentences(pages[index]?.text ?? "", language);
+  const now = parts && sentenceAt(parts, heard!);
   const readAgain = <button className="button quiet" onClick={() => goTo(0)}>{t(W.readAgain)}</button>;
   return (
     <div className="reader" inert={waiting}>
-      <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setProblem(true)} />
+      <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setHeard(null)}
+        onTimeUpdate={({ currentTarget: { currentTime, duration, ended } }) => { if (currentTime > 0 && duration > 0 && !ended) setHeard(currentTime / duration); }} onError={() => setProblem(true)} />
 
       {finished ? (
         quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom} samples={samples} readAgain={readAgain} /> : (
@@ -90,7 +97,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
         <>
           <div className="leaf">
             <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={t(pageOf(index + 1, pages.length))}>{index + 1} / {pages.length}</p></div>
-            <p className="page" lang={language} ref={text} tabIndex={-1}>{pages[index].text}</p>
+            <p className="page" lang={language} ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
           </div>
           {problem && <p className="problem" role="alert">{t(W.noSound)}</p>}
           <div className="controls">
