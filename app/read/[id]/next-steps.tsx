@@ -7,6 +7,7 @@ import { indianDate, loadPick, loadReading, nextStory, parsePick, parseReading }
 import { loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 import { W } from "@/lib/words";
+import { from } from "../../shell";
 import { useLanguage } from "../../use-language";
 import { PickTomorrow } from "./pick-tomorrow";
 import styles from "./quiz.module.css";
@@ -15,6 +16,8 @@ import styles from "./quiz.module.css";
 export function NextSteps({ id, samples, children }: { id: string; samples: ShelfItem[]; children: ReactNode }) {
   const { t } = useLanguage();
   // Drawn again after a pick, because the book kept for tomorrow shouldn't also be the next one.
+  // The shelf as it was left, with only Family or Bookmarks if that was chosen.
+  const shelf = `/${from()?.match(/#(family|saved)$/)?.[0] ?? "#books"}`;
   const [, picked] = useState(0);
   const days = parseReading(loadReading());
   const { stories: liked } = parseSetup(loadSetup());
@@ -23,7 +26,7 @@ export function NextSteps({ id, samples, children }: { id: string; samples: Shel
   return (
     <>
       {next && <Link className="button" href={`/read/${next.id}`}>{t(W.nextStory)}</Link>}
-      <Link className={next ? "button quiet" : "button"} href="/#books">{t(W.backToShelf)}</Link>
+      <Link className={next ? "button quiet" : "button"} href={shelf}>{t(W.backToShelf)}</Link>
       <PickTomorrow id={id} samples={samples} onPick={() => picked((count) => count + 1)} />
       <Link className="button quiet" href="/#progress">{t(W.seeProgress)}</Link>
       <div className={styles.again}>{children}</div>

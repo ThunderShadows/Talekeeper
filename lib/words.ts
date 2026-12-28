@@ -88,5 +88,22 @@ export const W = {
 
 export const pageOf = (page: number, pages: number) => say(`Page ${page} of ${pages}`, `पन्ना ${page}, कुल ${pages}`, `ಪುಟ ${page}, ಒಟ್ಟು ${pages}`);
 export const unlocksAt = (stars: number) => say(`Picking tomorrow's story unlocks at ${stars} stars.`, `${stars} सितारे होने पर कल की कहानी आप चुनेंगे।`, `${stars} ನಕ್ಷತ್ರಗಳಾದಾಗ ನಾಳೆಯ ಕಥೆಯನ್ನು ನೀವು ಆರಿಸಬಹುದು.`);
-export const eventsChecked = (teller: string) => say(`Checked against ${teller}'s telling, event by event.`, `${teller} की सुनाई कहानी से एक-एक घटना मिलाई गई।`, `${teller} ಹೇಳಿದ ಕಥೆಯೊಂದಿಗೆ ಒಂದೊಂದು ಘಟನೆಯನ್ನೂ ಹೋಲಿಸಲಾಗಿದೆ.`);
-export const toldBy = (name: string) => say(`Told by ${name}`, `${name} की कहानी`, `${name} ಹೇಳಿದ ಕಥೆ`);
+/** The word tapped is the name saved with the book. Kannada has one word for both grandmothers and one for both grandfathers. */
+export const TELLERS: { name: Words; relation: string }[] = [
+  { name: say("Dadi", "दादी", "ಅಜ್ಜಿ"), relation: "Grandmother" },
+  { name: say("Dada", "दादा", "ಅಜ್ಜ"), relation: "Grandfather" },
+  { name: say("Nani", "नानी", "ಅಜ್ಜಿ"), relation: "Grandmother" },
+  { name: say("Nana", "नाना", "ಅಜ್ಜ"), relation: "Grandfather" },
+  { name: say("Mother", "माँ", "ಅಮ್ಮ"), relation: "Mother" },
+  { name: say("Father", "पापा", "ಅಪ್ಪ"), relation: "Father" },
+];
+/** A teller's name in each language. Books keep the word that was tapped, in the language it was tapped in. A typed name stays as it is. */
+export const tellerName = (saved: string): Words => TELLERS.find(({ name }) => Object.values(name).includes(saved))?.name ?? say(saved, saved, saved);
+export const eventsChecked = (saved: string) => {
+  const teller = tellerName(saved);
+  return say(`Checked against ${teller["en-IN"]}'s telling, event by event.`, `${teller["hi-IN"]} की सुनाई कहानी से एक-एक घटना मिलाई गई।`, `${teller["kn-IN"]} ಹೇಳಿದ ಕಥೆಯೊಂದಿಗೆ ಒಂದೊಂದು ಘಟನೆಯನ್ನೂ ಹೋಲಿಸಲಾಗಿದೆ.`);
+};
+export const toldBy = (saved: string) => {
+  const teller = tellerName(saved);
+  return say(`Told by ${teller["en-IN"]}`, `${teller["hi-IN"]} की कहानी`, `${teller["kn-IN"]} ಹೇಳಿದ ಕಥೆ`);
+};
