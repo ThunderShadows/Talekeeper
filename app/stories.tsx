@@ -224,7 +224,7 @@ export function Stories({ stories }: { stories: Book[] }) {
             <p>{t("Stories your family tells will be kept here.", "आपके परिवार की सुनाई कहानियाँ यहाँ रहेंगी।", "ನಿಮ್ಮ ಕುಟುಂಬ ಹೇಳಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ.")}</p>
             <Link className="button" href="/record">{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
           </>)}
-          {section === "books" && filter === "family" && !!family.length && <div lang="en"><ShareShelf stories={family} /></div>}
+          {section === "books" && filter === "family" && !!family.length && <ShareShelf stories={family} />}
         </section>
       )}
     </div>

@@ -10,7 +10,6 @@ import { W, toldBy } from "@/lib/words";
 import { Say } from "../../say";
 import { SampleLabel } from "../../sample-label";
 import { BookCover, previewImage } from "../../book-cover";
-import { ShareStory } from "../../share-story";
 import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
 import { Languages } from "./languages";
@@ -57,6 +56,7 @@ export default async function ReadPage(props: Props) {
         name={languageName(story.language)}
         choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))}
         samples={(await getSeedStories()).map(shelfItem)}
+        shelf={shelfItem(story)}
         titles={sampleTitle(story)}
         labels={<>
           {story.sample && <SampleLabel />}
@@ -69,7 +69,6 @@ export default async function ReadPage(props: Props) {
           <figcaption><Say words={W.illustration} /></figcaption>
         </figure>}
       />
-      <ShareStory story={shelfItem(story)} />
     </main>
   );
 }

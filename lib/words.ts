@@ -6,6 +6,7 @@ const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-I
 export const W = {
   tryAgain: say("Try again", "फिर से कोशिश करें", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"),
   allowMic: say("Allow the microphone", "माइक की अनुमति दें", "ಮೈಕ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"),
+  privacy: say("Privacy", "गोपनीयता", "ಗೌಪ್ಯತೆ"),
   illustration: say("Illustration: OpenAI image generator", "चित्र: OpenAI image generator", "ಚಿತ್ರ: OpenAI image generator"),
   /** Added after the English label from decision 8, which always shows. */
   sample: say("", " · नमूना कहानी", " · ಮಾದರಿ ಕಥೆ"),
@@ -45,6 +46,16 @@ export const W = {
   unclear: say("I didn't catch that. Say it again, or tap an answer.", "ठीक से समझ नहीं आया। फिर से बोलिए या जवाब दबाकर चुनिए।", "ಸರಿಯಾಗಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
   cantListen: say("I can't listen right now. Tap an answer.", "अभी सुन नहीं पा रहे। जवाब दबाकर चुनिए।", "ಈಗ ಕೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
   spokenOver: say("Spoken answers are finished for today. Tap an answer.", "आज बोलकर जवाब देना पूरा हो गया। जवाब दबाकर चुनिए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+
+  shareStory: say("Send on WhatsApp", "WhatsApp पर भेजें", "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
+  sendToFamily: say("Send this book to your family on WhatsApp", "यह किताब WhatsApp पर परिवार को भेजें", "ಈ ಪುಸ್ತಕವನ್ನು WhatsApp ನಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಿ"),
+  anyoneOpens: say("Anyone with the link can open this story.", "जिसके पास लिंक होगा, वह कहानी खोल सकता है।", "ಲಿಂಕ್ ಇರುವ ಯಾರಾದರೂ ಈ ಕಥೆಯನ್ನು ತೆರೆಯಬಹುದು."),
+  shareShelf: say("Share my shelf", "मेरी कहानियाँ भेजें", "ನನ್ನ ಕಥೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ"),
+  ourStories: say("Our family's stories", "हमारे परिवार की कहानियाँ", "ನಮ್ಮ ಕುಟುಂಬದ ಕಥೆಗಳು"),
+  keepLinks: say("Keep these links safe. Opening one puts that story back on your shelf.", "ये लिंक संभालकर रखें। लिंक खोलने पर कहानी फिर इस सूची में आ जाती है।", "ಈ ಲಿಂಕ್‌ಗಳನ್ನು ಜೋಪಾನವಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ತೆರೆದರೆ ಆ ಕಥೆ ಮತ್ತೆ ನಿಮ್ಮ ಶೆಲ್ಫ್‌ಗೆ ಬರುತ್ತದೆ."),
+  copyLinks: say("Copy the links", "लिंक कॉपी करें", "ಲಿಂಕ್‌ಗಳನ್ನು ಕಾಪಿ ಮಾಡಿ"),
+  copied: say("Links copied.", "लिंक कॉपी हो गए।", "ಲಿಂಕ್‌ಗಳು ಕಾಪಿ ಆಗಿವೆ."),
+  copyFailed: say("Copying didn't work. Please copy the links from here.", "कॉपी नहीं हुआ। नीचे से खुद कॉपी करें।", "ಕಾಪಿ ಆಗಲಿಲ್ಲ. ಇಲ್ಲಿಂದ ನೀವೇ ಕಾಪಿ ಮಾಡಿ."),
 
   yourStars: say("Your stars", "आपके सितारे", "ನಿಮ್ಮ ನಕ್ಷತ್ರಗಳು"),
   pickTomorrow: say("Pick tomorrow's story", "कल कौन-सी कहानी पढ़ेंगे?", "ನಾಳೆಯ ಕಥೆಯನ್ನು ಆರಿಸಿ"),

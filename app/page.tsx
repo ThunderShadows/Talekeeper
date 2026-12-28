@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getSeedStories } from "@/lib/seed";
 import { shelfItem } from "@/lib/shelf";
+import { W } from "@/lib/words";
+import { Say } from "./say";
 import { Stories } from "./stories";
 
 export const dynamic = "force-static";
@@ -10,8 +12,8 @@ export default async function Home() {
   return (
     <main className="shelf">
       <Stories stories={stories} />
-      <p className="art-credit" lang="en">Illustrations: OpenAI image generator</p>
-      <p className="label"><Link href="/privacy">Privacy · <span lang="hi">गोपनीयता</span> · <span lang="kn">ಗೌಪ್ಯತೆ</span></Link></p>
+      <p className="art-credit"><Say words={W.illustration} /></p>
+      <p className="label"><Link className="back" href="/privacy"><Say words={W.privacy} /></Link></p>
     </main>
   );
 }

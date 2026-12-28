@@ -325,7 +325,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
           <p className="hint">{t(toldByWords(toldBy))}</p>
           {/* Not a Link: on Vercel, switching to a page that was never built yet left the screen blank. */}
           <a className="button" href={`/read/${story.id}`}>{t(R.read)}</a>
-          <ShareStory story={{ id: story.id, title: story.title, teller: { name: toldBy }, sample: false }} />
+          <ShareStory story={{ id: story.id, title: story.title, language: story.language, teller: { name: toldBy }, sample: false }} />
           <button className="button quiet" onClick={startOver}>{t(R.another)}</button>
         </>
       )}
