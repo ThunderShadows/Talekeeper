@@ -160,10 +160,41 @@ try {
     rows.push([day, stories[before.story].title, score, heard ? `tap, last one spoken: "${heard}"` : "tap", before.streak, after.streak, after.finished, after.stars]);
   }
 
+  // Each main screen shows the chosen language only. Text marked as another language, like a story, a language's name or the sample label, is allowed.
+  const mixed = (code) => run(`(() => {
+    const wrong = { "en-IN": /[\\u0900-\\u0963\\u0966-\\u097f\\u0c80-\\u0cff]/, "hi-IN": /[A-Za-z]{2}|[\\u0c80-\\u0cff]/, "kn-IN": /[A-Za-z]{2}|[\\u0900-\\u0963\\u0966-\\u097f]/ }["${code}"];
+    const found = [], all = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (all.nextNode()) {
+      const at = all.currentNode.parentElement, text = all.currentNode.data.trim();
+      if (at.closest("[lang]").lang !== "${code}" || at.closest("script, style, option, nextjs-portal") || !at.getClientRects().length) continue;
+      if (wrong.test(text.replace(/TaleKeeper|WhatsApp|OpenAI|image generator|Sarvam|Google/g, ""))) found.push(text);
+    }
+    return document.documentElement.lang === "${code}" ? found.join(" | ") : "the page is in " + document.documentElement.lang;
+  })()`);
+  for (const code of ["en-IN", "hi-IN", "kn-IN"]) {
+    await run(`localStorage.setItem("talekeeper-setup", '{"language":"${code}"}')`);
+    for (const path of ["/", "/?shelf#books", "/?progress#progress", "/record", "/record?invite=1&lang=" + code, "/parents", "/setup", "/no-such-page", "/read/punyakoti", "/read/sher-aur-khargosh#quiz"]) {
+      await open(path);
+      await until("document.querySelector('main') && !document.querySelector('.reader[inert]')", path);
+      await wait(400);
+      assert.equal(await mixed(code), "", `${path} in ${code}: only one language`);
+      if (!path.endsWith("#quiz")) continue;
+      for (let question = 0; question < 2; question++) {
+        await click("section button[data-selected]", 0);
+        await until("document.querySelector('#quiz-feedback').innerText", "the answer to be marked");
+        assert.equal(await mixed(code), "", `answer ${question + 1} in ${code}: only one language`);
+        await click("section button.button", -2);
+        await wait(300);
+      }
+      assert.equal(await mixed(code), "", `stars screen in ${code}: only one language`);
+    }
+  }
+
   console.log(`${samples} sample stories, ${site}\n`);
   console.log("| Date | Today's story | Stars earned | Answered by | Streak before | Streak after | Stories finished | Stars |\n|---|---|---|---|---|---|---|---|");
   for (const row of rows) console.log(`| ${row.join(" | ")} |`);
-  console.log("\nAll days passed");
+  console.log("\nEvery main screen shows one language only, in English, Hindi and Kannada");
+  console.log("All days passed");
 } catch (error) {
   console.error("FAIL", error.message);
   process.exitCode = 1;

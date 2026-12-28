@@ -2,7 +2,7 @@
 
 import { BookCover } from "./book-cover";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, nextStory, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
@@ -10,6 +10,7 @@ import { AskGrandparent } from "./ask-grandparent";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
+import { toldBy } from "@/lib/words";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
 import { SETUP_LANGUAGES, SETUP_LIVE, type SetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
@@ -56,14 +57,11 @@ function bookmarks(): string[] {
 
 function Title({ story, t }: { story: Book; t: Translate }) {
   const names = sampleTitle(story);
-  const language = t("en-IN", "hi-IN", "kn-IN");
-  const original = <span lang={story.language}>{story.title}</span>;
-  const primary = names && language !== story.language && t(names);
   return (
     <>
-      <h3>{primary ? <>{primary}<small>{original}</small></> : <>{original}{names && language !== "en-IN" && <small lang="en">{names["en-IN"]}</small>}</>}</h3>
+      <h3>{names ? t(names) : <span lang={story.language}>{story.title}</span>}</h3>
       <p className="details">
-        {!story.sample && <span>{t("Told by " + story.teller.name, story.teller.name + " की कहानी", story.teller.name + " ಹೇಳಿದ ಕಥೆ")}</span>}
+        {!story.sample && <span>{t(toldBy(story.teller.name))}</span>}
         <span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span>
         {story.pageCount && <span>{story.pageCount} {t("pages", "पन्ने", "ಪುಟಗಳು")}</span>}
       </p>
@@ -133,9 +131,13 @@ export function Stories({ stories }: { stories: Book[] }) {
 
   const { language, t } = useLanguage();
   const streak = saved === null ? 0 : readingStreak(days, date);
-  const section = hash === "#books" ? "books" : hash === "#progress" ? "progress" : "home";
-  const [filter, setFilter] = useState("all");
-  useEffect(() => setFilter("all"), [section]);
+  // The filter is part of the address, so coming back from a book finds it again and the Shelf tab clears it.
+  const filter = hash === "#family" ? "family" : hash === "#saved" ? "saved" : "all";
+  const section = hash === "#books" || filter !== "all" ? "books" : hash === "#progress" ? "progress" : "home";
+  function setFilter(key: string) {
+    history.replaceState(history.state, "", key === "all" ? "#books" : `#${key}`);
+    window.dispatchEvent(new Event("shelf-change"));
+  }
   const [storageError, setStorageError] = useState(false);
   const [closed, setClosed] = useState(false);
   const all = [...family.slice().reverse(), ...stories];
@@ -154,11 +156,15 @@ export function Stories({ stories }: { stories: Book[] }) {
     } catch { setStorageError(true); }
   }
 
+  const welcome = SETUP_LIVE && section === "home" && today && !prefs.finished && !Object.keys(days).length && !seen && !closed;
+  const about = <p className="about">{t("Family stories, told by voice and read every day.", "परिवार की कहानियाँ, आवाज़ में सुनाई गईं, हर दिन पढ़ी गईं।", "ಕುಟುಂಬದ ಕಥೆಗಳು: ಬಾಯಿಂದ ಹೇಳಿ, ಪ್ರತಿದಿನ ಓದಿ.")}</p>;
+
   return (
     <div lang={language} className="storybook">
-      {SETUP_LIVE && section === "home" && today && !prefs.finished && !Object.keys(days).length && !seen && !closed && (
+      {welcome && (
         <section className="welcome" aria-labelledby="welcome">
           <h2 id="welcome">{t("Welcome! Choose your language", "नमस्ते! अपनी भाषा चुनें", "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ")}</h2>
+          {about}
           <button className="close" aria-label={t("Close", "बंद करें", "ಮುಚ್ಚಿ")} onClick={dismiss}><span aria-hidden="true">×</span></button>
           <div className="filters">
             {(Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).map((code) =>
@@ -170,7 +176,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
-      {section === "home" && <p className="about">{t("Family stories, told by voice and read every day.", "परिवार की कहानियाँ, आवाज़ में सुनाई गईं, हर दिन पढ़ी गईं।", "ಕುಟುಂಬದ ಕಥೆಗಳು: ಬಾಯಿಂದ ಹೇಳಿ, ಪ್ರತಿದಿನ ಓದಿ.")}</p>}
+      {section === "home" && !welcome && about}
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
           <Marigold />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ShelfItem } from "@/lib/shelf";
-import { W } from "@/lib/words";
+import { W, tellerName } from "@/lib/words";
 import { useLanguage } from "./use-language";
 
 /** Sends or copies the link to every story on this phone's shelf. Opening a link puts that story on a shelf again. */
@@ -12,7 +12,7 @@ export function ShareShelf({ stories }: { stories: ShelfItem[] }) {
   const [copied, setCopied] = useState<boolean | null>(null);
   if (!open) return <button className="button quiet open-share" onClick={() => setOpen(true)}>{t(W.shareShelf)}</button>;
 
-  const text = [t(W.ourStories), ...stories.map(({ id, title, teller }) => `${title} (${teller.name})\n${location.origin}/read/${id}`)].join("\n\n");
+  const text = [t(W.ourStories), ...stories.map(({ id, title, teller }) => `${title} (${t(tellerName(teller.name))})\n${location.origin}/read/${id}`)].join("\n\n");
 
   async function copy() {
     try {
