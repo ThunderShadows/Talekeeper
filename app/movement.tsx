@@ -91,7 +91,8 @@ export function useScreenChange(hash: string) {
     const from = running.current && now - running.current.at < 100 ? running.current.from : before;
     if (running.current) { running.current.screen.onfinish = running.current.screen.oncancel = null; running.current.screen.cancel(); }
     const mode = movement();
-    const frames = mode === "full" ? [{ transform: `translateX(${way(from, page) * 28}px)`, opacity: 0 }, { transform: "none", opacity: 1 }] : [{ opacity: 0 }, { opacity: 1 }];
+    const side = document.documentElement.dir === "rtl" ? -1 : 1; // The tabs run the other way in Urdu.
+    const frames = mode === "full" ? [{ transform: `translateX(${way(from, page) * side * 28}px)`, opacity: 0 }, { transform: "none", opacity: 1 }] : [{ opacity: 0 }, { opacity: 1 }];
     // A screen on its way in must not make the page wider.
     const edges = [document.documentElement, document.body];
     edges.forEach((edge) => { edge.style.overflowX = "clip"; });

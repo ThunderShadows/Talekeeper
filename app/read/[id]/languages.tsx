@@ -7,6 +7,7 @@ import type { Story } from "@/lib/story";
 import { type Words, isSetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { W } from "@/lib/words";
 import { ShareStory } from "../../share-story";
+import { LanguageGrid } from "../../language-grid";
 import { Icon } from "../../ui-icon";
 import { currentLanguage, setLanguage, useLanguage } from "../../use-language";
 import { HowMade, type Made } from "./how-made";
@@ -160,9 +161,10 @@ export function Languages({ book, name, choices, samples, labels, picture, title
           {missing && <p className="missing">{t(W.notYet)} <button onClick={() => void open(missing)}>{t(W.translateIt)}</button></p>}
           <details className="languages" ref={menu}>
             <summary className="button quiet"><Icon name="language" /> {t(W.otherLanguage)}</summary>
-            <div>
-              {others.map((one) => <button key={one.code} className="button quiet" lang={one.code} onClick={() => (one.code === book.language ? original() : void open(one))}>{one.name}</button>)}
-            </div>
+            <LanguageGrid codes={others.map(({ code }) => code)} onChoose={(code) => {
+              const one = others.find((other) => other.code === code);
+              if (one) code === book.language ? original() : void open(one);
+            }} />
           </details>
           <div className="spread">
             {picture}

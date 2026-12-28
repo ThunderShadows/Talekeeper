@@ -11,7 +11,7 @@ registerHooks({
   },
 });
 const { spokenOption } = await import("../lib/spoken.ts");
-const { dictate } = await import("../lib/dictate.ts");
+const { dictate, hearAnswer } = await import("../lib/dictate.ts");
 const { quiz } = JSON.parse(await readFile(new URL("../seed/storybooks/sher-aur-khargosh/story.json", import.meta.url), "utf8"));
 
 const goat = { question: "What did the goat eat?", options: ["Green grass", "A red apple", "The farmer's hat"], answerIndex: 0, acceptedAnswers: ["some grass"] };
@@ -73,4 +73,29 @@ test("the clip goes to Dictate once, as form fields", async (t) => {
   const [url, { body }] = mock.mock.calls[0].arguments;
   assert.equal(url, "https://api.sarvam.ai/v2/dictate");
   assert.deepEqual([body.get("model"), body.get("language_code"), body.get("file").name], ["dictate-v1-2026-11-05", "or-IN", "answer.webm"]);
+});
+
+test("Saaras hears the answer in the book's language, and Dictate tries only if Saaras breaks", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  let status = 200;
+  const asked = [];
+  t.mock.method(globalThis, "fetch", async (url, { body }) => {
+    asked.push([new URL(url).pathname, body.get("model"), body.get("language_code")]);
+    return url.endsWith("/dictate") ? Response.json({ text: "from Dictate" }) : status === 200 ? Response.json({ transcript: "দাঁত" }) : new Response("no", { status });
+  });
+  const clip = new Blob(["clip"]);
+  assert.equal(await hearAnswer(clip, "audio/webm", "as-IN"), "দাঁত");
+  assert.deepEqual(asked, [["/speech-to-text", "saaras:v4", "as-IN"]]);
+  status = 500;
+  assert.equal(await hearAnswer(clip, "audio/webm", "od-IN"), "from Dictate");
+  assert.deepEqual(asked.slice(1), [["/speech-to-text", "saaras:v4", "od-IN"], ["/v2/dictate", "dictate-v1-2026-11-05", "or-IN"]]);
+  for (status of [402, 403, 429]) await assert.rejects(hearAnswer(clip, "audio/webm", "hi-IN"));
+  assert.equal(asked.filter(([path]) => path === "/v2/dictate").length, 1, "no second bill when credits, the key or the rate are the problem");
+});
+
+test("a \"not\" in one of the new languages is unclear unless the whole answer matches", () => {
+  const urdu = { question: "بندر کیوں رکا؟", options: ["وہ سو گیا", "اسے بھوک لگی", "وہ ڈر گیا"], answerIndex: 0, acceptedAnswers: [] };
+  assert.equal(spokenOption("اسے بھوک لگی", urdu), 1);
+  assert.equal(spokenOption("بھوک لگی", urdu), 1);
+  assert.equal(spokenOption("بھوک نہیں لگی", urdu), null);
 });

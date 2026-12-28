@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { previewImage } from "./book-cover";
+import { scriptFonts } from "./fonts";
 import { KeepProfile } from "./keep-profile";
 import { PageLanguage } from "./language-button";
 import { MovementMode } from "./movement";
@@ -22,7 +23,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={scriptFonts}>
       <body><Shell />{children}<KeepProfile /><PageLanguage /><MovementMode /></body>
     </html>
   );

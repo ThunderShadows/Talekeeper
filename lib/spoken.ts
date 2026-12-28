@@ -1,6 +1,6 @@
 import type { QuizQuestion } from "./story";
 
-// Dictate writes spoken numbers as digits, so number words in the quiz are compared as digits too.
+// Speech recognition may write spoken numbers as digits, so number words in the quiz are compared as digits too.
 const NUMBERS = [["एक", "one"], ["दो", "two"], ["तीन", "three"], ["चार", "four"], ["पाँच", "five"], ["छह", "six"], ["सात", "seven"], ["आठ", "eight"], ["नौ", "nine"], ["दस", "ten"]];
 
 /** Splits text into words. Spelling marks that speech recognition often varies are evened out. */
@@ -13,7 +13,8 @@ const words = (text: string) => split(text).map((word) => digits.get(word) ?? wo
 
 const NEGATIVE = new Set(words(`
   no not never none cannot cant didnt doesnt dont isnt wasnt werent wont couldnt
-  नहीं नही न ना मत नाही नको না নয় নেই નહીં નથી ના ਨਹੀਂ ਨਾ ନାହିଁ ନୁହେଁ ନା இல்லை அல்ல కాదు లేదు ಇಲ್ಲ ಅಲ್ಲ ഇല്ല അല്ല`));
+  नहीं नही न ना मत नाही नको না নয় নেই નહીં નથી ના ਨਹੀਂ ਨਾ ନାହିଁ ନୁହେଁ ନା இல்லை அல்ல కాదు లేదు ಇಲ್ಲ ಅಲ್ಲ ഇല്ല അല്ല
+  নাই নহয় نہیں مت نہ نہٕ छैन होइन थिएन नहि नै नास्ति नेईं नङा ना नाहे ꯅꯠꯇꯦ ꯂꯩꯇꯦ ᱵᱟᱝ ᱵᱟᱹᱱᱩᱜ`));
 const FILLER = new Set(words(`
   a an the of in on at to by for from with and or but is was were it he she they his her its um uh very so some
   का की के को में से पर ने और या भी ही तो था थी थे है हैं हो वह वो यह ये उस उसने उसका अपना अपनी अपने बहुत चा ची चे ला आणि व आहे होता होती`));

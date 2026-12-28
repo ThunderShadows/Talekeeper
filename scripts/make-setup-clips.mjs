@@ -3,7 +3,10 @@
 // Needs Node 22.15 or newer. About 2 credits for all 15. If a question's words change, delete its clip first.
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { QUESTIONS, SETUP_LANGUAGES } from "../lib/setup.ts";
+import { registerHooks } from "node:module";
+
+registerHooks({ resolve: (name, context, next) => next(name.startsWith("./") && context.parentURL?.endsWith(".ts") ? `${name}.ts` : name, context) });
+const { QUESTIONS, SETUP_LANGUAGES } = await import("../lib/setup.ts");
 
 const VOICES = { "en-IN": "shubh_en_narration_gentle", "hi-IN": "roopa_hi_narration", "kn-IN": "chaitra_kn_narration" };
 const TO = { "en-IN": " to ", "hi-IN": " से ", "kn-IN": " ರಿಂದ " }; // Bulbul skips the dash in "3–5".
