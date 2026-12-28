@@ -7,11 +7,12 @@ import { useEffect, useRef, useState } from "react";
 import { EXTENSIONS, FORMATS, MAX_BYTES, MAX_SECONDS, baseType, type StorageMode } from "@/lib/recording";
 import type { StoryPage } from "@/lib/story";
 import { Icon } from "../ui-icon";
+import { AskGrandparent } from "../ask-grandparent";
 import { ShareStory } from "../share-story";
 import { LIMITS, PROBLEMS, R } from "@/lib/record-words";
-import { type Words, bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
+import { type Words, bookWishes, isSetupLanguage, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { toldBy as toldByWords } from "@/lib/words";
-import { useLanguage } from "../use-language";
+import { setLanguage, useLanguage } from "../use-language";
 import { useKeepStory } from "./keep-story";
 import { Review, type Book } from "./review";
 
@@ -34,9 +35,11 @@ function fileSeconds(url: string) {
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; limit: Limit | null; sampleId?: string }) {
+export function Recorder({ storage, limit, sampleId, invited, lang }: { storage: StorageMode; limit: Limit | null; sampleId?: string; invited: boolean; lang?: string | string[] }) {
   const router = useRouter();
   const { t } = useLanguage();
+  // Only when the link opens. After that, the language button decides.
+  useEffect(() => { if (invited && isSetupLanguage(lang)) setLanguage(lang); }, []);
   const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
   const [problem, setProblem] = useState<Words | null>(null);
@@ -244,6 +247,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
       {t(R.sample)}
     </Link>
   );
+  const share = story && <ShareStory main={invited} story={{ id: story.id, title: story.title, language: story.language, teller: { name: toldBy }, sample: false }} />;
   const full = reached ?? (step === "ready" ? limit : null);
   if (full) {
     return (
@@ -264,13 +268,14 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           {problem && upload}
           {problem && sample}
-          <p className="hint">{t(R.steps)}</p>
+          <p className="hint">{t(invited ? R.invited : R.steps)}</p>
           <button className="record" onClick={start} disabled={step === "asking"}>
             <Icon name="mic" size={46} />
             {step === "asking" ? t(R.allowMic) : t(R.start)}
           </button>
           <p className="hint">{t(R.how)}</p>
-          {!problem && upload}
+          {!invited && !problem && upload}
+          {!invited && <AskGrandparent />}
           {!problem && sample}
         </>
       )}
@@ -323,9 +328,10 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
         <>
           <p className="done" role="status">{t(R.saved)}</p>
           <p className="hint">{t(toldByWords(toldBy))}</p>
+          {invited && share}
           {/* Not a Link: on Vercel, switching to a page that was never built yet left the screen blank. */}
-          <a className="button" href={`/read/${story.id}`}>{t(R.read)}</a>
-          <ShareStory story={{ id: story.id, title: story.title, language: story.language, teller: { name: toldBy }, sample: false }} />
+          <a className={invited ? "button quiet" : "button"} href={`/read/${story.id}`}>{t(R.read)}</a>
+          {!invited && share}
           <button className="button quiet" onClick={startOver}>{t(R.another)}</button>
         </>
       )}

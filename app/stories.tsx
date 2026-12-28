@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, nextStory, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
+import { AskGrandparent } from "./ask-grandparent";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
@@ -223,6 +224,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </> : <>
             <p>{t("Stories your family tells will be kept here.", "आपके परिवार की सुनाई कहानियाँ यहाँ रहेंगी।", "ನಿಮ್ಮ ಕುಟುಂಬ ಹೇಳಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ.")}</p>
             <Link className="button" href="/record">{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
+            <p><AskGrandparent /></p>
           </>)}
           {section === "books" && filter === "family" && !!family.length && <ShareShelf stories={family} />}
         </section>
