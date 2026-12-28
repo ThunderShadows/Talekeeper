@@ -28,7 +28,7 @@ The child gets one story to read each day. The words are on screen while the pag
 
 - **Read more:** there is always one story for today. Unread family stories come before unread samples. The streak rewards coming back.
 - **Remember it:** two questions come straight after the story. Each one checks an event, a detail or a feeling. A wrong answer shows the right one. A right answer earns 2 stars and a try earns 1, so trying always counts. At 6 stars, the child picks tomorrow's story.
-- **Easy for grandparents:** one button and their own voice. Every screen is in English, Hindi or Kannada, one language at a time.
+- **Easy for grandparents:** one button and their own voice. The home, recording, reading and parents screens are in English, Hindi or Kannada, one language at a time.
 
 ## How we use Sarvam
 

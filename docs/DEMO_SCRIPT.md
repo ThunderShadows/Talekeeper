@@ -17,7 +17,7 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 1:18–1:42 | Tap **Listen** on today's story. The book opens and starts reading. Let one full page play, with the sentence being read highlighted, then turn to the next | "The child reads along while each page is read aloud, one highlighted sentence at a time." Then let the narration play. |
 | 1:42–2:00 | Cut to the last page and tap **Start the quiz**. Tap a wrong answer, then **Next question**. Answer the second one right with **Say your answer**, then tap **See my stars** | "Two easy questions help them remember it. They can tap an answer, or say it, and Dictate understands. Even a try earns a star." |
 | 2:00–2:12 | Tap **See my progress**. Show one marigold, one story finished and 3 stars. Then tap the **Shelf** tab, then **Family** | "Reading on consecutive days builds a streak, and stars let the child pick tomorrow's story. This browser keeps the family's saved books on its shelf." |
-| 2:12–2:22 | Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. All 10 are ready for every sample. Then open **How Sarvam made this book** | "No story yet? Start with a Sarvam sample. Mayura translates any story, and each book lists the models that made it." |
+| 2:12–2:22 | Tap **All stories**, because **Family** hides the samples. Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. All 10 are ready for every sample. Then open **How Sarvam made this book** | "No story yet? Start with a Sarvam sample. Mayura translates any story, and each book lists the models that made it." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
 **Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B, Bulbul, Dictate and Mayura · Sample stories generated with Sarvam · Covers made with OpenAI's image generator · Read More Books
@@ -32,7 +32,7 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 4. Review | The title and first page, then who told it |
 | 5. Read | The whole page of text. Don't talk over the narration |
 | 6. Quiz | The question, all three choices and the mark |
-| 7. Progress | The marigold for today, one story finished and the stars. Then **Family** on the **Shelf** tab |
+| 7. Progress | The marigold for today, one story finished and the stars. Then **Family** on the **Shelf** tab. Tap **All stories** before moving on to a sample |
 | 8. Close | The link, large enough to type |
 
 ## Before recording
