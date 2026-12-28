@@ -43,7 +43,7 @@ A phone recording of the live site, with a voice-over. A person records it.
 - [ ] Close the welcome card with **Start reading** before filming.
 - [ ] Turn a few pages with **Listen** on. A page's sound failed to start twice in our tests, and we don't know why. If it happens, press **Listen** again and film another take.
 - [ ] Choose the story. Either play the simulated monkey and crocodile recording (`bandar-aur-magarmachh`, 46 seconds, in #66), or have a teammate tell one. If a teammate tells it, change the caption to *Told by a team member*, and change the voice-over at 0:14 to match.
-- [ ] Do one practice run. Each book uses about 2 credits, and a phone can make 5 stories a day.
+- [ ] Do one practice run. Each book uses about 2 credits, and a phone can make 10 stories a day.
 - [ ] After rehearsal, use a fresh browser profile for filming. The first story finished today stays selected until midnight in India. Check that only labelled samples appear and no reading progress is shown. Turn on Do Not Disturb.
 - [ ] Record the whole story, and cut most of it in the edit.
 - [ ] Watch the finished book before using that take. The app writes a new version each time, so check that the plot makes sense.
