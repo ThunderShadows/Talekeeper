@@ -4,12 +4,14 @@ export type LiteChoice = "on" | "off" | null;
 
 const KEY = "talekeeper-lite";
 const SLOW = "talekeeper-slow";
-/** Browsers can block storage. The phone then decides by itself each time. */
+/** Used while storage is blocked or full, until the page is closed. */
+let unsaved: LiteChoice = null;
 export function loadChoice(): LiteChoice {
+  if (unsaved) return unsaved;
   try { const saved = localStorage.getItem(KEY); return saved === "on" || saved === "off" ? saved : null; } catch { return null; }
 }
 export function saveChoice(choice: "on" | "off") {
-  try { localStorage.setItem(KEY, choice); } catch { /* Not remembered. */ }
+  try { localStorage.setItem(KEY, choice); unsaved = null; } catch { unsaved = choice; }
 }
 const wasSlow = () => { try { return sessionStorage.getItem(SLOW) === "yes"; } catch { return false; } };
 export const markSlow = () => { try { sessionStorage.setItem(SLOW, "yes"); } catch { /* Measured again on the next page. */ } };

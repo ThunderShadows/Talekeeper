@@ -1,7 +1,7 @@
 // Node 22.15+  node --experimental-transform-types --test tests/movement.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { decide, tooSlow, way } from "../lib/movement.ts";
+import { decide, loadChoice, saveChoice, tooSlow, way } from "../lib/movement.ts";
 
 const phone = { still: false, choice: null, slow: false };
 test("the phone's reduced motion comes first, then a parent's choice, then what the phone needs", () => {
@@ -29,4 +29,17 @@ test("screens come from the side they are on", () => {
   assert.equal(way("/#family", "/read/punyakoti"), 1);
   assert.equal(way("/read/punyakoti", "/#saved"), -1);
   assert.equal(way("/record", "/#home"), -1);
+});
+
+test("the choice still counts when the phone can't save it", () => {
+  let full = true;
+  const saved = new Map();
+  globalThis.localStorage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => { if (full) throw new Error("QuotaExceededError"); saved.set(key, value); } };
+  saveChoice("on");
+  assert.equal(loadChoice(), "on");
+  full = false;
+  saveChoice("off");
+  assert.equal(loadChoice(), "off");
+  assert.equal(saved.size, 1);
+  delete globalThis.localStorage;
 });
