@@ -91,7 +91,6 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .languages, .translating { width: 100%; margin-top: 1.5rem; }
 .languages summary { list-style: none; }
 .languages summary::-webkit-details-marker { display: none; }
-.languages div { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
 .translating { display: grid; gap: 1rem; }
 .translating p { margin: 0; }
 
@@ -116,10 +115,9 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .mast nav a, .locale { color: #584656; position: relative; min-height: 44px; height: 100%; font-size: 1rem; font-weight: 800; }
 .mast nav a:is(:hover,[aria-current]) { color: var(--green); }
 .mast nav [aria-current]::after { content: ""; position: absolute; inset: auto 0 0; background: var(--green); height: 4px; border-radius: 4px; }
-.locale { height: auto; min-height: 48px; min-width: 48px; padding-inline: .4rem; flex: none; white-space: nowrap; }
+.locale { border: 0; background: none; font-family: inherit; cursor: pointer; height: auto; min-height: 48px; min-width: 48px; padding-inline: .4rem; flex: none; white-space: nowrap; }
 .bar .locale { margin-left: auto; }
-.locale select { cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.locale:focus-within { outline: 3px solid var(--gold); }
+.locale:focus-visible { outline: 3px solid var(--gold); }
 .pill { width: fit-content; justify-content: center; background: var(--green); color: white; border-radius: 3rem;
   padding: .65rem 1.35rem; min-height: 50px; font-weight: 850; line-height: 1.2; box-shadow: 0 3px #421658; }
 .pill:active { transform: translateY(2px); box-shadow: none; }
