@@ -1,7 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /** Asks before a tap, the phone's Back button or closing the page loses a story that isn't saved yet. */
 export function useKeepStory(unsaved: boolean, question: string) {
+  // Kept apart, so changing language never takes the guard down and puts it back.
+  const ask = useRef(question);
+  useEffect(() => { ask.current = question; }, [question]);
   useEffect(() => {
     if (!unsaved) return;
     let leaving = false;
@@ -10,7 +13,7 @@ export function useKeepStory(unsaved: boolean, question: string) {
     const tap = (event: MouseEvent) => {
       const link = (event.target as Element).closest?.("a[href]");
       if (!link || (link as HTMLAnchorElement).target === "_blank") return;
-      if (confirm(question)) { leaving = true; return; }
+      if (confirm(ask.current)) { leaving = true; return; }
       event.preventDefault();
       event.stopPropagation();
     };
@@ -18,7 +21,7 @@ export function useKeepStory(unsaved: boolean, question: string) {
     const stay = () => history.pushState({ ...history.state, unsaved: true }, "");
     const back = () => {
       if (leaving || history.state?.unsaved) return;
-      if (confirm(question)) { leaving = true; history.back(); } else stay();
+      if (confirm(ask.current)) { leaving = true; history.back(); } else stay();
     };
     stay();
     addEventListener("beforeunload", close);
@@ -30,5 +33,5 @@ export function useKeepStory(unsaved: boolean, question: string) {
       document.removeEventListener("click", tap, true);
       if (history.state?.unsaved) history.back(); // Saved now, so the copy isn't needed.
     };
-  }, [unsaved, question]);
+  }, [unsaved]);
 }
