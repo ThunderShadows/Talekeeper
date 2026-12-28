@@ -153,6 +153,9 @@ export function Recorder({ storage, limit, sampleId, invited, lang }: { storage:
     try {
       let recording: string;
       if (storage === "blob") {
+        // If this check fails, the upload still decides.
+        const now = await fetch("/api/recordings/upload", { cache: "no-store" }).then((reply) => reply.json() as Promise<{ limit: Limit | null }>).catch(() => null);
+        if (now?.limit) return setReached(now.limit);
         const result = await uploadPresigned(`recordings/recording.${EXTENSIONS[type]}`, clip.blob, { access: "public", contentType: type, handleUploadUrl: "/api/recordings/upload" });
         recording = result.url;
       } else {

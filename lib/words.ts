@@ -45,7 +45,7 @@ export const W = {
   micOff: say("The microphone is off. Tap an answer.", "माइक बंद है। जवाब दबाकर चुनिए।", "ಮೈಕ್ ಆಫ್ ಆಗಿದೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
   unclear: say("I didn't catch that. Say it again, or tap an answer.", "ठीक से समझ नहीं आया। फिर से बोलिए या जवाब दबाकर चुनिए।", "ಸರಿಯಾಗಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
   cantListen: say("I can't listen right now. Tap an answer.", "अभी सुन नहीं पा रहे। जवाब दबाकर चुनिए।", "ಈಗ ಕೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
-  spokenOver: say("Spoken answers are finished for today. Tap an answer.", "आज बोलकर जवाब देना पूरा हो गया। जवाब दबाकर चुनिए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+  spokenOver: say("Spoken answers are finished for today. Come back tomorrow to speak again! For now, tap an answer.", "आज बोलकर जवाब देना पूरा हो गया। बोलने के लिए कल फिर आइए! अभी जवाब दबाकर चुनिए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಮಾತನಾಡಲು ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ! ಈಗ ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
 
   howMade: say("How Sarvam made this book", "Sarvam ने यह किताब कैसे बनाई", "Sarvam ಈ ಪುಸ್ತಕವನ್ನು ಹೇಗೆ ಮಾಡಿತು"),
   saaras: say("listened to the recording and wrote down the words.", "ने रिकॉर्डिंग सुनकर शब्द लिखे।", "ರೆಕಾರ್ಡಿಂಗ್ ಕೇಳಿ ಮಾತುಗಳನ್ನು ಬರೆಯಿತು."),
@@ -56,7 +56,6 @@ export const W = {
   mayura: say("translated it into this language.", "ने इस भाषा में अनुवाद किया।", "ಈ ಭಾಷೆಗೆ ಅನುವಾದಿಸಿತು."),
   bulbul: say("reads every page aloud.", "हर पन्ना पढ़कर सुनाता है।", "ಪ್ರತಿ ಪುಟವನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ."),
   dictate: say("listens when you say a quiz answer.", "बोलकर दिए गए जवाब सुनता है।", "ನೀವು ಮಾತಿನಲ್ಲಿ ಕೊಡುವ ಉತ್ತರವನ್ನು ಕೇಳುತ್ತದೆ."),
-  staysTrue: say("Story stays true", "कहानी सच्ची रही", "ಕಥೆ ಬದಲಾಗಿಲ್ಲ"),
 
   shareStory: say("Send on WhatsApp", "WhatsApp पर भेजें", "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
   sendToFamily: say("Send this book to your family on WhatsApp", "यह किताब WhatsApp पर परिवार को भेजें", "ಈ ಪುಸ್ತಕವನ್ನು WhatsApp ನಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಿ"),
@@ -100,7 +99,7 @@ export const TELLERS: { name: Words; relation: string }[] = [
 /** A teller's name in each language. Books keep the word that was tapped, in the language it was tapped in. A typed name stays as it is. */
 export const tellerName = (saved: string): Words => TELLERS.find(({ name }) => Object.values(name).includes(saved))?.name ?? say(saved, saved, saved);
 export const eventsChecked = (saved: string) => {
-  const teller = tellerName(saved);
+  const teller = saved.trim() ? tellerName(saved) : say("the family", "परिवार", "ಕುಟುಂಬದವರು");
   return say(`Checked against ${teller["en-IN"]}'s telling, event by event.`, `${teller["hi-IN"]} की सुनाई कहानी से एक-एक घटना मिलाई गई।`, `${teller["kn-IN"]} ಹೇಳಿದ ಕಥೆಯೊಂದಿಗೆ ಒಂದೊಂದು ಘಟನೆಯನ್ನೂ ಹೋಲಿಸಲಾಗಿದೆ.`);
 };
 export const toldBy = (saved: string) => {
