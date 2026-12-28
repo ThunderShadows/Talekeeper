@@ -1,6 +1,6 @@
 /**
- * Dictate hears pure silence, for example from a muted microphone, as "हाँ" (yes). It handles room noise well, and
- * understands speech as quiet as 0.003, so only clips below this are stopped.
+ * Saaras and Dictate hear pure silence, for example from a muted microphone, as "हाँ" (yes). They handle room noise well, and
+ * understand speech as quiet as 0.003, so only clips below this are stopped.
  */
 const SILENT = 0.001;
 
