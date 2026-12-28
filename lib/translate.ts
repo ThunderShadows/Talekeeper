@@ -73,7 +73,7 @@ const parseJson = (reply: { choices?: { message?: { content?: string } }[] }) =>
 async function machine(text: string, from: string, to: string) {
   const model = translatorFor(from, to);
   // Given a whole page in Manipuri, the model repeated one sentence until it was cut off. One sentence at a time was fine.
-  const inputs = to === "mni-IN" ? sentences(text) : parts(text, MOST[model]);
+  const inputs = to === "mni-IN" ? sentences(text).flatMap((sentence) => parts(sentence, MOST[model])) : parts(text, MOST[model]);
   const translated = await Promise.all(inputs.map(async (input) => {
     const reply = await post("/translate", {
       model, input, source_language_code: from, target_language_code: to,
@@ -87,6 +87,13 @@ async function machine(text: string, from: string, to: string) {
   return page;
 }
 
+/** The value of a digit in any script. Unicode keeps each script's ten digits together, in order from 0. */
+function valueOf(digit: string) {
+  let value = 0;
+  while (value < 9 && /\p{Nd}/u.test(String.fromCodePoint(digit.codePointAt(0)! - value - 1))) value++;
+  return value;
+}
+
 /**
  * One question and its options in a single request, as numbered lines. Sent alone, "sad" came back as a message of
  * condolence in seven languages. This refuses a reply with lines missing, or an option much longer than the original.
@@ -97,7 +104,11 @@ async function translateQuestion({ question, options, answerIndex }: Story["quiz
     input: [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"),
   });
   const [asked, ...lines] = String(reply.translated_text ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
-  const said = lines.map((line) => line.match(/^\p{Nd}\s*[.)।۔᱾:-]?\s*(.+)$/u)?.[1] ?? "");
+  // Each line must have its own number, or a reply in another order would mark the wrong answer as right.
+  const said = lines.map((line, i) => {
+    const [, digit, words] = line.match(/^(\p{Nd})(?!\p{Nd})\s*[.)।۔᱾:-]?\s*(.+)$/u) ?? [];
+    return digit && valueOf(digit) === i + 1 ? words : "";
+  });
   if (!asked || said.length !== options.length || said.some((option, i) => !option || option.length > options[i].length * 3 + 15)) throw new RejectedReply("Quiz lines don't match");
   return { question: asked, answer: said[answerIndex], wrongOptions: said.filter((_, i) => i !== answerIndex), acceptedAnswers: [] };
 }

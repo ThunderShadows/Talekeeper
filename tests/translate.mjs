@@ -271,11 +271,17 @@ test("a translation that loops is refused, and Manipuri goes one sentence at a t
   assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => parts(body.input, 1000).length === 1 && (body.input.match(/[।!?]/g) ?? []).length <= 1));
 });
 
-test("a quiz option is never translated alone, and a long or missing one is refused", async (t) => {
+test("a quiz option is never translated alone, and a long, missing or reordered one is refused", async (t) => {
+  await writeJson(`usage/${day}.json`, { total: 0, devices: {}, steps: {}, translations: 0 });
   t.mock.method(console, "warn", () => {});
   const line = unlike("গল্প ", "।");
-  for (const [mark, change] of [["1", (option) => option + "খবৰ ".repeat(40)], ["2", () => ""]]) {
-    const { calls } = sarvam(t, { quizReply: [], machine: ({ input }) => input.split("\n").map((_, i) => (i === 0 ? line() : i === 2 ? change(`${i}. ${line()}`) : `${i}. ${line()}`)).join("\n") });
+  const numbers = (swap) => (option, i) => `${swap[i - 1]}. ${option.slice(3)}`;
+  const only = (change) => (option, i) => (i === 2 ? change(option) : option);
+  for (const [mark, change] of [
+    ["1", only((option) => option + "খবৰ ".repeat(40))], ["2", only(() => "")],
+    ["3", numbers([2, 1, 3])], ["4", numbers([1, 1, 3])], ["5", numbers(["২", "১", "৩"])], ["6", only((option) => option.slice(3))],
+  ]) {
+    const { calls } = sarvam(t, { quizReply: [], machine: ({ input }) => input.split("\n").map((_, i) => (i === 0 ? line() : change(`${i}. ${line()}`, i))).join("\n") });
     const story = { ...JSON.parse(seed), id: mark.repeat(32), sample: false };
     await writeJson(`stories/${story.id}.json`, story);
     await (await startTranslation(story.id, "as-IN", false)).run();
@@ -283,4 +289,24 @@ test("a quiz option is never translated alone, and a long or missing one is refu
     const alone = story.quiz.flatMap(({ options }) => options);
     assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => !alone.includes(body.input)));
   }
+});
+
+test("digits of every script Sarvam writes are read, and a very long Manipuri sentence is split", async (t) => {
+  await writeJson(`usage/${day}.json`, { total: 0, devices: {}, steps: {}, translations: 0 });
+  for (const digits of ["123", "১২৩", "१२३", "۱۲۳", "꯱꯲꯳", "᱑᱒᱓"]) {
+    const line = unlike("গল্প ", "।");
+    const { count } = sarvam(t, { quizReply: [], machine: ({ input }) => input.split("\n").map((_, i) => (i ? `${digits[i - 1]}. 5 ${line()}` : line())).join("\n") });
+    const story = { ...JSON.parse(seed), id: digits.codePointAt(0).toString(16).padStart(32, "a"), sample: false };
+    await writeJson(`stories/${story.id}.json`, story);
+    await (await startTranslation(story.id, "as-IN", false)).run();
+    assert.equal((await checkTranslation(story.id, "as-IN")).status, "done", digits);
+    assert.equal(count("text-to-speech"), 0);
+  }
+  const { calls } = sarvam(t, { machine: () => "ꯑꯃ꯫" });
+  const story = { ...JSON.parse(seed), id: "8".repeat(32), sample: false };
+  story.pages = [{ ...story.pages[0], text: `${"बहुत लंबी कहानी ".repeat(300)}।` }];
+  await writeJson(`stories/${story.id}.json`, story);
+  await (await startTranslation(story.id, "mni-IN", false)).run();
+  const sent = calls.filter(({ path }) => path === "/translate").map(({ body }) => body.input.length);
+  assert.ok(sent.length > 3 && Math.max(...sent) <= 2000, String(Math.max(...sent)));
 });
