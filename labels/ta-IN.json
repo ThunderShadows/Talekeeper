@@ -1,5 +1,5 @@
 {
- "Your story isn't saved yet. Leave and lose it?": "உங்கள் கதை இன்னும் சேமிக்கப்படவில்லை. வெளியேறினால் இழந்துவிடுவீர்களா?",
+ "Your story isn't saved yet. Leave and lose it?": "உங்கள் கதை இன்னும் சேமிக்கப்படவில்லை. வெளியேறினால் கதை இழக்கப்படும். வெளியேற வேண்டுமா?",
  "Ask a grandparent for a story on WhatsApp": "WhatsApp-ல் தாத்தா பாட்டியிடம் கதை கேளுங்கள்",
  "We'd love to hear one of your stories! Open this link, press the button and speak. We'll turn it into a book for the children.": "உங்கள் கதைகளில் ஒன்றைக் கேட்க விரும்புகிறோம்! இந்த இணைப்பைத் திறந்து, பொத்தானை அழுத்திப் பேசுங்கள். குழந்தைகளுக்கான புத்தகமாக மாற்றுவோம்.",
  "Your family wants to hear your story.": "உங்கள் குடும்பத்தினர் உங்கள் கதையைக் கேட்க விரும்புகிறார்கள்.",
@@ -228,8 +228,8 @@
  "Sign in to keep your child's reading and stars if you change phones. You don't need this to read or record stories.": "தொலைபேசியை மாற்றினால் குழந்தையின் படித்ததும் நட்சத்திரங்களும் இருக்க சைன் இன் செய்யுங்கள். கதைகளைப் படிக்கவோ பதிவு செய்யவோ இது தேவையில்லை.",
  "Sign in with Google": "Google உடன் சைன் இன் செய்யுங்கள்",
  "One moment…": "ஒரு கணம்…",
- "If you agree, we save a nickname, age group and preferred languages for your child, with the days and books they read, their stars and story check results. From Google we keep your email, and the name and picture on your account. We never save children's voices.": "நீங்கள் சம்மதித்தால், குழந்தையின் புனைப்பெயர், வயதுப் பிரிவு மற்றும் விருப்ப மொழிகள், அவர்கள் படித்த நாட்கள், புத்தகங்கள், நட்சத்திரங்கள் மற்றும் கதை வினா முடிவுகளை நாங்கள் சேமிப்போம். Google இலிருந்து உங்கள் மின்னஞ்சல், மற்றும் உங்கள் கணக்கின் பெயர் மற்றும் படத்தை வைத்திருக்கிறோம். குழந்தைகளின் குரல்களை நாங்கள் ஒருபோதும் சேமிப்பதில்லை.",
- "I'm the parent or guardian, and I agree to TaleKeeper saving my child's reading progress to tailor stories. No ads, ever.": "நான் பெற்றோரும் பாதுகாவலரும் ஆவேன், கதைகளைத் தங்கள்படி தேர்ந்தெடுக்க TaleKeeper என் குழந்தையின் படித்த முன்னேற்றத்தைச் சேமிக்க நான் சம்மதிக்கிறேன். விளம்பரங்கள் ஒருபோதும் இல்லை.",
+ "If you agree, we save a nickname, age group and preferred languages for your child, with the days and books they read, their stars and story check results. From Google we keep your email, and the name and picture on your account. We never save children's voices.": "நீங்கள் சம்மதித்தால், குழந்தையின் செல்லப்பெயர், வயதுப் பிரிவு மற்றும் விருப்ப மொழிகள், அவர்கள் படித்த நாட்கள், புத்தகங்கள், நட்சத்திரங்கள் மற்றும் கதை வினா முடிவுகளை நாங்கள் சேமிப்போம். Google இலிருந்து உங்கள் மின்னஞ்சல், மற்றும் உங்கள் கணக்கின் பெயர் மற்றும் படத்தை வைத்திருக்கிறோம். குழந்தைகளின் குரல்களை நாங்கள் ஒருபோதும் சேமிப்பதில்லை.",
+ "I'm the parent or guardian, and I agree to TaleKeeper saving my child's reading progress to tailor stories. No ads, ever.": "நான் குழந்தையின் பெற்றோர் அல்லது பாதுகாவலர். என் குழந்தைக்கு ஏற்ற கதைகளைத் தேர்ந்தெடுக்க, TaleKeeper என் குழந்தையின் வாசிப்பு முன்னேற்றத்தைச் சேமிக்க நான் சம்மதிக்கிறேன். விளம்பரங்கள் ஒருபோதும் இல்லை.",
  "I agree": "நான் சம்மதிக்கிறேன்",
  "No, sign me out": "இல்லை, சைன் அவுட் செய்யுங்கள்",
  "{0} is saved.": "{0} சேமிக்கப்பட்டது.",

@@ -30,6 +30,8 @@ const NAMES = /TaleKeeper|Sarvam( Translate| 105B)?|WhatsApp|Google|Saaras v4|Bu
 export function wrong(english, said, script) {
   if (typeof said !== "string" || !said.trim()) return "empty";
   if (holes(english) !== holes(said)) return "placeholders";
+  if (["TaleKeeper", "Sarvam", "WhatsApp", "Google"].some((name) => english.includes(name) && !said.includes(name))) return "name";
+  if (/(\p{M})\1/u.test(said)) return "doubled sign";
   const letters = said.replace(NAMES, "").match(/\p{L}/gu) ?? [];
   const own = letters.filter((letter) => new RegExp(`\\p{Script=${script}}`, "u").test(letter));
   if (/[a-z]{2}/i.test(english.replace(NAMES, "")) && own.length < letters.length * 0.8) return "script";
