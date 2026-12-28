@@ -50,7 +50,7 @@ export default function Parents() {
   const [name, setName] = useState("");
   const [age, setAge] = useState<string>();
   const [languages, setLanguages] = useState<SetupLanguage[]>([]);
-  /** A child's id, or "all". Deleting always asks first. */
+  /** A child's key, or "all". Deleting always asks first. It isn't their id, which a new child can take while the question is open. */
   const [deleting, setDeleting] = useState<string>();
 
   /** Who is signed in now. An answer that arrives after they have changed is dropped. */
@@ -113,14 +113,14 @@ export default function Parents() {
   }
 
   const forget = () => { putOnPhone(NOTHING); setPhoneChild(null); };
-  const remove = (which: string) => run(async (api) => {
+  const remove = (which: Child | "all") => run(async (api) => {
     setAdded(undefined);
     if (which === "all") {
       await api.deleteEverything(parent!);
       if (linked) forget();
     } else {
       await api.deleteChild(parent!.uid, which);
-      if (which === linked) forget();
+      if (phoneChild()?.key === which.key) forget();
     }
   }, which !== "all");
   /**
@@ -194,7 +194,7 @@ export default function Parents() {
   };
 
   const privacy = <Link className={`back ${styles.privacy}`} href="/privacy">{t("How we keep your family's information", "हम आपके परिवार की जानकारी कैसे रखते हैं", "ನಿಮ್ಮ ಕುಟುಂಬದ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ಇಡುತ್ತೇವೆ")}</Link>;
-  const sure = (which: string, text: string) => (
+  const sure = (which: Child | "all", text: string) => (
     <div className={styles.confirm} role="alertdialog" aria-label={text}>
       <p>{text}</p>
       <button className="button" disabled={busy} onClick={() => void remove(which)}>{t("Yes, delete", "हाँ, मिटाएँ", "ಹೌದು, ಅಳಿಸಿ")}</button>
@@ -251,8 +251,8 @@ export default function Parents() {
               {child.id === linked ? <><p>✓ {t("Reading on this phone", "इस फ़ोन पर पढ़ रहे हैं", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಓದುತ್ತಿದ್ದಾರೆ")}</p>
                   <Link className="button" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link></>
                 : <button className="button quiet" disabled={busy} onClick={() => void useHere(child)}>{t("Use on this phone", "इस फ़ोन पर चुनें", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಿ")}</button>}
-              {deleting === child.id ? sure(child.id, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
-                : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.id)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
+              {deleting === child.key ? sure(child, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
+                : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.key)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
             </section>
           ))}
           {used && !linked && <p className={styles.trouble}>{t("This phone was saving another parent's child. If you choose or add a child here, anything that child read since that parent signed out is lost.", "यह फ़ोन किसी और माता-पिता के बच्चे की पढ़ाई सेव कर रहा था। यहाँ बच्चा चुनने या जोड़ने पर, उनके साइन आउट के बाद की उस बच्चे की पढ़ाई मिट जाएगी।", "ಈ ಫೋನ್ ಬೇರೆ ಪೋಷಕರ ಮಗುವಿನ ಓದನ್ನು ಉಳಿಸುತ್ತಿತ್ತು. ಇಲ್ಲಿ ಮಗುವನ್ನು ಆರಿಸಿದರೆ ಅಥವಾ ಸೇರಿಸಿದರೆ, ಆ ಪೋಷಕರು ಸೈನ್ ಔಟ್ ಮಾಡಿದ ನಂತರ ಆ ಮಗು ಓದಿದ್ದು ಅಳಿಸಿಹೋಗುತ್ತದೆ.")}</p>}

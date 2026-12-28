@@ -96,4 +96,9 @@ export async function deleteEverything(parent: Parent) {
   await deleteDoc(parentDoc(parent.uid));
   await deleteUser(parent);
 }
-export const deleteChild = (uid: string, id: string) => deleteDoc(childDoc(uid, id));
+
+/** Deletes this child only. If another phone has already given their place to a new child, the key differs and nothing is deleted. */
+export const deleteChild = (uid: string, { id, key }: Pick<Child, "id" | "key">, store = db) => runTransaction(store, async (now) => {
+  const place = doc(store, "parents", uid, "children", id);
+  if ((await now.get(place)).data()?.key === key) now.delete(place);
+});
