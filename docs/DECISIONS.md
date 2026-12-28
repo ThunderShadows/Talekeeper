@@ -192,3 +192,13 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** Nobody has checked this against India's data protection law (DPDP). The tick box is a parent's word that they are the parent.
 - **Agreed by:** Sumanth: "sign-in stays live for the hackathon, no privacy-review gate. Turn ACCOUNTS_LIVE on and remove the "made-up name" notice".
 - **Link:** [#228](https://github.com/ThunderShadows/Talekeeper/issues/228)
+
+## 24. Ship everything for the hackathon, then freeze main
+- **When:** 28 Dec 2026, IST
+- **Decision:** Nothing waits for a review that takes days. Sign-in, setup and the event-check badge are all on. The badge says "Checked against Dadi's telling, event by event", or "the family's telling" when no name is saved.
+- **Limits:** 100 new stories a day, 10 per phone, and 400 spoken answers. At a limit, people are asked to come back tomorrow.
+- **What stays:** the parent's tick box, a small child profile, delete buttons that work, and a matching privacy page.
+- **Freeze:** once everything is merged and passes on the live site, that version is tagged and main freezes. After that, only fixes Sumanth approves go in.
+- **Known limits:** Nobody has checked the app against India's data protection law (DPDP). A full day at the new limits could use most of a month's free Vercel Blob allowance ([BUDGETS.md](../BUDGETS.md)).
+- **Agreed by:** Sumanth: "we ship everything now for the hackathon. Remove every gate that waits on a review that takes days." and "Raise the credit caps instead of removing them".
+- **Link:** [#233](https://github.com/ThunderShadows/Talekeeper/issues/233)
