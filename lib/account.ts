@@ -1,7 +1,8 @@
 import { type User, GoogleAuthProvider, connectAuthEmulator, deleteUser, getAuth, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut } from "firebase/auth";
 import { initializeApp } from "firebase/app";
-import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc } from "firebase/firestore/lite";
-import { CHILD_IDS, type Child, NOTHING, type Progress, join, parseProgress, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "./profiles";
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc, writeBatch } from "firebase/firestore/lite";
+import { CHILD_IDS, type Child, NOTHING, type Progress, join, pack, phoneChild, phoneProgress, putOnPhone, setPhoneChild, unpack } from "./profiles";
+import { type SetupLanguage, cleanAnswers } from "./setup";
 
 // Loaded only on the parents page, or on a phone that saves a child's profile. Nobody else downloads it.
 // These settings are public by design. firestore.rules is what protects the data.
@@ -36,18 +37,20 @@ export const agree = (uid: string) => setDoc(parentDoc(uid), { agreedAt: serverT
 export async function children(uid: string): Promise<Child[]> {
   return (await getDocs(collection(db, "parents", uid, "children"))).docs.map((one) => {
     const { key, name, age, data } = one.data();
-    return { id: one.id, key: String(key), name: String(name), ...(age && { age: String(age) }), progress: parseProgress(data) };
+    const { progress, languages } = unpack(data);
+    // The age group is saved beside the reading. A phone that has none of its own uses it.
+    return { id: one.id, key: String(key), name: String(name), ...(age && { age: String(age) }), languages, progress: { ...progress, likes: cleanAnswers({ age }) }, saved: String(data) };
   });
 }
 
 /** Adds this phone's reading so far to a new child, and links the phone to them. */
-export async function addChild(uid: string, name: string, age: string | undefined, progress: Progress) {
+export async function addChild(uid: string, name: string, age: string | undefined, languages: SetupLanguage[], progress: Progress) {
   const key = crypto.randomUUID();
   // Looks for a free place as it saves, so two phones adding a child at once can't overwrite each other.
   const save = () => runTransaction(db, async (now) => {
     for (const id of CHILD_IDS) {
       if ((await now.get(childDoc(uid, id))).exists()) continue;
-      now.set(childDoc(uid, id), { key, name, ...(age && { age }), data: JSON.stringify(progress), savedAt: serverTimestamp() });
+      now.set(childDoc(uid, id), { key, name, ...(age && { age }), data: pack(progress, languages), savedAt: serverTimestamp() });
       return id;
     }
     throw new Error("No room for another child");
@@ -69,7 +72,8 @@ export async function sync(): Promise<void> {
   const before = phoneProgress();
   const progress = join(child.progress, before);
   // An update, not a save, and with the key: the database refuses it if the child has just been deleted or replaced.
-  if (JSON.stringify(progress) !== JSON.stringify(child.progress)) await updateDoc(childDoc(link.parent, child.id), { key: child.key, data: JSON.stringify(progress), savedAt: serverTimestamp() });
+  const data = pack(progress, child.languages);
+  if (data !== child.saved) await updateDoc(childDoc(link.parent, child.id), { key: child.key, data, savedAt: serverTimestamp() });
   if (JSON.stringify(progress) !== JSON.stringify(before)) putOnPhone(progress);
 }
 
@@ -88,8 +92,19 @@ export async function decline(parent: Parent) {
  */
 export async function deleteEverything(parent: Parent) {
   if (Date.now() - signedInAt > 3 * 60_000) await reauthenticateWithPopup(parent, provider);
-  for (const { id } of await children(parent.uid)) await deleteDoc(childDoc(parent.uid, id));
-  await deleteDoc(parentDoc(parent.uid));
+  await deleteSaved(parent.uid);
   await deleteUser(parent);
 }
-export const deleteChild = (uid: string, id: string) => deleteDoc(childDoc(uid, id));
+
+/** Clears every child's place and the agreement in one step, so another phone can't save a child in between. */
+export function deleteSaved(uid: string, store = db) {
+  const all = writeBatch(store);
+  for (const id of CHILD_IDS) all.delete(doc(store, "parents", uid, "children", id));
+  return all.delete(doc(store, "parents", uid)).commit();
+}
+
+/** Deletes this child only. If another phone has already given their place to a new child, the key differs and nothing is deleted. */
+export const deleteChild = (uid: string, { id, key }: Pick<Child, "id" | "key">, store = db) => runTransaction(store, async (now) => {
+  const place = doc(store, "parents", uid, "children", id);
+  if ((await now.get(place)).data()?.key === key) now.delete(place);
+});

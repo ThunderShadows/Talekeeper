@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <main className="plain" lang="en">
       <h1>Privacy</h1>
-      <p>TaleKeeper turns a family&apos;s spoken story into a book that a child can read and hear. It has no ads and no trackers, and we don&apos;t sell anyone&apos;s information. Last updated 27 December 2026.</p>
+      <p>TaleKeeper turns a family&apos;s spoken story into a book that a child can read and hear. It has no ads and no trackers, and we don&apos;t sell anyone&apos;s information. Last updated 28 December 2026.</p>
 
       <h2>What stays on your phone</h2>
       <p>The days a child reads, story check results, your family&apos;s shelf and any choices in parent setup are kept in this phone&apos;s browser. The reading days and results leave it only if a parent signs in and agrees to save them. Clearing the browser&apos;s data for this site removes them.</p>
@@ -35,13 +35,14 @@ export default function Privacy() {
       <p>When you make a book, one cookie holds a random ID for up to a year. It is only used to count how many books a phone makes in a day. We keep a scrambled form of it with each day&apos;s count.</p>
 
       <h2>If a parent signs in</h2>
-      <p>Signing in is optional and still being tested. Please use a made-up name for a child for now. Nobody needs it to read, record or make a book.</p>
+      <p>Signing in is optional, and only for parents and guardians. Children and grandparents never need to. Everyone can read, record and make books without it.</p>
       <ul>
         <li><strong>From Google</strong> we get your email address, name, profile picture and an account ID. This happens as soon as you sign in.</li>
-        <li><strong>After you tick the box and agree,</strong> we save when you agreed and, for each child you add, a first name or nickname, an age group if you choose one, the days and stories they read, their story check results and your setup choices. We use these to choose stories and to show you how the reading is going.</li>
+        <li><strong>After you tick the box and agree,</strong> we save when you agreed and, for each child you add, a nickname, an age group and preferred languages if you choose them, the days and stories they read, and their story check results, which their stars come from. We use these to choose stories and to show you how the reading is going. The parents page lists all of it.</li>
+        <li><strong>We don&apos;t ask for</strong> a child&apos;s full name, photo, school or birthday. Your other choices in parent setup stay on your phone.</li>
         <li><strong>We never save a child&apos;s voice</strong> with their profile.</li>
         <li><strong>Only your account can open your children&apos;s profiles in the app.</strong> The people who run TaleKeeper can reach the database, to look after it.</li>
-        <li><strong>To delete it,</strong> use &quot;Delete my child&apos;s data&quot; or &quot;Delete my account&quot; on the parents page. If you delete one child, other phones that saved them clear their copy the next time they open the home screen while signed in. If you delete your account, clear this site&apos;s data in the browser on any other phone you used.</li>
+        <li><strong>To delete it,</strong> use &quot;Delete my child&apos;s data&quot; or &quot;Delete my account&quot; on the parents page. It is removed from our database straight away. Before deleting an account, Google may ask you to choose it again. If you delete one child, other phones that saved them clear their copy the next time they open the home screen while signed in. If you delete your account, clear this site&apos;s data in the browser on any other phone you used.</li>
         <li><strong>If you don&apos;t agree,</strong> tap &quot;No, sign me out&quot; and we sign you out. If you haven&apos;t agreed on another device, we also try to remove your sign-in record. This can fail if you signed in a while ago. If so, sign in again and tap it straight away.</li>
       </ul>
       <p>Google Firebase keeps this for us. After a sign-in is deleted, Google can take up to 180 days to clear it from its backups. It also keeps internet addresses for a few weeks. See <a href="https://firebase.google.com/support/privacy">Firebase&apos;s privacy page</a>.</p>

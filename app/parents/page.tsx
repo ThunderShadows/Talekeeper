@@ -6,13 +6,17 @@ import type { Parent } from "@/lib/account";
 import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, type Progress, phoneChild, phoneProgress, putOnPhone, setPhoneChild } from "@/lib/profiles";
 import { parentView } from "@/lib/parent-view";
 import { indianDate, readingStreak } from "@/lib/reading";
-import { QUESTIONS, type Setup, chosen, loadSetup, parseSetup } from "@/lib/setup";
-import { useLanguage } from "../use-language";
+import { totalStars } from "@/lib/scores";
+import { QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, chosen, loadSetup, parseSetup } from "@/lib/setup";
+import { loadShelf, parseShelf } from "@/lib/shelf";
+import { sampleTitle } from "@/lib/titles";
+import { currentLanguage, setLanguage, useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
 type Account = typeof import("@/lib/account");
 const AGES = QUESTIONS[0].choices;
 const GENRE_NAMES = QUESTIONS[1].choices;
+const LANGUAGES = Object.entries(SETUP_LANGUAGES) as [SetupLanguage, string][];
 
 /** What this phone knows about its child, a way into setup, and an optional sign-in to keep the reading across phones. */
 export default function Parents() {
@@ -45,7 +49,8 @@ export default function Parents() {
   const [added, setAdded] = useState<string>();
   const [name, setName] = useState("");
   const [age, setAge] = useState<string>();
-  /** A child's id, or "all". Deleting always asks first. */
+  const [languages, setLanguages] = useState<SetupLanguage[]>([]);
+  /** A child's key, or "all". Deleting always asks first. It isn't their id, which a new child can take while the question is open. */
   const [deleting, setDeleting] = useState<string>();
 
   /** Who is signed in now. An answer that arrives after they have changed is dropped. */
@@ -63,6 +68,7 @@ export default function Parents() {
   }
 
   useEffect(() => {
+    if (!ACCOUNTS_LIVE) return;
     let stop = () => {};
     let gone = false;
     // Loaded before the button works, because browsers block a sign-in window that opens long after the tap.
@@ -83,6 +89,7 @@ export default function Parents() {
         setAdded(undefined);
         setName(saved.nickname ?? "");
         setAge(saved.age);
+        setLanguages([currentLanguage()]);
         if (who) refresh(api, who).catch(() => { if (current.current === who.uid) setProblem("failed"); });
       });
     }).catch(() => setProblem("failed"));
@@ -106,14 +113,14 @@ export default function Parents() {
   }
 
   const forget = () => { putOnPhone(NOTHING); setPhoneChild(null); };
-  const remove = (which: string) => run(async (api) => {
+  const remove = (which: Child | "all") => run(async (api) => {
     setAdded(undefined);
     if (which === "all") {
       await api.deleteEverything(parent!);
       if (linked) forget();
     } else {
       await api.deleteChild(parent!.uid, which);
-      if (which === linked) forget();
+      if (phoneChild()?.key === which.key) forget();
     }
   }, which !== "all");
   /**
@@ -125,13 +132,14 @@ export default function Parents() {
     if (phoneChild()) { await api.sync(); putOnPhone(NOTHING); }
     setPhoneChild({ parent: parent!.uid, id: child.id, key: child.key });
     await api.sync();
+    if (child.languages.length && !child.languages.includes(currentLanguage())) setLanguage(child.languages[0]);
   });
   const add = () => run(async (api) => {
     setAdded(undefined);
     const used = !!phoneChild();
     if (used) await api.sync();
     const start = used ? NOTHING : phoneProgress();
-    await api.addChild(parent!.uid, name.trim().slice(0, 30), age, start);
+    await api.addChild(parent!.uid, name.trim().slice(0, 30), age, languages, start);
     if (used) putOnPhone(NOTHING);
     setAdding(false);
     setAdded(name.trim());
@@ -158,8 +166,35 @@ export default function Parents() {
     );
   };
 
+  /** Everything saved online about a child, in plain words. */
+  const saved = ({ name, age, languages, progress: { days, results } }: Child) => {
+    const shelf = parseShelf(loadShelf());
+    const books = [...new Set(Object.values(days).flat())].map((id) => {
+      const known = sampleTitle({ id, sample: true });
+      return known ? t(known) : shelf.find((book) => book.id === id)?.title ?? t("A family story", "परिवार की एक कहानी", "ಕುಟುಂಬದ ಒಂದು ಕಥೆ");
+    });
+    const answers = Object.values(results).flatMap(({ asked }) => asked);
+    const right = answers.filter(({ first }) => first).length;
+    const none = t("nothing yet", "अभी कुछ नहीं", "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ");
+    const rows = [
+      [t("Nickname", "उपनाम", "ಅಡ್ಡಹೆಸರು"), name],
+      [t("Age group", "आयु वर्ग", "ವಯಸ್ಸಿನ ಗುಂಪು"), AGES.find(({ value }) => value === age)?.label[language] ?? none],
+      [t("Languages", "भाषाएँ", "ಭಾಷೆಗಳು"), languages.map((one) => SETUP_LANGUAGES[one]).join(", ") || none],
+      [t("Days read", "पढ़ने के दिन", "ಓದಿದ ದಿನಗಳು"), Object.keys(days).filter((day) => days[day].length).sort().map((day) => new Date(`${day}T00:00Z`).toLocaleDateString(language, { day: "numeric", month: "short", timeZone: "UTC" })).join(", ") || none],
+      [t("Books read", "पढ़ी गई किताबें", "ಓದಿದ ಪುಸ್ತಕಗಳು"), books.join(", ") || none],
+      [t("Stars", "सितारे", "ನಕ್ಷತ್ರಗಳು"), `★ ${totalStars(results)}`],
+      [t("Story check", "कहानी के सवाल", "ಕಥೆಯ ಪ್ರಶ್ನೆಗಳು"), answers.length ? t(`${right} of ${answers.length} right on the first try`, `${answers.length} में से ${right} पहली बार में सही`, `${answers.length} ರಲ್ಲಿ ${right} ಮೊದಲ ಪ್ರಯತ್ನದಲ್ಲೇ ಸರಿ`) : none],
+    ];
+    return (
+      <>
+        <p><b>{t("Saved in your account", "आपके खाते में सेव", "ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿದಿರುವುದು")}</b></p>
+        <ul style={{ margin: 0, paddingLeft: "1.25rem" }}>{rows.map(([what, value]) => <li key={what}>{what}: {value}</li>)}</ul>
+      </>
+    );
+  };
+
   const privacy = <Link className={`back ${styles.privacy}`} href="/privacy">{t("How we keep your family's information", "हम आपके परिवार की जानकारी कैसे रखते हैं", "ನಿಮ್ಮ ಕುಟುಂಬದ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ಇಡುತ್ತೇವೆ")}</Link>;
-  const sure = (which: string, text: string) => (
+  const sure = (which: Child | "all", text: string) => (
     <div className={styles.confirm} role="alertdialog" aria-label={text}>
       <p>{text}</p>
       <button className="button" disabled={busy} onClick={() => void remove(which)}>{t("Yes, delete", "हाँ, मिटाएँ", "ಹೌದು, ಅಳಿಸಿ")}</button>
@@ -178,12 +213,12 @@ export default function Parents() {
           <Link className="button" href="/setup?from=parents">{phone?.setup.finished ? t("Change these choices", "ये पसंद बदलें", "ಈ ಆಯ್ಕೆಗಳನ್ನು ಬದಲಿಸಿ") : t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
           <Link className="button quiet" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link>
           <p className={styles.privacy}>{phone && phoneChild()
-            ? t("This is saved on this phone, and in the account of the parent who agreed to it.", "यह इस फ़ोन में सेव है, और सहमति देने वाले माता-पिता के खाते में भी।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮತ್ತು ಒಪ್ಪಿಗೆ ನೀಡಿದ ಪೋಷಕರ ಖಾತೆಯಲ್ಲಿ ಉಳಿದಿದೆ.")
+            ? t("Your choices stay on this phone. The reading is also saved in the account of the parent who agreed.", "आपकी पसंद इसी फ़ोन में रहती है। पढ़ाई सहमति देने वाले माता-पिता के खाते में भी सेव है।", "ನಿಮ್ಮ ಆಯ್ಕೆಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ. ಓದು ಒಪ್ಪಿಗೆ ನೀಡಿದ ಪೋಷಕರ ಖಾತೆಯಲ್ಲೂ ಉಳಿದಿದೆ.")
             : t("This is saved only on this phone.", "यह सिर्फ़ इसी फ़ोन में सेव है।", "ಇದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿದಿದೆ.")}</p>
         </section>
 
+        {ACCOUNTS_LIVE && <>
         <h2>{t("Keep it on every phone (optional)", "हर फ़ोन पर रखें (ज़रूरी नहीं)", "ಎಲ್ಲಾ ಫೋನ್‌ಗಳಲ್ಲಿ ಇರಿಸಿ (ಬೇಕಿದ್ದರೆ)")}</h2>
-        {!ACCOUNTS_LIVE && <p className={styles.confirm}>{t("We're still testing sign-in. Please use a made-up name.", "साइन इन अभी परखा जा रहा है। कृपया बनावटी नाम लिखें।", "ಸೈನ್ ಇನ್ ಅನ್ನು ಇನ್ನೂ ಪರೀಕ್ಷಿಸುತ್ತಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ಕಾಲ್ಪನಿಕ ಹೆಸರು ಬಳಸಿ.")}</p>}
         {problem && <p className={styles.trouble} role="alert">{problem === "browser"
           ? t("Google sign-in can't open here. Open this page in Chrome or Safari.", "यहाँ Google साइन-इन नहीं खुल सकता। यह पन्ना Chrome या Safari में खोलें।", "ಇಲ್ಲಿ Google ಸೈನ್-ಇನ್ ತೆರೆಯುವುದಿಲ್ಲ. ಈ ಪುಟವನ್ನು Chrome ಅಥವಾ Safari ನಲ್ಲಿ ತೆರೆಯಿರಿ.")
           : t("That didn't work. Check the internet and try again.", "यह नहीं हो सका। इंटरनेट देखकर फिर कोशिश करें।", "ಅದು ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.")}</p>}
@@ -196,11 +231,11 @@ export default function Parents() {
         {parent === undefined && !problem && <p role="status">{t("One moment…", "एक पल…", "ಒಂದು ಕ್ಷಣ…")}</p>}
 
         {parent && agreed === false && <>
-          <p>{t("If you agree, we save your email and the name and picture on your Google account, your child's first name or nickname, age group, and what they read and answer. We never save children's voices, and there are no ads.", "आपकी सहमति होने पर हम आपका ईमेल, आपके Google खाते का नाम और तस्वीर, बच्चे का पहला नाम या उपनाम, आयु वर्ग, और वे क्या पढ़ते और जवाब देते हैं, यह सेव करते हैं। हम बच्चों की आवाज़ कभी सेव नहीं करते, और कोई विज्ञापन नहीं है।", "ನೀವು ಒಪ್ಪಿದರೆ, ನಿಮ್ಮ ಇಮೇಲ್, ನಿಮ್ಮ Google ಖಾತೆಯ ಹೆಸರು ಮತ್ತು ಚಿತ್ರ, ಮಗುವಿನ ಮೊದಲ ಹೆಸರು ಅಥವಾ ಅಡ್ಡಹೆಸರು, ವಯಸ್ಸಿನ ಗುಂಪು, ಮತ್ತು ಅವರು ಓದಿದ್ದು ಹಾಗೂ ಉತ್ತರಿಸಿದ್ದನ್ನು ಉಳಿಸುತ್ತೇವೆ. ಮಕ್ಕಳ ಧ್ವನಿಯನ್ನು ಎಂದಿಗೂ ಉಳಿಸುವುದಿಲ್ಲ, ಜಾಹೀರಾತುಗಳೂ ಇಲ್ಲ.")}</p>
+          <p>{t("If you agree, we save a nickname, age group and preferred languages for your child, with the days and books they read, their stars and story check results. From Google we keep your email, and the name and picture on your account. We never save children's voices.", "आपकी सहमति होने पर हम बच्चे का उपनाम, आयु वर्ग और पसंद की भाषाएँ सेव करते हैं, साथ में पढ़ने के दिन, पढ़ी गई किताबें, सितारे और कहानी के सवालों के नतीजे। Google से हम आपका ईमेल, और आपके खाते का नाम और तस्वीर रखते हैं। हम बच्चों की आवाज़ कभी सेव नहीं करते।", "ನೀವು ಒಪ್ಪಿದರೆ, ನಿಮ್ಮ ಮಗುವಿನ ಅಡ್ಡಹೆಸರು, ವಯಸ್ಸಿನ ಗುಂಪು ಮತ್ತು ಇಷ್ಟದ ಭಾಷೆಗಳನ್ನು ಉಳಿಸುತ್ತೇವೆ. ಜೊತೆಗೆ ಓದಿದ ದಿನಗಳು, ಓದಿದ ಪುಸ್ತಕಗಳು, ನಕ್ಷತ್ರಗಳು ಮತ್ತು ಕಥೆಯ ಪ್ರಶ್ನೆಗಳ ಫಲಿತಾಂಶಗಳನ್ನೂ ಉಳಿಸುತ್ತೇವೆ. Google ನಿಂದ ನಿಮ್ಮ ಇಮೇಲ್, ಮತ್ತು ನಿಮ್ಮ ಖಾತೆಯ ಹೆಸರು ಹಾಗೂ ಚಿತ್ರವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇವೆ. ಮಕ್ಕಳ ಧ್ವನಿಯನ್ನು ಎಂದಿಗೂ ಉಳಿಸುವುದಿಲ್ಲ.")}</p>
           {privacy}
           <label className={styles.confirm} style={{ gridTemplateColumns: "2rem 1fr", alignItems: "center" }}>
             <input type="checkbox" checked={ticked} onChange={(event) => setTicked(event.target.checked)} style={{ width: "1.75rem", height: "1.75rem" }} />
-            {t("I am the parent and agree TaleKeeper stores my child's reading results to personalise stories.", "मैं माता/पिता हूँ और सहमत हूँ कि TaleKeeper कहानियाँ मेरे बच्चे के अनुसार चुनने के लिए उसकी पढ़ाई के नतीजे सेव करे।", "ನಾನು ಪೋಷಕ. ಕಥೆಗಳನ್ನು ನನ್ನ ಮಗುವಿಗೆ ಹೊಂದಿಸಲು TaleKeeper ಅವರ ಓದಿನ ಫಲಿತಾಂಶಗಳನ್ನು ಉಳಿಸಲು ಒಪ್ಪುತ್ತೇನೆ.")}
+            {t("I'm the parent or guardian, and I agree to TaleKeeper saving my child's reading progress to tailor stories. No ads, ever.", "मैं माता-पिता या अभिभावक हूँ, और सहमत हूँ कि TaleKeeper कहानियाँ मेरे बच्चे के हिसाब से चुनने के लिए उसकी पढ़ाई की प्रगति सेव करे। विज्ञापन कभी नहीं।", "ನಾನು ಪೋಷಕ ಅಥವಾ ಪಾಲಕ. ಕಥೆಗಳನ್ನು ನನ್ನ ಮಗುವಿಗೆ ಹೊಂದಿಸಲು TaleKeeper ಅವರ ಓದಿನ ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಲು ಒಪ್ಪುತ್ತೇನೆ. ಜಾಹೀರಾತುಗಳು ಎಂದಿಗೂ ಇಲ್ಲ.")}
           </label>
           <button className="button" disabled={!ticked || busy} onClick={() => void run((api) => api.agree(parent.uid))}>{t("I agree", "मैं सहमत हूँ", "ನಾನು ಒಪ್ಪುತ್ತೇನೆ")}</button>
           <button className="button quiet" disabled={busy} onClick={() => void run((api) => api.decline(parent), false)}>{t("No, sign me out", "नहीं, साइन आउट करें", "ಬೇಡ, ಸೈನ್ ಔಟ್ ಮಾಡಿ")}</button>
@@ -211,33 +246,38 @@ export default function Parents() {
           {children.map((child) => (
             <section key={child.id} className={styles.confirm}>
               <strong>{child.name}</strong>
-              {child.age && <p>{AGES.find(({ value }) => value === child.age)?.label[language]}</p>}
               {about(child.progress)}
+              {saved(child)}
               {child.id === linked ? <><p>✓ {t("Reading on this phone", "इस फ़ोन पर पढ़ रहे हैं", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಓದುತ್ತಿದ್ದಾರೆ")}</p>
                   <Link className="button" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link></>
                 : <button className="button quiet" disabled={busy} onClick={() => void useHere(child)}>{t("Use on this phone", "इस फ़ोन पर चुनें", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಿ")}</button>}
-              {deleting === child.id ? sure(child.id, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
-                : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.id)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
+              {deleting === child.key ? sure(child, t(`Delete everything saved about ${child.name}? This can't be undone.`, `${child.name} के बारे में सेव सब कुछ मिटाएँ? इसे वापस नहीं लाया जा सकता।`, `${child.name} ಬಗ್ಗೆ ಉಳಿಸಿದ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು.`))
+                : <button className={styles.link} disabled={busy} onClick={() => setDeleting(child.key)}>{t("Delete my child's data", "मेरे बच्चे का डेटा मिटाएँ", "ನನ್ನ ಮಗುವಿನ ಡೇಟಾ ಅಳಿಸಿ")}</button>}
             </section>
           ))}
           {used && !linked && <p className={styles.trouble}>{t("This phone was saving another parent's child. If you choose or add a child here, anything that child read since that parent signed out is lost.", "यह फ़ोन किसी और माता-पिता के बच्चे की पढ़ाई सेव कर रहा था। यहाँ बच्चा चुनने या जोड़ने पर, उनके साइन आउट के बाद की उस बच्चे की पढ़ाई मिट जाएगी।", "ಈ ಫೋನ್ ಬೇರೆ ಪೋಷಕರ ಮಗುವಿನ ಓದನ್ನು ಉಳಿಸುತ್ತಿತ್ತು. ಇಲ್ಲಿ ಮಗುವನ್ನು ಆರಿಸಿದರೆ ಅಥವಾ ಸೇರಿಸಿದರೆ, ಆ ಪೋಷಕರು ಸೈನ್ ಔಟ್ ಮಾಡಿದ ನಂತರ ಆ ಮಗು ಓದಿದ್ದು ಅಳಿಸಿಹೋಗುತ್ತದೆ.")}</p>}
           {!used && children.length > 0 && !adding && <p className={styles.privacy}>{t("If you choose a child, the reading already on this phone is added to theirs.", "बच्चा चुनने पर इस फ़ोन की पढ़ाई उसके साथ जुड़ जाएगी।", "ಮಗುವನ್ನು ಆರಿಸಿದರೆ, ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಓದು ಅವರದಕ್ಕೆ ಸೇರುತ್ತದೆ.")}</p>}
           {(adding || !children.length) ? (
-            <form className={styles.nickname} onSubmit={(event) => { event.preventDefault(); void add(); }}>
-              <label>{t("Child's first name or nickname", "बच्चे का पहला नाम या उपनाम", "ಮಗುವಿನ ಮೊದಲ ಹೆಸರು ಅಥವಾ ಅಡ್ಡಹೆಸರು")}
+            <form className={styles.nickname} style={{ display: "grid", gap: "0.75rem" }} onSubmit={(event) => { event.preventDefault(); void add(); }}>
+              <label>{t("Child's nickname (not their full name)", "बच्चे का उपनाम (पूरा नाम नहीं)", "ಮಗುವಿನ ಅಡ್ಡಹೆಸರು (ಪೂರ್ಣ ಹೆಸರು ಬೇಡ)")}
                 <input value={name} maxLength={30} required autoComplete="off" onChange={(event) => setName(event.target.value)} />
               </label>
               <div className={`${styles.tiles} ${styles.three}`}>
                 {AGES.map(({ value, label }) => <button key={value} type="button" aria-pressed={age === value} onClick={() => setAge(value)}>{label[language]}</button>)}
               </div>
+              <p id="languages">{t("Which languages do they like?", "उन्हें कौन सी भाषाएँ पसंद हैं?", "ಅವರಿಗೆ ಯಾವ ಭಾಷೆಗಳು ಇಷ್ಟ?")}</p>
+              <div className={`${styles.tiles} ${styles.three}`} role="group" aria-labelledby="languages">
+                {LANGUAGES.map(([value, label]) => <button key={value} type="button" lang={value} aria-pressed={languages.includes(value)} onClick={() => setLanguages(languages.includes(value) ? languages.filter((one) => one !== value) : [...languages, value])}>{label}</button>)}
+              </div>
               <p className={styles.privacy}>{used ? t("This phone will start fresh for this child.", "इस बच्चे के लिए यह फ़ोन नई शुरुआत करेगा।", "ಈ ಮಗುವಿಗಾಗಿ ಈ ಫೋನ್ ಹೊಸದಾಗಿ ಆರಂಭಿಸುತ್ತದೆ.") : t("The reading already on this phone will be saved for this child.", "इस फ़ोन पर अब तक की पढ़ाई इस बच्चे के लिए सेव होगी।", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ ಓದು ಈ ಮಗುವಿಗಾಗಿ ಉಳಿಯುತ್ತದೆ.")}</p>
               <button className="button" disabled={busy || !name.trim()}>{t("Save this child", "इस बच्चे को सेव करें", "ಈ ಮಗುವನ್ನು ಉಳಿಸಿ")}</button>
             </form>
-          ) : children.length < CHILD_IDS.length && <button className="button quiet" disabled={busy} onClick={() => { setAdding(true); setName(""); setAge(undefined); }}>{t("Add another child", "एक और बच्चा जोड़ें", "ಇನ್ನೊಂದು ಮಗುವನ್ನು ಸೇರಿಸಿ")}</button>}
-          <p className={styles.privacy}>{parent.email}</p>
+          ) : children.length < CHILD_IDS.length && <button className="button quiet" disabled={busy} onClick={() => { setAdding(true); setName(""); setAge(undefined); setLanguages([language]); }}>{t("Add another child", "एक और बच्चा जोड़ें", "ಇನ್ನೊಂದು ಮಗುವನ್ನು ಸೇರಿಸಿ")}</button>}
+          <p className={styles.privacy}>{t("Signed in as", "साइन इन किया हुआ खाता:", "ಸೈನ್ ಇನ್ ಆಗಿರುವ ಖಾತೆ:")} {parent.email}</p>
           <button className="button quiet" disabled={busy} onClick={() => void run(async (api) => { await api.sync(); await api.leave(); }, false)}>{t("Sign out", "साइन आउट", "ಸೈನ್ ಔಟ್")}</button>
-          {deleting === "all" ? sure("all", t("Delete your account and every child's data? This can't be undone.", "अपना खाता और सब बच्चों का डेटा मिटाएँ? इसे वापस नहीं लाया जा सकता।", "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಮಕ್ಕಳ ಡೇಟಾ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು."))
+          {deleting === "all" ? sure("all", t("Delete your account and every child's data? This can't be undone. Google may first ask you to choose your account again.", "अपना खाता और सब बच्चों का डेटा मिटाएँ? इसे वापस नहीं लाया जा सकता। Google पहले आपसे खाता फिर से चुनने को कह सकता है।", "ನಿಮ್ಮ ಖಾತೆ ಮತ್ತು ಎಲ್ಲಾ ಮಕ್ಕಳ ಡೇಟಾ ಅಳಿಸಬೇಕೆ? ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗದು. ಮೊದಲು ಖಾತೆಯನ್ನು ಮತ್ತೆ ಆರಿಸಲು Google ಕೇಳಬಹುದು."))
             : <button className={styles.link} disabled={busy} onClick={() => setDeleting("all")}>{t("Delete my account", "मेरा खाता मिटाएँ", "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ")}</button>}
+        </>}
         </>}
         {!(parent && agreed === false) && privacy}
       </div>
