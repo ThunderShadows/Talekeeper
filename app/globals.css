@@ -185,6 +185,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .garland svg { display: block; width: 90%; max-width: 3rem; margin: 0 auto .5rem; }
 .garland [aria-current] time { background: var(--green); color: white; border-radius: 1rem; padding: .1em .28em; }
 .milestone .pill { margin: auto; }
+.back-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; font-weight: 800; color: var(--green); text-decoration: none; }
 .milestone p a, .plain :is(p, li) a { display: inline-block; padding-block: .6rem; }
 .milestone a svg { color: inherit; fill: none; }
 @media (prefers-reduced-motion: no-preference) {

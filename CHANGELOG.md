@@ -5,6 +5,7 @@
 - **Added:** a language picker that shows each language in its own script, can be searched, and suggests the phone's own languages (#236).
 - **Changed:** Saaras v4 hears spoken quiz answers, in any of the 23 languages. Dictate is the backup (#236).
 - **Added:** any story can be read in 23 languages, up from 11. Sarvam Translate does the 12 that Mayura doesn't know. Where Bulbul has no voice yet, the reader says "Listening coming soon" (#236).
+- **Added:** stars from the story check fly to a counter, all-right answers get a small burst of confetti, and the star picker is a gift that unwraps at 6 stars. Scoring is the same (#247).
 - **Added:** a book made to a parent's choices says "Checked against Dadi's telling, event by event" once Sarvam 105B has compared the two (#200).
 - **Changed:** a phone can now make 10 new stories a day, and everyone together can give 400 spoken answers. The total stays at 30 new stories a day. Every limit says to come back tomorrow, even if it's reached while someone is recording (#233).
 - **Added:** "What you can do here" on Home, and the WhatsApp logo on WhatsApp buttons (#231).
