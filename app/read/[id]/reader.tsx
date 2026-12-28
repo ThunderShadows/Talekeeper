@@ -12,6 +12,8 @@ import { W, pageOf } from "@/lib/words";
 import { useLanguage } from "../../use-language";
 import { Quiz } from "./quiz";
 import styles from "./quiz.module.css";
+import { useSwipe } from "./use-swipe";
+import { useWordBubble } from "./word-bubble";
 
 /** `waiting` stops anything being pressed until the right language is known. `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
 export function Reader({ pages, language, quiz, answersFrom, samples, waiting }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[]; waiting: boolean }) {
@@ -32,6 +34,10 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
   const silent = !pages[0].audio;
   const quizNext = index === pages.length - 1 && quiz.length > 0;
 
+  const bubble = useWordBubble(language);
+  // The quiz only opens from its button, so a swipe on the last page can't skip there by mistake.
+  const { swiped, handlers } = useSwipe(text, index, (step) => index + step >= 0 && index + step < pages.length, (step) => goTo(index + step, true));
+
   async function play() {
     setProblem(false);
     try {
@@ -47,13 +53,14 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     }
   }
 
-  function goTo(next: number) {
+  function goTo(next: number, swiped = false) {
+    bubble.hide();
     setQuickQuiz(false);
     turnedPage.current = true;
     const keepPlaying = !silent && !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setHeard(null);
-    setTurn(next < index ? " turn turn-back" : " turn");
+    setTurn(swiped ? "" : next < index ? " turn turn-back" : " turn"); // A swiped page is already moving.
     setIndex(next);
     const player = audio.current;
     if (!player) return;
@@ -100,10 +107,11 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
         )
       ) : (
         <>
-          <div className="leaf">
+          <div className="leaf" {...handlers}>
             <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={t(pageOf(index + 1, pages.length))}>{index + 1} / {pages.length}</p></div>
-            <p key={index} className={`page${turn}`} lang={language} dir="auto" ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
+            <p key={index} className={`page${turn}`} lang={language} dir="auto" ref={text} tabIndex={-1} onClick={(event) => { if (!swiped.current) bubble.tap(event); }}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
           </div>
+          {bubble.shown}
           {problem && <p className="problem" role="alert">{t(W.noSound)}</p>}
           <div className="controls">
             {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" />{t(W.previous)}</button>}

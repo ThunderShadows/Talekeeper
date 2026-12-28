@@ -1,0 +1,22 @@
+.orb { position: relative; }
+.workshop.workshop { padding: 1rem 0; gap: .5rem; text-align: center; }
+.ribbon { display: flex; align-items: center; gap: 2px; height: 1.8rem; }
+.ribbon i { width: 3px; height: 100%; border-radius: 1rem; background: #ffca5e; transform: scaleY(.15); transition: transform 80ms linear; }
+.ribbon::before { content: ""; position: absolute; inset: -.45rem; border: .35rem solid #be543c; border-radius: 50%; opacity: .6; transform: scale(calc(1 + var(--voice, 0) * .085)); transition: transform 110ms; }
+.prompt { color: var(--green); font-weight: 700; text-align: center; animation: appear .35s ease-out; }
+.stamp { display: inline-block; margin-inline-end: .55rem; padding: .1rem .45rem; border: 2px solid; border-radius: 50%; color: var(--green); animation: stamp .28s ease-out; }
+.steps { display: flex; gap: .3rem; padding: 0; margin: .5rem 0; list-style: none; width: 100%; max-width: 24rem; }
+.steps li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: clamp(.8rem, 3.8vw, .95rem); color: var(--muted); }
+.steps b { display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; border-radius: 50%; background: #f1e7f5; color: var(--ink); }
+.steps [aria-current] { font-weight: 800; color: var(--green); }
+.steps [aria-current] b { background: var(--green); color: white; animation: stamp .3s ease-out, pulse 1.6s .3s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes stamp { from { opacity: .3; transform: rotate(-15deg) scale(1.4); } }
+@keyframes appear { from { opacity: 0; } }
+:global([data-lite]) :is(.stamp, .prompt, .steps [aria-current] b), :global([data-still]) :is(.stamp, .prompt, .steps [aria-current] b) { animation: appear 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .stamp, .prompt, .steps [aria-current] b { animation: appear 120ms; }
+  .ribbon::before, .ribbon i { transition: none; }
+}
+.steps li { position: relative; }
+.steps li + li::before { content: ""; position: absolute; top: 1.25rem; inset-inline-end: calc(50% + 1.6rem); width: calc(100% - 2.9rem); height: 2px; background: #e8d2b4; }
