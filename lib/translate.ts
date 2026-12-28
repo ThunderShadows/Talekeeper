@@ -1,4 +1,5 @@
 import "server-only";
+import timers from "node:timers/promises";
 import { createHash } from "node:crypto";
 import { expired } from "./clean-up";
 import { LANGUAGES, translatorFor } from "./languages";
@@ -69,18 +70,52 @@ export function parts(text: string, max = 1000): string[] {
 const parseJson = (reply: { choices?: { message?: { content?: string } }[] }) =>
   JSON.parse(String(reply.choices?.[0]?.message?.content ?? "").trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
 
+/** Whether a sentence is far longer than its original, or in another script. Sarvam Translate can carry on with a story of its own. */
+function strayed(translated: string, original: string, language: string) {
+  const letters = translated.match(/\p{L}/gu)?.length ?? 0;
+  const own = translated.match(new RegExp(`(?=\\p{L})\\p{Script=${LANGUAGES[language].script}}`, "gu"))?.length ?? 0;
+  return translated.length > original.length * 2 + 40 || own * 2 < letters || repeats(translated) > repeats(original);
+}
+
+/** Sarvam allows 60 translations a minute for everyone together, so only a few go at once, and a refused one waits its turn. */
+const AT_ONCE = 4, BUSY_TRIES = 6;
+let sending = 0;
+const queue: (() => void)[] = [];
+async function translateText(model: string, input: string, from: string, to: string): Promise<string> {
+  if (sending >= AT_ONCE) await new Promise<void>((next) => queue.push(next));
+  else sending++;
+  try {
+    for (let tries = 1; ; tries++) try {
+      const reply = await post("/translate", {
+        model, input, source_language_code: from, target_language_code: to,
+        mode: "formal", // The colloquial modes put English words into the story.
+      });
+      return typeof reply.translated_text === "string" ? reply.translated_text.trim() : "";
+    } catch (error) {
+      if (!(error instanceof SarvamError && error.problem === "busy") || tries === BUSY_TRIES) throw error;
+      await timers.setTimeout(tries * 2000);
+    }
+  } finally {
+    const next = queue.shift();
+    if (next) next(); else sending--;
+  }
+}
+
 /** Mayura where it knows both languages, and Sarvam Translate for the rest. */
 async function machine(text: string, from: string, to: string) {
   const model = translatorFor(from, to);
-  // Given a whole page in Manipuri, the model repeated one sentence until it was cut off. One sentence at a time was fine.
-  const inputs = to === "mni-IN" ? sentences(text) : parts(text, MOST[model]);
-  const translated = await Promise.all(inputs.map(async (input) => {
-    const reply = await post("/translate", {
-      model, input, source_language_code: from, target_language_code: to,
-      mode: "formal", // The colloquial modes put English words into the story.
-    });
-    if (typeof reply.translated_text !== "string" || !reply.translated_text.trim()) throw new RejectedReply("Translation returned no text");
-    return reply.translated_text.trim();
+  const translated = await Promise.all((model === "mayura:v1" ? parts(text, MOST[model]) : sentences(text).flatMap((sentence) => parts(sentence, MOST[model]))).map(async (input) => {
+    const words = await translateText(model, input, from, to);
+    if (model === "mayura:v1") {
+      if (!words) throw new RejectedReply("Translation returned no text");
+      return words;
+    }
+    // Given a whole page, Sarvam Translate looped, or made up a page of its own. One sentence at a time was fine.
+    if (words && !strayed(words, input, to)) return words;
+    // The same words always get the same reply, so the second and last try leaves out the mark at the end.
+    const again = await translateText(model, input.replace(new RegExp(`[${END}]+$`, "u"), ""), from, to);
+    if (!again || strayed(again, input, to)) throw new RejectedReply("Translation doesn't match the original");
+    return again;
   }));
   const page = translated.join(" ");
   if (repeats(page) > repeats(text) + 1) throw new RejectedReply("Translation repeats itself");
@@ -88,16 +123,36 @@ async function machine(text: string, from: string, to: string) {
 }
 
 /**
+ * The English version, for Sarvam Translate to work from. From Hindi it turned "the animals laughed" into "were scared"
+ * in all 12 languages, and from English it didn't. A ready one is reused, and Mayura makes one if there is none.
+ */
+async function inEnglish(story: Story): Promise<Pick<Story, "language" | "title" | "pages">> {
+  if (story.language === "en-IN" || translatorFor(story.language, "en-IN") !== "mayura:v1") return story;
+  const ready = await checkTranslation(story.id, "en-IN");
+  if (ready?.status === "done" && ready.story.pages.length === story.pages.length) return ready.story;
+  const [title, ...pages] = await Promise.all([story.title, ...story.pages.map((page) => page.text)].map((text) => machine(text, story.language, "en-IN")));
+  return { language: "en-IN", title, pages: pages.map((text) => ({ text, audio: "" })) };
+}
+
+/** The value of a digit in any script. Unicode keeps each script's ten digits together, in order from 0. */
+function valueOf(digit: string) {
+  let value = 0;
+  while (value < 9 && /\p{Nd}/u.test(String.fromCodePoint(digit.codePointAt(0)! - value - 1))) value++;
+  return value;
+}
+
+/**
  * One question and its options in a single request, as numbered lines. Sent alone, "sad" came back as a message of
  * condolence in seven languages. This refuses a reply with lines missing, or an option much longer than the original.
  */
 async function translateQuestion({ question, options, answerIndex }: Story["quiz"][number], from: string, to: string) {
-  const reply = await post("/translate", {
-    model: translatorFor(from, to), source_language_code: from, target_language_code: to, mode: "formal",
-    input: [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"),
+  const reply = await translateText(translatorFor(from, to), [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"), from, to);
+  const [asked, ...lines] = reply.split("\n").map((line) => line.trim()).filter(Boolean);
+  // Each line must have its own number, or a reply in another order would mark the wrong answer as right.
+  const said = lines.map((line, i) => {
+    const [, digit, words] = line.match(/^(\p{Nd})(?!\p{Nd})\s*[.)।۔᱾:-]?\s*(.+)$/u) ?? [];
+    return digit && valueOf(digit) === i + 1 ? words : "";
   });
-  const [asked, ...lines] = String(reply.translated_text ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
-  const said = lines.map((line) => line.match(/^\p{Nd}\s*[.)।۔᱾:-]?\s*(.+)$/u)?.[1] ?? "");
   if (!asked || said.length !== options.length || said.some((option, i) => !option || option.length > options[i].length * 3 + 15)) throw new RejectedReply("Quiz lines don't match");
   return { question: asked, answer: said[answerIndex], wrongOptions: said.filter((_, i) => i !== answerIndex), acceptedAnswers: [] };
 }
@@ -222,7 +277,8 @@ Reply with JSON only, in exactly this layout:
 }
 
 export async function translate(story: Story, language: string, id: string, onStep = async (_: Step) => {}): Promise<TranslatedDraft> {
-  const [first, ...rest] = await Promise.all([story.title, ...story.pages.map((page) => page.text)].map((text) => machine(text, story.language, language)));
+  const from = translatorFor(story.language, language) === "mayura:v1" ? story : await inEnglish(story);
+  const [first, ...rest] = await Promise.all([from.title, ...from.pages.map((page) => page.text)].map((text) => machine(text, from.language, language)));
   await onStep("checking");
   const { words: { title, pages }, review: checked } = await review(story, language, { title: first, pages: rest });
   // The same checks as a new book: every page filled, three different options, and the right script.

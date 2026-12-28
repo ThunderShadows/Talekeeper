@@ -15,6 +15,7 @@ export const W = {
   notFound: say("We can't find this page", "यह पन्ना नहीं मिला", "ಈ ಪುಟ ಸಿಗಲಿಲ್ಲ"),
   notFoundWhy: say("The link may be old or cut short.", "लिंक पुराना या अधूरा हो सकता है।", "ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು ಅಥವಾ ಅರ್ಧವಾಗಿರಬಹುದು."),
   toToday: say("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ"),
+  tellStory: say("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ"),
   toShelf: say("Go to the shelf", "शेल्फ़ पर जाएँ", "ಶೆಲ್ಫ್‌ಗೆ ಹೋಗಿ"),
 
   previous: say("Previous", "पिछला पन्ना", "ಹಿಂದಿನ ಪುಟ"),

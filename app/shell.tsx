@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { indianDate, loadReading, parseReading, readingStreak } from "@/lib/reading";
+import { backTo, nameOf, returnPage } from "@/lib/return-page";
 import { loadScores, parseScores, totalStars } from "@/lib/scores";
 import { LanguageButton } from "./language-button";
 import { Icon } from "./ui-icon";
@@ -19,7 +20,7 @@ function subscribe(update: () => void) {
   return () => EVENTS.forEach((name) => removeEventListener(name, update));
 }
 const read = () => JSON.stringify({
-  hash: location.hash, back: from() ?? "/#books", stars: totalStars(parseScores(loadScores())), streak: readingStreak(parseReading(loadReading()), indianDate()),
+  hash: location.hash, back: returnPage(from()), stars: totalStars(parseScores(loadScores())), streak: readingStreak(parseReading(loadReading()), indianDate()),
 });
 const empty = JSON.stringify({ hash: "", back: "/#books", stars: 0, streak: 0 });
 
@@ -31,16 +32,18 @@ export function Shell() {
   const inBook = path.startsWith("/read/");
 
   useEffect(() => {
-    if (!inBook) try { sessionStorage.setItem(FROM, path + location.search + hash); } catch { /* Back goes to the shelf. */ }
+    const page = path + location.search + hash;
+    // A page that isn't known, such as one that wasn't found, is never a place to go back to.
+    if (nameOf(page)) try { sessionStorage.setItem(FROM, page); } catch { /* Back goes to the shelf. */ }
     dispatchEvent(new Event("shelf-change")); // The address can change just after the page does.
-  }, [path, hash, inBook]);
+  }, [path, hash]);
 
   const today = t("Today", "आज", "ಇಂದು");
   if (inBook) {
     return (
       <header className="bar">
-        <Link href={back}><Icon name="back" size={21} />{t("Back", "वापस", "ಹಿಂದೆ")}</Link>
-        <Link href="/"><Icon name="home" size={21} />{today}</Link>
+        <Link href={back}><Icon name="back" size={21} />{t(backTo(back))}</Link>
+        {nameOf(back) !== nameOf("/") && <Link href="/"><Icon name="home" size={21} />{today}</Link>}
         <LanguageButton />
       </header>
     );
@@ -61,7 +64,7 @@ export function Shell() {
         {go("home", <><Icon name="sun" size={21} />{today}</>, { current: home && !shelf && hash !== "#progress" })}
         {go("books", <><Icon name="shelf" size={21} />{t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</>, { current: home && shelf })}
         <Link href="/record" aria-current={path === "/record" ? "page" : undefined}><Icon name="mic" size={21} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
-        <Link href="/parents" aria-current={path === "/parents" || path === "/setup" ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}</Link>
+        <Link href="/parents" aria-current={["/parents", "/setup", "/privacy"].includes(path) ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}</Link>
       </nav>
       {go("progress", <><span>★ {stars}</span>{streak > 0 && <span><Icon name="streak" size={18} />{streak}</span>}</>,
         { className: "chip", current: home && hash === "#progress", label: t(`My progress: ${stars} stars, ${streak} days in a row`, `मेरी प्रगति: ${stars} सितारे, लगातार ${streak} दिन`, `ನನ್ನ ಪ್ರಗತಿ: ${stars} ನಕ್ಷತ್ರ, ಸತತ ${streak} ದಿನ`) })}
