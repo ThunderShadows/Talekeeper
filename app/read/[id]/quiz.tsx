@@ -39,7 +39,7 @@ export function Quiz({ questions: all, language, answersFrom, samples, readAgain
     return (
       <section className={styles.quiz}>
         <div className={styles.result}>
-          <div aria-hidden="true">{results.map(({ right }) => (right ? "★★" : "★☆"))}</div>
+          <div aria-hidden="true">{results.flatMap(({ right }) => (right ? "★★" : "★☆").split("")).map((star, i) => <span key={i} style={{ animationDelay: `${i * 0.18}s` }}>{star}</span>)}</div>
           <h2 ref={heading} tabIndex={-1}>
             <span className={styles.praise}>{t(perfect ? W.allRight : W.tried)}</span>
             {starsFor(results.map(({ right }) => ({ best: right })))} / {questions.length * 2} ★
@@ -80,7 +80,7 @@ export function Quiz({ questions: all, language, answersFrom, samples, readAgain
       {!sayFirst && speak}
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
-          ? <>{t(W.right)} <strong>+2 ★</strong></>
+          ? <>{t(W.right)} <strong>+2 ★</strong><span className={styles.burst} aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} style={{ rotate: `${i * 60}deg` }}><b>★</b></i>)}</span></>
           : <>{t(W.answer)} <strong lang={language}>{question.options[question.answerIndex]}</strong>{t(W.forTrying)} <strong>+1 ★</strong></>)}
       </div>
       {answered && (

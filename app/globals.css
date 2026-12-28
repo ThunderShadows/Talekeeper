@@ -23,7 +23,7 @@ audio { width: 100%; }
 .label { font-size: 1rem; color: var(--muted); }
 small { display: block; font-size: 1rem; font-weight: 500; line-height: 1.4; }
 a { color: var(--green); }
-.back { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; min-height: 56px; text-underline-offset: 4px; }
+.back { min-width: 48px; display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; min-height: 56px; text-underline-offset: 4px; }
 .recorder { display: grid; gap: 1.25rem; justify-items: center; margin-top: 1.5rem; }
 .recorder p { margin: 0; }
 .button, .record { border: 0; font: inherit; font-weight: 700; line-height: 1.35; text-align: center; cursor: pointer; }
@@ -162,6 +162,7 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .filters { flex-wrap: wrap; margin-bottom: 1.4rem; }
 .filters button { font: inherit; font-size: 1rem; font-weight: 750; padding: .5rem 1rem; min-height: 44px; border: 1px solid var(--line); border-radius: 2rem; background: #fffefa; color: inherit; cursor: pointer; }
 .filters [aria-pressed=true] { color: white; background: var(--green); }
+.about { margin: 0 0 1rem; color: var(--muted); font-weight: 700; text-align: center; text-wrap: balance; }
 .welcome { position: relative; margin-bottom: 1.5rem; padding: 1.1rem 1.25rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
 .welcome h2 { margin: 0 3rem .8rem 0; font-size: 1.3rem; }
 /* One button per line, so long Kannada labels fit. */
@@ -176,10 +177,13 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .garland svg { display: block; width: 90%; max-width: 3rem; margin: 0 auto .5rem; }
 .garland [aria-current] time { background: var(--green); color: white; border-radius: 1rem; padding: .1em .28em; }
 .milestone .pill { margin: auto; }
+.milestone p a, .plain :is(p, li) a { display: inline-block; padding-block: .6rem; }
 .milestone a svg { color: inherit; fill: none; }
 @media (prefers-reduced-motion: no-preference) {
   .cover, .pill { transition: transform .18s ease; }
   .cover:hover, .pill:hover { transform: translateY(-3px); }
+  button, .button { transition: transform .12s ease; }
+  button:enabled:active, .button:active { transform: scale(.975); }
 }
 @media (max-width: 64rem) {
   body:has(.mast) main { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
