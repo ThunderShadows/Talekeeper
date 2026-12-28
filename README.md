@@ -27,8 +27,10 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 1. **Tell a story.** A grandparent presses one big button and talks, for up to 10 minutes. There is nothing to type but a name.
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
 3. **Read every day.** The child reads along while the page is read aloud, then answers two questions to earn stars.
-4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
+4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp. Families can also send a grandparent a link that asks for a story.
 5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation. The five sample books already have all 10, so they open straight away.
+
+The app's menus come in English, Hindi and Kannada. On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
 
 No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings. The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
 
@@ -120,7 +122,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 
 ## Privacy
 
-- **No account is needed.** An optional parent sign-in is being tested. The [privacy page](https://talekeeper-theta.vercel.app/privacy) says what it saves. Otherwise, the streak, stars, quiz results and family shelf stay in the phone's browser. Clearing the browser removes them.
+- **No account is needed.** The streak, stars, quiz results and family shelf stay in the phone's browser, and clearing the browser removes them. Optional Google sign-in for parents is ready, opening after a child-data privacy review. Until then the button on the parents page is only for testing, with a made-up name. If a parent signs in and agrees, their child's reading and results are also saved online. The [privacy page](https://talekeeper-theta.vercel.app/privacy) says exactly what.
 - **The recording is deleted** as soon as its words are written down. If that step fails, or the family leaves without saving or discarding the book, what's left is deleted from Vercel Blob after about a day, when someone next uploads a story. Each upload clears up to 50 of these, so a backlog can take a few. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
 - **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.
