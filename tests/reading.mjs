@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readdir } from "node:fs/promises";
 import { interest, suits } from "../lib/genres.ts";
-import { indianDate, loadPick, loadReading, markRead, nextStory, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
+import { indianDate, loadPick, loadReading, markRead, nextStory, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices, flameSize } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const pick = (days, today) => todaysStory(stories, days, today)?.id;
@@ -160,4 +160,8 @@ test("the next story is unread today, and leaves tomorrow's pick for tomorrow", 
   assert.equal(next({ "2026-12-28": ["a"] }, pick), "c");
   assert.equal(next({ "2026-12-28": ["a", "c"] }, pick), "b", "the pick is all that's left");
   assert.equal(next({ "2026-12-28": ["a", "b", "c"] }), undefined, "everything was read today");
+});
+
+test("the flame grows at 3 and 7 days in a row", () => {
+  assert.deepEqual([1, 2, 3, 6, 7, 40].map(flameSize), [0, 0, 1, 1, 2, 2]);
 });

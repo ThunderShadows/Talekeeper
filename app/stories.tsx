@@ -8,6 +8,9 @@ import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseRe
 import { SampleLabel } from "./sample-label";
 import { AskGrandparent } from "./ask-grandparent";
 import { Features } from "./features";
+import { Flame } from "./flame";
+import { type Mood, Pihu } from "./pihu";
+import moves from "./pihu.module.css";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
@@ -137,6 +140,7 @@ export function Stories({ stories }: { stories: Book[] }) {
   }
   const [storageError, setStorageError] = useState(false);
   const [closed, setClosed] = useState(false);
+  const [listening, setListening] = useState(false);
   const all = [...family.slice().reverse(), ...stories];
   const books = section === "home" ? all.filter(book => book.id !== today?.id).slice(0, 3)
     : all.filter(book => filter === "saved" ? marked.includes(book.id) : filter === "family" ? !book.sample : true);
@@ -154,12 +158,14 @@ export function Stories({ stories }: { stories: Book[] }) {
   }
 
   const welcome = SETUP_LIVE && section === "home" && today && !prefs.finished && !Object.keys(days).length && !seen && !closed;
+  const mood: Mood = listening ? "listening" : done ? "cheering" : "idle";
   const about = <p className="about">{t("Family stories, told by voice and read every day.", "परिवार की कहानियाँ, आवाज़ में सुनाई गईं, हर दिन पढ़ी गईं।", "ಕುಟುಂಬದ ಕಥೆಗಳು: ಬಾಯಿಂದ ಹೇಳಿ, ಪ್ರತಿದಿನ ಓದಿ.")}</p>;
 
   return (
     <div lang={language} className="storybook">
       {welcome && (
         <section className="welcome" aria-labelledby="welcome">
+          <Pihu mood="happy" />
           <h2 id="welcome">{t("Welcome! Choose your language", "नमस्ते! अपनी भाषा चुनें", "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ")}</h2>
           {about}
           <button className="close" aria-label={t("Close", "बंद करें", "ಮುಚ್ಚಿ")} onClick={dismiss}><span aria-hidden="true">×</span></button>
@@ -173,31 +179,31 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
-      {section === "home" && !welcome && about}
+      {section === "home" && !welcome && <div className="hello"><Pihu key={mood} mood={mood} />{about}</div>}
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
           <Marigold />
-          <div className="scene"><BookCover story={today} /></div>
+          <div className={`scene ${done ? "" : moves.breathing}`}><BookCover story={today} /></div>
           <div className="feature-copy">
             <div className="daily">
               <h2 id="today" className={done ? "read" : undefined}><Icon name="sun" />{done ? t("Story finished", "कहानी पूरी हुई", "ಕಥೆ ಮುಗಿಯಿತು") : t("Today's story", "आज की कहानी", "ಇಂದಿನ ಕಥೆ")}</h2>
-              {streak > 0 && <span><Icon name="streak" size={19} /> {streak} {t(streak === 1 ? "day" : "days", "दिन", "ದಿನ")}</span>}
+              {streak > 0 && <span><Flame streak={streak} /> {streak} {t(streak === 1 ? "day" : "days", "दिन", "ದಿನ")}</span>}
             </div>
             <Title story={today} t={t} />
             <div className="actions">
               <Link className="pill" href={`/read/${today.id}`}><Icon name={done ? "retry" : "book"} />{done ? t("Read again", "फिर से पढ़ें", "ಮತ್ತೆ ಓದಿ") : t("Read", "पढ़ें", "ಓದಿ")}</Link>
-              <Link className="pill golden" href={`/read/${today.id}#listen`}><Icon name="listen" />{t("Listen", "सुनें", "ಕೇಳಿ")}</Link>
+              <Link className="pill golden" href={`/read/${today.id}#listen`} onPointerEnter={() => setListening(true)} onPointerLeave={() => setListening(false)} onFocus={() => setListening(true)} onBlur={() => setListening(false)}><Icon name="listen" />{t("Listen", "सुनें", "ಕೇಳಿ")}</Link>
             </div>
             <Link className="quick" href={`/read/${today.id}#quiz`}><b aria-hidden="true">★</b>{t("Quick quiz", "कहानी का खेल", "ಪ್ರಶ್ನೆ ಆಟ")}<Icon name="next" size={18} /></Link>
           </div>
         </section>
       )}
-      {section === "home" && today && <Features today={today} />}
       {section === "progress" && <h2>{t("My progress", "मेरी प्रगति", "ನನ್ನ ಪ್ರಗತಿ")}</h2>}
       {section !== "books" && <Progress days={days} scores={parseScores(quiz)} t={t} />}
       {section === "progress" ? (
         <div className="milestone">
           <ReadingWeek days={days} date={date} language={language} t={t} />
+          {streak > 0 && <p className="fire"><Flame streak={streak} scale={2} /></p>}
           <h3>{streak} {t(streak === 1 ? "day in a row" : "days in a row", "दिन लगातार", "ದಿನಗಳು ಸತತವಾಗಿ")}</h3>
           <p>{days[date]?.length ? (next ? t("You read today! Want another?", "आज आपने पढ़ लिया! एक और पढ़ेंगे?", "ಇಂದು ಓದಿದ್ದೀರಿ! ಇನ್ನೊಂದು ಓದುವಿರಾ?") : t("You read today! Come back tomorrow.", "शाबाश! कल फिर पढ़ना।", "ಇಂದು ಓದಿದ್ದೀರಿ! ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.")) : t("Finish a book to grow your streak.", "एक कहानी पूरी करें।", "ಒಂದು ಕಥೆ ಓದಿ ಮುಗಿಸಿ.")}</p>
           {next ? <Link className="pill" href={`/read/${next.id}`}>{t("Read the next story", "अगली कहानी पढ़ें", "ಮುಂದಿನ ಕಥೆ ಓದಿ")} <Icon name="next" /></Link>
@@ -234,6 +240,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           {section === "books" && filter === "family" && !!family.length && <ShareShelf stories={family} />}
         </section>
       )}
+      {section === "home" && today && <Features today={today} />}
     </div>
   );
 }
