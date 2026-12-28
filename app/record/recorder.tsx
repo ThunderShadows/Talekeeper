@@ -14,6 +14,8 @@ import { type Words, bookWishes, isSetupLanguage, loadSetup, madeFor, parseSetup
 import { toldBy as toldByWords } from "@/lib/words";
 import { setLanguage, useLanguage } from "../use-language";
 import { useKeepStory } from "./keep-story";
+import { Prompt, VoiceRibbon, Workshop } from "./workshop";
+import styles from "./workshop.module.css";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
@@ -285,18 +287,20 @@ export function Recorder({ storage, limit, sampleId, invited, lang }: { storage:
 
       {step === "recording" && (
         <>
-          <button className="record on" onClick={() => recorder.current?.stop()}>
+          <button className={`record on ${styles.orb}`} onClick={() => recorder.current?.stop()}>
             <span className="square" aria-hidden="true" />
             {t(R.stop)}
+            <VoiceRibbon stream={stream} />
           </button>
           <p className="time" role="timer">{clock(seconds)}</p>
+          <Prompt seconds={seconds} />
           <p className="hint">{t(R.recording)}</p>
         </>
       )}
 
       {(step === "review" || step === "saving") && clip && (
         <>
-          <p className="hint">{t(R.listenBack)}</p>
+          <p className="hint">{clip.recorded && <span className={styles.stamp} aria-hidden="true">✓</span>}{t(R.listenBack)}</p>
           <audio controls src={clip.url} />
           {storage === "none" ? (
             <p className="problem">{t(PROBLEMS.noStorage)}</p>
@@ -310,10 +314,10 @@ export function Recorder({ storage, limit, sampleId, invited, lang }: { storage:
       )}
 
       {(step === "writing" || step === "making" || step === "narrating") && (
-        <div className="working" role="status">
-          <span className="pulse" aria-hidden="true" />
+        <div className={`working ${styles.workshop}`} role="status">
           <p className="done">{step === "writing" ? t(R.writing) : step === "making" ? t(R.making) : t(R.narrating)}</p>
           <p className="count">{["writing", "making", "narrating"].indexOf(step) + 1} / 3</p>
+          <Workshop step={step} />
           <p className="hint">{t(R.wait)}</p>
         </div>
       )}
