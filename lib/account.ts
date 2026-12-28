@@ -1,6 +1,6 @@
 import { type User, GoogleAuthProvider, connectAuthEmulator, deleteUser, getAuth, onAuthStateChanged, reauthenticateWithPopup, signInWithPopup, signOut } from "firebase/auth";
 import { initializeApp } from "firebase/app";
-import { collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc } from "firebase/firestore/lite";
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, runTransaction, serverTimestamp, setDoc, updateDoc, writeBatch } from "firebase/firestore/lite";
 import { CHILD_IDS, type Child, NOTHING, type Progress, join, pack, phoneChild, phoneProgress, putOnPhone, setPhoneChild, unpack } from "./profiles";
 import { type SetupLanguage, cleanAnswers } from "./setup";
 
@@ -92,9 +92,15 @@ export async function decline(parent: Parent) {
  */
 export async function deleteEverything(parent: Parent) {
   if (Date.now() - signedInAt > 3 * 60_000) await reauthenticateWithPopup(parent, provider);
-  for (const { id } of await children(parent.uid)) await deleteDoc(childDoc(parent.uid, id));
-  await deleteDoc(parentDoc(parent.uid));
+  await deleteSaved(parent.uid);
   await deleteUser(parent);
+}
+
+/** Clears every child's place and the agreement in one step, so another phone can't save a child in between. */
+export function deleteSaved(uid: string, store = db) {
+  const all = writeBatch(store);
+  for (const id of CHILD_IDS) all.delete(doc(store, "parents", uid, "children", id));
+  return all.delete(doc(store, "parents", uid)).commit();
 }
 
 /** Deletes this child only. If another phone has already given their place to a new child, the key differs and nothing is deleted. */
