@@ -10,6 +10,7 @@ import { totalStars } from "@/lib/scores";
 import { QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, chosen, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf } from "@/lib/shelf";
 import { sampleTitle } from "@/lib/titles";
+import { LiteSwitch } from "../movement";
 import { currentLanguage, setLanguage, useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
@@ -279,6 +280,7 @@ export default function Parents() {
             : <button className={styles.link} disabled={busy} onClick={() => setDeleting("all")}>{t("Delete my account", "मेरा खाता मिटाएँ", "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ")}</button>}
         </>}
         </>}
+        <LiteSwitch />
         {!(parent && agreed === false) && privacy}
       </div>
     </main>

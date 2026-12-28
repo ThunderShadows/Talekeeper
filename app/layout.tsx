@@ -4,6 +4,7 @@ import "./globals.css";
 import { previewImage } from "./book-cover";
 import { KeepProfile } from "./keep-profile";
 import { PageLanguage } from "./language-button";
+import { MovementMode } from "./movement";
 import { Shell } from "./shell";
 
 const title = "TaleKeeper";
@@ -22,7 +23,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body><Shell />{children}<KeepProfile /><PageLanguage /></body>
+      <body><Shell />{children}<KeepProfile /><PageLanguage /><MovementMode /></body>
     </html>
   );
 }
