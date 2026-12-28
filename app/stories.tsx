@@ -7,6 +7,7 @@ import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, nextStory, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { AskGrandparent } from "./ask-grandparent";
+import { Features } from "./features";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
@@ -195,6 +196,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
+      {section === "home" && today && <Features today={today} />}
       {section === "progress" && <h2>{t("My progress", "मेरी प्रगति", "ನನ್ನ ಪ್ರಗತಿ")}</h2>}
       {section !== "books" && <Progress days={days} scores={parseScores(quiz)} t={t} />}
       {section === "progress" ? (
