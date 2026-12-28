@@ -5,7 +5,7 @@ import { countStep, countWrongLanguage } from "./limits";
 import { RejectedReply, SarvamError, errorKind, post, type Problem } from "./sarvam";
 import { type Wishes, bookWishes, cleanAnswers, readingPace } from "./setup";
 import { readJson, readJustSaved, writeJson } from "./store";
-import { LANGUAGES } from "./languages";
+import { LANGUAGES, translatorFor } from "./languages";
 import type { QuizQuestion } from "./story";
 import { transcriptFile, type Transcript } from "./transcribe";
 
@@ -96,6 +96,9 @@ function wanted({ length, style, age }: Wishes) {
     "- Call each character \"he\", \"she\" or \"it\" as the teller does, the same way on every page.",
     "- Split long sentences instead of joining events with \"and\", but keep what someone says in one sentence."].join("\n")}` : "";
 }
+
+/** Sindhi and others have more than one script, so the ones Mayura doesn't know are named with theirs. The rest keep the wording they were tested with. */
+const named = (code: string) => LANGUAGES[code].name + (translatorFor("en-IN", code) === "mayura:v1" ? "" : ` (${LANGUAGES[code].script.replace("_", " ")} script)`);
 
 export function instructions(language: string, wishes: Wishes = {}) {
   return `You turn a family member's spoken story into a picture-book text for children aged ${wishes.age ? AGES[wishes.age] : "5 to 8"}.
@@ -227,7 +230,7 @@ async function firstDraft(id: string, source: Transcript, language: string, wish
     reasoning_effort: "low", // Without reasoning, stories came back contradictory and less gentle.
     max_tokens: 32_000, // Some books ran out at 16,000 while the model was still thinking.
     messages: [
-      { role: "system", content: instructions(LANGUAGES[language].name, wishes) },
+      { role: "system", content: instructions(named(language), wishes) },
       { role: "user", content: `<transcript>\n${source.transcript}\n</transcript>` },
     ],
   }, timeout);
