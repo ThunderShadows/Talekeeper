@@ -75,3 +75,6 @@
   }
   .reading :is(.controls, .problem) { grid-column: 1 / -1; }
 }
+
+/* Nastaliq letters hang far below the line, so lines need more room. */
+.reading :is(h1, .page, #quiz-question, section button, #quiz-feedback):is(:lang(ur), :lang(ks)) { line-height: 2.1; }

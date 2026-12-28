@@ -15,7 +15,7 @@ export function LanguageGrid({ codes, chosen, onChoose }: { codes: string[]; cho
   useEffect(() => setPhone(navigator.languages.map((code) => code.toLowerCase().split("-")[0])), []);
 
   const wanted = plain(search.trim());
-  const found = codes.filter((code) => !wanted || [ownName(code), LANGUAGES[code]?.name ?? "", code].some((name) => plain(name).includes(wanted)));
+  const found = codes.filter((code) => !wanted || [ownName(code), LANGUAGES[code]?.name ?? "", LANGUAGES[code]?.also ?? "", code].some((name) => plain(name).includes(wanted)));
   const usual = (code: string) => code === language || phone.includes(code.split("-")[0]) || (phone.includes("or") && code === "od-IN");
   const long = codes.length > 6;
   const first = long && !wanted ? found.filter(usual) : [];
