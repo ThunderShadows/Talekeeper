@@ -169,14 +169,19 @@ button:focus-visible, a:focus-visible, .button:focus-within { outline: 4px solid
 .how summary { gap: .5rem; }
 .badge { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 1rem; background: #fff1cf; color: var(--green); }
 .about { margin: 0 0 1rem; color: var(--muted); font-weight: 700; text-align: center; text-wrap: balance; }
-.welcome { position: relative; margin-bottom: 1rem; padding: .8rem 1rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
-.welcome h2 { margin: 0 2.5rem 0 0; font-size: 1.2rem; }
-.welcome .about { margin: .2rem 0 .6rem; font-size: 1rem; text-align: start; }
-/* One button per line, so long Kannada labels fit. */
+.hello { display: flex; align-items: center; justify-content: center; gap: .7rem; margin-bottom: .8rem; }
+.hello .about { margin: 0; text-align: start; }
+.fire { margin: 1rem 0 0; line-height: 0; }
+.welcome { position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .7rem; align-items: center; margin-bottom: 1rem; padding: .7rem .9rem; background: #fff0ce; border: 1px solid var(--line); border-radius: 1.4rem; }
+.welcome h2 { margin: 0 2.2rem 0 0; font-size: 1.15rem; line-height: 1.25; }
+.welcome > :is(.filters, .actions) { grid-column: 1 / -1; }
+.welcome > span { grid-row: span 2; }
+.welcome .about { margin: .2rem 0 0; font-size: 1rem; line-height: 1.35; text-align: start; }
+/* Side by side where both labels fit. */
 .welcome .actions { margin: 0; gap: .6rem; flex-wrap: wrap; }
-.welcome .actions .pill { flex: 1 1 100%; min-height: 48px; font-size: 1.125rem; text-align: center; }
+.welcome .actions .pill { flex: 1 1 8.5rem; min-height: 48px; padding: .5rem .8rem; font-size: 1.05rem; text-align: center; }
 @media (min-width: 44rem) { .welcome .actions .pill { flex: 0 1 20rem; } }
-.welcome .filters { margin-bottom: .7rem; }
+.welcome .filters { margin-block: .6rem; }
 .welcome .filters button { min-height: 48px; min-width: 48px; }
 .welcome .close { position: absolute; top: .4rem; right: .4rem; width: 48px; height: 48px; border: 0; background: none; color: inherit; font: 400 2rem/1 Nunito, sans-serif; cursor: pointer; }
 .milestone { margin-top: 1.25rem; padding: 2rem 1rem; background: #fff0ce; border-radius: 1.4rem; text-align: center; }
