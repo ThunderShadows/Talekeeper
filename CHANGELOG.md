@@ -1,6 +1,7 @@
 # Changelog
 
 ## 28 Dec 2026
+- **Added:** fonts for every script, and a right-to-left layout for Urdu and Kashmiri (#236).
 - **Added:** a language picker that shows each language in its own script, can be searched, and suggests the phone's own languages (#236).
 - **Changed:** Saaras v4 hears spoken quiz answers, in any of the 23 languages. Dictate is the backup (#236).
 - **Added:** any story can be read in 23 languages, up from 11. Sarvam Translate does the 12 that Mayura doesn't know. Where Bulbul has no voice yet, the reader says "Listening coming soon" (#236).
