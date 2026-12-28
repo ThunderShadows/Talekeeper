@@ -122,7 +122,7 @@ After that, every merge to `main` deploys by itself. Without a Blob store, sampl
 
 ## Privacy
 
-- **No account is needed.** The streak, stars, quiz results and family shelf stay in the phone's browser, and clearing the browser removes them. Optional Google sign-in for parents is ready, opening after a child-data privacy review. Until then the button on the parents page is only for testing, with a made-up name. If a parent signs in and agrees, their child's reading and results are also saved online. The [privacy page](https://talekeeper-theta.vercel.app/privacy) says exactly what.
+- **No account is needed.** The streak, stars, quiz results and family shelf stay in the phone's browser, and clearing the browser removes them. A parent can choose to sign in with Google, so the reading follows their child to another phone. If they agree, we save the child's nickname, age group, preferred languages and reading online. The parents page shows all of it, and can delete it straight away. Children and grandparents never sign in. The [privacy page](https://talekeeper-theta.vercel.app/privacy) says exactly what.
 - **The recording is deleted** as soon as its words are written down. If that step fails, or the family leaves without saving or discarding the book, what's left is deleted from Vercel Blob after about a day, when someone next uploads a story. Each upload clears up to 50 of these, so a backlog can take a few. A saved story keeps its text, narration and the written-down words.
 - **Anyone with a story's link can open it,** so share links only with family.
 - **The Sarvam key stays on the server.** Daily limits on new stories reduce spending, but they don't check your Sarvam balance, so keep an eye on it if you share a public link.

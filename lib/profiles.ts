@@ -1,14 +1,14 @@
 import { type ReadingDays, loadReading, parseReading } from "./reading";
 import { type Result, type Scores, loadScores, parseScores } from "./scores";
-import { type Answers, cleanAnswers, loadSetup, parseSetup, saveSetup } from "./setup";
+import { type Answers, type SetupLanguage, cleanAnswers, isSetupLanguage, loadSetup, parseSetup, saveSetup } from "./setup";
 
-/** Links to sign-in from the app. While false, /parents still opens for anyone who types the address, for testing. */
-export const ACCOUNTS_LIVE = false;
+/** Offers parents Google sign-in on /parents. Set to false to hide it. The rest of the page works without it. */
+export const ACCOUNTS_LIVE = true;
 
-/** What a phone knows about a child: the days they read, their story checks, and what a parent chose in setup. */
+/** What a phone knows about a child: the days they read, their story checks, and what a parent chose in setup. The choices never go online. */
 export type Progress = { days: ReadingDays; results: Scores; likes: Answers };
-/** `key` is random. A new child can take a deleted child's id, so phones check the key too. */
-export type Child = { id: string; key: string; name: string; age?: string; progress: Progress };
+/** `saved` is the text held online. `key` is random. A new child can take a deleted child's id, so phones check the key too. */
+export type Child = { id: string; key: string; name: string; age?: string; languages: SetupLanguage[]; progress: Progress; saved: string };
 export const CHILD_IDS = ["1", "2", "3", "4", "5", "6"];
 
 const KEY = "talekeeper-child";
@@ -39,12 +39,18 @@ export function putOnPhone({ days, results, likes }: Progress) {
 }
 export const NOTHING: Progress = { days: {}, results: {}, likes: {} };
 
-/** Reads what was saved online. Damaged parts are left out. */
-export function parseProgress(saved: unknown): Progress {
+/** Everything saved online about a child's reading, and their languages. Story choices are left out on purpose. */
+export const pack = ({ days, results }: Progress, languages: SetupLanguage[]) => JSON.stringify({ days, results, languages });
+
+/** Reads what was saved online. Damaged parts are left out, and so are the story choices that older profiles held. */
+export function unpack(saved: unknown): { progress: Progress; languages: SetupLanguage[] } {
   try {
-    const { days, results, likes } = JSON.parse(String(saved)) ?? {};
-    return { days: parseReading(JSON.stringify(days ?? {})), results: parseScores(JSON.stringify(results ?? {})), likes: cleanAnswers(likes) };
-  } catch { return NOTHING; }
+    const { days, results, languages } = JSON.parse(String(saved)) ?? {};
+    return {
+      progress: { days: parseReading(JSON.stringify(days ?? {})), results: parseScores(JSON.stringify(results ?? {})), likes: {} },
+      languages: [...new Set((Array.isArray(languages) ? languages : []).filter(isSetupLanguage))],
+    };
+  } catch { return { progress: NOTHING, languages: [] }; }
 }
 
 /** Joins two phones' progress for the same child. Doing it twice changes nothing. `online` holds the earlier first tries. */

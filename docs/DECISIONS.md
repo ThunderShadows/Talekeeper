@@ -184,3 +184,11 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Why:** Nobody has checked India's data protection law (DPDP) for children's data yet.
 - **Agreed by:** Sumanth: "keep ACCOUNTS_LIVE off and keep the "use a made-up name" notice on /parents. Google sign-in stays test-only." In the demo and docs, sign-in is described as "ready, opening after a child-data privacy review".
 - **Link:** [#210](https://github.com/ThunderShadows/Talekeeper/pull/210)
+
+## 23. Parent sign-in is live, with a smaller profile
+- **When:** 28 Dec 2026, IST
+- **Decision:** Parents can sign in with Google for the hackathon, without waiting for a privacy review. This replaces decision 22, and the made-up children limit in decision 20.
+- **What's saved:** A child's nickname, age band, preferred languages and reading. No full name, photo, school or birthday. Story choices from setup now stay on the phone. A parent ticks a box before anything is saved, sees all of it on the parents page, and can delete it straight away.
+- **Known limit:** Nobody has checked this against India's data protection law (DPDP). The tick box is a parent's word that they are the parent.
+- **Agreed by:** Sumanth: "sign-in stays live for the hackathon, no privacy-review gate. Turn ACCOUNTS_LIVE on and remove the "made-up name" notice".
+- **Link:** [#228](https://github.com/ThunderShadows/Talekeeper/issues/228)

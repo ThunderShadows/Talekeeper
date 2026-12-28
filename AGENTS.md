@@ -149,7 +149,7 @@ General:
 5. **Deployable to a free live link** that works on a phone with no login. Ask the humans before creating any account or anything that could cost money.
 6. **Mobile-first**, large tap targets, voice-first for grandparents, clear states for recording, processing and errors, in simple language.
 7. **Voice cloning only with the speaker's clear consent**, and only if the humans approve it.
-8. **Children's content:** keep stories gentle and age-appropriate; don't collect personal data from children beyond a first name or nickname. A signed-in parent who agrees may also save the child's age band and reading results (decision 20). Until someone has checked India's data protection law (DPDP), use made-up children only.
+8. **Children's content:** keep stories gentle and age-appropriate; don't collect personal data from children beyond a nickname. A signed-in parent who agrees may also save the child's age band, preferred languages and reading results (decisions 20 and 23). Never a full name, photo, school or birthday.
 9. **No architecture is prescribed.** Choose a simple stack you can ship in 5 days and deploy for free. Write a short **"Decisions"** note in the README explaining the choice and how to run and deploy it.
 
 ---

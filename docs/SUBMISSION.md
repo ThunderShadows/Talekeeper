@@ -59,7 +59,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 ## Known limits
 
-- The streak, stars and shelf stay on one phone. Clearing the browser removes them. An optional Google sign-in for parents can keep a child's reading and stars, but it's still being tested, with made-up names only.
+- The streak, stars and shelf stay on one phone. Clearing the browser removes them, unless a parent has signed in with Google and saved the child's reading. The shelf is never saved online.
 - Anyone with a story's link can open it.
 - New stories are limited to 30 a day in total and 5 a day per phone.
 - We haven't tested on a real iPhone. The main steps work in Safari's engine on a Mac ([results](../tests/SAFARI.md)).
@@ -94,7 +94,6 @@ Checked on `main` at 1e5d785, after #225 (#38). Repeat it if the app changes aga
 - [ ] Read the instructions on Discord, and match the format and length they ask for.
 - [ ] Add the demo video link and the team name.
 - [ ] Run the smoke test on the live link, and open it on a phone.
-- [ ] **If parent sign-in opens to real families** (decision 20 says made-up names only for now): update "no login", "Known limits" and the README's privacy section. Reading, recording and making a book must still work without it.
 - [ ] Update "Known limits" if an iPhone has been tested.
 - [ ] Check every number above against its linked results.
 - [ ] Check the README's setup steps still work from a fresh copy.

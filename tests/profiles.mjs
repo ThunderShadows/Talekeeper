@@ -5,7 +5,7 @@ import { registerHooks } from "node:module";
 import test from "node:test";
 
 registerHooks({ resolve: (name, context, next) => next(name.startsWith("./") && context.parentURL?.endsWith(".ts") ? name + ".ts" : name, context) });
-const { NOTHING, join, parseProgress, phoneChild, phoneProgress, putOnPhone, setPhoneChild } = await import("../lib/profiles.ts");
+const { NOTHING, join, pack, unpack, phoneChild, phoneProgress, putOnPhone, setPhoneChild } = await import("../lib/profiles.ts");
 
 const saved = new Map();
 globalThis.localStorage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) };
@@ -38,14 +38,20 @@ test("switching child replaces the reading but keeps the shelf and menu language
 });
 
 test("damaged profiles and links are harmless", () => {
-  for (const bad of [undefined, "", "{", "null", "7", '{"days":5,"results":[1],"likes":"x"}']) assert.deepEqual(parseProgress(bad), NOTHING, String(bad));
-  assert.deepEqual(parseProgress(JSON.stringify(phone)), phone);
+  for (const bad of [undefined, "", "{", "null", "7", '{"days":5,"results":[1],"languages":["xx",7]}']) assert.deepEqual(unpack(bad), { progress: NOTHING, languages: [] }, String(bad));
   setPhoneChild({ parent: "p", id: "2", key: "k" });
   assert.deepEqual(phoneChild(), { parent: "p", id: "2", key: "k" });
   saved.set("talekeeper-child", '{"parent":"p","id":"99","key":"k"}');
   assert.equal(phoneChild(), null);
   setPhoneChild(null);
   assert.equal(phoneChild(), null);
+});
+
+test("only the reading and the languages go online, never the story choices", () => {
+  const online = pack(phone, ["kn-IN", "en-IN"]);
+  assert.deepEqual(Object.keys(JSON.parse(online)), ["days", "results", "languages"]);
+  assert.deepEqual(unpack(online), { progress: { ...phone, likes: {} }, languages: ["kn-IN", "en-IN"] });
+  assert.deepEqual(unpack(JSON.stringify(phone)).progress.likes, {}, "an older profile's choices are dropped");
 });
 
 test("the database lets a parent reach only their own children, after agreeing", { skip: !process.env.FIRESTORE_EMULATOR_HOST && "needs the Firebase emulator" }, async () => {

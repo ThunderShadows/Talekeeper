@@ -1,6 +1,7 @@
 # Changelog
 
 ## 28 Dec 2026
+- **Added:** parents can sign in with Google to keep a child's reading. The parents page shows everything saved, and deletes it straight away. Story choices now stay on the phone (#228).
 - **Added:** the same header and four tabs on every main screen: Today, Shelf, Tell a story and Parents. Back returns to where a book was opened (#196, #222).
 - **Added:** the app asks before leaving a recording or book that isn't saved (#196).
 - **Added:** "Next story" after the story check, ways on from empty shelves, and a proper page for a wrong link (#197).
