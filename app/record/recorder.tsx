@@ -10,7 +10,7 @@ import { Icon } from "../ui-icon";
 import { AskGrandparent } from "../ask-grandparent";
 import { ShareStory } from "../share-story";
 import { LIMITS, PROBLEMS, R } from "@/lib/record-words";
-import { SETUP_LANGUAGES, type SetupLanguage, type Words, bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
+import { type Words, bookWishes, isSetupLanguage, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { toldBy as toldByWords } from "@/lib/words";
 import { setLanguage, useLanguage } from "../use-language";
 import { useKeepStory } from "./keep-story";
@@ -35,11 +35,11 @@ function fileSeconds(url: string) {
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-export function Recorder({ storage, limit, sampleId, invited, lang }: { storage: StorageMode; limit: Limit | null; sampleId?: string; invited: boolean; lang?: string }) {
+export function Recorder({ storage, limit, sampleId, invited, lang }: { storage: StorageMode; limit: Limit | null; sampleId?: string; invited: boolean; lang?: string | string[] }) {
   const router = useRouter();
   const { t } = useLanguage();
   // Only when the link opens. After that, the language button decides.
-  useEffect(() => { if (invited && lang && lang in SETUP_LANGUAGES) setLanguage(lang as SetupLanguage); }, []);
+  useEffect(() => { if (invited && isSetupLanguage(lang)) setLanguage(lang); }, []);
   const [reached, setReached] = useState<Limit | null>(null);
   const [step, setStep] = useState<Step>("ready");
   const [problem, setProblem] = useState<Words | null>(null);
