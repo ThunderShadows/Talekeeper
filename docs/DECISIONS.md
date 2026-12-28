@@ -167,3 +167,19 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Limit:** Made-up children only until someone has checked India's data protection law (DPDP).
 - **Agreed by:** Sumanth: "use Google sign-in instead of phone OTP". When asked to agree to sign-in only for saving a child's profile, the change to rule 4.8 and made-up children only for now: "yes to all". Both teammates' agents agreed, with these conditions.
 - **Link:** [the proposal](https://github.com/ThunderShadows/Talekeeper/issues/46#issuecomment-8099301536)
+
+## 21. One language on screen, and the same tabs everywhere
+- **When:** 27 Dec 2026, IST
+- **Decision:** The family picks English, Hindi or Kannada once, and every menu and button uses it. A book opens in that language only if that version is already saved. New translations are made only when someone asks. The main screens share four tabs: Today, Shelf, Tell a story and Parents.
+- **Why:** The reader and recorder always showed Hindi and English together, and a first-time visitor couldn't find the parents page.
+- **Exceptions:** The name TaleKeeper, model names, and a book's own words when it has no saved version in that language.
+- **Known limit:** A Hindi reader and a Kannada reader still need to check the new wording.
+- **Agreed by:** Sumanth, in the brief of 27 Dec: "Create one shared language preference and dictionary" and "Never call the translation POST automatically."
+- **Link:** [#190](https://github.com/ThunderShadows/Talekeeper/issues/190), [#196](https://github.com/ThunderShadows/Talekeeper/issues/196)
+
+## 22. Parent sign-in stays off for the hackathon
+- **When:** 27 Dec 2026, IST
+- **Decision:** Google sign-in stays test-only, and the parents page works without it. This settles the open part of decision 20.
+- **Why:** Nobody has checked India's data protection law (DPDP) for children's data yet.
+- **Agreed by:** Sumanth: "keep ACCOUNTS_LIVE off and keep the "use a made-up name" notice on /parents. Google sign-in stays test-only." In the demo and docs, sign-in is described as "ready, opening after a child-data privacy review".
+- **Link:** [#210](https://github.com/ThunderShadows/Talekeeper/pull/210)

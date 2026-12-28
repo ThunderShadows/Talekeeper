@@ -1,6 +1,21 @@
 # Changelog
 
+## 28 Dec 2026
+- **Added:** the same header and four tabs on every main screen: Today, Shelf, Tell a story and Parents. Back returns to where a book was opened (#196, #222).
+- **Added:** the app asks before leaving a recording or book that isn't saved (#196).
+- **Added:** "Next story" after the story check, ways on from empty shelves, and a proper page for a wrong link (#197).
+- **Changed:** a shared story uses the title and language being read. WhatsApp previews can show its cover (#193).
+- **Added:** ask a grandparent for a story on WhatsApp. The link opens a simple recorder, with no sign-in (#198).
+- **Added:** "How Sarvam made this book" lists the Sarvam models each book used (#200).
+- **Added:** the sentence being read aloud is highlighted (#201).
+- **Added:** gentle page turns and stars, for phones that allow motion, and a line on Home about TaleKeeper (#203).
+- **Fixed:** the teller's name follows the chosen language, and Back to Shelf keeps the chosen filter (#224).
+
 ## 27 Dec 2026
+- **Changed:** one language choice for the whole app: English, Hindi or Kannada. Home, the reader, story check, recorder and parents page show only that language (#190, #191, #192).
+- **Added:** a book opens in the chosen language if that version is already saved (#194).
+- **Added:** a parents page that works without signing in, a way into setup, and a first-visit card on Home (#195).
+- **Changed:** the privacy page explains the optional parent sign-in (#185).
 - **Added:** stars for the story check, 2 for a right answer and 1 for trying. At 6 stars, a child picks tomorrow's story (#166).
 - **Changed:** two questions after each story instead of three (#165).
 - **Added:** a cover picture for every book, credited in the reader (#132).
