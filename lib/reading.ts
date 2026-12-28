@@ -107,3 +107,6 @@ export function readingStreak(days: ReadingDays, today: string) {
 
 /** How many different stories have been finished. */
 export const storiesFinished = (days: ReadingDays) => new Set(Object.values(days).flat()).size;
+
+/** How big the streak's flame is: 0 to start, 1 from 3 days and 2 from 7. */
+export const flameSize = (streak: number) => (streak >= 7 ? 2 : streak >= 3 ? 1 : 0);

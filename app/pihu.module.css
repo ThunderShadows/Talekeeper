@@ -1,0 +1,38 @@
+.pihu { display: inline-block; flex: none; line-height: 0; }
+.pihu svg { overflow: visible; }
+.pihu g, .pihu path, .pihu circle { transform-box: view-box; }
+.body { transform-origin: 33px 58px; }
+.head { transform-origin: 42px 32px; }
+.wing { transform-origin: 32px 38px; }
+.eye { transform-origin: 47px 21px; }
+
+/* Poses. These hold still, so they also work with less motion. */
+[data-mood="listening"] .head { transform: rotate(9deg); }
+[data-mood="cheering"] .wing { transform: rotate(16deg); }
+
+.flame { display: inline-block; flex: none; transform-origin: 50% 95%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wobble { transform-origin: 50% 90%; animation: wobble 0.6s ease-in-out; }
+  [data-mood="happy"] .wing { animation: flap 0.28s ease-in-out 4 alternate; }
+  [data-mood="cheering"] .wing { animation: flap 0.2s ease-in-out 6 alternate; }
+  [data-mood="cheering"] .body { animation: hop 0.45s ease-out 3; }
+  [data-mood="listening"] .head { animation: tilt 0.3s ease-out; }
+  .extra { animation: fade 0.4s ease-out; }
+
+  /* Loops stop on phones that need less movement. */
+  :global(html:not([data-lite])) [data-mood="idle"] .body { animation: breathe 3.6s ease-in-out infinite alternate; }
+  :global(html:not([data-lite])) .eye { animation: blink 4.5s linear infinite; }
+  :global(html:not([data-lite])) .flame { animation: flicker 1.3s ease-in-out infinite alternate; }
+  :global(html:not([data-lite])) .breathing img { animation: scene 6s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .extra { animation: fade 0.12s ease-out; } }
+@keyframes wobble { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+@keyframes flap { to { transform: rotate(32deg); } }
+@keyframes hop { 40% { transform: translateY(-5px); } }
+@keyframes tilt { from { transform: none; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes breathe { to { transform: scale(1.02, 1.035); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+@keyframes flicker { to { transform: scale(0.95, 1.07) rotate(1.5deg); } }
+@keyframes scene { to { transform: scale(1.025); } }
