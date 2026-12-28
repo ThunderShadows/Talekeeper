@@ -3,13 +3,14 @@ import { BlobNotFoundError, head, put } from "@vercel/blob";
 import { rename, writeFile } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { expired } from "./clean-up";
+import { LANGUAGES } from "./languages";
 import { SarvamError, request, type Problem } from "./sarvam";
 import { storageMode } from "./storage-mode";
 import { readJson, readStored, updateJson, writeJson } from "./store";
 import type { StoryPage } from "./story";
 import { checkStorybook, type Draft } from "./storybook";
 
-// Bulbul personas can speak any supported language. Prefer local storytellers where available.
+// Bulbul v4 Flash speaks these 11 languages. On 28 Dec 2026 it refused the other 12, or asked for beta access. Prefer local storytellers where available.
 const voices: Record<string, string> = {
   "hi-IN": "roopa_hi_narration", "en-IN": "shubh_en_narration_gentle",
   "ta-IN": "gokul_ta_narration", "te-IN": "kavitha_te_narration",
@@ -56,9 +57,10 @@ function checkMp3(audio: Buffer) {
 export async function narratePage(draft: Draft, index: number): Promise<StoryPage> {
   const { id, language, pages } = draft;
   const text = pages[index]?.text;
-  if (!/^[a-f0-9]{32}$/.test(id) || !Object.hasOwn(voices, language) || !text?.trim() || text.length > 2500) {
+  if (!/^[a-f0-9]{32}$/.test(id) || !Object.hasOwn(LANGUAGES, language) || !text?.trim() || text.length > 2500) {
     throw new Error("Invalid narration page");
   }
+  if (!Object.hasOwn(voices, language)) return { text, audio: "" }; // The reader says that listening is coming soon.
   const body = {
     model: "bulbul:v4-flash", text, language_code: language, speaker: voices[language],
     pace: draft.pace ?? 0.9, output_audio_codec: "mp3", output_audio_bitrate: "64k",

@@ -1,13 +1,13 @@
-/** Every language Sarvam hears and writes: the 22 scheduled Indian languages, and English. `script` is what Sarvam Translate really returns. */
-export const LANGUAGES: Record<string, { name: string; own: string; script: string }> = {
+/** Every language Sarvam hears and writes: the 22 scheduled Indian languages, and English. `script` is what Sarvam Translate really returns, and `also` is another common name, for searching. */
+export const LANGUAGES: Record<string, { name: string; own: string; script: string; also?: string }> = {
   "hi-IN": { name: "Hindi", own: "हिन्दी", script: "Devanagari" },
   "en-IN": { name: "English", own: "English", script: "Latin" },
-  "bn-IN": { name: "Bengali", own: "বাংলা", script: "Bengali" },
+  "bn-IN": { name: "Bengali", own: "বাংলা", script: "Bengali", also: "Bangla" },
   "gu-IN": { name: "Gujarati", own: "ગુજરાતી", script: "Gujarati" },
   "kn-IN": { name: "Kannada", own: "ಕನ್ನಡ", script: "Kannada" },
   "ml-IN": { name: "Malayalam", own: "മലയാളം", script: "Malayalam" },
   "mr-IN": { name: "Marathi", own: "मराठी", script: "Devanagari" },
-  "od-IN": { name: "Odia", own: "ଓଡ଼ିଆ", script: "Oriya" },
+  "od-IN": { name: "Odia", own: "ଓଡ଼ିଆ", script: "Oriya", also: "Oriya" },
   "pa-IN": { name: "Punjabi", own: "ਪੰਜਾਬੀ", script: "Gurmukhi" },
   "ta-IN": { name: "Tamil", own: "தமிழ்", script: "Tamil" },
   "te-IN": { name: "Telugu", own: "తెలుగు", script: "Telugu" },
@@ -18,7 +18,7 @@ export const LANGUAGES: Record<string, { name: string; own: string; script: stri
   "kok-IN": { name: "Konkani", own: "कोंकणी", script: "Devanagari" },
   "ks-IN": { name: "Kashmiri", own: "کٲشُر", script: "Arabic" },
   "mai-IN": { name: "Maithili", own: "मैथिली", script: "Devanagari" },
-  "mni-IN": { name: "Manipuri", own: "ꯃꯤꯇꯩꯂꯣꯟ", script: "Meetei_Mayek" },
+  "mni-IN": { name: "Manipuri", own: "ꯃꯤꯇꯩꯂꯣꯟ", script: "Meetei_Mayek", also: "Meitei Meetei" },
   "ne-IN": { name: "Nepali", own: "नेपाली", script: "Devanagari" },
   "sa-IN": { name: "Sanskrit", own: "संस्कृतम्", script: "Devanagari" },
   "sat-IN": { name: "Santali", own: "ᱥᱟᱱᱛᱟᱲᱤ", script: "Ol_Chiki" },

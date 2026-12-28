@@ -29,7 +29,7 @@ const shapes = {
 
 export function Icon({ name, size = 24 }: { name: keyof typeof shapes; size?: number }) {
   return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none"
+    <svg aria-hidden="true" className={name === "back" || name === "next" ? "turns" : undefined} width={size} height={size} viewBox="0 0 24 24" fill="none"
       stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       {shapes[name]}
     </svg>

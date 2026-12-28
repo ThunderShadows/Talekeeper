@@ -7,16 +7,17 @@ import { ACCOUNTS_LIVE, CHILD_IDS, type Child, NOTHING, type Progress, phoneChil
 import { parentView } from "@/lib/parent-view";
 import { indianDate, readingStreak } from "@/lib/reading";
 import { totalStars } from "@/lib/scores";
-import { QUESTIONS, SETUP_LANGUAGES, type Setup, type SetupLanguage, chosen, loadSetup, parseSetup } from "@/lib/setup";
+import { LANGUAGES, ownName } from "@/lib/languages";
+import { QUESTIONS, type Setup, type SetupLanguage, chosen, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf } from "@/lib/shelf";
 import { sampleTitle } from "@/lib/titles";
+import { LanguageGrid } from "../language-grid";
 import { currentLanguage, setLanguage, useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
 type Account = typeof import("@/lib/account");
 const AGES = QUESTIONS[0].choices;
 const GENRE_NAMES = QUESTIONS[1].choices;
-const LANGUAGES = Object.entries(SETUP_LANGUAGES) as [SetupLanguage, string][];
 
 /** What this phone knows about its child, a way into setup, and an optional sign-in to keep the reading across phones. */
 export default function Parents() {
@@ -154,8 +155,8 @@ export default function Parents() {
       detail: t("Notices names and details", "नाम और छोटी बातें ध्यान में रखते हैं", "ಹೆಸರು ಮತ್ತು ವಿವರಗಳನ್ನು ಗಮನಿಸುತ್ತಾರೆ"),
       feeling: t("Understands how characters feel", "पात्रों की भावनाएँ समझते हैं", "ಪಾತ್ರಗಳ ಭಾವನೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಾರೆ"),
     };
-    const genre = GENRE_NAMES.find(({ value }) => value === often)?.label[language];
-    const lines = [...strong.map((kind) => says[kind]), ...(genre ? [t("Often reads: ", "अक्सर पढ़ते हैं: ", "ಹೆಚ್ಚಾಗಿ ಓದುವುದು: ") + genre] : [])];
+    const genre = GENRE_NAMES.find(({ value }) => value === often)?.label;
+    const lines = [...strong.map((kind) => says[kind]), ...(genre ? [t("Often reads: ", "अक्सर पढ़ते हैं: ", "ಹೆಚ್ಚಾಗಿ ಓದುವುದು: ") + t(genre)] : [])];
     return (
       <>
         <p>{t("Stories finished", "पूरी कहानियाँ", "ಓದಿದ ಕಥೆಗಳು")}: {finished} · {t("Days read", "पढ़ने के दिन", "ಓದಿದ ದಿನಗಳು")}: {days} · ★ {stars}{streak > 0 && <> · {t(streak === 1 ? "1 day in a row" : `${streak} days in a row`, `${streak} दिन लगातार`, `ಸತತ ${streak} ದಿನ`)}</>}</p>
@@ -175,11 +176,12 @@ export default function Parents() {
     });
     const answers = Object.values(results).flatMap(({ asked }) => asked);
     const right = answers.filter(({ first }) => first).length;
+    const band = AGES.find(({ value }) => value === age);
     const none = t("nothing yet", "अभी कुछ नहीं", "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ");
     const rows = [
       [t("Nickname", "उपनाम", "ಅಡ್ಡಹೆಸರು"), name],
-      [t("Age group", "आयु वर्ग", "ವಯಸ್ಸಿನ ಗುಂಪು"), AGES.find(({ value }) => value === age)?.label[language] ?? none],
-      [t("Languages", "भाषाएँ", "ಭಾಷೆಗಳು"), languages.map((one) => SETUP_LANGUAGES[one]).join(", ") || none],
+      [t("Age group", "आयु वर्ग", "ವಯಸ್ಸಿನ ಗುಂಪು"), band ? t(band.label) : none],
+      [t("Languages", "भाषाएँ", "ಭಾಷೆಗಳು"), languages.map((one) => ownName(one)).join(", ") || none],
       [t("Days read", "पढ़ने के दिन", "ಓದಿದ ದಿನಗಳು"), Object.keys(days).filter((day) => days[day].length).sort().map((day) => new Date(`${day}T00:00Z`).toLocaleDateString(language, { day: "numeric", month: "short", timeZone: "UTC" })).join(", ") || none],
       [t("Books read", "पढ़ी गई किताबें", "ಓದಿದ ಪುಸ್ತಕಗಳು"), books.join(", ") || none],
       [t("Stars", "सितारे", "ನಕ್ಷತ್ರಗಳು"), `★ ${totalStars(results)}`],
@@ -209,7 +211,7 @@ export default function Parents() {
         <section className={styles.confirm}>
           <strong>{phone?.setup.nickname || t("On this phone", "इस फ़ोन पर", "ಈ ಫೋನ್‌ನಲ್ಲಿ")}</strong>
           {phone && !linked && about(phone.progress)}
-          <p>{t("Chosen for your child", "बच्चे के लिए चुना गया", "ಮಗುವಿಗಾಗಿ ಆರಿಸಿದ್ದು")}: {(phone && chosen(phone.setup, language).join(" · ")) || t("nothing yet", "अभी कुछ नहीं", "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ")}</p>
+          <p>{t("Chosen for your child", "बच्चे के लिए चुना गया", "ಮಗುವಿಗಾಗಿ ಆರಿಸಿದ್ದು")}: {(phone && chosen(phone.setup).map((one) => t(one)).join(" · ")) || t("nothing yet", "अभी कुछ नहीं", "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ")}</p>
           <Link className="button" href="/setup?from=parents">{phone?.setup.finished ? t("Change these choices", "ये पसंद बदलें", "ಈ ಆಯ್ಕೆಗಳನ್ನು ಬದಲಿಸಿ") : t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
           <Link className="button quiet" href="/">{t("Go to today's story", "आज की कहानी पर जाएँ", "ಇಂದಿನ ಕಥೆಗೆ ಹೋಗಿ")}</Link>
           <p className={styles.privacy}>{phone && phoneChild()
@@ -263,11 +265,11 @@ export default function Parents() {
                 <input value={name} maxLength={30} required autoComplete="off" onChange={(event) => setName(event.target.value)} />
               </label>
               <div className={`${styles.tiles} ${styles.three}`}>
-                {AGES.map(({ value, label }) => <button key={value} type="button" aria-pressed={age === value} onClick={() => setAge(value)}>{label[language]}</button>)}
+                {AGES.map(({ value, label }) => <button key={value} type="button" aria-pressed={age === value} onClick={() => setAge(value)}>{t(label)}</button>)}
               </div>
               <p id="languages">{t("Which languages do they like?", "उन्हें कौन सी भाषाएँ पसंद हैं?", "ಅವರಿಗೆ ಯಾವ ಭಾಷೆಗಳು ಇಷ್ಟ?")}</p>
-              <div className={`${styles.tiles} ${styles.three}`} role="group" aria-labelledby="languages">
-                {LANGUAGES.map(([value, label]) => <button key={value} type="button" lang={value} aria-pressed={languages.includes(value)} onClick={() => setLanguages(languages.includes(value) ? languages.filter((one) => one !== value) : [...languages, value])}>{label}</button>)}
+              <div role="group" aria-labelledby="languages">
+                <LanguageGrid codes={Object.keys(LANGUAGES)} chosen={languages} onChoose={(code) => setLanguages(languages.includes(code) ? languages.filter((one) => one !== code) : [...languages, code])} />
               </div>
               <p className={styles.privacy}>{used ? t("This phone will start fresh for this child.", "इस बच्चे के लिए यह फ़ोन नई शुरुआत करेगा।", "ಈ ಮಗುವಿಗಾಗಿ ಈ ಫೋನ್ ಹೊಸದಾಗಿ ಆರಂಭಿಸುತ್ತದೆ.") : t("The reading already on this phone will be saved for this child.", "इस फ़ोन पर अब तक की पढ़ाई इस बच्चे के लिए सेव होगी।", "ಈ ಫೋನ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವ ಓದು ಈ ಮಗುವಿಗಾಗಿ ಉಳಿಯುತ್ತದೆ.")}</p>
               <button className="button" disabled={busy || !name.trim()}>{t("Save this child", "इस बच्चे को सेव करें", "ಈ ಮಗುವನ್ನು ಉಳಿಸಿ")}</button>

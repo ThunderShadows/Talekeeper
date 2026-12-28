@@ -16,7 +16,7 @@ export function HowMade({ made: { heard, sample, checked, teller }, translator, 
     checked && ["Sarvam 105B", W.compared],
     translator && [translator === "mayura:v1" ? "Mayura" : "Sarvam Translate", W.mayura],
     voice && ["Bulbul v4 Flash", W.bulbul],
-    quiz && ["Dictate", W.dictate],
+    quiz && ["Saaras v4", W.hearsAnswers],
   ].filter((step) => !!step) as [string, typeof W.bulbul][];
   return (
     <div className="how">

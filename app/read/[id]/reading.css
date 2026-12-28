@@ -6,7 +6,6 @@
 .reading h1:focus { outline: none; }
 .reading .reader[inert] .page, .reading h1[aria-busy="true"] { opacity: 0.3; }
 .reading .languages summary { width: fit-content; min-height: 48px; margin-inline: auto; padding: 0.4rem 1.1rem; }
-.reading .languages .button { min-height: 48px; }
 /* A finger can turn the page. Up and down still scrolls. */
 .reading .leaf { position: relative; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
 .reading figure { overflow: hidden; border-radius: 1.25rem 1.25rem 0 0; }
@@ -72,12 +71,16 @@
 @media (min-width: 50rem) {
   .reading { padding-top: 0.75rem; }
   .reading .spread:has(.leaf) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin-top: 1.5rem; }
-  .reading figure { border-radius: 1.5rem 0 0 1.5rem; overflow: hidden; box-shadow: 0 4px #f9ebdb, 0 6px #e9d9c5; }
+  .reading figure { border-start-start-radius: 1.5rem; border-end-start-radius: 1.5rem; border-start-end-radius: 0; border-end-end-radius: 0; overflow: hidden; box-shadow: 0 4px #f9ebdb, 0 6px #e9d9c5; }
   .reading figure .book-cover { position: absolute; height: 100%; border-radius: 0; object-position: center; }
   .reading .leaf {
     display: grid; align-content: center; min-height: 23.75rem; padding: clamp(1.625rem, 3vw, 2.8rem);
-    border-top: 1px solid var(--line); border-left: none; border-radius: 0 1.5rem 1.5rem 0;
+    border-top: 1px solid var(--line); border-inline-start: none; border-radius: 0; border-start-end-radius: 1.5rem; border-end-end-radius: 1.5rem;
     box-shadow: inset 20px 0 22px -22px #70482760, 0 4px #f9ebdb, 0 6px #e9d9c5;
   }
+  [dir="rtl"] .reading .leaf { box-shadow: inset -20px 0 22px -22px #70482760, 0 4px #f9ebdb, 0 6px #e9d9c5; }
   .reading :is(.controls, .problem) { grid-column: 1 / -1; }
 }
+
+/* Nastaliq letters hang far below the line, so lines need more room. */
+.reading :is(h1, .page, #quiz-question, section button, #quiz-feedback):is(:lang(ur), :lang(ks)) { line-height: 2.1; }
