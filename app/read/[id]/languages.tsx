@@ -44,7 +44,9 @@ export function Languages({ book, name, choices, samples, labels, picture, title
   useEffect(() => {
     if (looking || location.hash !== "#languages") return;
     history.replaceState(history.state, "", location.pathname + location.search);
-    if (menu.current) menu.current.open = true;
+    if (!menu.current) return;
+    menu.current.open = true;
+    menu.current.scrollIntoView({ block: "center" });
   }, [looking]);
 
   useEffect(() => {

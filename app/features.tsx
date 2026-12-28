@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { ShelfItem } from "@/lib/shelf";
 import { sampleTitle } from "@/lib/titles";
+import { W } from "@/lib/words";
 import { useInvitation } from "./ask-grandparent";
 import { useStoryLink } from "./share-story";
 import { Icon } from "./ui-icon";
@@ -22,7 +23,7 @@ export function Features({ today }: { today: ShelfItem }) {
     { icon: "whatsapp", to: ask, title: t("Ask a grandparent on WhatsApp", "WhatsApp पर दादा-दादी या नाना-नानी से कहें", "WhatsApp ನಲ್ಲಿ ಅಜ್ಜ-ಅಜ್ಜಿಯನ್ನು ಕೇಳಿ"),
       about: t("They open your link and tell a story. No sign-in.", "वे आपका लिंक खोलकर कहानी सुनाते हैं। साइन इन नहीं करना पड़ता।", "ಅವರು ನಿಮ್ಮ ಲಿಂಕ್ ತೆರೆದು ಕಥೆ ಹೇಳುತ್ತಾರೆ. ಸೈನ್ ಇನ್ ಬೇಕಿಲ್ಲ.") },
     { icon: "whatsapp", to: share, title: t("Share today's story on WhatsApp", "आज की कहानी WhatsApp पर भेजें", "ಇಂದಿನ ಕಥೆಯನ್ನು WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
-      about: t("Family can open the book from your message.", "परिवार आपके संदेश से किताब खोल सकता है।", "ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಂದೇಶದಿಂದಲೇ ಪುಸ್ತಕ ತೆರೆಯಬಹುದು.") },
+      about: !today.sample ? t(W.anyoneOpens) : t("Family can open the book from your message.", "परिवार आपके संदेश से किताब खोल सकता है।", "ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಂದೇಶದಿಂದಲೇ ಪುಸ್ತಕ ತೆರೆಯಬಹುದು.") },
     { icon: "language", to: `/read/${today.id}#languages`, title: t("Read in 11 languages", "11 भाषाओं में पढ़ें", "11 ಭಾಷೆಗಳಲ್ಲಿ ಓದಿ"),
       about: t("Sarvam translates a book and reads it aloud.", "Sarvam किताब का अनुवाद करके उसे पढ़कर सुनाता है।", "Sarvam ಪುಸ್ತಕವನ್ನು ಅನುವಾದಿಸಿ ಓದಿ ಹೇಳುತ್ತದೆ.") },
     { icon: "trophy", to: `/read/${today.id}#quiz`, title: t("Answer and win stars", "जवाब दें, सितारे पाएँ", "ಉತ್ತರಿಸಿ, ನಕ್ಷತ್ರ ಗಳಿಸಿ"),
