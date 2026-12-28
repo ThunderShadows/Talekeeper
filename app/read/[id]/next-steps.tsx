@@ -12,8 +12,8 @@ import { useLanguage } from "../../use-language";
 import { PickTomorrow } from "./pick-tomorrow";
 import styles from "./quiz.module.css";
 
-/** What a child can do once a story is finished. There is always one clear way on. `children` are the quieter choices. */
-export function NextSteps({ id, samples, children }: { id: string; samples: ShelfItem[]; children: ReactNode }) {
+/** What a child can do once a story is finished. There is always one clear way on. `children` are the quieter choices. `unlocked` means this story check earned the star picker. */
+export function NextSteps({ id, samples, unlocked = false, children }: { id: string; samples: ShelfItem[]; unlocked?: boolean; children: ReactNode }) {
   const { t } = useLanguage();
   // Drawn again after a pick, because the book kept for tomorrow shouldn't also be the next one.
   // The shelf as it was left, with only Family or Bookmarks if that was chosen.
@@ -27,7 +27,7 @@ export function NextSteps({ id, samples, children }: { id: string; samples: Shel
     <>
       {next && <Link className="button" href={`/read/${next.id}`}>{t(W.nextStory)}</Link>}
       <Link className={next ? "button quiet" : "button"} href={shelf}>{t(W.backToShelf)}</Link>
-      <PickTomorrow id={id} samples={samples} onPick={() => picked((count) => count + 1)} />
+      <PickTomorrow id={id} samples={samples} opening={unlocked} onPick={() => picked((count) => count + 1)} />
       <Link className="button quiet" href="/#progress">{t(W.seeProgress)}</Link>
       <div className={styles.again}>{children}</div>
     </>
