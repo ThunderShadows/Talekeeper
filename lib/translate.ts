@@ -87,6 +87,21 @@ async function machine(text: string, from: string, to: string) {
   return page;
 }
 
+/**
+ * One question and its options in a single request, as numbered lines. Sent alone, "sad" came back as a message of
+ * condolence in seven languages. This refuses a reply with lines missing, or an option much longer than the original.
+ */
+async function translateQuestion({ question, options, answerIndex }: Story["quiz"][number], from: string, to: string) {
+  const reply = await post("/translate", {
+    model: translatorFor(from, to), source_language_code: from, target_language_code: to, mode: "formal",
+    input: [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"),
+  });
+  const [asked, ...lines] = String(reply.translated_text ?? "").split("\n").map((line) => line.trim()).filter(Boolean);
+  const said = lines.map((line) => line.match(/^\p{Nd}\s*[.)।۔᱾:-]?\s*(.+)$/u)?.[1] ?? "");
+  if (!asked || said.length !== options.length || said.some((option, i) => !option || option.length > options[i].length * 3 + 15)) throw new RejectedReply("Quiz lines don't match");
+  return { question: asked, answer: said[answerIndex], wrongOptions: said.filter((_, i) => i !== answerIndex), acceptedAnswers: [] };
+}
+
 const sentences = (text: string) => text.match(SENTENCE)?.map((sentence) => sentence.trim()).filter(Boolean) ?? [];
 
 /** A short list of what changed: single sentences where they line up, otherwise the whole page. */
@@ -191,7 +206,7 @@ async function translateQuiz(story: Story, language: string, pages: string[]) {
         role: "system",
         content: `You translate a children's story quiz from ${languageName(story.language)} to ${languageName(language)}, for children aged 5 to 8.
 
-- Write everything in ${languageName(language)}, in its own script, in short, simple words.
+- Write everything in ${languageName(language)}, in ${LANGUAGES[language].script.replace("_", " ")} script, in short, simple words.
 - Keep the same ${quiz.length} questions in the same order, with the same meaning, the same right answer and the same wrong answers.
 - Use the words that the translated pages use for people, animals, places and things.
 - The right answer and the two wrong answers must be three different answers.${NOTES[language] ?? ""}
@@ -216,10 +231,7 @@ export async function translate(story: Story, language: string, id: string, onSt
     if (error instanceof SarvamError || translatorFor(story.language, language) === "mayura:v1") throw error;
     // sarvam-105b doesn't write every language well, so Sarvam Translate does the quiz instead.
     console.warn("Quiz translated without 105B:", story.id, language, errorKind(error));
-    return check(await Promise.all(story.quiz.map(async ({ question, options, answerIndex }) => {
-      const [asked, ...said] = await Promise.all([question, ...options].map((text) => machine(text, story.language, language)));
-      return { question: asked, answer: said[answerIndex], wrongOptions: said.filter((_, i) => i !== answerIndex), acceptedAnswers: [] };
-    })));
+    return check(await Promise.all(story.quiz.map((question) => translateQuestion(question, story.language, language))));
   });
   book.quiz = book.quiz.map((question, i) => ({ ...question, measures: story.quiz[i].measures }));
   return { id, language, createdAt: new Date().toISOString(), transcript: "", ...book, review: checked };

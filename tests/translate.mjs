@@ -247,7 +247,9 @@ test("long pages are split between sentences", () => {
 const unlike = (word, stop) => { let n = 0; return () => `${word}${"কখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ"[n++ % 32]}${stop}`; };
 
 test("Sarvam Translate does the languages Mayura doesn't know, and a book without a voice is still finished", async (t) => {
-  const { calls, count } = sarvam(t, { machine: unlike("গল্প ", "।"), quizReply: [] });
+  const line = unlike("গল্প ", "।");
+  // The quiz goes as numbered lines, and the numbers can come back in the language's own digits.
+  const { calls, count } = sarvam(t, { machine: ({ input }) => input.split("\n").map((_, i) => (i ? `${"০১২৩"[i]}. ${line()}` : line())).join("\n"), quizReply: [] });
   t.mock.method(console, "warn", () => {});
   const id = "f".repeat(32);
   await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
@@ -267,4 +269,18 @@ test("a translation that loops is refused, and Manipuri goes one sentence at a t
   await (await startTranslation(id, "mni-IN", false)).run();
   assert.deepEqual(await checkTranslation(id, "mni-IN"), { status: "failed", problem: "failed" });
   assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => parts(body.input, 1000).length === 1 && (body.input.match(/[।!?]/g) ?? []).length <= 1));
+});
+
+test("a quiz option is never translated alone, and a long or missing one is refused", async (t) => {
+  t.mock.method(console, "warn", () => {});
+  const line = unlike("গল্প ", "।");
+  for (const [mark, change] of [["1", (option) => option + "খবৰ ".repeat(40)], ["2", () => ""]]) {
+    const { calls } = sarvam(t, { quizReply: [], machine: ({ input }) => input.split("\n").map((_, i) => (i === 0 ? line() : i === 2 ? change(`${i}. ${line()}`) : `${i}. ${line()}`)).join("\n") });
+    const story = { ...JSON.parse(seed), id: mark.repeat(32), sample: false };
+    await writeJson(`stories/${story.id}.json`, story);
+    await (await startTranslation(story.id, "as-IN", false)).run();
+    assert.deepEqual(await checkTranslation(story.id, "as-IN"), { status: "failed", problem: "failed" });
+    const alone = story.quiz.flatMap(({ options }) => options);
+    assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => !alone.includes(body.input)));
+  }
 });
