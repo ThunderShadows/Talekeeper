@@ -1,20 +1,29 @@
 "use client";
 
-import { useEffect } from "react";
-import { SETUP_LANGUAGES, type SetupLanguage } from "@/lib/setup";
+import { useEffect, useRef } from "react";
+import { SETUP_LANGUAGES, isSetupLanguage } from "@/lib/setup";
+import { LanguageGrid } from "./language-grid";
+import styles from "./language-grid.module.css";
 import { Icon } from "./ui-icon";
 import { setLanguage, useLanguage } from "./use-language";
 
-/** A globe and the language's own name. The phone's own list opens when it is pressed. */
+/** A globe and the language's own name. Pressing it opens the languages to choose from. */
 export function LanguageButton() {
   const { language, t } = useLanguage();
+  const box = useRef<HTMLDialogElement>(null);
   return (
-    <label className="locale">
-      <Icon name="language" /> {SETUP_LANGUAGES[language]}
-      <select value={language} aria-label={t("Language", "भाषा", "ಭಾಷೆ")} onChange={(event) => setLanguage(event.target.value as SetupLanguage)}>
-        {Object.entries(SETUP_LANGUAGES).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
-      </select>
-    </label>
+    <>
+      <button type="button" className="locale" aria-haspopup="dialog" onClick={() => box.current?.showModal()}>
+        <Icon name="language" /> <span lang={language}>{SETUP_LANGUAGES[language]}</span>
+      </button>
+      <dialog ref={box} className={styles.window} aria-labelledby="language-title" onClick={(event) => { if (event.target === box.current) box.current.close(); }}>
+        <div className={styles.top}>
+          <h2 id="language-title">{t("Choose a language", "भाषा चुनें", "ಭಾಷೆ ಆರಿಸಿ")}</h2>
+          <button type="button" className={styles.close} aria-label={t("Close", "बंद करें", "ಮುಚ್ಚಿ")} onClick={() => box.current?.close()}><span aria-hidden="true">×</span></button>
+        </div>
+        <LanguageGrid codes={Object.keys(SETUP_LANGUAGES)} chosen={language} onChoose={(code) => { if (isSetupLanguage(code)) setLanguage(code); box.current?.close(); }} />
+      </dialog>
+    </>
   );
 }
 

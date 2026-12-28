@@ -6,7 +6,6 @@
 .reading h1:focus { outline: none; }
 .reading .reader[inert] .page, .reading h1[aria-busy="true"] { opacity: 0.3; }
 .reading .languages summary { width: fit-content; min-height: 48px; margin-inline: auto; padding: 0.4rem 1.1rem; }
-.reading .languages .button { min-height: 48px; }
 /* The sentence being read aloud. No padding, so the words never move. */
 .reading .page .now { background: #ffe3a3; border-radius: 0.3rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (prefers-reduced-motion: no-preference) {
