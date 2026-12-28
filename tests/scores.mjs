@@ -1,6 +1,8 @@
 // Node 22.18+  node --test tests/scores.mjs
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { celebrate, pieces } from "../lib/celebrate.ts";
 import { loadScores, parseScores, saveScore, totalStars } from "../lib/scores.ts";
 
 const saved = new Map();
@@ -58,4 +60,24 @@ test("damaged data and blocked storage are not errors", () => {
   globalThis.localStorage = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
   saveScore("a", answers(true));
   assert.equal(loadScores(), "");
+});
+
+test("confetti stays small, and smaller in lite mode", () => {
+  assert.ok(pieces(false) <= 64);
+  assert.ok(pieces(true) <= 14);
+});
+
+test("a phone that asks for less motion gets no confetti", () => {
+  globalThis.matchMedia = () => ({ matches: true });
+  const from = { getBoundingClientRect: () => assert.fail("confetti was started") };
+  celebrate(from)();
+  delete globalThis.matchMedia;
+});
+
+test("rewards only move and fade, so phones stay smooth", async () => {
+  const css = await readFile(new URL("../app/read/[id]/rewards.module.css", import.meta.url), "utf8");
+  for (const [, frames] of css.matchAll(/@keyframes \w+ \{(.*)\}/g)) {
+    for (const [, property] of frames.matchAll(/([a-z-]+):/g)) assert.ok(["transform", "opacity"].includes(property), property);
+  }
+  assert.ok(!css.includes("infinite"));
 });
