@@ -63,13 +63,13 @@ export function Quiz({ questions: all, language, answersFrom, samples, readAgain
           <span>{t(W.storyCheck)}</span>
           <span>{index + 1} / {questions.length}</span>
         </div>
-        <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language}>{question.question}</h2>
+        <h2 id="quiz-question" ref={heading} tabIndex={-1} lang={language} dir="auto">{question.question}</h2>
       </div>
       {sayFirst && speak}
       {question.options.map((option, i) => {
         const correct = answered && i === question.answerIndex;
         return (
-          <button key={i} className={styles.answer} lang={language} disabled={answered}
+          <button key={i} className={styles.answer} lang={language} dir="auto" disabled={answered}
             data-correct={correct} data-selected={i === selected}
             onClick={() => choose(i)}>
             <span aria-hidden="true">{correct ? "✓" : i === selected ? "×" : i + 1}</span>
@@ -81,7 +81,7 @@ export function Quiz({ questions: all, language, answersFrom, samples, readAgain
       <div id="quiz-feedback" role="status" className={styles.feedback}>
         {answered && (selected === question.answerIndex
           ? <>{t(W.right)} <strong>+2 ★</strong><span className={styles.burst} aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <i key={i} style={{ rotate: `${i * 60}deg` }}><b>★</b></i>)}</span></>
-          : <>{t(W.answer)} <strong lang={language}>{question.options[question.answerIndex]}</strong>{t(W.forTrying)} <strong>+1 ★</strong></>)}
+          : <>{t(W.answer)} <strong lang={language} dir="auto">{question.options[question.answerIndex]}</strong>{t(W.forTrying)} <strong>+1 ★</strong></>)}
       </div>
       {answered && (
         <button ref={next} aria-describedby="quiz-feedback" className="button" onClick={() => {

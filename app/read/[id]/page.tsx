@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { ownName } from "@/lib/languages";
 import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
 import { madeFor } from "@/lib/setup";
@@ -14,12 +15,6 @@ import { otherLanguages, type Translation } from "@/lib/translate";
 import { KeepOnShelf } from "./keep";
 import { Languages } from "./languages";
 import "./reading.css";
-
-/** A language's name in that language. */
-const languageName = (code: string) => {
-  const short = code === "od-IN" ? "or" : code.slice(0, 2);
-  return new Intl.DisplayNames([short], { type: "language" }).of(short) ?? short;
-};
 
 /** The first words of a story, cut at a space so no letter is split. */
 const opening = (text: string) => text.length <= 140 ? text : `${text.slice(0, text.lastIndexOf(" ", 139))}…`;
@@ -54,8 +49,8 @@ export default async function ReadPage(props: Props) {
     <main className="reading">
       <Languages
         book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }}
-        name={languageName(story.language)}
-        choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))}
+        name={ownName(story.language)}
+        choices={otherLanguages(story).map((code) => ({ code, name: ownName(code) }))}
         samples={(await getSeedStories()).map(shelfItem)}
         shelf={shelfItem(story)}
         how={{ sample: story.sample, heard: !story.sample || !!story.source?.generatedWith.includes("saaras:v4"), checked: !!wishes?.eventsChecked, teller: story.teller.name }}

@@ -19,6 +19,7 @@ export const W = {
 
   previous: say("Previous", "पिछला पन्ना", "ಹಿಂದಿನ ಪುಟ"),
   next: say("Next", "आगे", "ಮುಂದೆ"),
+  listenSoon: say("Listening coming soon", "सुनने की सुविधा जल्द आ रही है", "ಕೇಳುವ ಸೌಲಭ್ಯ ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ"),
   listen: say("Listen", "सुनें", "ಕೇಳಿ"),
   pause: say("Pause", "रोकें", "ನಿಲ್ಲಿಸಿ"),
   startQuiz: say("Start the quiz", "क्विज़ शुरू करें", "ಪ್ರಶ್ನೆ ಆಟ ಆರಂಭಿಸಿ"),

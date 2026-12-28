@@ -14,6 +14,7 @@
   .reading .page.turn-back { --from: -14px; }
 }
 @keyframes turn { from { transform: translateX(var(--from, 14px)); opacity: 0; } }
+.reading .soon { flex: 1.35; align-self: center; margin: 0; text-align: center; font-weight: 700; color: var(--muted); }
 .reading .how { max-width: 32rem; margin: 1.25rem auto 0; font-size: 1rem; }
 .reading .how .true { margin: 0 0 0.75rem; padding: 0.7rem 1rem; border-radius: 0.95rem; background: #e6f6ec; color: #0b463b; text-align: center; }
 .reading .how summary { display: flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 800; color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
