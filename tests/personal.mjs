@@ -58,7 +58,7 @@ test("without setup, the instructions, calls and pace only change on purpose", a
   assert.equal(chats.length, 1);
   assert.equal(chats[0][0].content, instructions("English"));
   assert.ok(voices.every(({ pace }) => pace === 0.9));
-  assert.ok(!["length", "style", "pace", "age"].some((key) => key in draft));
+  assert.ok(!["length", "style", "pace", "age", "eventsChecked"].some((key) => key in draft));
 });
 
 test("a made-to-order book is checked against the recording, and read at the chosen pace", async (t) => {
@@ -69,6 +69,7 @@ test("a made-to-order book is checked against the recording, and read at the cho
   assert.deepEqual(draft.pages.map(({ text }) => text), repaired);
   assert.deepEqual(voices.map(({ text, pace }) => [text, pace]), repaired.map((text) => [text, 0.8]));
   assert.deepEqual([draft.length, draft.style, draft.pace], ["short", "playful", 0.8]);
+  assert.equal((await wishesFor("c".repeat(32))).eventsChecked, true);
   assert.doesNotMatch(JSON.stringify(draft), /3-5|Chinnu/, "the child's age and nickname are not saved");
   assert.doesNotMatch(JSON.stringify(chats), /Chinnu/);
 });
@@ -105,10 +106,11 @@ test("the reader can say how a book was made, and a missing or plain book says n
 });
 
 for (const [name, reply] of [["isn't JSON", "sorry"], ["breaks a question", book(PAGES, QUIZ.with(0, { ...QUIZ[0], wrongOptions: ["red", "blue"] }))], ["drops a page", book(PAGES.slice(1))], ["empties the pages", book(["A.", "B.", "C."])], ["changes language", book(PAGES.map(() => "खरगोश पेड़ के पीछे छिप गया और फिर"))]]) {
-  test(`a check that ${name} leaves the book as it was`, async (t) => {
+  test(`a check that ${name} leaves the book as it was, and not marked as checked`, async (t) => {
     t.mock.method(console, "error", () => {});
     const { draft } = await make(t, { length: "long" }, reply);
     assert.deepEqual(draft.pages.map(({ text }) => text), PAGES);
+    assert.ok(!("eventsChecked" in draft));
   });
 }
 
