@@ -73,6 +73,6 @@ export function Workshop({ step }: { step: "writing" | "making" | "narrating" })
           <b aria-hidden="true">{i < current ? "✓" : i + 1}</b>{name}
         </li>)}
     </ol>
-    <p className="hint">{t("Later, Mayura can translate supported languages.", "बाद में मयूर समर्थित भाषाओं में अनुवाद कर सकता है।", "ನಂತರ ಮಯೂರ ಬೆಂಬಲಿತ ಭಾಷೆಗಳಿಗೆ ಅನುವಾದಿಸಬಹುದು.")}</p>
+    <p className="hint">{t("Later, Mayura can translate supported languages.", "बाद में Mayura समर्थित भाषाओं में अनुवाद कर सकता है।", "ನಂತರ Mayura ಬೆಂಬಲಿತ ಭಾಷೆಗಳಿಗೆ ಅನುವಾದಿಸಬಹುದು.")}</p>
   </>;
 }

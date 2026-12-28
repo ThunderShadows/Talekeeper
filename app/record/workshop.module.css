@@ -9,7 +9,8 @@
 .steps li { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: clamp(.8rem, 3.8vw, .95rem); color: var(--muted); }
 .steps b { display: grid; place-items: center; inline-size: 2.6rem; block-size: 2.6rem; border-radius: 50%; background: #f1e7f5; color: var(--ink); }
 .steps [aria-current] { font-weight: 800; color: var(--green); }
-.steps [aria-current] b { background: var(--green); color: white; animation: stamp .3s ease-out; }
+.steps [aria-current] b { background: var(--green); color: white; animation: stamp .3s ease-out, pulse 1.6s .3s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
 @keyframes stamp { from { opacity: .3; transform: rotate(-15deg) scale(1.4); } }
 @keyframes appear { from { opacity: 0; } }
 :global([data-lite]) :is(.stamp, .prompt, .steps [aria-current] b), :global([data-still]) :is(.stamp, .prompt, .steps [aria-current] b) { animation: appear 120ms; }
