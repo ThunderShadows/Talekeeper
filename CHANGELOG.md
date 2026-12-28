@@ -1,7 +1,6 @@
 # Changelog
 
 ## 28 Dec 2026
-- **Added:** Pihu the paper bird greets children on Today, and the streak's flame grows at 3 and 7 days. The welcome card is shorter, and more stories come before the feature list (#244).
 - **Added:** stars from the story check fly to a counter, all-right answers get a small burst of confetti, and the star picker is a gift that unwraps at 6 stars. Scoring is the same (#247).
 - **Added:** a book made to a parent's choices says "Checked against Dadi's telling, event by event" once Sarvam 105B has compared the two (#200).
 - **Changed:** a phone can now make 10 new stories a day, and everyone together can give 400 spoken answers. The total stays at 30 new stories a day. Every limit says to come back tomorrow, even if it's reached while someone is recording (#233).

@@ -1,5 +1,6 @@
 "use client";
 
+import { BackLink } from "./back-link";
 import { BookCover } from "./book-cover";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
@@ -198,6 +199,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
+      {section === "progress" && <BackLink href="/#home" />}
       {section === "progress" && <h2>{t("My progress", "मेरी प्रगति", "ನನ್ನ ಪ್ರಗತಿ")}</h2>}
       {section !== "books" && <Progress days={days} scores={parseScores(quiz)} t={t} />}
       {section === "progress" ? (
