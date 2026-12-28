@@ -1,5 +1,5 @@
 /** Set on <html> for phones that need less movement (#243). */
-const lite = () => document.documentElement.hasAttribute("data-lite");
+export const lite = () => document.documentElement.hasAttribute("data-lite");
 /** Whether this phone asks for less motion. */
 export const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

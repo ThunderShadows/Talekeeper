@@ -7,6 +7,11 @@
 .reading .reader[inert] .page, .reading h1[aria-busy="true"] { opacity: 0.3; }
 .reading .languages summary { width: fit-content; min-height: 48px; margin-inline: auto; padding: 0.4rem 1.1rem; }
 .reading .languages .button { min-height: 48px; }
+/* A finger can turn the page. Up and down still scrolls. */
+.reading .leaf { position: relative; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; }
+.reading figure { overflow: hidden; border-radius: 1.25rem 1.25rem 0 0; }
+@media (prefers-reduced-motion: reduce) { .reading .page { animation: page-fade .12s ease-out; } }
+@keyframes page-fade { from { opacity: 0; } }
 /* The sentence being read aloud. No padding, so the words never move. */
 .reading .page .now { background: #ffe3a3; border-radius: 0.3rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (prefers-reduced-motion: no-preference) {
