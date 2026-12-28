@@ -81,19 +81,24 @@ function strayed(translated: string, original: string, language: string) {
 const AT_ONCE = 4, BUSY_TRIES = 6;
 let sending = 0;
 const queue: (() => void)[] = [];
-async function translateText(model: string, input: string, from: string, to: string): Promise<string> {
-  if (sending >= AT_ONCE) await new Promise<void>((next) => queue.push(next));
+async function translateText(model: string, input: string, from: string, to: string, book: AbortController, again = false): Promise<string> {
+  // A second try goes first, so a sentence that can't be translated is found before the rest of the book is sent.
+  if (sending >= AT_ONCE) await new Promise<void>((next) => (again ? queue.unshift(next) : queue.push(next)));
   else sending++;
   try {
     for (let tries = 1; ; tries++) try {
+      book.signal.throwIfAborted();
       const reply = await post("/translate", {
         model, input, source_language_code: from, target_language_code: to,
         mode: "formal", // The colloquial modes put English words into the story.
       });
       return typeof reply.translated_text === "string" ? reply.translated_text.trim() : "";
     } catch (error) {
-      if (!(error instanceof SarvamError && error.problem === "busy") || tries === BUSY_TRIES) throw error;
-      await timers.setTimeout(tries * 2000);
+      if (!(error instanceof SarvamError && error.problem === "busy") || tries === BUSY_TRIES) {
+        book.abort(error); // Before the next one in the queue can start.
+        throw error;
+      }
+      await timers.setTimeout(tries * 2000, undefined, { signal: book.signal });
     }
   } finally {
     const next = queue.shift();
@@ -101,11 +106,17 @@ async function translateText(model: string, input: string, from: string, to: str
   }
 }
 
+/** Runs a book's translations together. Once one fails the book can't be made, so those still waiting are never sent. */
+async function together<T>(work: (book: AbortController) => Promise<T>[]): Promise<T[]> {
+  const book = new AbortController();
+  try { return await Promise.all(work(book)); } catch (error) { book.abort(error); throw error; }
+}
+
 /** Mayura where it knows both languages, and Sarvam Translate for the rest. */
-async function machine(text: string, from: string, to: string) {
+async function machine(text: string, from: string, to: string, book: AbortController) {
   const model = translatorFor(from, to);
   const translated = await Promise.all((model === "mayura:v1" ? parts(text, MOST[model]) : sentences(text).flatMap((sentence) => parts(sentence, MOST[model]))).map(async (input) => {
-    const words = await translateText(model, input, from, to);
+    const words = await translateText(model, input, from, to, book);
     if (model === "mayura:v1") {
       if (!words) throw new RejectedReply("Translation returned no text");
       return words;
@@ -113,7 +124,7 @@ async function machine(text: string, from: string, to: string) {
     // Given a whole page, Sarvam Translate looped, or made up a page of its own. One sentence at a time was fine.
     if (words && !strayed(words, input, to)) return words;
     // The same words always get the same reply, so the second and last try leaves out the mark at the end.
-    const again = await translateText(model, input.replace(new RegExp(`[${END}]+$`, "u"), ""), from, to);
+    const again = await translateText(model, input.replace(new RegExp(`[${END}]+$`, "u"), ""), from, to, book, true);
     if (!again || strayed(again, input, to)) throw new RejectedReply("Translation doesn't match the original");
     return again;
   }));
@@ -130,7 +141,7 @@ async function inEnglish(story: Story): Promise<Pick<Story, "language" | "title"
   if (story.language === "en-IN" || translatorFor(story.language, "en-IN") !== "mayura:v1") return story;
   const ready = await checkTranslation(story.id, "en-IN");
   if (ready?.status === "done" && ready.story.pages.length === story.pages.length) return ready.story;
-  const [title, ...pages] = await Promise.all([story.title, ...story.pages.map((page) => page.text)].map((text) => machine(text, story.language, "en-IN")));
+  const [title, ...pages] = await together((book) => [story.title, ...story.pages.map((page) => page.text)].map((text) => machine(text, story.language, "en-IN", book)));
   return { language: "en-IN", title, pages: pages.map((text) => ({ text, audio: "" })) };
 }
 
@@ -145,8 +156,8 @@ function valueOf(digit: string) {
  * One question and its options in a single request, as numbered lines. Sent alone, "sad" came back as a message of
  * condolence in seven languages. This refuses a reply with lines missing, or an option much longer than the original.
  */
-async function translateQuestion({ question, options, answerIndex }: Story["quiz"][number], from: string, to: string) {
-  const reply = await translateText(translatorFor(from, to), [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"), from, to);
+async function translateQuestion({ question, options, answerIndex }: Story["quiz"][number], from: string, to: string, book: AbortController) {
+  const reply = await translateText(translatorFor(from, to), [question, ...options.map((option, i) => `${i + 1}. ${option}`)].join("\n"), from, to, book);
   const [asked, ...lines] = reply.split("\n").map((line) => line.trim()).filter(Boolean);
   // Each line must have its own number, or a reply in another order would mark the wrong answer as right.
   const said = lines.map((line, i) => {
@@ -278,7 +289,7 @@ Reply with JSON only, in exactly this layout:
 
 export async function translate(story: Story, language: string, id: string, onStep = async (_: Step) => {}): Promise<TranslatedDraft> {
   const from = translatorFor(story.language, language) === "mayura:v1" ? story : await inEnglish(story);
-  const [first, ...rest] = await Promise.all([from.title, ...from.pages.map((page) => page.text)].map((text) => machine(text, from.language, language)));
+  const [first, ...rest] = await together((book) => [from.title, ...from.pages.map((page) => page.text)].map((text) => machine(text, from.language, language, book)));
   await onStep("checking");
   const { words: { title, pages }, review: checked } = await review(story, language, { title: first, pages: rest });
   // The same checks as a new book: every page filled, three different options, and the right script.
@@ -287,7 +298,7 @@ export async function translate(story: Story, language: string, id: string, onSt
     if (error instanceof SarvamError || translatorFor(story.language, language) === "mayura:v1") throw error;
     // sarvam-105b doesn't write every language well, so Sarvam Translate does the quiz instead.
     console.warn("Quiz translated without 105B:", story.id, language, errorKind(error));
-    return check(await Promise.all(story.quiz.map((question) => translateQuestion(question, story.language, language))));
+    return check(await together((book) => story.quiz.map((question) => translateQuestion(question, story.language, language, book))));
   });
   book.quiz = book.quiz.map((question, i) => ({ ...question, measures: story.quiz[i].measures }));
   return { id, language, createdAt: new Date().toISOString(), transcript: "", ...book, review: checked };
