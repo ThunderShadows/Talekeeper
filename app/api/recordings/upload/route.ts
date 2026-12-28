@@ -24,6 +24,9 @@ async function storeIsFull() {
   return files.reduce((sum, file) => sum + file.size, 0) > STORE_LIMIT_BYTES;
 }
 
+/** Today's limit, if it is reached. Asked when an upload fails, because it can be reached while someone is recording. */
+export const GET = async () => Response.json({ limit: await currentLimit() }, { headers: { "Cache-Control": "no-store" } });
+
 /** Gives the phone a short-lived permission to upload one recording straight to Vercel Blob. */
 export async function POST(request: Request) {
   try {

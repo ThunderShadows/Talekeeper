@@ -165,6 +165,9 @@ export function Recorder({ storage, limit, sampleId, invited, lang }: { storage:
       void write(next, false);
     } catch (error) {
       console.error(error);
+      // A refused upload doesn't say why. The day's limit may have been reached while they were recording.
+      const now = await fetch("/api/recordings/upload", { cache: "no-store" }).then((reply) => reply.json() as Promise<{ limit?: Limit | null }>).catch(() => null);
+      if (now?.limit) return setReached(now.limit);
       setProblem(PROBLEMS.saveFailed);
       setStep("review");
     }

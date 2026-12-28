@@ -28,17 +28,17 @@ async function inFolder(t) {
 }
 const saved = async () => JSON.parse(await readFile(`.data/usage/${(await readdir(".data/usage"))[0]}`, "utf8"));
 
-test("300 answers at once on 3 servers stop at exactly 150, and story counts stay the same", async (t) => {
+test("600 answers at once on 3 servers stop at exactly 400, and story counts stay the same", async (t) => {
   await inFolder(t);
   const three = [server(), server(), server()];
   await three[0].countStep("story", "phone");
   const [results] = await Promise.all([
-    Promise.all(Array.from({ length: 300 }, (_, i) => three[i % 3].countAnswer())),
+    Promise.all(Array.from({ length: 600 }, (_, i) => three[i % 3].countAnswer())),
     three[1].countStep("other", "phone"),
   ]);
-  assert.equal(results.filter(Boolean).length, 150);
+  assert.equal(results.filter(Boolean).length, 400);
   const { steps, ...rest } = await saved();
-  assert.deepEqual(rest, { total: 2, devices: { phone: 2 }, answers: 150 });
+  assert.deepEqual(rest, { total: 2, devices: { phone: 2 }, answers: 400 });
   assert.deepEqual(Object.values(steps), [1, 1]);
   assert.equal(await three[2].countAnswer(), false);
 });

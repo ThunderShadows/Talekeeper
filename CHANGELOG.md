@@ -1,6 +1,9 @@
 # Changelog
 
 ## 28 Dec 2026
+- **Added:** a book made to a parent's choices says "Checked against Dadi's telling, event by event" once Sarvam 105B has compared the two (#200).
+- **Changed:** the daily limits are now 100 new stories, 10 per phone and 400 spoken answers. Every limit says to come back tomorrow, even if it's reached while someone is recording (#233).
+- **Added:** "What you can do here" on Home, and the WhatsApp logo on WhatsApp buttons (#231).
 - **Added:** parents can sign in with Google to keep a child's reading. The parents page shows everything saved, and deletes it straight away. Story choices now stay on the phone (#228).
 - **Added:** the same header and four tabs on every main screen: Today, Shelf, Tell a story and Parents. Back returns to where a book was opened (#196, #222).
 - **Added:** the app asks before leaving a recording or book that isn't saved (#196).
