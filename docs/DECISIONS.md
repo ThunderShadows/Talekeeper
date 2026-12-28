@@ -177,9 +177,10 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Agreed by:** Sumanth, in the brief of 27 Dec: "Create one shared language preference and dictionary" and "Never call the translation POST automatically."
 - **Link:** [#190](https://github.com/ThunderShadows/Talekeeper/issues/190), [#196](https://github.com/ThunderShadows/Talekeeper/issues/196)
 
-## 22. Parent sign-in stays off for the hackathon
+## 22. Parent sign-in stays test-only for the hackathon
 - **When:** 27 Dec 2026, IST
 - **Decision:** Google sign-in stays test-only, and the parents page works without it. This settles the open part of decision 20.
+- **What people see:** The sign-in button is on the live parents page, with a note to use a made-up name. It works, so if someone signs in and agrees, the results they save go online.
 - **Why:** Nobody has checked India's data protection law (DPDP) for children's data yet.
 - **Agreed by:** Sumanth: "keep ACCOUNTS_LIVE off and keep the "use a made-up name" notice on /parents. Google sign-in stays test-only." In the demo and docs, sign-in is described as "ready, opening after a child-data privacy review".
 - **Link:** [#210](https://github.com/ThunderShadows/Talekeeper/pull/210)
