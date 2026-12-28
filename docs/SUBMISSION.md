@@ -61,7 +61,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 - The streak, stars and shelf stay on one phone. Clearing the browser removes them, unless a parent has signed in with Google and saved the child's reading. The shelf is never saved online.
 - Anyone with a story's link can open it.
-- New stories are limited to 100 a day in total and 10 a day per phone. Spoken answers are limited to 400 a day.
+- New stories are limited to 30 a day in total and 10 a day per phone. Spoken answers are limited to 400 a day.
 - We haven't tested on a real iPhone. The main steps work in Safari's engine on a Mac ([results](../tests/SAFARI.md)).
 
 ## What we would do next
