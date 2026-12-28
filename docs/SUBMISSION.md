@@ -1,6 +1,6 @@
 # Final submission write-up
 
-**Draft, true of the live site on 27 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
+**Draft, true of the live site on 28 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
 
 ## At a glance
 
@@ -22,13 +22,13 @@ Many family stories are only ever told aloud, often by grandparents who don't ty
 
 A grandparent presses one big button and tells a story in their own language. About a minute later it is a children's book, with short pages, a narrator's voice and a quiz. The family checks it, says who told it, and saves it.
 
-The child gets one story to read each day. The words are on screen while the page is read aloud. Two questions help them remember the story. They can answer by tapping or speaking, and answers earn stars. A streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp.
+The child gets one story to read each day. The words are on screen while the page is read aloud, and the sentence being read is highlighted. Two questions help them remember the story. They can answer by tapping or speaking, and answers earn stars. A streak grows with every day of reading. Saved books collect on a family shelf that can be shared on WhatsApp. A parent can also ask a grandparent for a story on WhatsApp, with a link that opens a simple recorder.
 
 ## How it helps people read more and remember it
 
 - **Read more:** there is always one story for today. Unread family stories come before unread samples. The streak rewards coming back.
 - **Remember it:** two questions come straight after the story. Each one checks an event, a detail or a feeling. A wrong answer shows the right one. A right answer earns 2 stars and a try earns 1, so trying always counts. At 6 stars, the child picks tomorrow's story.
-- **Easy for grandparents:** one button, their own voice and language, and messages in Hindi and English.
+- **Easy for grandparents:** one button and their own voice. The home, recording, reading and parents screens are in English, Hindi or Kannada, one language at a time.
 
 ## How we use Sarvam
 
@@ -59,7 +59,7 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 ## Known limits
 
-- The streak, stars and shelf stay on one phone. Clearing the browser removes them.
+- The streak, stars and shelf stay on one phone. Clearing the browser removes them. An optional Google sign-in for parents can keep a child's reading and stars, but it's still being tested, with made-up names only.
 - Anyone with a story's link can open it.
 - New stories are limited to 30 a day in total and 5 a day per phone.
 - We haven't tested on a real iPhone. The main steps work in Safari's engine on a Mac ([results](../tests/SAFARI.md)).
@@ -70,17 +70,17 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 2. Let a family keep its shelf across phones.
 3. Have people who read each language check the automatic translations.
 
-## Package check, 26 December
+## Package check, 28 December
 
-Checked on `main` at 9694f09 (#38). A lot has changed since, so repeat it on the final version.
+Checked on `main` at 1e5d785, after #225 (#38). Repeat it if the app changes again.
 
 | Check | Result |
 |---|---|
-| README setup from a fresh copy, without a key, on Node 20.19 | Works. All 12 smoke checks, the build and the story check pass |
+| README setup from a fresh copy, without a key, on Node 20.19 | Works. All 25 smoke checks, the types, the build and the story check pass |
+| Live link | Opens without a login. All 25 smoke checks and the six simulated reading days pass |
 | Known security problems in packages | None found by `npm install` |
 | Links in the README and docs | All open |
-| Keys in the files or git history, all branches | None found |
-| Live link opens without a login | Yes |
+| Keys in the files or git history, all branches | No secret keys found. The Firebase web key in `lib/account.ts` is public by design |
 
 **Still missing**
 - The submission instructions from Discord, so the format and length can't be checked.
@@ -94,7 +94,7 @@ Checked on `main` at 9694f09 (#38). A lot has changed since, so repeat it on the
 - [ ] Read the instructions on Discord, and match the format and length they ask for.
 - [ ] Add the demo video link and the team name.
 - [ ] Run the smoke test on the live link, and open it on a phone.
-- [ ] **If parent sign-in is live:** update "no login", "Known limits" and the README's privacy section. Reading, recording and making a book must still work without it.
+- [ ] **If parent sign-in opens to real families** (decision 20 says made-up names only for now): update "no login", "Known limits" and the README's privacy section. Reading, recording and making a book must still work without it.
 - [ ] Update "Known limits" if an iPhone has been tested.
 - [ ] Check every number above against its linked results.
 - [ ] Check the README's setup steps still work from a fresh copy.

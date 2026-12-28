@@ -9,15 +9,15 @@ A phone recording of the live site, with a voice-over. A person records it.
 | Time | On screen | Voice-over |
 |---|---|---|
 | 0:00–0:14 | Title card, then the home screen | "Many family stories are only ever told aloud. TaleKeeper turns them into books a child can open every day." |
-| 0:14–0:32 | Tap **Tell a story**, then **Start recording**. The timer runs. Caption: *Simulated recording, made with Sarvam* | "A grandparent presses one button and talks, in their own language. Here, a Sarvam voice is telling a Hindi folk tale." |
+| 0:14–0:32 | Tap the **Tell a story** tab, then **Start recording**. The timer runs. Caption: *Simulated recording, made with Sarvam* | "A grandparent presses one button and talks, in their own language. Here, a Sarvam voice is telling a Hindi folk tale." |
 | 0:32–0:38 | Tap **Stop**, then **Make the book** | "No typing, and no login." |
 | 0:38–0:52 | The three waiting screens, sped up. Caption: *Sped up. This took __ seconds* | "Saaras writes the story down. Sarvam 105B turns it into short pages and two questions. Bulbul reads it aloud." |
 | 0:52–1:08 | The finished book. Play a few seconds of page 1, choose who told it, then tap **Save this book** | "The family checks the book, says who told it, and saves it." |
-| 1:08–1:18 | On the saved-book confirmation, tap **Back**. Show the new book under **Today's story** | "Now it's today's story." |
-| 1:18–1:42 | Tap **Listen** on today's story. The book opens and starts reading. Let one full page play, then turn to the next | "The child reads along while each page is read aloud." Then let the narration play. |
+| 1:08–1:18 | On the saved-book confirmation, tap the **Today** tab. Show the new book under **Today's story** | "Now it's today's story." |
+| 1:18–1:42 | Tap **Listen** on today's story. The book opens and starts reading. Let one full page play, with the sentence being read highlighted, then turn to the next | "The child reads along while each page is read aloud, one highlighted sentence at a time." Then let the narration play. |
 | 1:42–2:00 | Cut to the last page and tap **Start the quiz**. Tap a wrong answer, then **Next question**. Answer the second one right with **Say your answer**, then tap **See my stars** | "Two easy questions help them remember it. They can tap an answer, or say it, and Dictate understands. Even a try earns a star." |
-| 2:00–2:12 | Tap **See my progress**. Show one marigold, one story finished and 3 stars. Then tap **My library**, **Family** | "Reading on consecutive days builds a streak, and stars let the child pick tomorrow's story. This browser keeps the family's saved books on its shelf." |
-| 2:12–2:22 | Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. All 10 are ready for every sample | "No story yet? Start with a Sarvam sample. Mayura translates any story into 10 other languages." |
+| 2:00–2:12 | Tap **See my progress**. Show one marigold, one story finished and 3 stars. Then tap the **Shelf** tab, then **Family** | "Reading on consecutive days builds a streak, and stars let the child pick tomorrow's story. This browser keeps the family's saved books on its shelf." |
+| 2:12–2:22 | Tap **All stories**, because **Family** hides the samples. Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. All 10 are ready for every sample. Then open **How Sarvam made this book** | "No story yet? Start with a Sarvam sample. Mayura translates any story, and each book lists the models that made it." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
 **Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B, Bulbul, Dictate and Mayura · Sample stories generated with Sarvam · Covers made with OpenAI's image generator · Read More Books
@@ -32,13 +32,16 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 4. Review | The title and first page, then who told it |
 | 5. Read | The whole page of text. Don't talk over the narration |
 | 6. Quiz | The question, all three choices and the mark |
-| 7. Progress | The marigold for today, one story finished and the stars. Then the family shelf in **My library** |
+| 7. Progress | The marigold for today, one story finished and the stars. Then **Family** on the **Shelf** tab. Tap **All stories** before moving on to a sample |
 | 8. Close | The link, large enough to type |
 
 ## Before recording
 
 - [ ] Run `node tests/smoke.mjs https://talekeeper-theta.vercel.app` from the commit that is live. Every check should pass.
-- [ ] Compare each step here with the live site. The new home is live (#175), but the reader and recording screens are still being redesigned.
+- [ ] Compare each step here with the live site. These steps match the screens on 28 December, after #225.
+- [ ] Choose the app's language with the globe at the top. In English, a new Hindi book opens in Hindi and says "This story isn't in English yet". That's correct, so leave it in.
+- [ ] Close the welcome card with **Start reading** before filming.
+- [ ] Turn a few pages with **Listen** on. A page's sound failed to start twice in our tests, and we don't know why. If it happens, press **Listen** again and film another take.
 - [ ] Choose the story. Either play the simulated monkey and crocodile recording (`bandar-aur-magarmachh`, 46 seconds, in #66), or have a teammate tell one. If a teammate tells it, change the caption to *Told by a team member*, and change the voice-over at 0:14 to match.
 - [ ] Do one practice run. Each book uses about 2 credits, and a phone can make 5 stories a day.
 - [ ] After rehearsal, use a fresh browser profile for filming. The first story finished today stays selected until midnight in India. Check that only labelled samples appear and no reading progress is shown. Turn on Do Not Disturb.
