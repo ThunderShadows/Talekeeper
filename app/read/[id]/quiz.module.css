@@ -26,7 +26,7 @@
 .burst { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .result > div span { display: inline-block; animation: star 0.3s ease-out backwards; }
-  .burst { display: block; position: absolute; left: 50%; top: 50%; pointer-events: none; color: #c98216; }
+  .burst { display: block; position: absolute; left: 50%; top: 50%; pointer-events: none; color: #a85a00; }
   .burst i { position: absolute; }
   .burst b { display: block; margin: -0.75em 0 0 -0.5em; animation: burst 0.55s ease-out both; }
 }

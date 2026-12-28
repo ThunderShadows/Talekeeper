@@ -47,6 +47,7 @@ export function Shell() {
   }
 
   const home = path === "/";
+  const shelf = ["#books", "#family", "#saved"].includes(hash);
   // On the home screen these only change the part after #, and a plain link tells the page about it.
   const go = (part: string, children: React.ReactNode, more: { className?: string; current?: boolean; label?: string } = {}) => {
     const props = { className: more.className, "aria-label": more.label, "aria-current": more.current ? "page" as const : undefined, onClick: () => scrollTo(0, 0) };
@@ -57,8 +58,8 @@ export function Shell() {
     <header className="mast">
       <Name className="brand">{go("home", <><Icon name="brand" size={50} /><span lang="en">TaleKeeper</span></>)}</Name>
       <nav aria-label={t("Main menu", "मुख्य मेनू", "ಮುಖ್ಯ ಮೆನು")}>
-        {go("home", <><Icon name="sun" size={21} />{today}</>, { current: home && hash !== "#books" && hash !== "#progress" })}
-        {go("books", <><Icon name="shelf" size={21} />{t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</>, { current: home && hash === "#books" })}
+        {go("home", <><Icon name="sun" size={21} />{today}</>, { current: home && !shelf && hash !== "#progress" })}
+        {go("books", <><Icon name="shelf" size={21} />{t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</>, { current: home && shelf })}
         <Link href="/record" aria-current={path === "/record" ? "page" : undefined}><Icon name="mic" size={21} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
         <Link href="/parents" aria-current={path === "/parents" || path === "/setup" ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}</Link>
       </nav>
