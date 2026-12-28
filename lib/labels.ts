@@ -1,7 +1,12 @@
 /** The app's own words in the languages that aren't written in the code. Each file in `labels/` maps the English words to that language. */
 type File = Record<string, string>;
 
-const FILES: Record<string, () => Promise<{ default: File }>> = {};
+const FILES: Record<string, () => Promise<{ default: File }>> = {
+  "bn-IN": () => import("../labels/bn-IN.json"),
+  "mr-IN": () => import("../labels/mr-IN.json"),
+  "ta-IN": () => import("../labels/ta-IN.json"),
+  "te-IN": () => import("../labels/te-IN.json"),
+};
 
 /** Languages the app's buttons and messages can be shown in. Books can be read in more. */
 export const LABELLED = ["en-IN", "hi-IN", "kn-IN", ...Object.keys(FILES)];

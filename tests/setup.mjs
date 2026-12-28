@@ -36,8 +36,8 @@ test("every question and tile has words in all three languages, and a saved clip
 
 test("setup opens in the phone's first supported language", () => {
   assert.equal(firstLanguage(["kn-IN", "en-US", "en"]), "kn-IN");
-  assert.equal(firstLanguage(["ta-IN", "hi", "en"]), "hi-IN");
-  assert.equal(firstLanguage(["ta-IN", "kok"]), "en-IN");
+  assert.equal(firstLanguage(["fr-FR", "ta", "en"]), "ta-IN");
+  assert.equal(firstLanguage(["fr-FR", "zz"]), "en-IN");
   assert.equal(firstLanguage([]), "en-IN");
 });
 
