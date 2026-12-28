@@ -95,11 +95,15 @@ test("the database lets a parent reach only their own children, after agreeing",
   await setDoc(child(asha), { ...good, key: crypto.randomUUID(), name: "New" });
   await no(late(), "a deleted child's reading can't reach the new child");
   assert.equal((await getDoc(child(asha))).data().data, "{}");
-  const { deleteChild } = await import("../lib/account.ts");
+  const { deleteChild, deleteSaved } = await import("../lib/account.ts");
   await deleteChild("asha", { id: "1", key }, asha);
   assert.equal((await getDoc(child(asha))).data()?.name, "New", "an old delete question can't remove the new child (#229)");
   await deleteChild("asha", { id: "1", key: (await getDoc(child(asha))).data().key }, asha);
   assert.equal((await getDoc(child(asha))).exists(), false);
-  await deleteDoc(parent(asha));
+  for (const id of ["1", "2", "6"]) await setDoc(child(asha, id), good);
+  await no(deleteSaved("asha", other), "another parent deleting everything");
+  await deleteSaved("asha", asha);
+  assert.equal((await getDocs(collection(asha, "parents", "asha", "children"))).size, 0, "every place is cleared, whichever are in use");
+  assert.equal((await getDoc(parent(asha))).exists(), false);
   await no(setDoc(child(asha), good), "after the agreement is gone");
 });
