@@ -12,6 +12,7 @@ import { QUESTIONS, type Setup, type SetupLanguage, chosen, loadSetup, parseSetu
 import { loadShelf, parseShelf } from "@/lib/shelf";
 import { sampleTitle } from "@/lib/titles";
 import { LanguageGrid } from "../language-grid";
+import { LiteSwitch } from "../movement";
 import { currentLanguage, setLanguage, useLanguage } from "../use-language";
 import styles from "../setup/setup.module.css";
 
@@ -281,6 +282,7 @@ export default function Parents() {
             : <button className={styles.link} disabled={busy} onClick={() => setDeleting("all")}>{t("Delete my account", "मेरा खाता मिटाएँ", "ನನ್ನ ಖಾತೆ ಅಳಿಸಿ")}</button>}
         </>}
         </>}
+        <LiteSwitch />
         {!(parent && agreed === false) && privacy}
       </div>
     </main>
