@@ -6,6 +6,9 @@ import { useLanguage } from "../../use-language";
 /** What Sarvam really did for this book. `heard` is false for a sample written without a recording. */
 export type Made = { heard: boolean; sample: boolean; checked: boolean; teller: string };
 
+/** The "Story stays true" badge stays hidden until its words are chosen (#218). */
+const BADGE = false;
+
 /** Lists only the Sarvam models this book used. `translated` is the version on screen. */
 export function HowMade({ made: { heard, sample, checked, teller }, translated, quiz }: { made: Made; translated: boolean; quiz: boolean }) {
   const { t } = useLanguage();
@@ -19,7 +22,7 @@ export function HowMade({ made: { heard, sample, checked, teller }, translated, 
   ].filter((step) => !!step) as [string, typeof W.bulbul][];
   return (
     <div className="how">
-      {checked && !translated && <p className="true"><span aria-hidden="true">✓</span> <strong>{t(W.staysTrue)}</strong> {t(eventsChecked(teller))}</p>}
+      {BADGE && checked && !translated && <p className="true"><span aria-hidden="true">✓</span> <strong>{t(W.staysTrue)}</strong> {t(eventsChecked(teller))}</p>}
       <details>
         <summary>{t(W.howMade)}</summary>
         <ol>{steps.map(([model, what], i) => <li key={i}><strong lang="en">{model}</strong> {t(what)}</li>)}</ol>

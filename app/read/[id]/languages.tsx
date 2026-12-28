@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
-import { SETUP_LANGUAGES, type SetupLanguage, type Words, loadSetup, parseSetup } from "@/lib/setup";
+import { type Words, isSetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { W } from "@/lib/words";
 import { ShareStory } from "../../share-story";
 import { currentLanguage, setLanguage, useLanguage } from "../../use-language";
@@ -46,7 +46,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
     if (link.current === undefined) {
       const lang = new URLSearchParams(location.search).get("lang");
       // Someone new gets the buttons in that language too.
-      if (lang && lang in SETUP_LANGUAGES && !parseSetup(loadSetup()).language) setLanguage(lang as SetupLanguage);
+      if (isSetupLanguage(lang) && !parseSetup(loadSetup()).language) setLanguage(lang);
       link.current = { lang, app: currentLanguage() };
     }
     const app = currentLanguage();
