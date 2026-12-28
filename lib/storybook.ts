@@ -5,6 +5,7 @@ import { countStep, countWrongLanguage } from "./limits";
 import { RejectedReply, SarvamError, errorKind, post, type Problem } from "./sarvam";
 import { type Wishes, bookWishes, cleanAnswers, readingPace } from "./setup";
 import { readJson, readJustSaved, writeJson } from "./store";
+import { LANGUAGES } from "./languages";
 import type { QuizQuestion } from "./story";
 import { transcriptFile, type Transcript } from "./transcribe";
 
@@ -32,18 +33,12 @@ export type StorybookState =
 
 type Marker = { status: "working" | "failed"; at: number; problem?: Problem };
 
-const LANGUAGES: Record<string, { name: string; script: RegExp }> = {
-  "hi-IN": { name: "Hindi", script: /\p{Script=Devanagari}/gu },
-  "mr-IN": { name: "Marathi", script: /\p{Script=Devanagari}/gu },
-  "bn-IN": { name: "Bengali", script: /\p{Script=Bengali}/gu },
-  "gu-IN": { name: "Gujarati", script: /\p{Script=Gujarati}/gu },
-  "kn-IN": { name: "Kannada", script: /\p{Script=Kannada}/gu },
-  "ml-IN": { name: "Malayalam", script: /\p{Script=Malayalam}/gu },
-  "od-IN": { name: "Odia", script: /\p{Script=Oriya}/gu },
-  "pa-IN": { name: "Punjabi", script: /\p{Script=Gurmukhi}/gu },
-  "ta-IN": { name: "Tamil", script: /\p{Script=Tamil}/gu },
-  "te-IN": { name: "Telugu", script: /\p{Script=Telugu}/gu },
-  "en-IN": { name: "English", script: /\p{Script=Latin}/gu },
+const SCRIPTS = Object.fromEntries(Object.entries(LANGUAGES).map(([code, { script }]) => [code, new RegExp(`\\p{Script=${script}}`, "gu")]));
+
+/** How a sentence ends where it isn't a full stop. */
+const STOPS: Record<string, string> = {
+  ...Object.fromEntries(["hi", "bn", "od", "pa", "as", "brx", "doi", "mai", "ne", "sa", "sd"].map((code) => [`${code}-IN`, "।"])),
+  "ur-IN": "۔", "ks-IN": "۔", "mni-IN": "꯫", "sat-IN": "᱾",
 };
 
 /** Mistakes that sarvam-105b kept making in one language. */
@@ -69,9 +64,8 @@ const draftFile = (id: string) => `storybooks/${id}/draft.json`;
 const letters = (text: string, script: RegExp) => text.match(script)?.length ?? 0;
 
 function storyLanguage(code: string, transcript: string) {
-  if (LANGUAGES[code]) return code;
-  return Object.keys(LANGUAGES).reduce((best, next) =>
-    letters(transcript, LANGUAGES[next].script) > letters(transcript, LANGUAGES[best].script) ? next : best);
+  if (Object.hasOwn(LANGUAGES, code)) return code;
+  return Object.keys(LANGUAGES).reduce((best, next) => (letters(transcript, SCRIPTS[next]) > letters(transcript, SCRIPTS[best]) ? next : best));
 }
 
 // Describing the layout matters: without it, sarvam-105b returned "..." for every field or ran on until cut off.
@@ -124,14 +118,14 @@ The transcript was written by speech recognition, so quietly fix obvious mishear
 ${LAYOUT}`;
 }
 
-/** Tidies a page. The model sometimes writes \" for a quotation mark, or a full stop in languages that end sentences with a danda. */
+/** Tidies a page. The model sometimes writes \" for a quotation mark, or a full stop in languages that end sentences with another mark. */
 export const punctuate = (text: string, language: string) => {
   const clean = text.replace(/\\+(?=["'“”‘’])/g, "");
-  return ["hi-IN", "bn-IN", "od-IN", "pa-IN"].includes(language) ? clean.replace(/(?<=[\p{L}\p{M}])\.(?=["'”’]*(?:\s|$))/gu, "।") : clean;
+  return STOPS[language] ? clean.replace(/(?<=[\p{L}\p{M}])\.(?=["'”’]*(?:\s|$))/gu, STOPS[language]) : clean;
 };
 
 /** Tidies a short quiz answer. It has no full stop, because one option ending differently from the others gives it away. */
-const shortAnswer = (text: string, language: string) => punctuate(text.trim(), language).replace(/\s*[.।。]+$/u, "");
+const shortAnswer = (text: string, language: string) => punctuate(text.trim(), language).replace(/\s*[.।。۔꯫᱾]+$/u, "");
 
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 
@@ -159,7 +153,7 @@ export function parseStorybook(reply: string, language: string, questions?: numb
   });
   const pages = book.pages.map((p: { text: string }) => ({ text: punctuate(p.text.trim(), language) }));
   const all = [book.title, ...pages.map((p: { text: string }) => p.text), ...quiz.map((q: QuizQuestion) => q.question)];
-  const { script } = LANGUAGES[language];
+  const script = SCRIPTS[language];
   if (!all.every((text) => letters(text, script) > letters(text, /\p{L}/gu) / 2)) throw new WrongLanguage("Storybook rejected: wrong language");
   return { title: punctuate(book.title.trim(), language), pages, quiz };
 }

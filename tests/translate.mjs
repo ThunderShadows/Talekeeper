@@ -38,13 +38,13 @@ const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).forma
 const usage = async () => JSON.parse(await readFile(`.data/usage/${day}.json`, "utf8"));
 
 const quiz = [1, 2, 3].map((n) => ({ question: `ಪ್ರಶ್ನೆ ${n}`, answer: "ಸರಿ", wrongOptions: ["ತಪ್ಪು", "ಬೇರೆ"], acceptedAnswers: ["ಸರಿಯಾದ"] }));
-function sarvam(t, { quizReply = quiz, edit = (words) => words, narration = () => new Response(audio) } = {}) {
+function sarvam(t, { quizReply = quiz, edit = (words) => words, narration = () => new Response(audio), machine = () => "ಒಂದು ಕಥೆ." } = {}) {
   const calls = [];
   t.mock.method(console, "error", () => {});
   t.mock.method(globalThis, "fetch", async (url, init) => {
     const body = JSON.parse(init.body);
     calls.push({ path: new URL(url).pathname, body });
-    if (url.endsWith("/translate")) return Response.json({ translated_text: "ಒಂದು ಕಥೆ." });
+    if (url.endsWith("/translate")) return Response.json({ translated_text: machine(body) });
     if (body.messages?.[0].content.includes("editor")) {
       const book = JSON.parse(body.messages[1].content.match(/<book>\n(.*)\n<\/book>/s)[1]);
       const { title, pages } = edit({ title: book.title.translation, pages: book.pages.map((page) => page.translation) });
@@ -213,7 +213,7 @@ test("an old unfinished translation is made again, because its sound may be clea
 
 test("only offered languages and real stories are accepted, and quiz options must differ", async (t) => {
   const { calls } = sarvam(t, { quizReply: quiz.map((q) => ({ ...q, wrongOptions: ["ಸರಿ", "ಬೇರೆ"] })) });
-  assert.equal(otherLanguages(JSON.parse(seed)).length, 10);
+  assert.equal(otherLanguages(JSON.parse(seed)).length, 22);
   for (const [id, language] of [[sample, "hi-IN"], [sample, "xx"], ["nobody", "kn-IN"], ["c".repeat(32), "kn-IN"]]) assert.equal(await startTranslation(id, language, false), null);
   assert.equal(calls.length, 0);
   const id = "d".repeat(32);
@@ -241,4 +241,30 @@ test("long pages are split between sentences", () => {
   assert.deepEqual(parts(text, 16), ["पहला वाक्य है।", "दूसरा वाक्य है!", "तीसरा?"]);
   assert.ok(parts("क".repeat(2500)).every((part) => part.length <= 1000));
   assert.equal(parts("क".repeat(2500)).join("").length, 2500);
+});
+
+/** Different words for every request, so nothing looks repeated. */
+const unlike = (word, stop) => { let n = 0; return () => `${word}${"কখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ"[n++ % 32]}${stop}`; };
+
+test("Sarvam Translate does the languages Mayura doesn't know, and a book without a voice is still finished", async (t) => {
+  const { calls, count } = sarvam(t, { machine: unlike("গল্প ", "।"), quizReply: [] });
+  t.mock.method(console, "warn", () => {});
+  const id = "f".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  await (await startTranslation(id, "as-IN", false)).run();
+  const done = await checkTranslation(id, "as-IN");
+  assert.equal(done.status, "done");
+  assert.ok(done.story.pages.every((page) => page.text && page.audio === ""), "no sound, and no error");
+  assert.equal(count("text-to-speech"), 0, "nothing is paid to a voice that doesn't exist");
+  assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => body.model === "sarvam-translate:v1"));
+  assert.ok(done.story.quiz.every(({ options }) => new Set(options).size === 3), "105B's quiz was unusable, so Sarvam Translate wrote it");
+});
+
+test("a translation that loops is refused, and Manipuri goes one sentence at a time", async (t) => {
+  const { calls } = sarvam(t, { machine: () => "ꯑꯃ ꯂꯩ꯫ ".repeat(5) });
+  const id = "9".repeat(32);
+  await writeJson(`stories/${id}.json`, { ...JSON.parse(seed), id, sample: false });
+  await (await startTranslation(id, "mni-IN", false)).run();
+  assert.deepEqual(await checkTranslation(id, "mni-IN"), { status: "failed", problem: "failed" });
+  assert.ok(calls.filter(({ path }) => path === "/translate").every(({ body }) => parts(body.input, 1000).length === 1 && (body.input.match(/[।!?]/g) ?? []).length <= 1));
 });

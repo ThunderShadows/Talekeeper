@@ -16,9 +16,12 @@ const { otherLanguages, translationId } = await import("../lib/translate.ts");
 const { getSeedStories, getSeedTranslation } = await import("../lib/seed.ts");
 const sentences = (text) => (text.match(/[^.!?।]+[.!?।]*["'”’]*/g) ?? []).map((s) => s.trim()).filter(Boolean);
 
-test("every sample book has a complete, reviewed translation in every other language", async () => {
+/** The ones Mayura and Bulbul know. The other 12 languages are translated when a family first asks. */
+const READY = ["hi-IN", "en-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"];
+
+test("every sample book has a complete, reviewed translation in the 11 main languages", async () => {
   const wanted = [];
-  for (const story of await getSeedStories()) for (const language of otherLanguages(story)) {
+  for (const story of await getSeedStories()) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
     const id = translationId(story.id, language);
     const name = `${story.id} in ${language}`;
     const book = await getSeedTranslation(id);

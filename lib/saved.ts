@@ -41,7 +41,7 @@ export async function saveStory(id: string, teller: Story["teller"]): Promise<St
 /** Deletes everything made from a recording the teller didn't want to keep. Saved stories are never touched. */
 export async function discardStory(id: string): Promise<boolean> {
   const [source, narration] = await Promise.all([readJson<Transcript>(transcriptFile(id)), checkNarration(id)]);
-  const audio = narration?.status === "done" ? narration.pages.map((page) => page.audio.split(/[/=]/).pop()!) : [];
+  const audio = narration?.status === "done" ? narration.pages.filter((page) => page.audio).map((page) => page.audio.split(/[/=]/).pop()!) : [];
   // Save may have succeeded even if its response was lost. Check immediately before deletion.
   if (await isSaved(id)) return false;
   await deleteStored([

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 28 Dec 2026
+- **Added:** any story can be read in 23 languages, up from 11. Sarvam Translate does the 12 that Mayura doesn't know. Where Bulbul has no voice yet, the reader says "Listening coming soon" (#236).
 - **Added:** a book made to a parent's choices says "Checked against Dadi's telling, event by event" once Sarvam 105B has compared the two (#200).
 - **Changed:** a phone can now make 10 new stories a day, and everyone together can give 400 spoken answers. The total stays at 30 new stories a day. Every limit says to come back tomorrow, even if it's reached while someone is recording (#233).
 - **Added:** "What you can do here" on Home, and the WhatsApp logo on WhatsApp buttons (#231).

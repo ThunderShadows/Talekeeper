@@ -202,3 +202,14 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limits:** Nobody has checked the app against India's data protection law (DPDP). About three full days at 30 stories would reach our Vercel Blob stop point for the month ([BUDGETS.md](../BUDGETS.md)).
 - **Agreed by:** Sumanth: "we ship everything now for the hackathon. Remove every gate that waits on a review that takes days." "Raise the credit caps instead of removing them", and later "hold the total at 30, keep 10 per phone".
 - **Link:** [#233](https://github.com/ThunderShadows/Talekeeper/issues/233)
+
+## 25. Every language Sarvam supports
+- **When:** 28 Dec 2026, IST
+- **Decision:** Books can be recorded, translated and read in English and the 22 scheduled Indian languages. This replaces decision 9, and lifts the freeze in decision 24.
+- **Which model:** Mayura translates between the 11 languages it knows. Sarvam Translate does the rest. Sarvam 105B checks every translation, and every one keeps the "Automatic translation" label.
+- **Listening:** Bulbul v4 Flash speaks 11 languages. We asked it for the other 12 on 28 Dec: it refused them, or asked us to request beta access. Those books say "Listening coming soon", and their pages have an empty `audio` in the story contract.
+- **Direction:** Urdu and Kashmiri run right to left. Sarvam writes Sindhi in Devanagari, so it runs left to right.
+- **Cost:** Translations are made on first request and then reused. Only the samples are ready beforehand, in the 11 main languages.
+- **Known limit:** No reader has checked the 12 new languages. Sarvam's docs list 10 Indian languages and English for 105B, so its check is weaker in these.
+- **Agreed by:** Sumanth: "Use Sarvam for every language it supports, not just hi/kn/en. This replaces Decision 9."
+- **Link:** [#236](https://github.com/ThunderShadows/Talekeeper/issues/236)

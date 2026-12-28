@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { expired } from "./clean-up";
+import { LANGUAGES, translatorFor } from "./languages";
 import { countTranslation } from "./limits";
 import { narratePage } from "./narrate";
 import { findStory } from "./saved";
@@ -13,7 +14,7 @@ import { NOTES, parseStorybook, type Draft, wishesFor } from "./storybook";
 /** A translated book is saved like any other book, so it needs no storage rules of its own. `translationOf` is the original's id. */
 export type Translation = Story & { translationOf: string; review: Review };
 
-/** What sarvam-105b changed in Mayura's translation. `where` is "title" or a page number. */
+/** What sarvam-105b changed in the translation. `where` is "title" or a page number. */
 export type Review = { model: "sarvam-105b"; done: boolean; tokens: number; changes: { where: string; before: string; after: string }[] };
 type Words = { title: string; pages: string[] };
 type TranslatedDraft = Draft & { review: Review };
@@ -30,9 +31,9 @@ export type TranslationReply =
   | { status: "done"; story: Pick<Story, "id" | "title" | "language" | "pages" | "quiz"> }
   | { status: "failed"; problem: Problem };
 
-const ALL = ["hi-IN", "en-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"];
-/** Mayura takes up to 1,000 characters at a time. */
-const MAYURA_MAX = 1000;
+const ALL = Object.keys(LANGUAGES);
+/** The most characters each model takes at a time. */
+const MOST = { "mayura:v1": 1000, "sarvam-translate:v1": 2000 };
 /** The route stops at 300 seconds, so a job still "working" after this has died. */
 const STALE_MS = 6 * 60 * 1000;
 
@@ -47,12 +48,17 @@ export const translationId = (id: string, language: string) =>
 const storyFile = (id: string) => `stories/${id}.json`;
 const stateFile = (id: string) => `storybooks/${id}/state.json`;
 const draftFile = (id: string) => `storybooks/${id}/draft.json`;
-const languageName = (code: string) => new Intl.DisplayNames(["en"], { type: "language" }).of(code.slice(0, 2).replace("od", "or"));
+const languageName = (code: string) => LANGUAGES[code].name;
+
+/** Every mark that ends a sentence: Latin, Devanagari, Urdu, Manipuri and Santali. */
+const END = ".!?।॥۔؟꯫᱾᱿";
+const SENTENCE = new RegExp(`[^${END}]+[${END}]*["'”’]*`, "gu");
+const SENTENCE_OR_END = new RegExp(`[^${END}]+[${END}]*["'”’]*\\s*|[${END}]+\\s*`, "gu");
 
 /** Splits long text between sentences, so that every part fits in one request. */
-export function parts(text: string, max = MAYURA_MAX): string[] {
+export function parts(text: string, max = 1000): string[] {
   const found: string[] = [];
-  for (const sentence of text.match(/[^.!?।]+[.!?।]*["'”’]*\s*|[.!?।]+\s*/gu) ?? []) {
+  for (const sentence of text.match(SENTENCE_OR_END) ?? []) {
     const last = found.at(-1);
     if (last !== undefined && last.length + sentence.length <= max) found[found.length - 1] = last + sentence;
     else for (let i = 0; i < sentence.length; i += max) found.push(sentence.slice(i, i + max));
@@ -63,19 +69,25 @@ export function parts(text: string, max = MAYURA_MAX): string[] {
 const parseJson = (reply: { choices?: { message?: { content?: string } }[] }) =>
   JSON.parse(String(reply.choices?.[0]?.message?.content ?? "").trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
 
-async function mayura(text: string, from: string, to: string) {
-  const translated = await Promise.all(parts(text).map(async (input) => {
+/** Mayura where it knows both languages, and Sarvam Translate for the rest. */
+async function machine(text: string, from: string, to: string) {
+  const model = translatorFor(from, to);
+  // Given a whole page in Manipuri, the model repeated one sentence until it was cut off. One sentence at a time was fine.
+  const inputs = to === "mni-IN" ? sentences(text) : parts(text, MOST[model]);
+  const translated = await Promise.all(inputs.map(async (input) => {
     const reply = await post("/translate", {
-      model: "mayura:v1", input, source_language_code: from, target_language_code: to,
+      model, input, source_language_code: from, target_language_code: to,
       mode: "formal", // The colloquial modes put English words into the story.
     });
-    if (typeof reply.translated_text !== "string" || !reply.translated_text.trim()) throw new RejectedReply("Mayura returned no text");
+    if (typeof reply.translated_text !== "string" || !reply.translated_text.trim()) throw new RejectedReply("Translation returned no text");
     return reply.translated_text.trim();
   }));
-  return translated.join(" ");
+  const page = translated.join(" ");
+  if (repeats(page) > repeats(text) + 1) throw new RejectedReply("Translation repeats itself");
+  return page;
 }
 
-const sentences = (text: string) => text.match(/[^.!?।]+[.!?।]*["'”’]*/gu)?.map((sentence) => sentence.trim()).filter(Boolean) ?? [];
+const sentences = (text: string) => text.match(SENTENCE)?.map((sentence) => sentence.trim()).filter(Boolean) ?? [];
 
 /** A short list of what changed: single sentences where they line up, otherwise the whole page. */
 export function changes(before: Words, after: Words): Review["changes"] {
@@ -88,7 +100,7 @@ export function changes(before: Words, after: Words): Review["changes"] {
   return [...compare("title", before.title, after.title), ...before.pages.flatMap((page, i) => compare(String(i + 1), page, after.pages[i]))];
 }
 
-const SCRIPTS = ["Devanagari", "Bengali", "Gujarati", "Kannada", "Malayalam", "Oriya", "Gurmukhi", "Tamil", "Telugu", "Latin"].map((name) => new RegExp(`(?=\\p{L})\\p{Script=${name}}`, "u"));
+const SCRIPTS = [...new Set(Object.values(LANGUAGES).map(({ script }) => script))].map((name) => new RegExp(`(?=\\p{L})\\p{Script=${name}}`, "u"));
 
 const wordsIn = (text: string) => new Set(text.match(/[\p{L}\p{M}]+/gu));
 /** How many sentences in a page say the same as an earlier one. */
@@ -157,7 +169,7 @@ Reply with JSON only, in exactly this layout, with every page in order:
     const pages = reviewed?.map(({ page, text }, i) => (page === i + 1 ? (text ?? "") : ""));
     const similar = (now: unknown, old: string) => typeof now === "string" && now.trim().length > old.length / 2 && now.length < old.length * 3;
     if (!similar(title, words.title) || pages?.length !== words.pages.length || !pages.every((page, i) => similar(page, words.pages[i]))) throw new RejectedReply("Review rejected");
-    const after = { title: title!.trim(), pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages, story.pages.map((page) => page.text)) };
+    const after = { title: keepGood([title!.trim()], [words.title], [story.title])[0], pages: keepGood(pages.map((page) => page.trim().replaceAll("。", ".")), words.pages, story.pages.map((page) => page.text)) };
     return { words: after, review: { model: "sarvam-105b", done: true, tokens, changes: changes(words, after) } };
   } catch (error) {
     console.error("Translation not reviewed:", story.id, language, errorKind(error));
@@ -195,12 +207,20 @@ Reply with JSON only, in exactly this layout:
 }
 
 export async function translate(story: Story, language: string, id: string, onStep = async (_: Step) => {}): Promise<TranslatedDraft> {
-  const [first, ...rest] = await Promise.all([story.title, ...story.pages.map((page) => page.text)].map((text) => mayura(text, story.language, language)));
+  const [first, ...rest] = await Promise.all([story.title, ...story.pages.map((page) => page.text)].map((text) => machine(text, story.language, language)));
   await onStep("checking");
   const { words: { title, pages }, review: checked } = await review(story, language, { title: first, pages: rest });
-  const quiz = await translateQuiz(story, language, pages);
   // The same checks as a new book: every page filled, three different options, and the right script.
-  const book = parseStorybook(JSON.stringify({ title, pages: pages.map((text) => ({ text })), quiz }), language, story.quiz.length);
+  const check = (quiz: unknown) => parseStorybook(JSON.stringify({ title, pages: pages.map((text) => ({ text })), quiz }), language, story.quiz.length);
+  const book = await translateQuiz(story, language, pages).then(check).catch(async (error) => {
+    if (error instanceof SarvamError || translatorFor(story.language, language) === "mayura:v1") throw error;
+    // sarvam-105b doesn't write every language well, so Sarvam Translate does the quiz instead.
+    console.warn("Quiz translated without 105B:", story.id, language, errorKind(error));
+    return check(await Promise.all(story.quiz.map(async ({ question, options, answerIndex }) => {
+      const [asked, ...said] = await Promise.all([question, ...options].map((text) => machine(text, story.language, language)));
+      return { question: asked, answer: said[answerIndex], wrongOptions: said.filter((_, i) => i !== answerIndex), acceptedAnswers: [] };
+    })));
+  });
   book.quiz = book.quiz.map((question, i) => ({ ...question, measures: story.quiz[i].measures }));
   return { id, language, createdAt: new Date().toISOString(), transcript: "", ...book, review: checked };
 }
@@ -214,7 +234,7 @@ function current(state: State | null): State | null {
 /** A finished translation, in the shape it's saved in. */
 export const finished = (story: Story, draft: TranslatedDraft, pages: Story["pages"]): Translation => ({
   contractVersion: 1, id: draft.id, title: draft.title, language: draft.language, teller: story.teller, createdAt: draft.createdAt, sample: story.sample,
-  ...(story.source && { source: { ...story.source, generatedWith: [...new Set([...story.source.generatedWith, "mayura:v1"])] } }),
+  ...(story.source && { source: { ...story.source, generatedWith: [...new Set([...story.source.generatedWith, translatorFor(story.language, draft.language)])] } }),
   pages, quiz: draft.quiz, translationOf: story.id, review: draft.review,
 });
 
