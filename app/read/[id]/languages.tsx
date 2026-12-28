@@ -6,6 +6,7 @@ import type { Story } from "@/lib/story";
 import { type Words, isSetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { W } from "@/lib/words";
 import { ShareStory } from "../../share-story";
+import { Icon } from "../../ui-icon";
 import { currentLanguage, setLanguage, useLanguage } from "../../use-language";
 import { HowMade, type Made } from "./how-made";
 import { Reader } from "./reader";
@@ -38,6 +39,13 @@ export function Languages({ book, name, choices, samples, labels, picture, title
   const link = useRef<{ lang: string | null; app: string } | null>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
+
+  // The home screen can open a book with its languages showing.
+  useEffect(() => {
+    if (looking || location.hash !== "#languages") return;
+    history.replaceState(history.state, "", location.pathname + location.search);
+    if (menu.current) menu.current.open = true;
+  }, [looking]);
 
   useEffect(() => {
     const mine = ++turn.current;
@@ -148,7 +156,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
         <>
           {missing && <p className="missing">{t(W.notYet)} <button onClick={() => void open(missing)}>{t(W.translateIt)}</button></p>}
           <details className="languages" ref={menu}>
-            <summary className="button quiet">{t(W.otherLanguage)}</summary>
+            <summary className="button quiet"><Icon name="language" /> {t(W.otherLanguage)}</summary>
             <div>
               {others.map((one) => <button key={one.code} className="button quiet" lang={one.code} onClick={() => (one.code === book.language ? original() : void open(one))}>{one.name}</button>)}
             </div>

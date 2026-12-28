@@ -1,6 +1,7 @@
 "use client";
 
 import { W, eventsChecked } from "@/lib/words";
+import { Icon } from "../../ui-icon";
 import { useLanguage } from "../../use-language";
 
 /** What Sarvam really did for this book. `heard` is false for a sample written without a recording. */
@@ -24,7 +25,7 @@ export function HowMade({ made: { heard, sample, checked, teller }, translated, 
     <div className="how">
       {BADGE && checked && !translated && <p className="true"><span aria-hidden="true">✓</span> <strong>{t(W.staysTrue)}</strong> {t(eventsChecked(teller))}</p>}
       <details>
-        <summary>{t(W.howMade)}</summary>
+        <summary className="button quiet"><Icon name="book" /> {t(W.howMade)}</summary>
         <ol>{steps.map(([model, what], i) => <li key={i}><strong lang="en">{model}</strong> {t(what)}</li>)}</ol>
       </details>
     </div>
