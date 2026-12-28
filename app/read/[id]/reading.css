@@ -7,6 +7,12 @@
 .reading .reader[inert] .page, .reading h1[aria-busy="true"] { opacity: 0.3; }
 .reading .languages summary { width: fit-content; min-height: 48px; margin-inline: auto; padding: 0.4rem 1.1rem; }
 .reading .languages .button { min-height: 48px; }
+.reading .how { max-width: 32rem; margin: 1.25rem auto 0; font-size: 1rem; }
+.reading .how .true { margin: 0 0 0.75rem; padding: 0.7rem 1rem; border-radius: 0.95rem; background: #e6f6ec; color: #0b463b; text-align: center; }
+.reading .how summary { display: flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 800; color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; list-style: none; }
+.reading .how summary::-webkit-details-marker { display: none; }
+.reading .how ol { margin: 0; padding: 0.9rem 1rem 0.9rem 2.4rem; border-radius: 0.95rem; background: #f7edd9; }
+.reading .how li + li { margin-top: 0.5rem; }
 .reading .missing { margin: 0.25rem auto; max-width: 32rem; text-align: center; font-size: 1rem; }
 .reading .missing button { min-height: 48px; padding: 0 0.4rem; border: 0; background: none; font: inherit; font-weight: 800; color: var(--green); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .reading .controls, .reading .share-story, .reading .languages, .reading .translating {

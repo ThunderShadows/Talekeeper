@@ -48,7 +48,8 @@ export default async function ReadPage(props: Props) {
   if (!story) notFound();
   const { translationOf } = story as Partial<Translation>;
   if (translationOf) redirect(`/read/${translationOf}`);
-  const made = story.sample ? null : madeFor((await wishesFor(story.id)) ?? {});
+  const wishes = story.sample ? null : await wishesFor(story.id);
+  const made = madeFor(wishes ?? {});
   return (
     <main className="reading">
       <Languages
@@ -57,6 +58,7 @@ export default async function ReadPage(props: Props) {
         choices={otherLanguages(story).map((code) => ({ code, name: languageName(code) }))}
         samples={(await getSeedStories()).map(shelfItem)}
         shelf={shelfItem(story)}
+        how={{ sample: story.sample, heard: !story.sample || !!story.source?.generatedWith.includes("saaras:v4"), checked: !!wishes?.eventsChecked, teller: story.teller.name }}
         titles={sampleTitle(story)}
         labels={<>
           {story.sample && <SampleLabel />}
