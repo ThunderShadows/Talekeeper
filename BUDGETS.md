@@ -81,6 +81,8 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 26 Dec | Codex (anshu2k24) | Bulbul walkthrough for trailer (#118), 383 characters | 4 | 0.766 estimated | 998.165 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 8 simulated recordings, about 9 minutes (#16), and transcribing parts of them to check | 24 | 16.8 | 981.9 (131.9 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 2 Hindi recordings made again after a text check (#16), and checking them | 6 | 3.4 | 978.5 (128.5 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7) | Kannada story recorded again (#16), made into a book (#24), and its narration checked with Saaras | 15 | about 4.8 (estimate) | about 111 of the 150 cap, counting #88 |
@@ -104,4 +106,5 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Claude Code (gourav-banerjee7) | Six text-only books made to a parent's choices, to check no event was lost (#151) | 12 | about 3 (estimate) | about 102 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7), on the live site's key | 13 spoken answers on the live link, before and after #142 | 13 | under 0.5 (estimate) | not checked, on the Orchestrator's key |
 | 27 and 28 Dec | Orchestrator's Claude Code | Navigation, one language, parents page, sharing, invitations and motion (#190 to #225) | 0 | 0, so still about 38 of the feature's 80 | about 753 |
+| 28 Dec | Claude Code (gourav-banerjee7) | Real translations into the new languages and spoken-answer checks, to review #238 and #239 | not counted | about 13 (estimate) | about 89 of the 150 cap |
 | 28 Dec | Orchestrator's Claude Code | Every language (#236): short trials of 12 new languages, and one sample book each in Assamese, Urdu, Manipuri and Santali | about 100 | about 53 of this job's 150 (estimate), including the fixes for invented words | about 700 |

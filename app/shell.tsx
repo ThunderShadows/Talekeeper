@@ -7,6 +7,7 @@ import { indianDate, loadReading, parseReading, readingStreak } from "@/lib/read
 import { backTo, nameOf, returnPage } from "@/lib/return-page";
 import { loadScores, parseScores, totalStars } from "@/lib/scores";
 import { LanguageButton } from "./language-button";
+import { TabMark, Tabs, useScreenChange } from "./movement";
 import { Icon } from "./ui-icon";
 import { useLanguage } from "./use-language";
 
@@ -38,6 +39,8 @@ export function Shell() {
     dispatchEvent(new Event("shelf-change")); // The address can change just after the page does.
   }, [path, hash]);
 
+  useScreenChange(hash);
+
   const today = t("Today", "आज", "ಇಂದು");
   if (inBook) {
     return (
@@ -50,22 +53,25 @@ export function Shell() {
   }
 
   const home = path === "/";
+  const top = () => scrollTo(0, 0);
   const shelf = ["#books", "#family", "#saved"].includes(hash);
   // On the home screen these only change the part after #, and a plain link tells the page about it.
   const go = (part: string, children: React.ReactNode, more: { className?: string; current?: boolean; label?: string } = {}) => {
-    const props = { className: more.className, "aria-label": more.label, "aria-current": more.current ? "page" as const : undefined, onClick: () => scrollTo(0, 0) };
+    const props = { className: more.className, "aria-label": more.label, "aria-current": more.current ? "page" as const : undefined, onClick: top };
+    if (more.current && !more.className) children = <>{children}<TabMark /></>;
     return home ? <a href={`#${part}`} {...props}>{children}</a> : <Link href={part === "home" ? "/" : `/#${part}`} {...props}>{children}</Link>;
   };
+  const parents = ["/parents", "/setup", "/privacy"].includes(path);
   const Name = home ? "h1" : "p";
   return (
     <header className="mast">
       <Name className="brand">{go("home", <><Icon name="brand" size={50} /><span lang="en">TaleKeeper</span></>)}</Name>
-      <nav aria-label={t("Main menu", "मुख्य मेनू", "ಮುಖ್ಯ ಮೆನು")}>
+      <Tabs label={t("Main menu", "मुख्य मेनू", "ಮುಖ್ಯ ಮೆನು")}>
         {go("home", <><Icon name="sun" size={21} />{today}</>, { current: home && !shelf && hash !== "#progress" })}
         {go("books", <><Icon name="shelf" size={21} />{t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</>, { current: home && shelf })}
-        <Link href="/record" aria-current={path === "/record" ? "page" : undefined}><Icon name="mic" size={21} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
-        <Link href="/parents" aria-current={["/parents", "/setup", "/privacy"].includes(path) ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}</Link>
-      </nav>
+        <Link href="/record" onClick={top} aria-current={path === "/record" ? "page" : undefined}><Icon name="mic" size={21} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}{path === "/record" && <TabMark />}</Link>
+        <Link href="/parents" onClick={top} aria-current={parents ? "page" : undefined}><Icon name="parent" size={21} />{t("Parents", "माता-पिता", "ಪೋಷಕರು")}{parents && <TabMark />}</Link>
+      </Tabs>
       {go("progress", <><span>★ {stars}</span>{streak > 0 && <span><Icon name="streak" size={18} />{streak}</span>}</>,
         { className: "chip", current: home && hash === "#progress", label: t(`My progress: ${stars} stars, ${streak} days in a row`, `मेरी प्रगति: ${stars} सितारे, लगातार ${streak} दिन`, `ನನ್ನ ಪ್ರಗತಿ: ${stars} ನಕ್ಷತ್ರ, ಸತತ ${streak} ದಿನ`) })}
       <LanguageButton />
