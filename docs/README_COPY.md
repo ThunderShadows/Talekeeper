@@ -1,6 +1,6 @@
 # Product copy
 
-Ready-to-paste text for the submission form, the demo's closing card and posts. The [README](../README.md) already uses the same wording. Everything here was true of the live site on 27 December 2026, so check it again before submitting.
+Ready-to-paste text for the submission form, the demo's closing card and posts. The [README](../README.md) already uses the same wording. Everything here was true of the live site on 28 December 2026, so check it again before submitting.
 
 ## Name and tagline
 
@@ -33,8 +33,9 @@ The child gets one story to read each day, with the text on screen while it is r
 1. Open https://talekeeper-theta.vercel.app on a phone.
 2. Press **Listen** on today's story. Turn the pages, then answer the two questions. Tap **Say your answer** to answer aloud.
 3. After the questions, tap **See my progress** for the streak and stars.
-4. Open a sample book and tap **Read in another language**. All 10 translations of each sample are ready.
-5. Press **Tell a story**, then open the sample book there. It works without a microphone.
+4. Open a sample book from the **Shelf** tab and tap **Read in another language**. All 10 translations of each sample are ready.
+5. Under the story, open **How Sarvam made this book** to see which models it used.
+6. Tap **Tell a story**, then open the sample book there. It works without a microphone.
 
 **Have a few more minutes?** On the same screen, press **Start recording** and talk for about 45 seconds in any of the languages below. In our three timed runs that finished, the book was ready 62 to 79 seconds after saving.
 

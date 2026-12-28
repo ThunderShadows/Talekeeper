@@ -1,6 +1,25 @@
 # Changelog
 
+## 28 Dec 2026
+- **Changed:** one header and four tabs on every screen: Today, Shelf, Tell a story and Parents (#212).
+- **Added:** the app asks before you leave a story that isn't saved yet (#213).
+- **Changed:** after the story check, **Next story** comes first, then the shelf (#214). A missing page leads back to today's story (#215).
+- **Added:** a shared link opens the language you were reading (#216).
+- **Added:** ask a grandparent for a story on WhatsApp. The link opens a simple recorder in the chosen language (#217).
+- **Added:** "How Sarvam made this book" lists the models each book used (#218). The "Story stays true" badge is hidden until its words are chosen.
+- **Added:** the sentence being read aloud is highlighted. The timing is an estimate (#219).
+- **Added:** gentle page turns and stars, which respect a phone's reduced motion setting (#220).
+- **Tested:** the simulated reading days also check that each main screen shows one language only (#221).
+- **Changed:** the shelf remembers Family or Bookmarks when you come back from a book (#223, #225).
+- **Fixed:** older family books show who told them in the chosen language (#225).
+
 ## 27 Dec 2026
+- **Changed:** one language choice, English, Hindi or Kannada, for every screen (#204, #206, #207, #208).
+- **Changed:** a book opens in the chosen language if that version is already made (#209).
+- **Added:** links sent on WhatsApp come with a title, a line of text and a cover (#205).
+- **Added:** a page for parents that works without signing in (#182, #210). Google sign-in is optional and still being tested (#177).
+- **Added:** each book saves whether Sarvam 105B finished checking its events (#211).
+- **Changed:** an illustrated reader and recording screen (#181, #189).
 - **Added:** stars for the story check, 2 for a right answer and 1 for trying. At 6 stars, a child picks tomorrow's story (#166).
 - **Changed:** two questions after each story instead of three (#165).
 - **Added:** a cover picture for every book, credited in the reader (#132).
