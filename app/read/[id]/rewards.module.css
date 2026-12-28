@@ -1,0 +1,44 @@
+.counter { position: relative; display: block; width: fit-content; margin: 0.6rem auto 0; padding: 0.3rem 1rem; border-radius: 2rem; background: #ffedc9; color: #765014; font-weight: 800; }
+.counter > span { display: inline-block; }
+.counter i { position: absolute; left: 50%; top: 50%; margin: -0.75em 0 0 -0.5em; font-style: normal; font-size: 1.4rem; line-height: 1.5; color: #a85a00; opacity: 0; pointer-events: none; }
+
+/* The gift that opens once there are enough stars. */
+.gift { position: relative; display: block; width: 6rem; height: 6rem; margin: 0.75rem auto 0; padding: 0; border: 0; border-radius: 1rem; background: var(--green); outline-offset: 4px; cursor: pointer; }
+.ribbon { position: absolute; inset: 0; pointer-events: none; }
+.ribbon::before, .ribbon::after { content: ""; position: absolute; background: #c56637; }
+.ribbon::before { inset: 0 calc(50% - 0.45rem); }
+.ribbon::after { inset: calc(50% - 0.45rem) 0; }
+.bow { position: absolute; z-index: 1; inset: 0; display: grid; place-content: center; font-size: 1.7rem; line-height: 1; color: #ffca5e; }
+
+.covers { position: relative; }
+.card { position: relative; display: grid; }
+.back, .half { display: none; }
+.waiting * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .counter, .gift, .opening .card { animation: fade 0.12s ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A right answer springs up. A wrong one only sways, and the right one still springs. */
+  .answer[data-correct="true"] { animation: spring 0.6s cubic-bezier(.3, 1.3, .6, 1); }
+  .answer[data-selected="true"]:not([data-correct="true"]) { animation: sway 0.4s ease-in-out; }
+  .tick { animation: tick 0.35s ease-out; }
+  .shake { animation: shake 0.55s ease-in-out; }
+
+  /* The ribbon comes apart, then each cover turns over. */
+  .opening .card { perspective: 40rem; }
+  .opening .card > button { backface-visibility: hidden; animation: face 0.7s cubic-bezier(.3, 1.3, .6, 1) 0.65s backwards; }
+  .opening .back { display: block; position: absolute; inset: 0; border-radius: 0.95rem; background: var(--green); backface-visibility: hidden; pointer-events: none; animation: back 0.7s cubic-bezier(.3, 1.3, .6, 1) 0.65s both; }
+  .opening .half { display: block; position: absolute; z-index: 1; top: calc(50% - 0.6rem); width: 50%; height: 1.2rem; background: #c56637; pointer-events: none; animation: left 0.45s ease-in 0.3s both; }
+  .opening .half + .half { right: 0; animation-name: right; }
+  .opening .card:nth-of-type(2) > * { animation-delay: 0.8s; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes spring { 30% { transform: scale(1.05); } 60% { transform: scale(.98); } 80% { transform: scale(1.01); } }
+@keyframes sway { 30% { transform: translateX(-4px); } 70% { transform: translateX(4px); } }
+@keyframes tick { 40% { transform: scale(1.6); } 70% { transform: scale(.9); } }
+@keyframes shake { 15%, 55% { transform: translateX(-6px) rotate(-3deg); } 35%, 75% { transform: translateX(6px) rotate(3deg); } }
+@keyframes face { from { transform: rotateY(180deg); } }
+@keyframes back { to { transform: rotateY(-180deg); } }
+@keyframes left { to { transform: translate(-1rem, 1.5rem) rotate(-14deg); opacity: 0; } }
+@keyframes right { to { transform: translate(1rem, 1.5rem) rotate(14deg); opacity: 0; } }
