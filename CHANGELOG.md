@@ -1,7 +1,6 @@
 # Changelog
 
 ## 28 Dec 2026
-- **Changed:** Back in a book says where it goes, and only leads to pages the app has. My progress and Privacy have a way back (#243).
 - **Added:** a book made to a parent's choices says "Checked against Dadi's telling, event by event" once Sarvam 105B has compared the two (#200).
 - **Changed:** a phone can now make 10 new stories a day, and everyone together can give 400 spoken answers. The total stays at 30 new stories a day. Every limit says to come back tomorrow, even if it's reached while someone is recording (#233).
 - **Added:** "What you can do here" on Home, and the WhatsApp logo on WhatsApp buttons (#231).
