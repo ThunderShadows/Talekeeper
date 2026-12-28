@@ -56,7 +56,7 @@ export const W = {
   compared: say("then compared the book with what was said, event by event.", "ने फिर किताब को सुनाई गई बातों से, एक-एक घटना करके मिलाया।", "ನಂತರ ಪುಸ್ತಕವನ್ನು ಹೇಳಿದ ಮಾತುಗಳೊಂದಿಗೆ, ಒಂದೊಂದು ಘಟನೆಯಾಗಿ ಹೋಲಿಸಿತು."),
   mayura: say("translated it into this language.", "ने इस भाषा में अनुवाद किया।", "ಈ ಭಾಷೆಗೆ ಅನುವಾದಿಸಿತು."),
   bulbul: say("reads every page aloud.", "हर पन्ना पढ़कर सुनाता है।", "ಪ್ರತಿ ಪುಟವನ್ನು ಓದಿ ಹೇಳುತ್ತದೆ."),
-  dictate: say("listens when you say a quiz answer.", "बोलकर दिए गए जवाब सुनता है।", "ನೀವು ಮಾತಿನಲ್ಲಿ ಕೊಡುವ ಉತ್ತರವನ್ನು ಕೇಳುತ್ತದೆ."),
+  hearsAnswers: say("listens when you say a quiz answer.", "बोलकर दिए गए जवाब सुनता है।", "ನೀವು ಮಾತಿನಲ್ಲಿ ಕೊಡುವ ಉತ್ತರವನ್ನು ಕೇಳುತ್ತದೆ."),
 
   shareStory: say("Send on WhatsApp", "WhatsApp पर भेजें", "WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
   sendToFamily: say("Send this book to your family on WhatsApp", "यह किताब WhatsApp पर परिवार को भेजें", "ಈ ಪುಸ್ತಕವನ್ನು WhatsApp ನಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಿ"),

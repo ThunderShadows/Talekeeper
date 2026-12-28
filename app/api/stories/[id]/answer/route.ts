@@ -1,4 +1,4 @@
-import { dictate } from "@/lib/dictate";
+import { hearAnswer } from "@/lib/dictate";
 import { countAnswer } from "@/lib/limits";
 import { EXTENSIONS, MAX_ANSWER_BYTES, baseType } from "@/lib/recording";
 import { SarvamError } from "@/lib/sarvam";
@@ -21,7 +21,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const clip = await request.blob();
     if (clip.size === 0 || clip.size > MAX_ANSWER_BYTES) return failed("failed", clip.size ? 413 : 400);
     if (!(await countAnswer())) return failed("limit", 429);
-    const heard = await dictate(clip, type, story.language);
+    const heard = await hearAnswer(clip, type, story.language);
     return Response.json({ heard, option: spokenOption(heard, question) });
   } catch (error) {
     // Sarvam's reply could hold a child's words, so only the kind of error is logged.
