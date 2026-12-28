@@ -354,3 +354,34 @@ test("at most four translations go at once, and a refused one waits and tries ag
   assert.equal((await checkTranslation(id, "as-IN")).status, "done");
   assert.equal(most, 4);
 });
+
+test("once one translation fails, nothing more is sent for that book, and the next book still works", async (t) => {
+  await writeJson(`usage/${day}.json`, { total: 0, devices: {}, steps: {}, translations: 0 });
+  t.mock.method(console, "error", () => {});
+  t.mock.method(console, "warn", () => {});
+  const line = unlike("গল্প ", "।");
+  const story = { ...JSON.parse(seed), language: "en-IN", sample: false };
+  for (const [digit, broken, most] of [
+    ["2", () => new Response("no", { status: 400 }), 4],
+    ["3", () => Response.json({ translated_text: "यह दूसरी लिपि है।" }), 10], // A few more go out side by side before the second try is answered.
+  ]) {
+    let sent = 0;
+    t.mock.method(globalThis, "fetch", async (url) => {
+      if (!url.endsWith("/translate")) return Response.json({ choices: [{ message: { content: "{}" } }] });
+      const first = !sent++;
+      await new Promise((resolve) => setTimeout(resolve, first ? 1 : 30));
+      return broken();
+    });
+    const id = `f${digit}`.repeat(16);
+    await writeJson(`stories/${id}.json`, { ...story, id });
+    await (await startTranslation(id, "as-IN", false)).run();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal((await checkTranslation(id, "as-IN")).status, "failed");
+    assert.ok(sent <= most, `${sent} sent`);
+  }
+  sarvam(t, { quizReply: [], machine: ({ input }) => input.split("\n").map((_, i) => (i ? `${i}. ${line()}` : line())).join("\n") });
+  const id = "f4".repeat(16);
+  await writeJson(`stories/${id}.json`, { ...story, id });
+  await (await startTranslation(id, "as-IN", false)).run();
+  assert.equal((await checkTranslation(id, "as-IN")).status, "done");
+});
