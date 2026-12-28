@@ -51,7 +51,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setHeard(null);
-    setTurn(next < index ? " turn back" : " turn");
+    setTurn(next < index ? " turn turn-back" : " turn");
     setIndex(next);
     const player = audio.current;
     if (!player) return;
