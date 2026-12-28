@@ -11,16 +11,12 @@ import { Features } from "./features";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
+import { ownName } from "@/lib/languages";
 import { toldBy } from "@/lib/words";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
 import { SETUP_LANGUAGES, SETUP_LIVE, type SetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
-
-const LANGUAGES: Record<string, string> = {
-  "hi-IN": "हिन्दी", "en-IN": "English", "ta-IN": "தமிழ்", "te-IN": "తెలుగు", "kn-IN": "ಕನ್ನಡ", "ml-IN": "മലയാളം",
-  "mr-IN": "मराठी", "bn-IN": "বাংলা", "gu-IN": "ગુજરાતી", "pa-IN": "ਪੰਜਾਬੀ", "od-IN": "ଓଡ଼ିଆ",
-};
 
 /** Checks again when the page comes back into view, because the day may have changed. */
 function subscribe(update: () => void) {
@@ -60,10 +56,10 @@ function Title({ story, t }: { story: Book; t: Translate }) {
   const names = sampleTitle(story);
   return (
     <>
-      <h3>{names ? t(names) : <span lang={story.language}>{story.title}</span>}</h3>
+      <h3>{names ? t(names) : <span lang={story.language} dir="auto">{story.title}</span>}</h3>
       <p className="details">
         {!story.sample && <span>{t(toldBy(story.teller.name))}</span>}
-        <span lang={story.language}>{LANGUAGES[story.language] ?? story.language}</span>
+        <span lang={story.language}>{ownName(story.language)}</span>
         {story.pageCount && <span>{story.pageCount} {t("pages", "पन्ने", "ಪುಟಗಳು")}</span>}
       </p>
       {story.sample && <SampleLabel />}

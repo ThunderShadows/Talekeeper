@@ -28,6 +28,8 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
   const [turn, setTurn] = useState("");
   const [quickQuiz, setQuickQuiz] = useState(false);
   const finished = index === pages.length || quickQuiz;
+  /** Bulbul has no voice yet in some languages. Those books are for reading only. */
+  const silent = !pages[0].audio;
   const quizNext = index === pages.length - 1 && quiz.length > 0;
 
   async function play() {
@@ -48,7 +50,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
   function goTo(next: number) {
     setQuickQuiz(false);
     turnedPage.current = true;
-    const keepPlaying = !finished && (playing || (audio.current?.ended ?? false));
+    const keepPlaying = !silent && !finished && (playing || (audio.current?.ended ?? false));
     setProblem(false);
     setHeard(null);
     setTurn(next < index ? " turn turn-back" : " turn");
@@ -59,7 +61,7 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     // Changing the sound file drops the browser's own "paused" event, so the button must be reset here.
     setPlaying(false);
     if (next >= pages.length) return;
-    player.src = pages[next].audio;
+    if (!silent) player.src = pages[next].audio;
     // Once a child has started listening, the next page reads itself.
     if (keepPlaying) void play();
   }
@@ -80,16 +82,16 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
     if (action !== "#listen" && action !== "#quiz") return;
     // Switching language must not repeat the shortcut.
     history.replaceState(history.state, "", location.pathname + location.search);
-    if (action === "#listen") void play();
+    if (action === "#listen" && !silent) void play();
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
-  }, [waiting, quiz.length]);
+  }, [waiting, quiz.length, silent]);
 
   const parts = heard === null ? null : sentences(pages[index]?.text ?? "", language);
   const now = parts && sentenceAt(parts, heard!);
   const readAgain = <button className="button quiet" onClick={() => goTo(0)}>{t(W.readAgain)}</button>;
   return (
     <div className="reader" inert={waiting}>
-      <audio ref={audio} src={pages[0].audio} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setHeard(null)}
+      <audio ref={audio} src={pages[0].audio || undefined} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setHeard(null)}
         onTimeUpdate={({ currentTarget: { currentTime, duration, ended } }) => { if (currentTime > 0 && duration > 0 && !ended) setHeard(currentTime / duration); }} onError={() => setProblem(true)} />
 
       {finished ? (
@@ -100,15 +102,15 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
         <>
           <div className="leaf">
             <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={t(pageOf(index + 1, pages.length))}>{index + 1} / {pages.length}</p></div>
-            <p key={index} className={`page${turn}`} lang={language} ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
+            <p key={index} className={`page${turn}`} lang={language} dir="auto" ref={text} tabIndex={-1}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>
           </div>
           {problem && <p className="problem" role="alert">{t(W.noSound)}</p>}
           <div className="controls">
             {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" />{t(W.previous)}</button>}
-            <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
+            {silent ? <p className="listen soon">{t(W.listenSoon)}</p> : <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
               <Icon name={playing ? "pause" : "speaker"} />
               {t(playing ? W.pause : W.listen)}
-            </button>
+            </button>}
             <button className={quizNext ? "button quiet wide" : "button quiet"} onClick={() => goTo(index + 1)}>
               <Icon name={quizNext ? "quiz" : "next"} />
               {t(quizNext ? W.startQuiz : W.next)}

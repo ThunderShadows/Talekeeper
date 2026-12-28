@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { translatorFor } from "@/lib/languages";
 import type { ShelfItem } from "@/lib/shelf";
 import type { Story } from "@/lib/story";
 import { type Words, isSetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
@@ -136,7 +137,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
   const others = [{ code: book.language, name }, ...choices].filter(({ code }) => code !== shown.language).sort((a, b) => place(a) - place(b));
   return (
     <>
-      <h1 lang={shown.language} ref={heading} tabIndex={-1} aria-busy={looking}>{title}</h1>
+      <h1 lang={shown.language} dir="auto" ref={heading} tabIndex={-1} aria-busy={looking}>{title}</h1>
       {labels}
       {translated && <p className="label">{t(W.automatic)}</p>}
       {choice && !translated ? (
@@ -169,7 +170,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
           </div>
         </>
       )}
-      <HowMade made={how} translated={!!translated} quiz={shown.quiz.length > 0} />
+      <HowMade made={how} translator={translated ? translatorFor(book.language, translated.language) : null} voice={!!shown.pages[0].audio} quiz={shown.quiz.length > 0} />
       <ShareStory story={{ ...shelf, title, language: shown.language }} />
     </>
   );

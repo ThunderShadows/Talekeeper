@@ -55,10 +55,11 @@ export function Review({ book, onSaved, onDiscarded }: { book: Book; onSaved: (t
       <p className="done" role="status">{t(R.bookReady)}</p>
       {book.made && <p className="hint">{t(W.madeFor)}{t(book.made)}</p>}
       <section className="book">
-        <h2 lang={book.language}>{book.title}</h2>
+        <h2 lang={book.language} dir="auto">{book.title}</h2>
         <ol lang={book.language}>
-          {book.pages.map((page, i) => <li key={i}>{page.text}<audio controls preload="none" src={page.audio} aria-label={t(pageOf(i + 1, book.pages.length))} /></li>)}
+          {book.pages.map((page, i) => <li key={i} dir="auto">{page.text}{page.audio && <audio controls preload="none" src={page.audio} aria-label={t(pageOf(i + 1, book.pages.length))} />}</li>)}
         </ol>
+        {!book.pages[0].audio && <p className="hint">{t(W.listenSoon)}</p>}
       </section>
 
       <fieldset className="tellers">
