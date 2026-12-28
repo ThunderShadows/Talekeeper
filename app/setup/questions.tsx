@@ -69,7 +69,7 @@ const TROUBLE: Record<Trouble, Words> = {
   blocked: say("The microphone is off. Please tap a picture.", "माइक बंद है। कृपया चित्र दबाइए।", "ಮೈಕ್ ಆಫ್ ಆಗಿದೆ. ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
   unclear: say("I didn't catch that. Say it again, or tap a picture.", "ठीक से समझ नहीं आया। फिर से बोलिए या चित्र दबाइए।", "ಸರಿಯಾಗಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
   failed: say("I can't listen right now. Please tap a picture.", "अभी सुन नहीं पा रहे। कृपया चित्र दबाइए।", "ಈಗ ಕೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
-  over: say("Spoken answers are finished for today. Please tap a picture.", "आज बोलकर जवाब देना पूरा हो गया। कृपया चित्र दबाइए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
+  over: say("Spoken answers are finished for today. Come back tomorrow to speak, or tap a picture now.", "आज बोलकर जवाब देना पूरा हो गया। बोलने के लिए कल आइए, या अभी चित्र दबाइए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಮಾತನಾಡಲು ನಾಳೆ ಬನ್ನಿ, ಅಥವಾ ಈಗ ಚಿತ್ರವನ್ನು ಒತ್ತಿ."),
 };
 
 const nextQuestion = (answers: Answers) => {

@@ -4,10 +4,10 @@ import { cookies } from "next/headers";
 import type { Problem } from "./sarvam";
 import { readJson, updateJson } from "./store";
 
-export const STORIES_PER_DAY = 30;
-export const STORIES_PER_DEVICE = 5;
+export const STORIES_PER_DAY = 100;
+export const STORIES_PER_DEVICE = 10;
 /** Spoken quiz answers, for everyone together. */
-export const ANSWERS_PER_DAY = 150;
+export const ANSWERS_PER_DAY = 400;
 /** New translations of finished books, for everyone together. One costs about 3 to 5 credits. */
 export const TRANSLATIONS_PER_DAY = 10;
 /** Spoken answers in parent setup, for everyone together. */
