@@ -32,9 +32,11 @@ export function useSwipe(page: RefObject<HTMLElement | null>, index: number, can
   const picture = () => page.current?.closest(".spread")?.querySelector<HTMLElement>("figure img");
 
   function onPointerDown(event: PointerEvent) {
+    // A second finger means zooming, so the page goes back to its place.
+    if (drag.current) finish(event, false);
+    if (!event.isPrimary) return;
     swiped.current = false;
-    drag.current = null;
-    if (event.pointerType === "mouse" || !event.isPrimary || !page.current || event.clientX < EDGE || event.clientX > innerWidth - EDGE) return;
+    if (event.pointerType === "mouse" || !page.current || event.clientX < EDGE || event.clientX > innerWidth - EDGE) return;
     drag.current = { x: event.clientX, y: event.clientY, width: event.currentTarget.clientWidth, on: false, dx: 0, trail: [] };
   }
 
@@ -99,6 +101,6 @@ export function useSwipe(page: RefObject<HTMLElement | null>, index: number, can
 
   return {
     swiped,
-    handlers: { onPointerDown, onPointerMove, onPointerUp: (event: PointerEvent) => finish(event, true), onPointerCancel: (event: PointerEvent) => finish(event, false) },
+    handlers: { onPointerDown, onPointerMove, onPointerUp: (event: PointerEvent) => { if (event.isPrimary) finish(event, true); }, onPointerCancel: (event: PointerEvent) => finish(event, false) },
   };
 }
