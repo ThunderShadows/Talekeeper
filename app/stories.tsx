@@ -11,11 +11,11 @@ import { Features } from "./features";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
-import { ownName } from "@/lib/languages";
 import { toldBy } from "@/lib/words";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
 import { Icon, Marigold } from "./ui-icon";
-import { SETUP_LANGUAGES, SETUP_LIVE, type SetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
+import { ownName } from "@/lib/languages";
+import { SETUP_LANGUAGES, SETUP_LIVE, loadSetup, parseSetup } from "@/lib/setup";
 import { loadShelf, parseShelf, type ShelfItem } from "@/lib/shelf";
 
 /** Checks again when the page comes back into view, because the day may have changed. */
@@ -164,8 +164,8 @@ export function Stories({ stories }: { stories: Book[] }) {
           {about}
           <button className="close" aria-label={t("Close", "बंद करें", "ಮುಚ್ಚಿ")} onClick={dismiss}><span aria-hidden="true">×</span></button>
           <div className="filters">
-            {(Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).map((code) =>
-              <button key={code} lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>{SETUP_LANGUAGES[code]}</button>)}
+            {[...new Set([...Object.keys(SETUP_LANGUAGES), language])].map((code) =>
+              <button key={code} lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>{ownName(code)}</button>)}
           </div>
           <div className="actions">
             <Link className="pill" href="/setup">{t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
