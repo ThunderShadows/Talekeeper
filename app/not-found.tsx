@@ -9,6 +9,7 @@ export default function NotFound() {
       <p><Say words={W.notFoundWhy} /></p>
       <p><Link className="button" href="/"><Say words={W.toToday} /></Link></p>
       <p><Link className="button quiet" href="/#books"><Say words={W.toShelf} /></Link></p>
+      <p><Link className="button quiet" href="/record"><Say words={W.tellStory} /></Link></p>
     </main>
   );
 }
