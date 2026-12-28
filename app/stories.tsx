@@ -4,7 +4,7 @@ import { BookCover } from "./book-cover";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
-import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, pickForTomorrow, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, nextStory, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
@@ -127,12 +127,7 @@ export function Stories({ stories }: { stories: Book[] }) {
   const prefs = parseSetup(setup);
   // Unread family stories come before samples, oldest first, so a new one doesn't replace today's.
   const today = saved === null ? undefined : todaysStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days));
-  // After today's story, the way forward is one they haven't read today. A book they chose for tomorrow waits, unless it's the only one left.
-  const later = saved === null ? null : pickForTomorrow(parsePick(pick), days, date);
-  const unread = [...family, ...stories].filter(({ id }) => !days[date]?.includes(id));
-  const others = unread.filter(({ id }) => id !== later);
-  const next = saved === null || !days[date]?.length ? undefined
-    : todaysStory(others.length ? others : unread, days, date, null, (story) => interest(story, prefs.stories, days));
+  const next = days[date]?.length ? nextStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days)) : undefined;
   const done = !!today && !!days[date]?.includes(today.id);
 
   const { language, t } = useLanguage();
@@ -222,7 +217,13 @@ export function Stories({ stories }: { stories: Book[] }) {
               </article>
             ))}
           </div>
-          {!books.length && <p>{filter === "saved" ? t("Bookmark a story to keep it here.", "कहानी पर बुकमार्क दबाएँ।", "ಇಲ್ಲಿ ಉಳಿಸಲು ಕಥೆಗೆ ಗುರುತು ಹಾಕಿ.") : t("Tell a story to start your family shelf.", "अपनी कहानी सुनाएँ।", "ನಿಮ್ಮ ಕಥೆಯನ್ನು ಹೇಳಿ.")}</p>}
+          {!books.length && (filter === "saved" ? <>
+            <p>{t("Bookmark a story to keep it here.", "कहानी पर बुकमार्क दबाएँ।", "ಇಲ್ಲಿ ಉಳಿಸಲು ಕಥೆಗೆ ಗುರುತು ಹಾಕಿ.")}</p>
+            <button className="button" onClick={() => setFilter("all")}>{t("Browse stories", "कहानियाँ देखें", "ಕಥೆಗಳನ್ನು ನೋಡಿ")}</button>
+          </> : <>
+            <p>{t("Stories your family tells will be kept here.", "आपके परिवार की सुनाई कहानियाँ यहाँ रहेंगी।", "ನಿಮ್ಮ ಕುಟುಂಬ ಹೇಳಿದ ಕಥೆಗಳು ಇಲ್ಲಿ ಇರುತ್ತವೆ.")}</p>
+            <Link className="button" href="/record">{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
+          </>)}
           {section === "books" && filter === "family" && !!family.length && <div lang="en"><ShareShelf stories={family} /></div>}
         </section>
       )}

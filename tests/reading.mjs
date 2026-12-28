@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readdir } from "node:fs/promises";
 import { interest, suits } from "../lib/genres.ts";
-import { indianDate, loadPick, loadReading, markRead, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
+import { indianDate, loadPick, loadReading, markRead, nextStory, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
 const pick = (days, today) => todaysStory(stories, days, today)?.id;
@@ -150,4 +150,14 @@ test("the feed puts family first, then chosen kinds, then kinds the child reads 
   assert.equal(first(adventure, ["funny"], [...all, { id: "ours", sample: false }]), "ours");
   const everything = { "2026-12-26": ["punyakoti"], "2026-12-27": all.map(({ id }) => id).filter((id) => id !== "punyakoti") };
   assert.equal(first(everything, ["funny"]), "punyakoti", "once all are read, the oldest still comes back");
+});
+
+test("the next story is unread today, and leaves tomorrow's pick for tomorrow", () => {
+  const three = ["a", "b", "c"].map((id) => ({ id }));
+  const next = (days, pick = null) => nextStory(three, days, "2026-12-28", pick, () => true)?.id;
+  const pick = { id: "b", on: "2026-12-28" };
+  assert.equal(next({ "2026-12-28": ["a"] }), "b");
+  assert.equal(next({ "2026-12-28": ["a"] }, pick), "c");
+  assert.equal(next({ "2026-12-28": ["a", "c"] }, pick), "b", "the pick is all that's left");
+  assert.equal(next({ "2026-12-28": ["a", "b", "c"] }), undefined, "everything was read today");
 });
