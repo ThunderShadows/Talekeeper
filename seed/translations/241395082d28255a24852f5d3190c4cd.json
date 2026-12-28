@@ -1,0 +1,165 @@
+{
+  "contractVersion": 1,
+  "id": "241395082d28255a24852f5d3190c4cd",
+  "title": "Blue Jackal",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-26T07:25:27.655Z",
+  "sample": true,
+  "source": {
+    "tale": "The Blue Jackal (Panchatantra)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "Once there was a hungry jackal. He was running away from the dogs out of fear. He fell into a dyer's large blue tank.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/9b67e13ee80f9871a30d23b7a4a8e8ccf15ccc161c06698732131e7959a02e56.mp3"
+    },
+    {
+      "text": "When he came out, his whole body turned blue. The animals in the jungle had never seen such a strange creature before. Everyone was surprised.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/c0a58dcace70437e069c54fa3b5f23c3eaad0b958d3491b8dc4124f8ce847961.mp3"
+    },
+    {
+      "text": "He told the animals that he was their new king. Everybody agreed with him. They made him king and started living.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/d417e00e997c3ba82adc02ff9b2d19f2834873736c360d9ee627936cba33a1bb.mp3"
+    },
+    {
+      "text": "One night, the sound of other jackals came from far away. The jackal could not stop himself. He also started to howl.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/89fc8dc416d01c12ddec9533229716f12adf603e533c2f6911ec1655b3c3829b.mp3"
+    },
+    {
+      "text": "Then everyone found out who he really was. The animals laughed and were also angry. The jackal realized his mistake.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/01bc0dec2d42768f3945aec791bd88b86f09622d5d6aa44d46360b7bcdfbd766.mp3"
+    },
+    {
+      "text": "He immediately apologized. He promised to stay as he was.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/13cf21abcab72f969efb3e064149b8ce4572e725bd8ce8ea412f393ccd748f06.mp3"
+    },
+    {
+      "text": "That's how he learned that being happy with who you are is the best thing. He remained just as he always was.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/241395082d28255a24852f5d3190c4cd/2d429a0631d1b58b3ac5cb28a90d5a5a4e8d848a2c85887b872573db95cc14b6.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Where did the jackal fall?",
+      "options": [
+        "In the dyer's blue tank",
+        "In the jungle",
+        "In the dogs' house"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "In the dyer's tank",
+        "In the blue tank"
+      ]
+    },
+    {
+      "question": "What did the jackal tell the animals?",
+      "options": [
+        "He is their new king",
+        "He is their new friend",
+        "He is their new owner"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "He is their new king",
+        "He is their king"
+      ]
+    },
+    {
+      "question": "What did the jackal learn in the end?",
+      "options": [
+        "Being happy with who you are is the best thing",
+        "Running away is the best thing",
+        "Being blue is the best thing"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "Being happy with your real self",
+        "Loving who you are"
+      ]
+    }
+  ],
+  "translationOf": "neela-siyar",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 8186,
+    "changes": [
+      {
+        "where": "title",
+        "before": "Neela Seer",
+        "after": "Blue Jackal"
+      },
+      {
+        "where": "1",
+        "before": "Once upon a time, there was a hungry jackal.",
+        "after": "Once there was a hungry jackal."
+      },
+      {
+        "where": "1",
+        "before": "He fell into a large blue tank of a racer.",
+        "after": "He fell into a dyer's large blue tank."
+      },
+      {
+        "where": "2",
+        "before": "Everyone was shocked.",
+        "after": "Everyone was surprised."
+      },
+      {
+        "where": "3",
+        "before": "Everybody agreed with her.",
+        "after": "Everybody agreed with him."
+      },
+      {
+        "where": "3",
+        "before": "They made him the king and started living like royalty.",
+        "after": "They made him king and started living."
+      },
+      {
+        "where": "4",
+        "before": "One night, from a distance, the sound of other jackals came.",
+        "after": "One night, the sound of other jackals came from far away."
+      },
+      {
+        "where": "4",
+        "before": "He also started doing 'hua hua'.",
+        "after": "He also started to howl."
+      },
+      {
+        "where": "5",
+        "before": "The animals giggled and giggled and giggled and giggled.",
+        "after": "The animals laughed and were also angry."
+      },
+      {
+        "where": "6",
+        "before": "He immediately apologised.",
+        "after": "He immediately apologized."
+      },
+      {
+        "where": "6",
+        "before": "He promised to stay as he is now.",
+        "after": "He promised to stay as he was."
+      },
+      {
+        "where": "7",
+        "before": "That's how she learned that being happy with who you are is the best thing.",
+        "after": "That's how he learned that being happy with who you are is the best thing."
+      },
+      {
+        "where": "7",
+        "before": "He remained as he always did.",
+        "after": "He remained just as he always was."
+      }
+    ]
+  }
+}

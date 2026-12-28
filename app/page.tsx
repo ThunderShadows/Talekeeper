@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getSeedStories } from "@/lib/seed";
 import { shelfItem } from "@/lib/shelf";
 import { Stories } from "./stories";
@@ -5,12 +6,12 @@ import { Stories } from "./stories";
 export const dynamic = "force-static";
 
 export default async function Home() {
-  const stories = (await getSeedStories()).map(shelfItem);
+  const stories = (await getSeedStories()).map(story => ({ ...shelfItem(story), pageCount: story.pages.length }));
   return (
-    <main>
-      <h1>TaleKeeper</h1>
-      <p><span lang="hi">परिवार की कहानियाँ: सुनाइए और रोज़ पढ़िए।</span><small>Family stories, told by voice and read every day.</small></p>
+    <main className="shelf">
       <Stories stories={stories} />
+      <p className="art-credit" lang="en">Illustrations: OpenAI image generator</p>
+      <p className="label"><Link href="/privacy">Privacy · <span lang="hi">गोपनीयता</span> · <span lang="kn">ಗೌಪ್ಯತೆ</span></Link></p>
     </main>
   );
 }

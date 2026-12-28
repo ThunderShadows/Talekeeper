@@ -4,7 +4,24 @@
 
 `scripts/simulate-days.mjs` opens the app at 375 x 812, plays and turns every page, answers the quiz and checks the home screen before and after. It stops at the first thing that is wrong.
 
+## Results, 27 December 2026, on the live link
+
+Run on https://talekeeper-theta.vercel.app at e23c518, with five sample stories, two questions each and stars. Tap answers only.
+
+| Date | Today's story | Stars earned | Streak before | Streak after | Stories finished | Stars |
+|---|---|---|---|---|---|---|
+| 2026-12-26 | जामुन का पेड़ | 4 / 4 | 0 | 1 | 1 | 4 |
+| 2026-12-27 | प्यारा खरगोश और दयालु शेर | 3 / 4 | 1 | 2 | 2 | 7 |
+| 2026-12-28 | The Kind Elephants and the Little Mice | 4 / 4 | 2 | 3 | 3 | 11 |
+| 2026-12-29 | Did not read | | 3 | 3 | 3 | 11 |
+| 2026-12-30 | नीला सियार | 2 / 4 | 0 | 1 | 4 | 13 |
+| 2026-12-31 | ಪುಣ್ಯಕೋಟಿ ಹಸುವಿನ ಸತ್ಯ | 4 / 4 | 1 | 2 | 5 | 17 |
+
+Two wrong answers on 30 December still earned 2 stars for trying. The script doesn't pick tomorrow's story.
+
 ## Results, 25 December 2026
+
+These are from before stars, when each story had three questions.
 
 ### Six days, with three sample stories
 
@@ -39,7 +56,7 @@ A real phone, a real child's voice, languages other than Hindi, or family storie
 
 ## Run it again
 
-You need Node 22 or newer and Chrome. Run it from the commit that is deployed, because it compares the app with `seed/storybooks/`.
+You need Node 22.18 or newer and Chrome. Run it from the commit that is deployed, because it compares the app with `seed/storybooks/`.
 
 ```
 node scripts/simulate-days.mjs https://<live link>

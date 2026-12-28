@@ -1,0 +1,12 @@
+.pick { margin: 1rem 0; padding: 1rem; border: 1px solid #e6c18d; border-radius: 1.35rem; background: #ffedc9; text-align: center; }
+.pick h2 { margin: 0 0 0.85rem; font-size: 1.3rem; }
+.covers { margin-top: 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.covers button {
+  min-height: 9rem; padding: 0.85rem 0.6rem; border: 0; border-radius: 0.95rem; background: #194e41; color: #fff6dd;
+  font: inherit; font-size: 1.15rem; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; cursor: pointer;
+  outline: 1px solid #edc580; outline-offset: -7px;
+}
+.covers button[aria-pressed="true"] { box-shadow: 0 0 0 4px #c56637; }
+.covers button[aria-pressed="true"]::before { content: "✓"; display: block; color: #f6bd51; font-size: 1.5rem; }
+.covers button:focus-visible { outline: 4px solid #0b5d4e; outline-offset: 5px; }
+.pick p { margin: 0.75rem 0 0; min-height: 3.2rem; font-weight: 700; color: #0b463b; }

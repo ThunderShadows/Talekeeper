@@ -1,0 +1,42 @@
+.record-page { max-width: 39rem; padding-top: 0; }
+.record-page .back { font-size: 1rem; font-weight: 800; text-decoration: none; }
+.record-page .back:hover { text-decoration: underline; }
+.record-page h1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(7rem, 34vw, 10.375rem);
+  margin: 0;
+  padding: 0.75rem 55% 0.75rem 5%;
+  border-radius: 1.375rem;
+  font-size: clamp(1.2rem, 5.4vw, 2rem);
+  line-height: 1.2;
+  background: linear-gradient(90deg, #ffedc6 37%, transparent 60%),
+    url("/covers/family.webp") right 37% / 62% auto no-repeat #ffedc6;
+}
+.record-page h1 small { color: var(--muted); font-size: clamp(1rem, 5vw, 1.3rem); }
+.record-page .recorder { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+.record-page .hint { padding-block: 0.5rem; font-weight: 600; text-wrap: balance; }
+.record-page .record {
+  width: min(100%, 12rem);
+  height: auto;
+  min-height: 12rem;
+  padding: 1rem;
+  box-shadow: 0 0 0 8px #ffedcc, 0 0 0 10px #edad58;
+}
+.record-page .record:not(.on) { background: #a3363b; }
+.record-page .record:focus-visible { outline-offset: 12px; outline-color: var(--green); }
+.record-page .record:active { transform: scale(0.97); }
+.record-page .recorder > .button.quiet { background: #f1e7f5; color: var(--ink); border: 0; }
+.record-page .art-credit { margin-top: 1.5rem; text-align: center; }
+.record-page .time { display: flex; align-items: center; gap: 0.55rem; }
+.record-page .time::before { content: ""; width: 0.85rem; height: 0.85rem; border-radius: 50%; background: #a3363b; }
+
+@media (max-height: 36rem) and (orientation: landscape) {
+  .record-page { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.5rem; }
+  .record-page h1 { padding: 0; min-height: 0; background: none; font-size: 1.25rem; text-align: center; }
+  .record-page h1 small { font-size: 1rem; }
+  .record-page .recorder { grid-column: 1 / -1; margin-top: 0; gap: 0.85rem; }
+  .record-page .hint { padding: 0; }
+  .record-page .art-credit { display: none; }
+}

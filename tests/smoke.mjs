@@ -12,7 +12,7 @@ const stories = readdirSync(seedDir, { withFileTypes: true })
 // A redirect fails the check: it usually means the link asks people to log in.
 const get = (path, init = {}) => fetch(new URL(path, base), { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 const need = (ok, message) => { if (!ok) throw new Error(message); };
-const sampleLabel = 'Sample story · <span lang="hi">नमूना कहानी</span>';
+const sampleLabel = "Sample story generated with Sarvam";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {
@@ -35,6 +35,11 @@ const checks = {
     need(html.includes("width=device-width"), "the mobile viewport tag is missing");
     need(html.includes('href="/record"'), "there is no link to the recording screen");
   },
+  "a first-time visitor can reach Parents and setup from Home": async () => {
+    need((await page("/")).includes('href="/parents"'), "Home has no link to the parents page");
+    need((await page("/parents")).includes('href="/setup?from=parents"'), "the parents page has no link to setup");
+    await page("/setup?from=parents");
+  },
   "a fresh shelf shows only the expected stories with correct labels": async () => {
     const html = await page("/");
     need(stories.length > 0, "there are no stories in seed/storybooks");
@@ -48,6 +53,18 @@ const checks = {
       const card = cards.find((entry) => entry.includes(`href="/read/${id}"`));
       need(card?.includes(`>${escapeHtml(title)}<`), `${id}: missing or mismatched shelf link`);
       need(card.includes(sampleLabel) === sample, `${id}: incorrect shelf label`);
+    }
+  },
+  "links show a title, words and a picture on WhatsApp": async () => {
+    for (const [path, title] of [["/", "TaleKeeper"], ...stories.map((story) => [`/read/${story.id}`, story.title])]) {
+      const response = await get(path, { headers: { "User-Agent": "WhatsApp/2.24.1" } });
+      const head = (await response.text()).split("</head>")[0];
+      const tag = (name) => head.match(new RegExp(`<meta property="og:${name}" content="([^"]*)"`))?.[1];
+      need(tag("title") === escapeHtml(title), `${path}: wrong preview title: ${tag("title")}`);
+      need(tag("description"), `${path}: the preview has no description`);
+      need(tag("image")?.startsWith("http"), `${path}: the preview needs a picture with a full address`);
+      const picture = await get(tag("image"));
+      need(picture.status === 200 && picture.headers.get("content-type") === "image/jpeg", `${path}: the preview picture doesn't open`);
     }
   },
   "recording screen opens and can save": async () => {
@@ -111,6 +128,22 @@ for (const story of stories) {
     need(bytes.byteLength === 1024, `page ${i + 1}: expected 1024 bytes, got ${bytes.byteLength}`);
   }));
 }
+
+const translationsDir = new URL("../seed/translations/", import.meta.url);
+const translations = readdirSync(translationsDir).map((file) => JSON.parse(readFileSync(new URL(file, translationsDir), "utf8")));
+checks[`all ${translations.length} sample translations open at once`] = () => Promise.all(translations.map(async ({ translationOf, language, title, pages }) => {
+  const response = await get(`/api/stories/${translationOf}/translation?language=${language}`);
+  const reply = await response.json();
+  need(reply.status === "done", `${translationOf} in ${language}: ${response.status} ${reply.status ?? reply.problem}`);
+  need(reply.story.title === title && reply.story.pages.length === pages.length, `${translationOf} in ${language}: wrong book`);
+}));
+// One clip per book keeps the check light on Blob's monthly limits.
+checks["sample translations have sound"] = () => Promise.all(stories.map(async ({ id }) => {
+  const { language, pages } = translations.find(({ translationOf }) => translationOf === id);
+  const response = await get(pages[0].audio, { headers: { Range: "bytes=0-1023" } });
+  await response.body?.cancel();
+  need(response.status === 206 && response.headers.get("content-type")?.startsWith("audio/"), `${id} in ${language}: got ${response.status}`);
+}));
 
 console.log(`Checking ${base.origin}`);
 const results = await Promise.all(Object.entries(checks).map(async ([name, check]) => {

@@ -3,7 +3,7 @@ import timers from "node:timers/promises";
 
 const API = "https://api.sarvam.ai";
 
-export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "failed";
+export type Problem = "credits" | "setup" | "busy" | "silent" | "short" | "day-limit" | "device-limit" | "expired" | "failed";
 
 export class SarvamError extends Error {
   constructor(readonly status: number, detail: string) {
@@ -14,6 +14,15 @@ export class SarvamError extends Error {
     if (this.status === 401 || this.status === 403) return "setup";
     return this.status === 429 ? "busy" : "failed";
   }
+}
+
+/** An error whose message is ours, so it can't hold a family's words. */
+export class RejectedReply extends Error {}
+
+/** What is safe to log. Other messages can quote Sarvam's reply, and so a family's story. */
+export function errorKind(error: unknown): string {
+  if (error instanceof SarvamError) return `Sarvam ${error.status}`;
+  return error instanceof RejectedReply ? error.message : error instanceof Error ? error.name : "unknown error";
 }
 
 const MAX_WAIT_SECONDS = 20;

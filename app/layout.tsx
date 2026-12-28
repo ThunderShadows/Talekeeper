@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { previewImage } from "./book-cover";
+import { KeepProfile } from "./keep-profile";
+import { PageLanguage } from "./language-button";
+
+const title = "TaleKeeper";
+const description = "Family stories, told by voice and read every day.";
 
 export const metadata: Metadata = {
-  title: "TaleKeeper",
-  description: "Family stories, told by voice and read every day.",
+  title,
+  description,
+  // What WhatsApp shows for a link. Next.js fills in the site's address on Vercel.
+  openGraph: { type: "website", siteName: title, title, description, images: [previewImage()] },
   appleWebApp: { capable: true, title: "TaleKeeper", statusBarStyle: "default" },
 };
 
@@ -13,7 +21,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>{children}<KeepProfile /><PageLanguage /></body>
     </html>
   );
 }

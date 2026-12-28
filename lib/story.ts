@@ -7,6 +7,8 @@ export type QuizQuestion = {
   answerIndex: number;
   /** Extra spoken answers that also count as right. */
   acceptedAnswers: string[];
+  /** An event, a name or thing or number, or how a character felt. Older books don't say. */
+  measures?: "remember" | "detail" | "feeling";
 };
 
 export type Story = {

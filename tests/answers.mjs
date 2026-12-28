@@ -37,7 +37,9 @@ test("300 answers at once on 3 servers stop at exactly 150, and story counts sta
     three[1].countStep("other", "phone"),
   ]);
   assert.equal(results.filter(Boolean).length, 150);
-  assert.deepEqual(await saved(), { total: 2, devices: { phone: 2 }, steps: { story: 1, other: 1 }, answers: 150 });
+  const { steps, ...rest } = await saved();
+  assert.deepEqual(rest, { total: 2, devices: { phone: 2 }, answers: 150 });
+  assert.deepEqual(Object.values(steps), [1, 1]);
   assert.equal(await three[2].countAnswer(), false);
 });
 
@@ -82,4 +84,15 @@ test("a damaged count allows no answers and isn't overwritten", async (t) => {
     await assert.rejects(countAnswer());
     assert.deepEqual(await saved(), damaged);
   }
+});
+
+test("the public counter never holds a book's id, and still counts its steps together", async (t) => {
+  await inFolder(t);
+  const id = "c3".repeat(16);
+  const { countStep } = await import("../lib/limits.ts?server=ids");
+  await countStep(id, "phone");
+  await countStep(id, "phone");
+  assert.ok(!JSON.stringify(await saved()).includes(id));
+  const { total, steps } = await saved();
+  assert.deepEqual([total, Object.values(steps)], [1, [2]]);
 });

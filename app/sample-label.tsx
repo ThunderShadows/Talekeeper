@@ -1,3 +1,7 @@
-export function SampleLabel({ full = false }: { full?: boolean }) {
-  return <p className="label">Sample story · <span lang="hi">नमूना कहानी</span>{full && " · Generated with Sarvam"}</p>;
+import { W } from "@/lib/words";
+import { Say } from "./say";
+
+/** The English wording comes from decision 8 and always shows. The smoke test checks it. */
+export function SampleLabel() {
+  return <p className="label"><span lang="en">Sample story generated with Sarvam</span><Say words={W.sample} /></p>;
 }

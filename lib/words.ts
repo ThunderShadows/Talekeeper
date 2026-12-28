@@ -1,0 +1,63 @@
+import type { Words } from "./setup";
+
+const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-IN": hi, "kn-IN": kn });
+
+/** Words used on the reading screens, in the three menu languages. One list, so a reader of each language can check it. */
+export const W = {
+  allStories: say("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು"),
+  tryAgain: say("Try again", "फिर से कोशिश करें", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"),
+  allowMic: say("Allow the microphone", "माइक की अनुमति दें", "ಮೈಕ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"),
+  illustration: say("Illustration: OpenAI image generator", "चित्र: OpenAI image generator", "ಚಿತ್ರ: OpenAI image generator"),
+  /** Added after the English label from decision 8, which always shows. */
+  sample: say("", " · नमूना कहानी", " · ಮಾದರಿ ಕಥೆ"),
+  madeFor: say("Made for: ", "पसंद के हिसाब से: ", "ಆಯ್ಕೆಗೆ ತಕ್ಕಂತೆ: "),
+
+  back: say("Back", "पीछे", "ಹಿಂದೆ"),
+  next: say("Next", "आगे", "ಮುಂದೆ"),
+  listen: say("Listen", "सुनें", "ಕೇಳಿ"),
+  pause: say("Pause", "रोकें", "ನಿಲ್ಲಿಸಿ"),
+  startQuiz: say("Start the quiz", "क्विज़ शुरू करें", "ಪ್ರಶ್ನೆ ಆಟ ಆರಂಭಿಸಿ"),
+  noSound: say("The sound didn't play. Check the internet and press again.", "आवाज़ नहीं चली। इंटरनेट देखकर दोबारा दबाइए।", "ಧ್ವನಿ ಕೇಳಿಸಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಒತ್ತಿ."),
+  theEnd: say("The end. Well done!", "कहानी पूरी हुई। शाबाश!", "ಕಥೆ ಮುಗಿಯಿತು. ಶಭಾಷ್!"),
+  readAgain: say("Read again", "फिर से पढ़ें", "ಮತ್ತೆ ಓದಿ"),
+  seeProgress: say("See my progress", "मेरी प्रगति देखें", "ನನ್ನ ಪ್ರಗತಿ ನೋಡಿ"),
+
+  storyCheck: say("Story check", "कहानी का खेल", "ಪ್ರಶ್ನೆ ಆಟ"),
+  nextQuestion: say("Next question", "अगला सवाल", "ಮುಂದಿನ ಪ್ರಶ್ನೆ"),
+  seeStars: say("See my stars", "मेरे सितारे देखें", "ನನ್ನ ನಕ್ಷತ್ರಗಳನ್ನು ನೋಡಿ"),
+  right: say("Well done!", "बिल्कुल सही!", "ಸರಿಯಾದ ಉತ್ತರ!"),
+  answer: say("Answer", "सही जवाब", "ಸರಿ ಉತ್ತರ"),
+  forTrying: say("For trying", "कोशिश के लिए", "ಪ್ರಯತ್ನಕ್ಕಾಗಿ"),
+  allRight: say("You got them all!", "वाह! सारे जवाब सही!", "ವಾಹ್! ಎಲ್ಲಾ ಉತ್ತರಗಳೂ ಸರಿ!"),
+  tried: say("Thanks for playing!", "शाबाश! आपने कोशिश की।", "ಶಭಾಷ್! ನೀವು ಪ್ರಯತ್ನಿಸಿದಿರಿ."),
+  playAgain: say("Play again", "फिर से खेलें", "ಮತ್ತೆ ಆಡಿ"),
+
+  sayAnswer: say("Say your answer", "बोलकर जवाब दीजिए", "ಮಾತಿನಲ್ಲಿ ಉತ್ತರಿಸಿ"),
+  listening: say("Listening. Press when you're done", "सुन रहे हैं… बोलकर दबाइए", "ಕೇಳುತ್ತಿದ್ದೇವೆ. ಮುಗಿದಾಗ ಒತ್ತಿ"),
+  checking: say("Checking your answer…", "समझ रहे हैं…", "ಉತ್ತರ ನೋಡುತ್ತಿದ್ದೇವೆ…"),
+  micOff: say("The microphone is off. Tap an answer.", "माइक बंद है। जवाब दबाकर चुनिए।", "ಮೈಕ್ ಆಫ್ ಆಗಿದೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+  unclear: say("I didn't catch that. Say it again, or tap an answer.", "ठीक से समझ नहीं आया। फिर से बोलिए या जवाब दबाकर चुनिए।", "ಸರಿಯಾಗಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ, ಅಥವಾ ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+  cantListen: say("I can't listen right now. Tap an answer.", "अभी सुन नहीं पा रहे। जवाब दबाकर चुनिए।", "ಈಗ ಕೇಳಲು ಆಗುತ್ತಿಲ್ಲ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+  spokenOver: say("Spoken answers are finished for today. Tap an answer.", "आज बोलकर जवाब देना पूरा हो गया। जवाब दबाकर चुनिए।", "ಇಂದಿನ ಮಾತಿನ ಉತ್ತರಗಳು ಮುಗಿದಿವೆ. ಉತ್ತರವನ್ನು ಒತ್ತಿ."),
+
+  yourStars: say("Your stars", "आपके सितारे", "ನಿಮ್ಮ ನಕ್ಷತ್ರಗಳು"),
+  pickTomorrow: say("Pick tomorrow's story", "कल कौन-सी कहानी पढ़ेंगे?", "ನಾಳೆಯ ಕಥೆಯನ್ನು ಆರಿಸಿ"),
+  picked: say("Great! This one will be waiting tomorrow.", "ठीक है! यह कहानी कल मिलेगी।", "ಸರಿ! ಈ ಕಥೆ ನಾಳೆ ಸಿಗುತ್ತದೆ."),
+  pickLost: say("This phone couldn't remember your pick.", "यह फ़ोन आपकी पसंद याद नहीं रख सका।", "ಈ ಫೋನ್ ನಿಮ್ಮ ಆಯ್ಕೆಯನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲಿಲ್ಲ."),
+
+  otherLanguage: say("Read in another language", "दूसरी भाषा में पढ़ें", "ಬೇರೆ ಭಾಷೆಯಲ್ಲಿ ಓದಿ"),
+  notYet: say("This story isn't in English yet.", "यह कहानी अभी हिन्दी में नहीं है।", "ಈ ಕಥೆ ಇನ್ನೂ ಕನ್ನಡದಲ್ಲಿಲ್ಲ."),
+  translateIt: say("Translate it with Sarvam", "Sarvam से अनुवाद करें", "Sarvam ನಿಂದ ಅನುವಾದಿಸಿ"),
+  original: say("Back to the original", "मूल कहानी पर वापस", "ಮೂಲ ಕಥೆಗೆ ಹಿಂತಿರುಗಿ"),
+  automatic: say("Automatic translation by Sarvam. It may have mistakes.", "Sarvam का अपने-आप किया गया अनुवाद। इसमें गलतियाँ हो सकती हैं।", "Sarvam ಮಾಡಿದ ಸ್ವಯಂಚಾಲಿತ ಅನುವಾದ. ಇದರಲ್ಲಿ ತಪ್ಪುಗಳಿರಬಹುದು."),
+  translating: say("Translating with Sarvam… about a minute", "Sarvam से अनुवाद हो रहा है… लगभग एक मिनट", "Sarvam ಅನುವಾದಿಸುತ್ತಿದೆ… ಸುಮಾರು ಒಂದು ನಿಮಿಷ"),
+  checkingTranslation: say("Checking the translation against the story…", "अनुवाद जाँचा जा रहा है…", "ಅನುವಾದವನ್ನು ಪರಿಶೀಲಿಸುತ್ತಿದ್ದೇವೆ…"),
+  narrating: say("Adding the narration… nearly done", "किताब की आवाज़ बन रही है… बस हो ही गया", "ಧ್ವನಿ ಸೇರಿಸುತ್ತಿದ್ದೇವೆ… ಇನ್ನೇನು ಮುಗಿಯಿತು"),
+  translationsOver: say("Today's new translations are finished. Please try again tomorrow.", "आज के नए अनुवाद पूरे हो गए। कल फिर कोशिश करें।", "ಇಂದಿನ ಹೊಸ ಅನುವಾದಗಳು ಮುಗಿದಿವೆ. ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."),
+  translationPaused: say("We can't translate right now. Please try again later.", "अभी अनुवाद नहीं हो सकता। थोड़ी देर बाद कोशिश करें।", "ಈಗ ಅನುವಾದಿಸಲು ಆಗುತ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ."),
+  translationFailed: say("The translation didn't work. Check the internet and try again.", "अनुवाद नहीं हो सका। इंटरनेट देखकर दोबारा कोशिश करें।", "ಅನುವಾದ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ನೋಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."),
+} satisfies Record<string, Words>;
+
+export const pageOf = (page: number, pages: number) => say(`Page ${page} of ${pages}`, `पन्ना ${page}, कुल ${pages}`, `ಪುಟ ${page}, ಒಟ್ಟು ${pages}`);
+export const unlocksAt = (stars: number) => say(`Picking tomorrow's story unlocks at ${stars} stars.`, `${stars} सितारे होने पर कल की कहानी आप चुनेंगे।`, `${stars} ನಕ್ಷತ್ರಗಳಾದಾಗ ನಾಳೆಯ ಕಥೆಯನ್ನು ನೀವು ಆರಿಸಬಹುದು.`);
+export const toldBy = (name: string) => say(`Told by ${name}`, `${name} की कहानी`, `${name} ಹೇಳಿದ ಕಥೆ`);
