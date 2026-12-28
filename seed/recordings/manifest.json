@@ -1,0 +1,54 @@
+{
+  "label": "Simulated recordings generated with Sarvam. Not real grandparents or family recordings.",
+  "generatedWith": "bulbul:v4-flash",
+  "recordings": [
+    {
+      "file": "bandar-aur-magarmachh.mp3",
+      "story": "bandar-aur-magarmachh",
+      "title": "जामुन का दोस्त",
+      "language": "hi-IN",
+      "teller": "Grandfather",
+      "voice": "ratan_hi_latenight_warm",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 46,
+      "fingerprint": "1247907525935bc6"
+    },
+    {
+      "file": "elephants-and-mice.mp3",
+      "story": "elephants-and-mice",
+      "title": "The Elephants and the Mice",
+      "language": "en-IN",
+      "teller": "Grandfather",
+      "voice": "girish_en_documentary",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 65,
+      "fingerprint": "0a66f69af26fdd32"
+    },
+    {
+      "file": "neela-siyar.mp3",
+      "story": "neela-siyar",
+      "title": "नीला सियार",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 57,
+      "fingerprint": "18faedb32c1e5881"
+    },
+    {
+      "file": "punyakoti.mp3",
+      "story": "punyakoti",
+      "title": "ಪುಣ್ಯಕೋಟಿಯ ಪ್ರಾಮಾಣಿಕತೆ",
+      "language": "kn-IN",
+      "teller": "Grandmother",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 80,
+      "fingerprint": "7e4000bc8acef2f5"
+    }
+  ]
+}

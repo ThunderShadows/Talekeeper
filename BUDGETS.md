@@ -81,6 +81,8 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Codex (anshu2k24) | Live release checks and local fixture replay (#39) | 0 | 0 | 998.931 of project allocation |
 | 26 Dec | Codex (anshu2k24) | Bulbul walkthrough for trailer (#118), 383 characters | 4 | 0.766 estimated | 998.165 of project allocation |
 | 25 Dec | Claude Code (gourav-banerjee7) | 8 sample stories (#15) | 8 | 1.24 | 998.76 (148.76 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 8 simulated recordings, about 9 minutes (#16), and transcribing parts of them to check | 24 | 16.8 | 981.9 (131.9 of the 150 cap) |
+| 25 Dec | Claude Code (gourav-banerjee7) | 2 Hindi recordings made again after a text check (#16), and checking them | 6 | 3.4 | 978.5 (128.5 of the 150 cap) |
 | 25 Dec | Claude Code (gourav-banerjee7) | Spoken answers in simulated reading days (#32), 4 clips of 4 seconds | 4 | 0.2 | about 122 of the 150 cap, counting #66, #76 and #88 |
 | 26 Dec | Claude Code (gourav-banerjee7) | Spoken answers in Chrome and Safari's engine, and one 8-second transcription | about 8 | under 0.5 (estimate) | about 120.5 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7) | Kannada story recorded again (#16), made into a book (#24), and its narration checked with Saaras | 15 | about 4.8 (estimate) | about 111 of the 150 cap, counting #88 |
