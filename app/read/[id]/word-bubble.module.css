@@ -1,0 +1,9 @@
+.place { position: fixed; z-index: 5; transform: translate(-50%, -100%); pointer-events: none; }
+.bubble { display: block; position: relative; margin-bottom: 0.6rem; padding: 0.35rem 1rem; border-radius: 1.2rem; background: var(--ink); color: #fff6dd; font: 700 1.7rem/1.5 var(--display); white-space: nowrap; }
+/* Urdu and Kashmiri letters are tall. */
+.place:is(:lang(ur), :lang(ks)) .bubble { line-height: 2.3; }
+.bubble::after { content: ""; position: absolute; left: calc(50% - 0.5rem); top: 100%; border: 0.5rem solid transparent; border-top-color: var(--ink); border-bottom: 0; }
+@media (prefers-reduced-motion: no-preference) { .bubble { transform-origin: 50% 100%; animation: pop 0.45s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .bubble { animation: fade 0.12s ease-out; } }
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } 45% { transform: translateY(-6px) scale(1.12); opacity: 1; } 70% { transform: translateY(2px) scale(0.97); } }
+@keyframes fade { from { opacity: 0; } }

@@ -104,4 +104,5 @@ Update at the end of every session, and after every sample story run. Credits ar
 | 26 Dec | Claude Code (gourav-banerjee7) | Six text-only books made to a parent's choices, to check no event was lost (#151) | 12 | about 3 (estimate) | about 102 of the 150 cap |
 | 26 Dec | Claude Code (gourav-banerjee7), on the live site's key | 13 spoken answers on the live link, before and after #142 | 13 | under 0.5 (estimate) | not checked, on the Orchestrator's key |
 | 27 and 28 Dec | Orchestrator's Claude Code | Navigation, one language, parents page, sharing, invitations and motion (#190 to #225) | 0 | 0, so still about 38 of the feature's 80 | about 753 |
+| 28 Dec | Claude Code (gourav-banerjee7) | Real translations into the new languages and spoken-answer checks, to review #238 and #239 | not counted | about 13 (estimate) | about 89 of the 150 cap |
 | 28 Dec | Orchestrator's Claude Code | Every language (#236): short trials of 12 new languages, and one sample book each in Assamese, Urdu, Manipuri and Santali | about 100 | about 53 of this job's 150 (estimate), including the fixes for invented words | about 700 |
