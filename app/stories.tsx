@@ -2,12 +2,11 @@
 
 import { BookCover } from "./book-cover";
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, pickForTomorrow, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
 import { SampleLabel } from "./sample-label";
 import { ShareShelf } from "./share-shelf";
-import { LanguageButton } from "./language-button";
 import { type Translate, setLanguage, useLanguage } from "./use-language";
 import { sampleTitle } from "@/lib/titles";
 import { type Scores, PICK_STARS, loadScores, parseScores, totalStars } from "@/lib/scores";
@@ -140,16 +139,12 @@ export function Stories({ stories }: { stories: Book[] }) {
   const streak = saved === null ? 0 : readingStreak(days, date);
   const section = hash === "#books" ? "books" : hash === "#progress" ? "progress" : "home";
   const [filter, setFilter] = useState("all");
+  useEffect(() => setFilter("all"), [section]);
   const [storageError, setStorageError] = useState(false);
   const [closed, setClosed] = useState(false);
   const all = [...family.slice().reverse(), ...stories];
   const books = section === "home" ? all.filter(book => book.id !== today?.id).slice(0, 3)
     : all.filter(book => filter === "saved" ? marked.includes(book.id) : filter === "family" ? !book.sample : true);
-  const nav = [
-    ["home", "home", t("Home", "होम", "ಮುಖಪುಟ")],
-    ["books", "shelf", t("My library", "मेरी किताबें", "ನನ್ನ ಪುಸ್ತಕಗಳು")],
-    ["progress", "trophy", t("Progress", "मेरी प्रगति", "ಪ್ರಗತಿ")],
-  ] as const;
   function dismiss() {
     try { localStorage.setItem(WELCOMED, "yes"); } catch { /* It shows again next time. */ }
     setClosed(true);
@@ -165,19 +160,6 @@ export function Stories({ stories }: { stories: Book[] }) {
 
   return (
     <div lang={language} className="storybook">
-      <header className="mast">
-        <h1 lang="en"><a href="#home"><Icon name="brand" size={50} />TaleKeeper</a></h1>
-        <nav aria-label={t("Reading", "पढ़ना", "ಓದು")}>
-          {nav.map(([key, icon, label]) => (
-            <a key={key} href={"#" + key} aria-current={section === key ? "page" : undefined}
-              onClick={() => { setFilter("all"); window.scrollTo(0, 0); }}>
-              <Icon name={icon} size={21} /> {label}
-            </a>
-          ))}
-        </nav>
-        <LanguageButton />
-        <Link className="pill tell" href="/record"><Icon name="mic" size={26} />{t("Tell a story", "कहानी सुनाएँ", "ಕಥೆ ಹೇಳಿ")}</Link>
-      </header>
       {SETUP_LIVE && section === "home" && today && !prefs.finished && !Object.keys(days).length && !seen && !closed && (
         <section className="welcome" aria-labelledby="welcome">
           <h2 id="welcome">{t("Welcome! Choose your language", "नमस्ते! अपनी भाषा चुनें", "ನಮಸ್ಕಾರ! ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ")}</h2>
@@ -224,8 +206,8 @@ export function Stories({ stories }: { stories: Book[] }) {
       ) : (
         <section>
           <div className="section-title">
-            <h2>{section === "home" ? t("More stories", "और कहानियाँ", "ಇನ್ನಷ್ಟು ಕಥೆಗಳು") : nav[1][2]}</h2>
-            {section === "home" && <a href="#books" onClick={() => { setFilter("all"); window.scrollTo(0, 0); }}>{t("View library", "सभी देखें", "ಎಲ್ಲಾ ನೋಡಿ")} <Icon name="next" size={18} /></a>}
+            <h2>{section === "home" ? t("More stories", "और कहानियाँ", "ಇನ್ನಷ್ಟು ಕಥೆಗಳು") : t("Shelf", "शेल्फ़", "ಶೆಲ್ಫ್")}</h2>
+            {section === "home" && <a href="#books" onClick={() => scrollTo(0, 0)}>{t("View library", "सभी देखें", "ಎಲ್ಲಾ ನೋಡಿ")} <Icon name="next" size={18} /></a>}
           </div>
           {section === "books" && <div className="filters">
             {[["all", t("All stories", "सब कहानियाँ", "ಎಲ್ಲಾ ಕಥೆಗಳು")], ["family", t("Family", "परिवार", "ಕುಟುಂಬ")], ["saved", t("Bookmarks", "बुकमार्क", "ಗುರುತುಗಳು")]].map(([key, label]) =>
@@ -244,7 +226,6 @@ export function Stories({ stories }: { stories: Book[] }) {
           {section === "books" && filter === "family" && !!family.length && <div lang="en"><ShareShelf stories={family} /></div>}
         </section>
       )}
-      {SETUP_LIVE && <Link className="back" href="/parents"><Icon name="parent" /> {t("For parents", "माता-पिता के लिए", "ಪೋಷಕರಿಗಾಗಿ")}</Link>}
     </div>
   );
 }

@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { Icon } from "../ui-icon";
-import { LanguageButton } from "../language-button";
 import { useLanguage } from "../use-language";
 import styles from "./setup.module.css";
 import { type Trouble, useListen } from "./use-listen";
@@ -105,6 +104,8 @@ export function SetupQuestions() {
   }, []);
   // Leaving by Skip or the phone's Back button must not talk over the next story.
   useEffect(() => () => audio.current?.pause(), []);
+  // A question left playing would be in the old language.
+  useEffect(() => { audio.current?.pause(); listen.cancel(); }, [language]);
   // After each step, screen readers start from the new question.
   useEffect(() => { if (moved.current) heading.current?.focus(); }, [at]);
 
@@ -162,7 +163,6 @@ export function SetupQuestions() {
           <Icon name="back" />
         </button>
         <strong>{t(TEXT.title)}</strong>
-        <LanguageButton onChange={() => { audio.current?.pause(); listen.cancel(); }} />
       </div>
 
       {question ? (

@@ -4,6 +4,7 @@ import "./globals.css";
 import { previewImage } from "./book-cover";
 import { KeepProfile } from "./keep-profile";
 import { PageLanguage } from "./language-button";
+import { Shell } from "./shell";
 
 const title = "TaleKeeper";
 const description = "Family stories, told by voice and read every day.";
@@ -16,12 +17,12 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "TaleKeeper", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b5d4e" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0b5d4e" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}<KeepProfile /><PageLanguage /></body>
+      <body><Shell />{children}<KeepProfile /><PageLanguage /></body>
     </html>
   );
 }

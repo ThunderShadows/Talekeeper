@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { findStory } from "@/lib/saved";
 import { getSeedStories } from "@/lib/seed";
@@ -8,7 +7,6 @@ import { shelfItem } from "@/lib/shelf";
 import { wishesFor } from "@/lib/storybook";
 import { sampleTitle } from "@/lib/titles";
 import { W, toldBy } from "@/lib/words";
-import { LanguageButton } from "../../language-button";
 import { Say } from "../../say";
 import { SampleLabel } from "../../sample-label";
 import { BookCover, previewImage } from "../../book-cover";
@@ -54,7 +52,6 @@ export default async function ReadPage(props: Props) {
   const made = story.sample ? null : madeFor((await wishesFor(story.id)) ?? {});
   return (
     <main className="reading">
-      <div className="screen-top"><Link className="back" href="/#books">← <Say words={W.allStories} /></Link><LanguageButton /></div>
       <Languages
         book={{ id: story.id, title: story.title, language: story.language, pages: story.pages, quiz: story.quiz }}
         name={languageName(story.language)}
