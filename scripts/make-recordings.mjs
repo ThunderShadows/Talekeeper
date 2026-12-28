@@ -27,13 +27,17 @@ const SOUND = { pace: 0.85, pitch: -0.15, output_audio_codec: "mp3", output_audi
 const BYTES_PER_SECOND = 64_000 / 8;
 const CREDITS_PER_CHARACTER = 2 / 1000;
 
+// Only stories whose text a person has checked are recorded (docs/DECISIONS.md, 9). Add a language here once someone has read its stories.
+const CHECKED = ["hi-IN", "kn-IN", "en-IN"];
+
 const args = process.argv.slice(2);
 const plan = args.includes("--plan");
 const ids = args.filter((arg) => arg !== "--plan");
 
-const all = readdirSync(stories).filter((file) => file.endsWith(".json")).sort().map((file) => JSON.parse(readFileSync(`${stories}/${file}`, "utf8")));
+const all = readdirSync(stories).filter((file) => file.endsWith(".json")).sort().map((file) => JSON.parse(readFileSync(`${stories}/${file}`, "utf8")))
+  .filter(({ language }) => CHECKED.includes(language));
 const unknown = ids.filter((id) => !all.some((story) => story.id === id));
-if (unknown.length) throw new Error(`Unknown story: ${unknown.join(", ")}`);
+if (unknown.length) throw new Error(`Unknown or unchecked story: ${unknown.join(", ")}`);
 const voiceless = all.filter((story) => !VOICES[story.id]);
 if (voiceless.length) throw new Error(`Choose a voice for: ${voiceless.map((story) => story.id).join(", ")}`);
 
