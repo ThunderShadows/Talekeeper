@@ -1,6 +1,4 @@
-.record-page { max-width: 39rem; padding-top: 0; }
-.record-page .back { font-size: 1rem; font-weight: 800; text-decoration: none; }
-.record-page .back:hover { text-decoration: underline; }
+.record-page { max-width: 39rem; padding-top: 0.5rem; }
 .record-page h1 {
   display: flex;
   flex-direction: column;

@@ -12,6 +12,7 @@ import { LIMITS, PROBLEMS, R } from "@/lib/record-words";
 import { type Words, bookWishes, loadSetup, madeFor, parseSetup } from "@/lib/setup";
 import { toldBy as toldByWords } from "@/lib/words";
 import { useLanguage } from "../use-language";
+import { useKeepStory } from "./keep-story";
 import { Review, type Book } from "./review";
 
 type Step = "ready" | "asking" | "recording" | "review" | "saving" | "writing" | "making" | "narrating" | "stuck" | "check" | "done";
@@ -79,13 +80,7 @@ export function Recorder({ storage, limit, sampleId }: { storage: StorageMode; l
     return () => clearInterval(timer);
   }, [step]);
 
-  // Leaving by accident would lose the story.
-  useEffect(() => {
-    if (step !== "recording" && step !== "review" && step !== "saving" && step !== "check") return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    addEventListener("beforeunload", warn);
-    return () => removeEventListener("beforeunload", warn);
-  }, [step]);
+  useKeepStory(!["ready", "asking", "done"].includes(step), t(R.leave));
 
   function review(blob: Blob, recorded: boolean) {
     setClip({ blob, url: URL.createObjectURL(blob), recorded });

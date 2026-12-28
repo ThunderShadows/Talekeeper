@@ -4,7 +4,7 @@ const say = (en: string, hi: string, kn: string): Words => ({ "en-IN": en, "hi-I
 
 /** Words used while telling, checking and saving a story, in the three menu languages. */
 export const R = {
-  back: say("Back", "वापस", "ಹಿಂದೆ"),
+  leave: say("Your story isn't saved yet. Leave and lose it?", "आपकी कहानी अभी सेव नहीं हुई है। क्या इसे छोड़कर जाना है?", "ನಿಮ್ಮ ಕಥೆ ಇನ್ನೂ ಸೇವ್ ಆಗಿಲ್ಲ. ಇದನ್ನು ಬಿಟ್ಟು ಹೋಗಬೇಕೆ?"),
   title: say("Tell a story", "कहानी सुनाइए", "ಕಥೆ ಹೇಳಿ"),
   steps: say("Record → we make the book → it's on your shelf", "रिकॉर्ड करें → हम किताब बनाएँगे → किताब आपकी शेल्फ़ पर", "ರೆಕಾರ್ಡ್ ಮಾಡಿ → ನಾವು ಪುಸ್ತಕ ಮಾಡುತ್ತೇವೆ → ಅದು ನಿಮ್ಮ ಶೆಲ್ಫ್‌ನಲ್ಲಿ"),
   start: say("Start recording", "बोलना शुरू करें", "ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ"),
