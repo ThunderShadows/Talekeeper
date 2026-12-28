@@ -26,7 +26,7 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 
 1. **Tell a story.** A grandparent presses one big button and talks, for up to 10 minutes. There is nothing to type but a name.
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
-3. **Read every day.** The child reads along while the page is read aloud, with each sentence highlighted, then answers two questions to earn stars.
+3. **Read every day.** The child reads along while the page is read aloud, then answers two questions to earn stars.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp.
 5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation. The five sample books already have all 10, so they open straight away.
 
