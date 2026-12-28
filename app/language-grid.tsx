@@ -7,8 +7,8 @@ import { useLanguage } from "./use-language";
 
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-/** Languages to choose from, each in its own script. The phone's own languages come first, and a long list can be searched. */
-export function LanguageGrid({ codes, chosen, onChoose }: { codes: string[]; chosen?: string; onChoose: (code: string) => void }) {
+/** One language to choose, or several when `chosen` is a list, each in its own script. The phone's own languages come first, and a long list can be searched. */
+export function LanguageGrid({ codes, chosen, onChoose }: { codes: string[]; chosen?: string | string[]; onChoose: (code: string) => void }) {
   const { language, t } = useLanguage();
   const [search, setSearch] = useState("");
   const [phone, setPhone] = useState<string[]>([]); // The server can't know these.
@@ -22,7 +22,7 @@ export function LanguageGrid({ codes, chosen, onChoose }: { codes: string[]; cho
   const buttons = (some: string[]) => (
     <div className={styles.grid}>
       {some.map((code) => (
-        <button key={code} type="button" aria-pressed={chosen === undefined ? undefined : code === chosen} onClick={() => onChoose(code)}>
+        <button key={code} type="button" aria-pressed={chosen === undefined ? undefined : [chosen].flat().includes(code)} onClick={() => onChoose(code)}>
           <span lang={code} dir="auto">{ownName(code)}</span>
           {code !== "en-IN" && <small lang="en">{LANGUAGES[code]?.name}</small>}
         </button>

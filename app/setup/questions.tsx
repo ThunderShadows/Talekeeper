@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
+import { type Answers, MOST_STORIES, PRIVACY, QUESTIONS, SETUP_LANGUAGES, type Setup, type Words, answered, chosen, loadSetup, parseSetup, saveSetup } from "@/lib/setup";
 import { Icon } from "../ui-icon";
 import { useLanguage } from "../use-language";
 import styles from "./setup.module.css";
@@ -175,12 +175,12 @@ export function SetupQuestions() {
           </div>
           <div className={styles.ask}>
             <h1 ref={heading} tabIndex={-1}>{t(question.ask)}</h1>
-            <button className={styles.sound} onClick={play} aria-label={t(TEXT.listen)}><Icon name="speaker" /></button>
+            {language in SETUP_LANGUAGES && <button className={styles.sound} onClick={play} aria-label={t(TEXT.listen)}><Icon name="speaker" /></button>}
           </div>
           {heard ? (
             <div className={styles.confirm} role="status">
               <p>“{heard.heard}”</p>
-              <p><strong>{chosen(heard.answers, language).join(" · ")}</strong></p>
+              <p><strong>{chosen(heard.answers).map((one) => t(one)).join(" · ")}</strong></p>
               <p>{t(TEXT.heard)}</p>
               <button className="button" onClick={() => answer(heard.answers)}>{t(TEXT.yes)}</button>
               <button className="button quiet" onClick={() => setHeard(null)}>{t(TEXT.no)}</button>
@@ -217,7 +217,7 @@ export function SetupQuestions() {
           <p>{t(TEXT.change)}</p>
           <div className={styles.answers}>
             {QUESTIONS.map(({ id, ask }, i) => (
-              <button key={id} onClick={() => go(i)}>{t(ask)}<strong>{chosen({ [id]: setup[id] }, language).join(" · ") || t(TEXT.none)}</strong></button>
+              <button key={id} onClick={() => go(i)}>{t(ask)}<strong>{chosen({ [id]: setup[id] }).map((one) => t(one)).join(" · ") || t(TEXT.none)}</strong></button>
             ))}
           </div>
           <details className={styles.nickname}>

@@ -20,6 +20,7 @@ delete process.env.BLOB_STORE_ID;
 process.env.NODE_ENV = "development";
 process.env.SARVAM_API_KEY = "offline-only";
 const { QUESTIONS, PRIVACY, SETUP_LANGUAGES, chosen, cleanAnswers, firstLanguage, loadSetup, parseSetup, saveSetup } = await import("../lib/setup.ts");
+const { LABELLED, label } = await import("../lib/labels.ts");
 const { POST } = await import("../app/api/setup/answer/route.ts");
 
 test("every question and tile has words in all three languages, and a saved clip", () => {
@@ -45,7 +46,7 @@ test("only answers that are on the tiles are kept", () => {
   assert.deepEqual(cleanAnswers(good), good);
   assert.deepEqual(cleanAnswers({ age: "4", stories: ["funny", "funny", "scary", "magic", "family"], length: "", style: null, mood: "sad" }), { stories: ["funny", "magic"] });
   for (const damaged of [null, "short", [], { stories: "funny" }, { stories: [{}] }]) assert.deepEqual(cleanAnswers(damaged), {});
-  assert.deepEqual(chosen({ stories: ["funny"], length: "short" }, "hi-IN"), ["मज़ेदार", "छोटी"]);
+  assert.deepEqual(chosen({ stories: ["funny"], length: "short" }).map((one) => one["hi-IN"]), ["मज़ेदार", "छोटी"]);
 });
 
 test("answers survive a reload, and damaged or blocked storage counts as no setup", (t) => {
@@ -113,4 +114,16 @@ test("when Sarvam fails, the parent's words are not logged", async (t) => {
   t.mock.method(globalThis, "fetch", async (url) => url.endsWith("/speech-to-text") ? Response.json({ transcript: "secret words" }) : Response.json({ choices: [{ message: { content: "secret words" } }] }));
   assert.equal((await send()).status, 502);
   assert.doesNotMatch(JSON.stringify(logged.mock.calls.map((call) => call.arguments)), /secret/);
+});
+
+test("a label is found by its English words, with its numbers and names, or stays in English", () => {
+  const words = { "Page {0} of {1}": "{1} में से पन्ना {0}", "Told by {0}": "{0} की कहानी", Dadi: "दादी", Short: "छोटी", Calm: "शांत", "Why? (now)": "क्यों?" };
+  assert.equal(label(words, "Page 2 of 5"), "5 में से पन्ना 2");
+  assert.equal(label(words, "Told by Dadi"), "दादी की कहानी");
+  assert.equal(label(words, "Told by Asha"), "Asha की कहानी");
+  assert.equal(label(words, "Short · Calm"), "छोटी · शांत");
+  assert.equal(label(words, "Why? (now)"), "क्यों?");
+  assert.equal(label(words, "constructor"), "constructor");
+  assert.equal(label(undefined, "Short"), "Short");
+  assert.deepEqual(LABELLED.slice(0, 3), Object.keys(SETUP_LANGUAGES));
 });

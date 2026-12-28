@@ -1,17 +1,22 @@
+import { LABELLED } from "./labels";
+import { LANGUAGES } from "./languages";
+
 // What a parent said about the books their child likes, kept only in this phone's browser.
 const KEY = "talekeeper-setup";
 
 /** Shows the ways in on the home screen: the first-visit card and the parents link. */
 export const SETUP_LIVE = true;
 
+/** Written in the code, with the setup questions read aloud too. Other languages come from `labels/`. */
 export const SETUP_LANGUAGES = { "en-IN": "English", "hi-IN": "हिन्दी", "kn-IN": "ಕನ್ನಡ" } as const;
-export type SetupLanguage = keyof typeof SETUP_LANGUAGES;
+export type Words = Record<keyof typeof SETUP_LANGUAGES, string>;
+/** Any of Sarvam's languages, such as "ta-IN". */
+export type SetupLanguage = string;
 /** For anything from a link or from storage. A name every object has, like "constructor", is not a language. */
-export const isSetupLanguage = (value: unknown): value is SetupLanguage => typeof value === "string" && Object.hasOwn(SETUP_LANGUAGES, value);
-/** The first language on the phone's own list that setup speaks, or English. */
+export const isSetupLanguage = (value: unknown): value is SetupLanguage => typeof value === "string" && Object.hasOwn(LANGUAGES, value);
+/** The first language on the phone's own list that the app speaks, or English. Phones call Odia "or". */
 export const firstLanguage = (phone: readonly string[]): SetupLanguage =>
-  phone.map((code) => (Object.keys(SETUP_LANGUAGES) as SetupLanguage[]).find((ours) => ours.slice(0, 2) === code.toLowerCase().split("-")[0])).find((ours) => !!ours) ?? "en-IN";
-export type Words = Record<SetupLanguage, string>;
+  phone.map((code) => code.toLowerCase().split("-")[0]).map((code) => LABELLED.find((ours) => ours === `${code === "or" ? "od" : code}-IN`)).find((ours) => !!ours) ?? "en-IN";
 
 type Choice = { value: string; picture: string; label: Words };
 export type Question = { id: "age" | "stories" | "length" | "style" | "quiz"; ask: Words; choices: Choice[] };
@@ -123,14 +128,12 @@ export function readingPace({ age, style }: Wishes): number | undefined {
 export const answered = (answers: Answers, id: Question["id"]) => (id === "stories" ? !!answers.stories?.length : !!answers[id]);
 
 /** The labels of the chosen tiles, for showing a parent what was picked. */
-export const chosen = (answers: Answers, language: SetupLanguage) => QUESTIONS.flatMap(({ id, choices }) =>
-  choices.filter(({ value }) => (id === "stories" ? answers.stories?.includes(value) : answers[id] === value)).map(({ label }) => label[language]));
+export const chosen = (answers: Answers): Words[] => QUESTIONS.flatMap(({ id, choices }) =>
+  choices.filter(({ value }) => (id === "stories" ? answers.stories?.includes(value) : answers[id] === value)).map(({ label }) => label));
 
 /** How a finished book was made to order, for example "Short · Playful · Slow voice". Empty for a book made without setup. */
 export function madeFor({ length, style, pace }: { length?: string; style?: string; pace?: number }): Words | null {
-  const label = (language: SetupLanguage) => [
-    ...chosen({ length, style: style === "slow" ? undefined : style }, language),
-    ...(pace && VOICES[pace] ? [VOICES[pace][language]] : []),
-  ].join(" · ");
-  return label("en-IN") ? { "en-IN": label("en-IN"), "hi-IN": label("hi-IN"), "kn-IN": label("kn-IN") } : null;
+  const labels = [...chosen({ length, style: style === "slow" ? undefined : style }), ...(pace && VOICES[pace] ? [VOICES[pace]] : [])];
+  const join = (language: keyof Words) => labels.map((one) => one[language]).join(" · ");
+  return labels.length ? words(join("en-IN"), join("hi-IN"), join("kn-IN")) : null;
 }
