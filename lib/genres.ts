@@ -6,17 +6,17 @@ import type { ReadingDays } from "./reading";
  * No sample is about magic yet. Choosing only that changes nothing.
  */
 const GENRES: Record<string, string[]> = {
+  "ajjiya-bus": ["family", "funny"],
   "bandar-aur-magarmachh": ["adventure", "animals"],
   "elephants-and-mice": ["animals", "bedtime"],
+  "laal-chhatri": ["family"],
+  "mithu-ki-rangoli": ["family", "animals"],
   "neela-siyar": ["funny", "animals"],
-  "ajjiya-bus": ["family", "funny"],
-  "laal-chhatri": ["family", "bedtime"],
-  "mithu-ki-rangoli": ["family", "funny"],
-  "paani-ki-baari": ["family", "adventure"],
-  "the-tailors-thread": ["animals", "bedtime"],
-  "the-travelling-moustache": ["funny", "family"],
+  "paani-ki-baari": ["adventure", "family"],
   punyakoti: ["family", "animals"],
   "sher-aur-khargosh": ["adventure", "animals"],
+  "the-tailors-thread": ["animals"],
+  "the-travelling-moustache": ["funny", "family"],
 };
 
 /** Whether a story is one of the kinds a parent chose. A family's own story always is. */

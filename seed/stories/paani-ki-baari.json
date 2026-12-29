@@ -1,0 +1,40 @@
+{
+  "id": "paani-ki-baari",
+  "title": "पानी की बारी",
+  "language": "hi-IN",
+  "sample": true,
+  "label": "Sample story. Not a real family story.",
+  "teller": "Grandfather",
+  "source": {
+    "tale": "Watering day in the village (original fiction)",
+    "generatedWith": [
+      "OpenAI Codex"
+    ]
+  },
+  "createdAt": "2026-12-29T06:54:59.187Z",
+  "text": "हमारे गाँव में खेतों को बारी-बारी से पानी मिलता था। एक सुबह दादा ने कहा, “चल मुन्ना, आज अपनी बारी है!” मैं तो कागज़ की नाव भी ले गया।\n\nनहर से पानी छोड़ा। मेरी नाव सर्र से चली, फिर एक मोड़ पर रुक गई। अपने खेत में तो एक बूँद भी नहीं पहुँची!\n\nमैं नाव के पीछे दौड़ा। अरे, नाली में सूखे पत्ते फँसे थे! दादा ने कुदाल से पत्ते हटाए। पानी कलकल करता हुआ खेत में घुसा।\n\nसबसे पहले किसने पानी पिया? मेरी कागज़ की नाव ने!",
+  "quiz": [
+    {
+      "question": "नाव किस चीज़ की बनी थी?",
+      "options": [
+        "लकड़ी",
+        "कागज़",
+        "मिट्टी"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [],
+      "measures": "detail"
+    },
+    {
+      "question": "पानी खेत में क्यों नहीं पहुँच रहा था?",
+      "options": [
+        "नहर सूख गई थी",
+        "एक पत्थर अड़ा था",
+        "सूखे पत्ते फँसे थे"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [],
+      "measures": "remember"
+    }
+  ]
+}

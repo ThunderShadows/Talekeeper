@@ -10,7 +10,7 @@ const samples = new Map([
   ["the-tailors-thread", { image: "the-tailors-thread", alt: "A tiny green bird tugs a thread from a veranda mat" }],
   ["ajjiya-bus", { image: "ajjiya-bus", alt: "A girl drives a pretend bus made of four chairs" }],
   ["laal-chhatri", { image: "laal-chhatri", alt: "A girl holds a red umbrella in the rain" }],
-  ["paani-ki-baari", { image: "paani-ki-baari", alt: "Neighbours take turns for water" }],
+  ["paani-ki-baari", { image: "paani-ki-baari", alt: "A boy runs beside his paper boat in a field channel" }],
   ["punyakoti", { image: "punyakoti", alt: "Punyakoti the cow gently touches noses with her calf" }],
 ]);
 const family = { image: "family", alt: "A grandmother tells a child a story by lamplight" };
