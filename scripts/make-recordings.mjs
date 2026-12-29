@@ -22,6 +22,12 @@ const VOICES = {
   "tuntuni-aar-raja": "roopa_bn_conversational",
   "chal-re-bhoplya": "mrunal_mr_narration",
   "elephants-and-mice": "girish_en_documentary",
+  "mithu-ki-rangoli": "roopa_hi_companion",
+  "the-travelling-moustache": "girish_en_documentary",
+  "the-tailors-thread": "roopa_hi_companion",
+  "ajjiya-bus": "suchitra_kn_narration",
+  "laal-chhatri": "roopa_hi_companion",
+  "paani-ki-baari": "ratan_hi_latenight_warm",
 };
 const SOUND = { pace: 0.85, pitch: -0.15, output_audio_codec: "mp3", output_audio_bitrate: "64k" };
 const BYTES_PER_SECOND = 64_000 / 8;

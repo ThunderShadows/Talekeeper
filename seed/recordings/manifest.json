@@ -27,6 +27,18 @@
       "fingerprint": "0a66f69af26fdd32"
     },
     {
+      "file": "mithu-ki-rangoli.mp3",
+      "story": "mithu-ki-rangoli",
+      "title": "मीठू की रंगोली",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 40,
+      "fingerprint": "b148355bc3955b7c"
+    },
+    {
       "file": "neela-siyar.mp3",
       "story": "neela-siyar",
       "title": "नीला सियार",
