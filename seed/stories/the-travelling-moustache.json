@@ -1,0 +1,40 @@
+{
+  "id": "the-travelling-moustache",
+  "title": "The Travelling Moustache",
+  "language": "en-IN",
+  "sample": true,
+  "label": "Sample story. Not a real family story.",
+  "teller": "Grandfather",
+  "source": {
+    "tale": "A surprise at breakfast (original fiction)",
+    "generatedWith": [
+      "OpenAI Codex"
+    ]
+  },
+  "createdAt": "2026-12-29T06:54:59.189Z",
+  "text": "At breakfast I took a great big sip of lassi. Tara laughed. “Dadu, you've grown a white moustache!”\n\nI licked my lips. Gone! A moment later, it was sitting on Tara's face. Then it jumped to her mother's face.\n\n“Quick, catch it!” I cried.\n\nTara held up the steel jug. “I've caught a whole family of them!”\n\nI looked inside. The lassi was all frothy on top. We poured three more glasses and wore our best moustaches for a family photo.",
+  "quiz": [
+    {
+      "question": "What made Dadu’s white moustache?",
+      "options": [
+        "Flour",
+        "Soap bubbles",
+        "Frothy lassi"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [],
+      "measures": "detail"
+    },
+    {
+      "question": "What did the family do with their moustaches at the end?",
+      "options": [
+        "Washed them off",
+        "Posed for a photo",
+        "Drew them on paper"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [],
+      "measures": "remember"
+    }
+  ]
+}
