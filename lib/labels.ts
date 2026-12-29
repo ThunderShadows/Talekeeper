@@ -2,11 +2,32 @@
 type File = Record<string, string>;
 
 const FILES: Record<string, () => Promise<{ default: File }>> = {
+  "as-IN": () => import("../labels/as-IN.json"),
   "bn-IN": () => import("../labels/bn-IN.json"),
+  "gu-IN": () => import("../labels/gu-IN.json"),
+  "ml-IN": () => import("../labels/ml-IN.json"),
   "mr-IN": () => import("../labels/mr-IN.json"),
+  "ne-IN": () => import("../labels/ne-IN.json"),
+  "od-IN": () => import("../labels/od-IN.json"),
+  "pa-IN": () => import("../labels/pa-IN.json"),
   "ta-IN": () => import("../labels/ta-IN.json"),
   "te-IN": () => import("../labels/te-IN.json"),
+  "ur-IN": () => import("../labels/ur-IN.json"),
 };
+
+/** The languages Mayura doesn't know. Sarvam 105B wrote these words, and nobody who reads the languages has checked them yet. */
+const NEWER: typeof FILES = {
+  "brx-IN": () => import("../labels/brx-IN.json"),
+  "doi-IN": () => import("../labels/doi-IN.json"),
+  "kok-IN": () => import("../labels/kok-IN.json"),
+  "ks-IN": () => import("../labels/ks-IN.json"),
+  "mai-IN": () => import("../labels/mai-IN.json"),
+  "mni-IN": () => import("../labels/mni-IN.json"),
+  "sa-IN": () => import("../labels/sa-IN.json"),
+  "sat-IN": () => import("../labels/sat-IN.json"),
+  "sd-IN": () => import("../labels/sd-IN.json"),
+};
+Object.assign(FILES, NEWER);
 
 /** Languages the app's buttons and messages can be shown in. Books can be read in more. */
 export const LABELLED = ["en-IN", "hi-IN", "kn-IN", ...Object.keys(FILES)];
