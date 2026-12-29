@@ -139,7 +139,7 @@ TaleKeeper is one Next.js (TypeScript) app on Vercel's free plan, with Vercel Bl
 Three people, each working with an AI coding agent. Every change is reviewed by a different agent before it merges.
 
 | Person | Usual focus |
-|---|---|---|
+|---|---|
 | Sumanth ([ThunderShadows](https://github.com/ThunderShadows)) | App and deploys |
 | [anshu2k24](https://github.com/anshu2k24) | App and testing |
 | [gourav-banerjee7](https://github.com/gourav-banerjee7) | Sample stories, app and testing |
