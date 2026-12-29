@@ -49,7 +49,7 @@ Use this wording wherever samples appear:
 
 Wherever the covers appear without the reader's own credit, add:
 
-> Cover pictures were made with OpenAI's image generator.
+> The pictures are AI-generated.
 
 - **Say "simulated"** for recordings spoken by Bulbul and for test reading days run by our script.
 - **Don't invent** user quotes, family names, numbers of users or reading results. We have not tested with real families.

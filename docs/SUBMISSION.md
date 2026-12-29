@@ -53,8 +53,8 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 ## What is simulated
 
-- Sample stories are generated with Sarvam and labelled in the app. They are not real family recordings.
-- The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
+- The eleven sample stories were made with Sarvam and are labelled "Sample story" in the app. They are not real family recordings.
+- The pictures are AI-generated. All story text and voices are made with Sarvam.
 - Translations are automatic and labelled that way in the app. They may have mistakes.
 - The app's own words in 20 of the 23 languages were written by Sarvam 105B. No native speaker has checked them. Parents using one of these languages also see the consent text in English.
 - We have **not** tested with real grandparents or children, and we claim no users or reading results.
