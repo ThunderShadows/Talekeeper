@@ -19,17 +19,18 @@ const sentences = (text) => (text.match(/[^.!?।]+[.!?।]*["'”’]*/g) ?? []
 /** The ones Mayura and Bulbul know. The other 12 languages are translated when a family first asks. */
 const READY = ["hi-IN", "en-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"];
 
-/** These have every main language ready. The newer samples (#248) are translated when a family first asks. */
+/** These have every main language ready. The newer samples (#248) have a few, and the rest are translated when a family first asks. */
 const TRANSLATED = ["bandar-aur-magarmachh", "elephants-and-mice", "neela-siyar", "punyakoti", "sher-aur-khargosh"];
 
-test("the first five sample books have a complete, reviewed translation in the 11 main languages", async () => {
+test("the first five sample books have a complete, reviewed translation in the 11 main languages, and any other saved one is complete too", async () => {
   const wanted = [];
-  const books = (await getSeedStories()).filter(({ id }) => TRANSLATED.includes(id));
-  assert.equal(books.length, TRANSLATED.length, "a sample book is missing");
+  const books = await getSeedStories();
+  assert.equal(books.filter(({ id }) => TRANSLATED.includes(id)).length, TRANSLATED.length, "a sample book is missing");
   for (const story of books) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
     const id = translationId(story.id, language);
     const name = `${story.id} in ${language}`;
     const book = await getSeedTranslation(id);
+    if (!book && !TRANSLATED.includes(story.id)) continue;
     wanted.push(`${id}.json`);
     assert.ok(book, `${name}: missing. Run scripts/make-seed-translations.mjs`);
     assert.deepEqual([book.id, book.language, book.translationOf, book.sample, book.review.done], [id, language, story.id, true, true], name);
@@ -40,7 +41,7 @@ test("the first five sample books have a complete, reviewed translation in the 1
       assert.equal(new Set(said).size, said.length, `${name}, page ${i + 1}: a sentence is repeated`);
       assert.match(audio, new RegExp(`^https://[a-z0-9]+\\.public\\.blob\\.vercel-storage\\.com/translations/${id}/[a-f0-9]{64}\\.mp3$`), `${name}, page ${i + 1}: audio`);
     });
-    assert.equal(book.quiz.length, 3, name);
+    assert.equal(book.quiz.length, story.quiz.length, name);
     for (const { options, answerIndex } of book.quiz) assert.ok(new Set(options).size === 3 && options[answerIndex], name);
     if (language === "kn-IN") assert.doesNotMatch(JSON.stringify([book.pages, book.quiz]), /ಆತ|ಅವನ/, `${name}: an animal is called "he"`);
   }

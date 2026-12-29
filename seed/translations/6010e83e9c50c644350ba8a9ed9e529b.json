@@ -1,0 +1,121 @@
+{
+  "contractVersion": 1,
+  "id": "6010e83e9c50c644350ba8a9ed9e529b",
+  "title": "Grandma's Bus",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-29T15:51:18.870Z",
+  "sample": true,
+  "source": {
+    "tale": "Grandmother remembers her first bus route (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "When I was a little girl, no buses came to our street. So I drove a bus myself. I placed four chairs in a row in the yard.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6010e83e9c50c644350ba8a9ed9e529b/3019446de7764fd5f8fe01d63f6ffae15634c4ef75e21a413e0e48d517b0df51.mp3"
+    },
+    {
+      "text": "I spun the plate in my hand. My brother was a conductor. He had a lot of tamarind seeds in his pocket.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6010e83e9c50c644350ba8a9ed9e529b/b33a3185e5c7e2c9f61b2c660fa6753fa5ff3b527a805ae85023a8d31b09bc35.mp3"
+    },
+    {
+      "text": "Each seed was a ticket. One day, mother asked for two tickets. I asked who the other person was.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6010e83e9c50c644350ba8a9ed9e529b/0dc056df0d57980bb0877bbf6baa5a85eb8aa4f13beb9e43c20dbc87f556d3db.mp3"
+    },
+    {
+      "text": "Mother lifted the end of her sari and showed it. Inside it, our little kitten was sleeping. It was also a passenger.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6010e83e9c50c644350ba8a9ed9e529b/9fb681b75baace3d3df8436deae58ebecdf317905d14d15b43224b6f51956c3f.mp3"
+    },
+    {
+      "text": "Do you know where our bus went that day? It went to the kitchen. When the little passenger got off, it cried meow and honked.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/6010e83e9c50c644350ba8a9ed9e529b/c77d1745bf411b0a37e7f33b2b7fa034d9612cd66bad57a6105977573917c755.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "How many tickets did mother ask for?",
+      "options": [
+        "two",
+        "one",
+        "three"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "2",
+        "two tickets"
+      ],
+      "measures": "remember"
+    },
+    {
+      "question": "What did her brother carry in his pocket as tickets?",
+      "options": [
+        "tamarind seeds",
+        "chocolate",
+        "paper"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "tamarind seed",
+        "seeds"
+      ],
+      "measures": "detail"
+    }
+  ],
+  "translationOf": "ajjiya-bus",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 6658,
+    "changes": [
+      {
+        "where": "1",
+        "before": "When I was a little boy, there were no buses to our street.",
+        "after": "When I was a little girl, no buses came to our street."
+      },
+      {
+        "where": "1",
+        "before": "So I was driving one myself.",
+        "after": "So I drove a bus myself."
+      },
+      {
+        "where": "1",
+        "before": "I was placing four chairs in a row in the center of the living room.",
+        "after": "I placed four chairs in a row in the yard."
+      },
+      {
+        "where": "2",
+        "before": "I was rocking the plate back and forth.",
+        "after": "I spun the plate in my hand."
+      },
+      {
+        "where": "3",
+        "before": "I said, who else?",
+        "after": "I asked who the other person was."
+      },
+      {
+        "where": "4",
+        "before": "The mother lifted the pallu of her sari.",
+        "after": "Mother lifted the end of her sari and showed it."
+      },
+      {
+        "where": "4",
+        "before": "In the middle of it, there was our little baby kitten.",
+        "after": "Inside it, our little kitten was sleeping."
+      },
+      {
+        "where": "5",
+        "before": "The little passenger cried miàv and honked as she rolled down.",
+        "after": "When the little passenger got off, it cried meow and honked."
+      }
+    ]
+  }
+}

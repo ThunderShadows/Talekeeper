@@ -1,0 +1,136 @@
+{
+  "contractVersion": 1,
+  "id": "8feb6b04ef0300c503de72bd0cdafec0",
+  "title": "Mithu's Rangoli",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-29T15:51:15.590Z",
+  "sample": true,
+  "source": {
+    "tale": "Diwali in the courtyard (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "That Diwali, Aarav and I made a flower rangoli in the yard. Only one petal was left. Just then, something moved behind the blue pot.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/8feb6b04ef0300c503de72bd0cdafec0/417eb1c11a3d2eaef7ea90d6e127b54fe1378f226bd11e224318ae6d5f3aff1a.mp3"
+    },
+    {
+      "text": "Furr! Our cat Mithu ran away and stepped on the turquoise color. Four tiny paw prints were left in the yard. Aarav said, \"Oh, my rangoli!\"",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/8feb6b04ef0300c503de72bd0cdafec0/3ef79333a82d71b7385d442e735d245ddf95cba11956a828f4b80007911b6b8d.mp3"
+    },
+    {
+      "text": "Aarav got up to get a cloth, then stopped. Aarav said, \"Grandma, please add some yellow color.\" He made yellow petals around each paw.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/8feb6b04ef0300c503de72bd0cdafec0/23f79ceb2d439bb1e71f4c2cb51601ed47196f2640e70017365f20dea080b9d8.mp3"
+    },
+    {
+      "text": "Now, near the big flower, four small flowers also bloomed.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/8feb6b04ef0300c503de72bd0cdafec0/38a27b661919300cc93b29631534fed6a11f5449ac113f5fe2d8b44a21af0d62.mp3"
+    },
+    {
+      "text": "That night everyone asked, \"Who made such a beautiful rangoli?\" Aarav said, \"The three of us!\"",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/8feb6b04ef0300c503de72bd0cdafec0/b09bc7a94aa3f9a7b068eb7e64a2b1b6fe58f4b50299c48305a6fffd88a34518.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What was the cat's name?",
+      "options": [
+        "Mithu",
+        "Aarav",
+        "Grandma"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "Mithu",
+        "The cat's name was Mithu"
+      ],
+      "measures": "detail"
+    },
+    {
+      "question": "What did Aarav make from the paw prints?",
+      "options": [
+        "flowers",
+        "lamps",
+        "stars"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "small flowers",
+        "four flowers"
+      ],
+      "measures": "remember"
+    }
+  ],
+  "translationOf": "mithu-ki-rangoli",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 6989,
+    "changes": [
+      {
+        "where": "1",
+        "before": "That Diwali, Aarav and I made a rangoli of flowers in the yard.",
+        "after": "That Diwali, Aarav and I made a flower rangoli in the yard."
+      },
+      {
+        "where": "1",
+        "before": "There was only one petal left.",
+        "after": "Only one petal was left."
+      },
+      {
+        "where": "1",
+        "before": "Just then, something rattled behind the blue pot.",
+        "after": "Just then, something moved behind the blue pot."
+      },
+      {
+        "where": "2",
+        "before": "Our cat Mithu ran after the fir and stepped on it.",
+        "after": "Our cat Mithu ran away and stepped on the turquoise color."
+      },
+      {
+        "where": "2",
+        "before": "Four tiny paws marked the doorway.",
+        "after": "Four tiny paw prints were left in the yard."
+      },
+      {
+        "where": "2",
+        "before": "Aarav said, \"Oh, my Rangoli!\"",
+        "after": "Aarav said, \"Oh, my rangoli!\""
+      },
+      {
+        "where": "3",
+        "before": "Aarav got up to buy clothes, then stopped.",
+        "after": "Aarav got up to get a cloth, then stopped."
+      },
+      {
+        "where": "3",
+        "before": "Aarav said, \"Grandma, please add some yellow colour.”",
+        "after": "Aarav said, \"Grandma, please add some yellow color.\""
+      },
+      {
+        "where": "3",
+        "before": "He made yellow petals around each claw.",
+        "after": "He made yellow petals around each paw."
+      },
+      {
+        "where": "5",
+        "before": "That night everyone asked each other, \"Who made such a beautiful rangoli?\"”",
+        "after": "That night everyone asked, \"Who made such a beautiful rangoli?\""
+      },
+      {
+        "where": "5",
+        "before": "Aarav said, “The three of us",
+        "after": "Aarav said, \"The three of us!\""
+      }
+    ]
+  }
+}
