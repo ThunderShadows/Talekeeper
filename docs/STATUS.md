@@ -7,7 +7,9 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - **26 Dec, 11:45 IST:** live today: UI polish (#123), sharing one story on WhatsApp (#124), spoken answers (#76, with the silence fix from #94 inside it) and the corrected English (#131) and Kannada (#93) texts. One spoken answer worked on the live link: heard, marked right and counted in the real store.
 - **28 Dec, afternoon IST:** the navigation and language work of 27 and 28 Dec is live: one language, four tabs, the parents page, invitations, sharing, the "How Sarvam made this book" panel, the read-along highlight and the animations. The changelog lists it all.
 - **Tested live:** after each merge, the smoke checks and that change's own test in desktop Chrome, mostly in three languages at 320, 360 and 1280 px. At 1e5d785, a whole visit passed in all three languages at 360x800 and 1280x800: Home, read, listen, story check, next story, Shelf, Parents, setup, start recording, and the share link. Not tested: a real phone, a real WhatsApp message, or saving a new book through an invitation.
-- **Waiting for Sumanth:** a sign-in test with a fresh Google account, and the simulated recordings (#66).
+- **29 Dec, about 21:15 IST:** page pictures (#258) and four more menu languages (#255) are live. The other 16 are in #259 and #260. After #258, all 26 smoke checks passed on the live link.
+- **Not shipped:** the six new books (#248). Two sample pages and six scripts are in draft #256. The demo and submission count only the five published books.
+- **Waiting for Sumanth:** a sign-in and delete test with a fresh Google account (#228), and one more real-phone recording, saved and read (#37).
 - **Waiting for a reader:** the new Hindi and Kannada wording.
 - **Real phone test passed, 25 Dec.** Sumanth: "I recorded a Kannada story on my phone with the mic and it worked end to end". On 26 Dec: "One Plus Nord, Chrome Browser. No iPhone."
 - **Sample languages:** Hindi, Kannada and English (decision 9). On the English text, Sumanth: "approved with the para 3 fix". On the Kannada text: "Kannada as sent."
