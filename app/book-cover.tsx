@@ -14,6 +14,7 @@ const samples = new Map([
   ["paatti-vadai-kaagam", { image: "paatti-vadai-kaagam", alt: "A crow flies off with a vada as a surprised grandmother fries more" }],
   ["tuntuni-aar-raja", { image: "tuntuni-aar-raja", alt: "A tiny green bird sings on a shiny coin beside a surprised king" }],
   ["chal-re-bhoplya", { image: "chal-re-bhoplya", alt: "A grandmother peeps out of a huge pumpkin beside a fox, a bear and a tiger" }],
+  ["matladu-tabelu", { image: "matladu-tabelu", alt: "A little tortoise chats happily with two white geese" }],
   ["punyakoti", { image: "punyakoti", alt: "Punyakoti the cow gently touches noses with her calf" }],
 ]);
 const family = { image: "family", alt: "A grandmother tells a child a story by lamplight" };
