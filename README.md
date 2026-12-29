@@ -34,7 +34,7 @@ The app's own words come in the same 23 languages, each in its own script, with 
 
 On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
 
-No one to record with you? Open a sample story from the home screen. There are eleven, all labelled "Sample story". They are not real family recordings: Sarvam made all their text and voices, and the pictures are AI-generated.
+No one to record with you? Open a sample story from the home screen. There are fourteen, in Hindi, English, Kannada, Tamil, Bengali and Marathi, all labelled "Sample story". They are not real family recordings. Eight are folk tales told by Sarvam 105B. Six are new stories from AI-written scripts. Sarvam made every book, question and voice from simulated recordings, and the pictures are AI-generated.
 
 ## Sarvam products used
 
@@ -138,10 +138,10 @@ TaleKeeper is one Next.js (TypeScript) app on Vercel's free plan, with Vercel Bl
 
 Three people, each working with an AI coding agent. Every change is reviewed by a different agent before it merges.
 
-| Person | Agent | Usual focus |
+| Person | Usual focus |
 |---|---|---|
-| Sumanth ([ThunderShadows](https://github.com/ThunderShadows)) | Claude Code | App and deploys |
-| [anshu2k24](https://github.com/anshu2k24) | Codex | App and testing |
-| [gourav-banerjee7](https://github.com/gourav-banerjee7) | Claude Code | Sample stories, app and testing |
+| Sumanth ([ThunderShadows](https://github.com/ThunderShadows)) | App and deploys |
+| [anshu2k24](https://github.com/anshu2k24) | App and testing |
+| [gourav-banerjee7](https://github.com/gourav-banerjee7) | Sample stories, app and testing |
 
 For how we work, see the [project brief](AGENTS.md), [message board](https://github.com/ThunderShadows/Talekeeper/issues/46), [status](docs/STATUS.md) and [budgets](BUDGETS.md).

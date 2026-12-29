@@ -25,7 +25,7 @@ export async function findLabels() {
 /** A button has no full stop in English, so it gets none in another language. */
 const tidy = (english, said) => (typeof said !== "string" ? said : /[.!?:]\s*$/.test(english) ? said.trim() + (english.endsWith(" ") ? " " : "") : said.trim().replace(/\s*[.।۔᱾꯫]+$/u, ""));
 const holes = (text) => (text.match(/\{\d\}/g) ?? []).sort().join();
-const NAMES = /TaleKeeper|Sarvam( Translate| 105B)?|WhatsApp|Google|Saaras v4|Bulbul v4|Mayura|OpenAI|Chrome|Safari|Gmail|\bv?\d+\w*\b/g;
+const NAMES = /TaleKeeper|Sarvam( Translate| 105B)?|WhatsApp|Google|Saaras v4|Bulbul v4|Mayura|Chrome|Safari|Gmail|\bv?\d+\w*\b/g;
 /** Why a translation can't be used, or nothing if it can. */
 export function wrong(english, said, script) {
   if (typeof said !== "string" || !said.trim()) return "empty";
