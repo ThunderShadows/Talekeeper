@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { translatorFor } from "@/lib/languages";
 import type { ShelfItem } from "@/lib/shelf";
+import type { PagePicture } from "@/lib/seed";
 import type { Story } from "@/lib/story";
 import { type Words, isSetupLanguage, loadSetup, parseSetup } from "@/lib/setup";
 import { W } from "@/lib/words";
@@ -27,7 +28,7 @@ const place = ({ code }: Choice) => (FIRST.includes(code) ? FIRST.indexOf(code) 
  * makes one. Only choosing a language does, because that costs credits. `labels` go under the title.
  * `titles` are a sample's titles on the home screen, so the book keeps the same name here.
  */
-export function Languages({ book, name, choices, samples, labels, picture, titles, shelf, how }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; titles?: Words; shelf: ShelfItem; how: Made }) {
+export function Languages({ book, name, choices, samples, labels, picture, pictures, titles, shelf, how }: { book: Book; name: string; choices: Choice[]; samples: ShelfItem[]; labels: ReactNode; picture: ReactNode; pictures?: PagePicture[]; titles?: Words; shelf: ShelfItem; how: Made }) {
   const { language, t } = useLanguage();
   const [choice, setChoice] = useState<Choice | null>(null);
   const [translated, setTranslated] = useState<Book | null>(null);
@@ -167,8 +168,7 @@ export function Languages({ book, name, choices, samples, labels, picture, title
             }} />
           </details>
           <div className="spread">
-            {picture}
-            <Reader key={shown.id} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} waiting={looking} />
+            <Reader key={shown.id} cover={picture} pictures={pictures} pages={shown.pages} language={shown.language} quiz={shown.quiz} answersFrom={shown.id} samples={samples} waiting={looking} />
           </div>
         </>
       )}
