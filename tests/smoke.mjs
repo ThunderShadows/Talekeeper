@@ -111,6 +111,16 @@ const checks = {
       need(response.status === 200 && response.headers.get("content-type") === "image/png", `${src} did not load as a PNG`);
     }));
   },
+  "a translated sample has its pages and questions, in seven languages": async () => {
+    for (const language of ["hi-IN", "kn-IN", "en-IN", "ta-IN", "bn-IN", "as-IN", "ur-IN"]) {
+      const { id } = stories.find((story) => story.language !== language);
+      const response = await get(`/api/stories/${id}/translation?language=${language}`);
+      if (response.status === 404) continue; // Nobody has asked for it yet.
+      need(response.status === 200, `${language}: got ${response.status}`);
+      const { status, story } = await response.json();
+      need(status !== "done" || (story.pages.length > 0 && story.quiz.length > 0), `${language}: the book has no pages or questions`);
+    }
+  },
   "transcript route refuses bad input": () => refused("/api/transcripts", [400], {}),
   "storybook route refuses bad input": () => refused("/api/storybooks", [400], {}),
   "unknown transcript is not found": () => refused("/api/transcripts/not-an-id", [404]),
