@@ -7,7 +7,6 @@ export const W = {
   tryAgain: say("Try again", "फिर से कोशिश करें", "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"),
   allowMic: say("Allow the microphone", "माइक की अनुमति दें", "ಮೈಕ್‌ಗೆ ಅನುಮತಿ ನೀಡಿ"),
   privacy: say("Privacy", "गोपनीयता", "ಗೌಪ್ಯತೆ"),
-  illustration: say("Illustration: OpenAI image generator", "चित्र: OpenAI image generator", "ಚಿತ್ರ: OpenAI image generator"),
   /** Added after the English label from decision 8, which always shows. */
   sample: say("", " · नमूना कहानी", " · ಮಾದರಿ ಕಥೆ"),
   madeFor: say("Made for: ", "पसंद के हिसाब से: ", "ಆಯ್ಕೆಗೆ ತಕ್ಕಂತೆ: "),

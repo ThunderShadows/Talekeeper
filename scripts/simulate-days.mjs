@@ -167,7 +167,7 @@ try {
     while (all.nextNode()) {
       const at = all.currentNode.parentElement, text = all.currentNode.data.trim();
       if (at.closest("[lang]").lang !== "${code}" || at.closest("script, style, option, nextjs-portal") || !at.getClientRects().length) continue;
-      if (wrong.test(text.replace(/TaleKeeper|WhatsApp|OpenAI|image generator|Sarvam|Google/g, ""))) found.push(text);
+      if (wrong.test(text.replace(/TaleKeeper|WhatsApp|Sarvam|Google/g, ""))) found.push(text);
     }
     return document.documentElement.lang === "${code}" ? found.join(" | ") : "the page is in " + document.documentElement.lang;
   })()`);
