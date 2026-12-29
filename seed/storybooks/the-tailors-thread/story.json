@@ -1,0 +1,73 @@
+{
+  "contractVersion": 1,
+  "id": "the-tailors-thread",
+  "title": "The Tailor in the Guava Tree",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-29T15:44:05.751Z",
+  "sample": true,
+  "source": {
+    "tale": "A tailorbird at work (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4"
+    ]
+  },
+  "transcript": "One morning I found a tiny green bird tugging at a loose cotton thread on my veranda mat. Tug, tug, pop, off she flew with it. I followed her to the guava tree. 2 big leaves hung there, stitched together with little white loops. Who had been sewing in my tree? Then I saw her poke her beak through a leaf and pull the thread through. A tailor bird. A few weeks later, that little green pocket opened 3 hungry yellow mouths.",
+  "pages": [
+    {
+      "text": "One morning I saw a tiny green bird. It was tugging at a loose cotton thread on my veranda mat.",
+      "audio": "/seed/storybooks/the-tailors-thread/page-1.mp3"
+    },
+    {
+      "text": "Tug, tug, pop. The bird flew away with the thread. I followed her to the guava tree.",
+      "audio": "/seed/storybooks/the-tailors-thread/page-2.mp3"
+    },
+    {
+      "text": "Two big leaves hung in the guava tree. They were stitched together with little white loops. I wondered who had been sewing in my tree.",
+      "audio": "/seed/storybooks/the-tailors-thread/page-3.mp3"
+    },
+    {
+      "text": "Then I saw her poke her beak through a leaf. She pulled the thread through. It was a tailorbird!",
+      "audio": "/seed/storybooks/the-tailors-thread/page-4.mp3"
+    },
+    {
+      "text": "A few weeks later, that little green pocket opened. Three hungry yellow mouths were inside.",
+      "audio": "/seed/storybooks/the-tailors-thread/page-5.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What was the tiny green bird tugging at on the veranda mat?",
+      "options": [
+        "a loose cotton thread",
+        "a guava leaf",
+        "little white loops"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "the thread",
+        "cotton thread"
+      ],
+      "measures": "remember"
+    },
+    {
+      "question": "Where did the bird take the thread?",
+      "options": [
+        "the guava tree",
+        "the kitchen",
+        "a flower pot"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "to the guava tree",
+        "guava tree"
+      ],
+      "measures": "detail"
+    }
+  ]
+}

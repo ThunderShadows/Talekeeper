@@ -63,6 +63,18 @@
       "fingerprint": "7e4000bc8acef2f5"
     },
     {
+      "file": "the-tailors-thread.mp3",
+      "story": "the-tailors-thread",
+      "title": "The Tailor in the Guava Tree",
+      "language": "en-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 30,
+      "fingerprint": "43540f9921278166"
+    },
+    {
       "file": "the-travelling-moustache.mp3",
       "story": "the-travelling-moustache",
       "title": "The Travelling Moustache",
