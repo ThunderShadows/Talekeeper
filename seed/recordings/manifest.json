@@ -3,6 +3,18 @@
   "generatedWith": "bulbul:v4-flash",
   "recordings": [
     {
+      "file": "ajjiya-bus.mp3",
+      "story": "ajjiya-bus",
+      "title": "ಅಜ್ಜಿಯ ಬಸ್ಸು",
+      "language": "kn-IN",
+      "teller": "Grandmother",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 53,
+      "fingerprint": "5a7f208f35f506a5"
+    },
+    {
       "file": "bandar-aur-magarmachh.mp3",
       "story": "bandar-aur-magarmachh",
       "title": "जामुन का दोस्त",
