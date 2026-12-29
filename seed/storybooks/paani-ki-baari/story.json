@@ -1,0 +1,73 @@
+{
+  "contractVersion": 1,
+  "id": "paani-ki-baari",
+  "title": "पानी की बारी",
+  "language": "hi-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-29T15:46:23.859Z",
+  "sample": true,
+  "source": {
+    "tale": "Watering day in the village (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4"
+    ]
+  },
+  "transcript": "हमारे गाँव में खेतों को बारी-बारी से पानी मिलता था। एक सुबह दादा ने कहा, चल मुन्ना, आज अपनी बारी है। मैं तो कागज़ की नाव भी ले गया। नहर से पानी छोड़ा, मेरी नाव सर्र से चली, फिर एक मोड़ पर रुक गई। अपने खेत में तो एक बूँद भी नहीं पहुँची। मैं नाव के पीछे दौड़ा। अरे, नाली में सूखे पत्ते फँसे थे। दादा ने कुदाल से पत्ते हटाए, पानी कल-कल करता हुआ खेत में घुसा। सबसे पहले किसने पानी पिया? मेरी कागज़ की नाव ने।",
+  "pages": [
+    {
+      "text": "हमारे गाँव में खेतों को बारी-बारी से पानी मिलता था। एक सुबह दादा ने कहा, “चल मुन्ना, आज अपनी बारी है!”",
+      "audio": "/seed/storybooks/paani-ki-baari/page-1.mp3"
+    },
+    {
+      "text": "मैं अपनी कागज़ की नाव भी साथ ले गया। नहर से पानी छोड़ा गया। मेरी नाव सर्र से चली।",
+      "audio": "/seed/storybooks/paani-ki-baari/page-2.mp3"
+    },
+    {
+      "text": "फिर एक मोड़ पर नाव रुक गई। अपने खेत में एक बूँद भी नहीं पहुँची। मैं नाव के पीछे दौड़ा।",
+      "audio": "/seed/storybooks/paani-ki-baari/page-3.mp3"
+    },
+    {
+      "text": "अरे, नाली में सूखे पत्ते फँसे थे। दादा ने अपनी कुदाल से पत्ते हटाए। पानी कल-कल करता हुआ खेत में घुसा।",
+      "audio": "/seed/storybooks/paani-ki-baari/page-4.mp3"
+    },
+    {
+      "text": "सबसे पहले किसने पानी पिया? मेरी कागज़ की नाव ने!",
+      "audio": "/seed/storybooks/paani-ki-baari/page-5.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "नाली में क्या फँसा था?",
+      "options": [
+        "सूखे पत्ते",
+        "कुदाल",
+        "कागज़ की नाव"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "सूखे पत्ते",
+        "पत्ते"
+      ],
+      "measures": "detail"
+    },
+    {
+      "question": "नहर से पानी छोड़ने के बाद नाव कहाँ रुक गई?",
+      "options": [
+        "एक मोड़ पर",
+        "खेत में",
+        "गाँव में"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "मोड़ पर",
+        "एक मोड़ पर"
+      ],
+      "measures": "remember"
+    }
+  ]
+}

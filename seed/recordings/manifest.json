@@ -75,6 +75,18 @@
       "fingerprint": "18faedb32c1e5881"
     },
     {
+      "file": "paani-ki-baari.mp3",
+      "story": "paani-ki-baari",
+      "title": "पानी की बारी",
+      "language": "hi-IN",
+      "teller": "Grandfather",
+      "voice": "ratan_hi_latenight_warm",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 30,
+      "fingerprint": "b0e23fd82f78fe5d"
+    },
+    {
       "file": "punyakoti.mp3",
       "story": "punyakoti",
       "title": "ಪುಣ್ಯಕೋಟಿಯ ಪ್ರಾಮಾಣಿಕತೆ",
