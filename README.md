@@ -34,7 +34,7 @@ The app's own words come in the same 23 languages, each in its own script, with 
 
 On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
 
-No one to record with you? Open a sample story from the home screen. There are fourteen, in Hindi, English, Kannada, Tamil, Bengali and Marathi, all labelled "Sample story". They are not real family recordings. Eight are folk tales told by Sarvam 105B. Six are new stories from AI-written scripts. Sarvam made every book, question and voice from simulated recordings, and the pictures are AI-generated.
+No one to record with you? Open a sample story from the home screen. There are fourteen, in Hindi, English, Kannada, Tamil, Bengali and Marathi, all labelled "Sample story". They are not real family recordings. Eight are folk tales written with Sarvam. The other six started from scripts drafted with another AI tool. Sarvam read all of them aloud, turned the recordings into books and narrated them, and we corrected some pages by hand. The pictures are AI-generated.
 
 ## Sarvam products used
 
