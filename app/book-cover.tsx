@@ -6,7 +6,7 @@ const samples = new Map([
   ["bandar-aur-magarmachh", { image: "jamun", alt: "A monkey leans from a jamun tree to greet a crocodile" }],
   ["elephants-and-mice", { image: "elephant", alt: "An elephant touches a little mouse’s nose with its trunk" }],
   ["mithu-ki-rangoli", { image: "mithu-ki-rangoli", alt: "A boy draws the last petal of a rangoli beside his grandmother" }],
-  ["the-travelling-moustache", { image: "the-travelling-moustache", alt: "A grandfather with a lassi moustache makes a girl laugh" }],
+  ["the-travelling-moustache", { image: "the-travelling-moustache", alt: "Tara, her mother and her grandfather laugh with white lassi moustaches" }],
   ["the-tailors-thread", { image: "the-tailors-thread", alt: "A tiny green bird tugs a thread from a veranda mat" }],
   ["ajjiya-bus", { image: "ajjiya-bus", alt: "A girl drives a pretend bus made of four chairs" }],
   ["laal-chhatri", { image: "laal-chhatri", alt: "A girl holds a red umbrella in the rain" }],
