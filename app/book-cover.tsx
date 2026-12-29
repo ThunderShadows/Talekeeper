@@ -5,6 +5,12 @@ const samples = new Map([
   ["neela-siyar", { image: "jackal", alt: "A blue jackal stands in the moonlight" }],
   ["bandar-aur-magarmachh", { image: "jamun", alt: "A monkey leans from a jamun tree to greet a crocodile" }],
   ["elephants-and-mice", { image: "elephant", alt: "An elephant touches a little mouse’s nose with its trunk" }],
+  ["mithu-ki-rangoli", { image: "mithu-ki-rangoli", alt: "A boy draws the last petal of a rangoli beside his grandmother" }],
+  ["the-travelling-moustache", { image: "the-travelling-moustache", alt: "Tara, her mother and her grandfather laugh with white lassi moustaches" }],
+  ["the-tailors-thread", { image: "the-tailors-thread", alt: "A tiny green bird tugs a thread from a veranda mat" }],
+  ["ajjiya-bus", { image: "ajjiya-bus", alt: "A girl steers a pretend bus of four chairs with a steel plate" }],
+  ["laal-chhatri", { image: "laal-chhatri", alt: "Meera shares her red umbrella in the rain" }],
+  ["paani-ki-baari", { image: "paani-ki-baari", alt: "A boy sets his paper boat sailing in a field channel" }],
   ["punyakoti", { image: "punyakoti", alt: "Punyakoti the cow gently touches noses with her calf" }],
 ]);
 const family = { image: "family", alt: "A grandmother tells a child a story by lamplight" };

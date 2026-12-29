@@ -1,0 +1,144 @@
+{
+  "contractVersion": 1,
+  "id": "2a7de121bb62a93771caa92598391f63",
+  "title": "घूमती-फिरती मूंछ",
+  "language": "hi-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-29T15:51:27.055Z",
+  "sample": true,
+  "source": {
+    "tale": "A surprise at breakfast (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "नाश्ते में, मैंने लस्सी की एक बड़ी सी चुस्की ली। तारा हँस पड़ी। “दादू, आपको सफेद मूंछ आ गई है!”",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/2a7de121bb62a93771caa92598391f63/5075aeefbeaa8ee767d1a9f098dbdfabb427fde5afca4b7e1858cc96046b0af0.mp3"
+    },
+    {
+      "text": "मैंने अपने होंठ चाटे। गायब! कुछ ही क्षण बाद, यह तारा के चेहरे पर बैठ गई। फिर यह तारा की माँ के चेहरे पर कूद पड़ी।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/2a7de121bb62a93771caa92598391f63/c582f9237b00e1c6762d06b7e8b6eb40e960ee4fafdb59254864d0a9cb1fd5f1.mp3"
+    },
+    {
+      "text": "“जल्दी, इसे पकड़ लो!” मैं चिल्लाया। तारा ने इस्पात का जग ऊपर उठाया। “मैंने उनका पूरा परिवार पकड़ लिया!”",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/2a7de121bb62a93771caa92598391f63/885062f21af6483ff0a0a6a66cdc36c55e451832ebca1175acabf6191f9cb493.mp3"
+    },
+    {
+      "text": "मैंने अंदर देखा। लस्सी ऊपर से पूरी तरह झाग से भरी थी।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/2a7de121bb62a93771caa92598391f63/b54c700b0b8a58b2a3a7d0da768273daa481f349b126fb591dfe3c2345b59ec9.mp3"
+    },
+    {
+      "text": "हमने तीन और गिलास भरे और पारिवारिक तस्वीर के लिए अपनी सबसे अच्छी मूंछें बनाईं।",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/2a7de121bb62a93771caa92598391f63/cb091472b18a8bb434ca12cfcb272a2ed3d55a335e22d1cc1990283f964935bc.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "मूंछ पकड़ने के लिए तारा ने क्या ऊपर उठाया?",
+      "options": [
+        "लकड़ी का चम्मच",
+        "कागज़ का कप",
+        "इस्पात का जग"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "इस्पात का जग"
+      ],
+      "measures": "detail"
+    },
+    {
+      "question": "तारा के चेहरे पर मूंछ आने के बाद, वह उसके बाद कहाँ गई?",
+      "options": [
+        "इस्पात का जग",
+        "नाश्ते की मेज़",
+        "तारा की माँ का चेहरा"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "तारा की माँ"
+      ],
+      "measures": "remember"
+    }
+  ],
+  "translationOf": "the-travelling-moustache",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 9334,
+    "changes": [
+      {
+        "where": "title",
+        "before": "ट्रैवलिंग मूंछ",
+        "after": "घूमती-फिरती मूंछ"
+      },
+      {
+        "where": "1",
+        "before": "नाश्ते में, मैंने एक बड़ी मात्रा में लस्सी ली।",
+        "after": "नाश्ते में, मैंने लस्सी की एक बड़ी सी चुस्की ली।"
+      },
+      {
+        "where": "1",
+        "before": "दादू, आपकी मूंछें सफेद हो गई हैं!",
+        "after": "“दादू, आपको सफेद मूंछ आ गई है!”"
+      },
+      {
+        "where": "2",
+        "before": "मैं अपने होंठ चाटती हूँ।",
+        "after": "मैंने अपने होंठ चाटे।"
+      },
+      {
+        "where": "2",
+        "before": "चला गया!",
+        "after": "चली गई!"
+      },
+      {
+        "where": "2",
+        "before": "कुछ ही क्षण बाद, यह तारा के चेहरे पर आ गया।",
+        "after": "कुछ ही क्षण बाद, यह तारा के चेहरे पर बैठ गई।"
+      },
+      {
+        "where": "2",
+        "before": "फिर वह उसके माँ के चेहरे पर कूद पड़ा।",
+        "after": "फिर यह तारा की माँ के चेहरे पर कूद पड़ी।"
+      },
+      {
+        "where": "3",
+        "before": "\"जल्दी, पकड़ लो!\"",
+        "after": "“जल्दी, इसे पकड़ लो!”"
+      },
+      {
+        "where": "3",
+        "before": "मैं रो पड़ी।",
+        "after": "मैं चिल्लाया।"
+      },
+      {
+        "where": "3",
+        "before": "तारा स्टील के जार को पकड़े हुए थी।",
+        "after": "तारा ने इस्पात का जग ऊपर उठाया।"
+      },
+      {
+        "where": "3",
+        "before": "\"मैंने उनमें से एक पूरा परिवार पकड़ लिया!\"",
+        "after": "“मैंने उनका पूरा परिवार पकड़ लिया!”"
+      },
+      {
+        "where": "4",
+        "before": "लस्सी ऊपर से पूरी तरह से फोड़ी थी।",
+        "after": "लस्सी ऊपर से पूरी तरह झाग से भरी थी।"
+      },
+      {
+        "where": "5",
+        "before": "हमने तीन और गिलास पिए और एक पारिवारिक तस्वीर के लिए अपनी सबसे अच्छी मूंछें पहन लीं।",
+        "after": "हमने तीन और गिलास भरे और पारिवारिक तस्वीर के लिए अपनी सबसे अच्छी मूंछें बनाईं।"
+      }
+    ]
+  }
+}

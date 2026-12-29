@@ -1,0 +1,40 @@
+{
+  "id": "the-tailors-thread",
+  "title": "The Tailor in the Guava Tree",
+  "language": "en-IN",
+  "sample": true,
+  "label": "Sample story. Not a real family story.",
+  "teller": "Grandmother",
+  "source": {
+    "tale": "A tailorbird at work (original fiction)",
+    "generatedWith": [
+      "OpenAI Codex"
+    ]
+  },
+  "createdAt": "2026-12-29T06:54:59.189Z",
+  "text": "One morning I found a tiny green bird tugging at a loose cotton thread on my veranda mat. Tug, tug, pop! Off she flew with it.\n\nI followed her to the guava tree. Two big leaves hung there, stitched together with little white loops. Who had been sewing in my tree?\n\nThen I saw her poke her beak through a leaf and pull the thread through. A tailorbird!\n\nA few weeks later, that little green pocket opened three hungry yellow mouths.",
+  "quiz": [
+    {
+      "question": "Where did the bird find the thread?",
+      "options": [
+        "In a shirt",
+        "On a veranda mat",
+        "In a basket"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [],
+      "measures": "detail"
+    },
+    {
+      "question": "What did the bird stitch together?",
+      "options": [
+        "Two leaves",
+        "Two feathers",
+        "Two socks"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [],
+      "measures": "remember"
+    }
+  ]
+}

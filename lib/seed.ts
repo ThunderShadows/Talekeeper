@@ -8,9 +8,12 @@ const root = path.join(process.cwd(), "seed", "storybooks");
 export async function getSeedStories(): Promise<Story[]> {
   const entries = await readdir(root, { withFileTypes: true });
   const ids = entries.filter((e) => e.isDirectory()).map((e) => e.name).sort();
-  return Promise.all(
+  const stories = await Promise.all(
     ids.map(async (id) => JSON.parse(await readFile(path.join(root, id, "story.json"), "utf8")) as Story),
   );
+  // The first five are ready in the main languages, so a new visitor gets one of those. The newer ones (#248) follow.
+  const newer = ({ createdAt }: Story) => Number(createdAt >= "2026-12-29");
+  return stories.sort((a, b) => newer(a) - newer(b));
 }
 
 /** A sample translation committed in seed/translations, or null. Its narration is in Vercel Blob. Makes no Sarvam calls. */

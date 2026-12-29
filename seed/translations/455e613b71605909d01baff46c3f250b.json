@@ -1,0 +1,131 @@
+{
+  "contractVersion": 1,
+  "id": "455e613b71605909d01baff46c3f250b",
+  "title": "ಪೇರಲ ಮರದ ದರ್ಜಿ",
+  "language": "kn-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandmother"
+  },
+  "createdAt": "2026-12-29T15:51:22.745Z",
+  "sample": true,
+  "source": {
+    "tale": "A tailorbird at work (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4",
+      "mayura:v1"
+    ]
+  },
+  "pages": [
+    {
+      "text": "ಒಂದು ಬೆಳಿಗ್ಗೆ ನಾನು ಒಂದು ಸಣ್ಣ ಹಸಿರು ಹಕ್ಕಿಯನ್ನು ನೋಡಿದೆ. ಅದು ನನ್ನ ಅಂಗಳದ ಚಾಪೆಯ ಮೇಲಿನ ಸಡಿಲವಾದ ಹತ್ತಿಯ ದಾರವನ್ನು ಎಳೆಯುತ್ತಿತ್ತು.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/455e613b71605909d01baff46c3f250b/352c4bf5a6f03a792cf467e1606056756b018b7f75ed29206c73d18fdfa1119f.mp3"
+    },
+    {
+      "text": "ಎಳೆ, ಎಳೆ, ಟಪ್! ಆ ಪಕ್ಷಿಯು ದಾರದೊಂದಿಗೆ ಹಾರಿಹೋಯಿತು. ನಾನು ಅದರ ಹಿಂದೆ ಪೇರಲ ಮರಕ್ಕೆ ಹೋದೆ.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/455e613b71605909d01baff46c3f250b/d027bcc3b58b817f1c13e897f4e6a6bb84f88c50a05e3724bfc734fcb1838e71.mp3"
+    },
+    {
+      "text": "ಪೇರಲ ಮರದ ಮೇಲೆ ಎರಡು ದೊಡ್ಡ ಎಲೆಗಳು ನೇತಾಡುತ್ತಿದ್ದವು. ಅವುಗಳನ್ನು ಸಣ್ಣ ಬಿಳಿ ಕುಣಿಕೆಗಳಿಂದ ಒಟ್ಟಿಗೆ ಹೊಲಿದು ಮಾಡಲಾಗಿತ್ತು. ನನ್ನ ಮರದಲ್ಲಿ ಯಾರು ಹೊಲಿಯುತ್ತಿದ್ದರು ಎಂದು ನಾನು ಯೋಚಿಸಿದೆ.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/455e613b71605909d01baff46c3f250b/2a86987ad1631866cf4e8f4a0c8ee198ec92b51b2f0b6895a7daeb4f909f57bc.mp3"
+    },
+    {
+      "text": "ನಂತರ ನಾನು ಅದು ಒಂದು ಎಲೆಯ ಮೂಲಕ ತನ್ನ ಕೊಕ್ಕನ್ನು ಚುಚ್ಚುತ್ತಿರುವುದನ್ನು ಕಂಡೆ. ಅದು ಆ ದಾರವನ್ನು ಎಳೆಯಿತು. ಅದು ದರ್ಜಿ ಹಕ್ಕಿ!",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/455e613b71605909d01baff46c3f250b/a51eac6ff10d3a20af9975ebb7901a98b4775c9f84a4d7e0da5730b08deaaa99.mp3"
+    },
+    {
+      "text": "ಕೆಲವು ವಾರಗಳ ನಂತರ, ಆ ಸಣ್ಣ ಹಸಿರು ಜೇಬು ತೆರೆದುಕೊಂಡಿತು. ಮೂರು ಹಸಿದ ಹಳದಿ ಬಾಯಿಗಳು ಒಳಗೆ ಇದ್ದವು.",
+      "audio": "https://plv0mkthdbgxiqag.public.blob.vercel-storage.com/translations/455e613b71605909d01baff46c3f250b/62c749d5593650895b2f5a60dc87e2e2d0c8d534b6faeb04a4c3349ded84c93c.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "ಅಂಗಳದ ಚಾಪೆಯ ಮೇಲೆ ಸಣ್ಣ ಹಸಿರು ಹಕ್ಕಿಯು ಯಾವುದನ್ನು ಎಳೆಯುತ್ತಿತ್ತು?",
+      "options": [
+        "ಪೇರಲ ಎಲೆ",
+        "ಸಣ್ಣ ಬಿಳಿ ಕುಣಿಕೆ",
+        "ಸಡಿಲವಾದ ಹತ್ತಿಯ ದಾರ"
+      ],
+      "answerIndex": 2,
+      "acceptedAnswers": [
+        "ದಾರ",
+        "ಹತ್ತಿಯ ದಾರ"
+      ],
+      "measures": "remember"
+    },
+    {
+      "question": "ಹಕ್ಕಿಯು ದಾರವನ್ನು ಎಲ್ಲಿಗೆ ತೆಗೆದುಕೊಂಡು ಹೋಯಿತು?",
+      "options": [
+        "ಅಡುಗೆ ಮನೆ",
+        "ಪೇರಲ ಮರ",
+        "ಹೂವಿನ ಕುಂಡ"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "ಪೇರಲ ಮರಕ್ಕೆ",
+        "ಪೇರಲ ಮರ"
+      ],
+      "measures": "detail"
+    }
+  ],
+  "translationOf": "the-tailors-thread",
+  "review": {
+    "model": "sarvam-105b",
+    "done": true,
+    "tokens": 6944,
+    "changes": [
+      {
+        "where": "title",
+        "before": "ದರ್ಜಿ, ಬಳ್ಳಿಯ ಮರದೊಳಗಿದ್ದ",
+        "after": "ಪೇರಲ ಮರದ ದರ್ಜಿ"
+      },
+      {
+        "where": "1",
+        "before": "ಒಂದು ದಿನ ಬೆಳಿಗ್ಗೆ ನಾನು ಒಂದು ಸಣ್ಣ ಹಸಿರು ಹಕ್ಕಿಯನ್ನು ನೋಡಿದೆ.",
+        "after": "ಒಂದು ಬೆಳಿಗ್ಗೆ ನಾನು ಒಂದು ಸಣ್ಣ ಹಸಿರು ಹಕ್ಕಿಯನ್ನು ನೋಡಿದೆ."
+      },
+      {
+        "where": "1",
+        "before": "ಅದು ನನ್ನ veranda ಮ್ಯಾಟ್‌ನಲ್ಲಿ ಸಡಿಲವಾಗಿದ್ದ ಹತ್ತಿಯ ದಾರಕ್ಕೆ ಹಗ್ಗವನ್ನು ಕಟ್ಟಿತ್ತು.",
+        "after": "ಅದು ನನ್ನ ಅಂಗಳದ ಚಾಪೆಯ ಮೇಲಿನ ಸಡಿಲವಾದ ಹತ್ತಿಯ ದಾರವನ್ನು ಎಳೆಯುತ್ತಿತ್ತು."
+      },
+      {
+        "where": "2",
+        "before": "ಡೊಳ್ಳು ನಾಯಿ, ಡೊಳ್ಳು ನಾಯಿ, ಬೊಬ್ಬೆ ಹಾಕಿ.",
+        "after": "ಎಳೆ, ಎಳೆ, ಟಪ್!"
+      },
+      {
+        "where": "2",
+        "before": "ನಾನು ಅವಳನ್ನು ಪೇರಲ ಮರದ ಬಳಿಗೆ ಕರೆದುಕೊಂಡು ಹೋದೆ.",
+        "after": "ನಾನು ಅದರ ಹಿಂದೆ ಪೇರಲ ಮರಕ್ಕೆ ಹೋದೆ."
+      },
+      {
+        "where": "3",
+        "before": "ನನ್ನ ಮರದಲ್ಲಿ ಯಾರು ಹೊಲಿಯುತ್ತಿದ್ದಾರೆ ಎಂದು ನಾನು ಯೋಚಿಸಿದೆ.",
+        "after": "ನನ್ನ ಮರದಲ್ಲಿ ಯಾರು ಹೊಲಿಯುತ್ತಿದ್ದರು ಎಂದು ನಾನು ಯೋಚಿಸಿದೆ."
+      },
+      {
+        "where": "4",
+        "before": "ನಂತರ ನಾನು ಅದರ ಕೊಕ್ಕನ್ನು ಒಂದು ಎಲೆಯ ಮೂಲಕ ಚುಚ್ಚುತ್ತಿರುವುದನ್ನು ಕಂಡೆ.",
+        "after": "ನಂತರ ನಾನು ಅದು ಒಂದು ಎಲೆಯ ಮೂಲಕ ತನ್ನ ಕೊಕ್ಕನ್ನು ಚುಚ್ಚುತ್ತಿರುವುದನ್ನು ಕಂಡೆ."
+      },
+      {
+        "where": "4",
+        "before": "ಅವಳು ಆ ಸೂತ್ರವನ್ನು ಎಳೆದಳು.",
+        "after": "ಅದು ಆ ದಾರವನ್ನು ಎಳೆಯಿತು."
+      },
+      {
+        "where": "4",
+        "before": "ಅದು ಒಬ್ಬ ದರ್ಜಿ ಹಕ್ಕಿ!",
+        "after": "ಅದು ದರ್ಜಿ ಹಕ್ಕಿ!"
+      },
+      {
+        "where": "5",
+        "before": "ಕೆಲವು ವಾರಗಳ ನಂತರ, ಆ ಸಣ್ಣ ಹಸಿರು ಪಾಕೆಟ್ ತೆರೆದುಕೊಂಡಿತು.",
+        "after": "ಕೆಲವು ವಾರಗಳ ನಂತರ, ಆ ಸಣ್ಣ ಹಸಿರು ಜೇಬು ತೆರೆದುಕೊಂಡಿತು."
+      }
+    ]
+  }
+}

@@ -1,8 +1,11 @@
 # Changelog
 
 ## 29 Dec 2026
+- **Added:** six new sample books with a picture on every page (#248).
+- **Added:** quiet music on the home screens, off by default. It never plays over a story or a recording (#37).
+- **Changed:** softer everyday movement, and "One moment…" while slow sound loads. Samples now say "Sample story" (#37).
 - **Added:** the app's own words in all 23 languages, written by Sarvam 105B. Parents also see the consent text in English under these translations (#255, #259, #260).
-- **Added:** the reader can show a different picture on each page. The five sample books still use their covers (#257).
+- **Added:** the reader can show a different picture on each page. The first five sample books still use their covers (#257).
 - **Changed:** Home says "Read in another language", because it is no longer only 11 (#236).
 
 ## 28 Dec 2026

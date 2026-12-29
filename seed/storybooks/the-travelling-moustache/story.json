@@ -1,0 +1,71 @@
+{
+  "contractVersion": 1,
+  "id": "the-travelling-moustache",
+  "title": "The Travelling Moustache",
+  "language": "en-IN",
+  "teller": {
+    "name": "TaleKeeper sample",
+    "relation": "Grandfather"
+  },
+  "createdAt": "2026-12-29T15:42:47.463Z",
+  "sample": true,
+  "source": {
+    "tale": "A surprise at breakfast (original fiction)",
+    "generatedWith": [
+      "sarvam-105b",
+      "bulbul:v4-flash",
+      "saaras:v4"
+    ]
+  },
+  "transcript": "At breakfast, I took a great big sip of lassi. Tara laughed. \"Dadu, you have grown a white moustache.\" I licked my lips. Gone. A moment later, it was sitting on Tara's face. Then it jumped to her mother's face. Quick, catch it! I cried. Tara held up the steel jug. I have caught a whole family of them. I looked inside. The lassi was all frothy on top. We poured 3 more glasses and wore our best moustaches for a family photo.",
+  "pages": [
+    {
+      "text": "At breakfast, I took a great big sip of lassi. Tara laughed. “Dadu, you've grown a white moustache!”",
+      "audio": "/seed/storybooks/the-travelling-moustache/page-1.mp3"
+    },
+    {
+      "text": "I licked my lips. Gone! A moment later, it was sitting on Tara's face. Then it jumped to her mother's face.",
+      "audio": "/seed/storybooks/the-travelling-moustache/page-2.mp3"
+    },
+    {
+      "text": "“Quick, catch it!” I cried. Tara held up the steel jug. “I've caught a whole family of them!”",
+      "audio": "/seed/storybooks/the-travelling-moustache/page-3.mp3"
+    },
+    {
+      "text": "I looked inside. The lassi was all frothy on top.",
+      "audio": "/seed/storybooks/the-travelling-moustache/page-4.mp3"
+    },
+    {
+      "text": "We poured three more glasses and wore our best moustaches for a family photo.",
+      "audio": "/seed/storybooks/the-travelling-moustache/page-5.mp3"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What did Tara hold up to catch the moustache?",
+      "options": [
+        "the steel jug",
+        "a wooden spoon",
+        "a paper cup"
+      ],
+      "answerIndex": 0,
+      "acceptedAnswers": [
+        "steel jug"
+      ],
+      "measures": "detail"
+    },
+    {
+      "question": "After the moustache was on Tara's face, where did it go next?",
+      "options": [
+        "the steel jug",
+        "her mother's face",
+        "the breakfast table"
+      ],
+      "answerIndex": 1,
+      "acceptedAnswers": [
+        "her mother"
+      ],
+      "measures": "remember"
+    }
+  ]
+}

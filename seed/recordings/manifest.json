@@ -3,6 +3,18 @@
   "generatedWith": "bulbul:v4-flash",
   "recordings": [
     {
+      "file": "ajjiya-bus.mp3",
+      "story": "ajjiya-bus",
+      "title": "ಅಜ್ಜಿಯ ಬಸ್ಸು",
+      "language": "kn-IN",
+      "teller": "Grandmother",
+      "voice": "suchitra_kn_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 53,
+      "fingerprint": "5a7f208f35f506a5"
+    },
+    {
       "file": "bandar-aur-magarmachh.mp3",
       "story": "bandar-aur-magarmachh",
       "title": "जामुन का दोस्त",
@@ -27,6 +39,30 @@
       "fingerprint": "0a66f69af26fdd32"
     },
     {
+      "file": "laal-chhatri.mp3",
+      "story": "laal-chhatri",
+      "title": "लाल छतरी",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 42,
+      "fingerprint": "d32d692404c4bae9"
+    },
+    {
+      "file": "mithu-ki-rangoli.mp3",
+      "story": "mithu-ki-rangoli",
+      "title": "मीठू की रंगोली",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 40,
+      "fingerprint": "b148355bc3955b7c"
+    },
+    {
       "file": "neela-siyar.mp3",
       "story": "neela-siyar",
       "title": "नीला सियार",
@@ -39,6 +75,18 @@
       "fingerprint": "18faedb32c1e5881"
     },
     {
+      "file": "paani-ki-baari.mp3",
+      "story": "paani-ki-baari",
+      "title": "पानी की बारी",
+      "language": "hi-IN",
+      "teller": "Grandfather",
+      "voice": "ratan_hi_latenight_warm",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 30,
+      "fingerprint": "b0e23fd82f78fe5d"
+    },
+    {
       "file": "punyakoti.mp3",
       "story": "punyakoti",
       "title": "ಪುಣ್ಯಕೋಟಿಯ ಪ್ರಾಮಾಣಿಕತೆ",
@@ -49,6 +97,30 @@
       "pitch": -0.15,
       "seconds": 80,
       "fingerprint": "7e4000bc8acef2f5"
+    },
+    {
+      "file": "the-tailors-thread.mp3",
+      "story": "the-tailors-thread",
+      "title": "The Tailor in the Guava Tree",
+      "language": "en-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 30,
+      "fingerprint": "43540f9921278166"
+    },
+    {
+      "file": "the-travelling-moustache.mp3",
+      "story": "the-travelling-moustache",
+      "title": "The Travelling Moustache",
+      "language": "en-IN",
+      "teller": "Grandfather",
+      "voice": "girish_en_documentary",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 36,
+      "fingerprint": "1796dc739f738e75"
     }
   ]
 }

@@ -23,7 +23,7 @@ Parts marked with an issue number are not built yet. Skip them until that issue 
 ### Home
 - [ ] Opens without a login, and nothing scrolls sideways.
 - [ ] Hindi text shows properly, with no empty boxes.
-- [ ] Every sample story says "Sample story · नमूना कहानी", and its reader also says "Generated with Sarvam".
+- [ ] Every sample story says "Sample story" in the chosen language, on the shelf and in the reader.
 - [ ] Tapping a story opens it.
 
 ### Record a story (uses credits)
