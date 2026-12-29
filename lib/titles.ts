@@ -10,6 +10,13 @@ const SAMPLES: Record<string, Words> = {
   "neela-siyar": say("The Blue Jackal", "नीला सियार", "ನೀಲಿ ನರಿ"),
   "elephants-and-mice": say("The Kind Elephants and the Little Mice", "दयालु हाथी और छोटे चूहे", "ದಯೆಯ ಆನೆಗಳು ಮತ್ತು ಚಿಕ್ಕ ಇಲಿಗಳು"),
   "punyakoti": say("Punyakoti the Cow", "पुण्यकोटी गाय की सच्चाई", "ಪುಣ್ಯಕೋಟಿ ಹಸುವಿನ ಸತ್ಯ"),
+  // These are only in the three languages for now. The others show the English title.
+  "mithu-ki-rangoli": { "en-IN": "Mithu's Rangoli", "hi-IN": "मीठू की रंगोली", "kn-IN": "ಮೀಠೂವಿನ ರಂಗೋಲಿ" },
+  "the-travelling-moustache": { "en-IN": "The Travelling Moustache", "hi-IN": "घूमती-फिरती मूँछ", "kn-IN": "ಓಡಾಡುವ ಮೀಸೆ" },
+  "the-tailors-thread": { "en-IN": "The Tailor in the Guava Tree", "hi-IN": "अमरूद के पेड़ का दर्ज़ी", "kn-IN": "ಸೀಬೆ ಮರದ ದರ್ಜಿ" },
+  "ajjiya-bus": { "en-IN": "Grandma's Bus", "hi-IN": "दादी की बस", "kn-IN": "ಅಜ್ಜಿಯ ಬಸ್ಸು" },
+  "laal-chhatri": { "en-IN": "The Red Umbrella", "hi-IN": "लाल छतरी", "kn-IN": "ಕೆಂಪು ಕೊಡೆ" },
+  "paani-ki-baari": { "en-IN": "Our Turn for Water", "hi-IN": "पानी की बारी", "kn-IN": "ನೀರಿನ ಸರದಿ" },
 };
 
 /** A sample's title in each menu language. A family's own title is never translated here. */

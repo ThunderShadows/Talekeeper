@@ -9,6 +9,12 @@ const GENRES: Record<string, string[]> = {
   "bandar-aur-magarmachh": ["adventure", "animals"],
   "elephants-and-mice": ["animals", "bedtime"],
   "neela-siyar": ["funny", "animals"],
+  "ajjiya-bus": ["family", "funny"],
+  "laal-chhatri": ["family", "bedtime"],
+  "mithu-ki-rangoli": ["family", "funny"],
+  "paani-ki-baari": ["family", "adventure"],
+  "the-tailors-thread": ["animals", "bedtime"],
+  "the-travelling-moustache": ["funny", "family"],
   punyakoti: ["family", "animals"],
   "sher-aur-khargosh": ["adventure", "animals"],
 };

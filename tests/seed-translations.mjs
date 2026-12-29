@@ -19,9 +19,14 @@ const sentences = (text) => (text.match(/[^.!?।]+[.!?।]*["'”’]*/g) ?? []
 /** The ones Mayura and Bulbul know. The other 12 languages are translated when a family first asks. */
 const READY = ["hi-IN", "en-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"];
 
-test("every sample book has a complete, reviewed translation in the 11 main languages", async () => {
+/** These have every main language ready. The newer samples (#248) are translated when a family first asks. */
+const TRANSLATED = ["bandar-aur-magarmachh", "elephants-and-mice", "neela-siyar", "punyakoti", "sher-aur-khargosh"];
+
+test("the first five sample books have a complete, reviewed translation in the 11 main languages", async () => {
   const wanted = [];
-  for (const story of await getSeedStories()) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
+  const books = (await getSeedStories()).filter(({ id }) => TRANSLATED.includes(id));
+  assert.equal(books.length, TRANSLATED.length, "a sample book is missing");
+  for (const story of books) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
     const id = translationId(story.id, language);
     const name = `${story.id} in ${language}`;
     const book = await getSeedTranslation(id);

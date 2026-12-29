@@ -1,8 +1,8 @@
 // Node 22.18+  node --test tests/reading.mjs
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readdir } from "node:fs/promises";
 import { interest, suits } from "../lib/genres.ts";
+import { getSeedStories } from "../lib/seed.ts";
 import { indianDate, loadPick, loadReading, markRead, nextStory, parsePick, parseReading, pickForTomorrow, readingStreak, savePick, storiesFinished, todaysStory, tomorrowsChoices, flameSize } from "../lib/reading.ts";
 
 const stories = [{ id: "a" }, { id: "b" }, { id: "c" }];
@@ -67,7 +67,7 @@ test("a story read twice counts as one finished story", () => {
   assert.equal(storiesFinished({ "2026-12-24": ["a"], "2026-12-25": ["a", "b"] }), 2);
 });
 
-const samples = (await readdir("seed/storybooks")).sort().map((id) => ({ id, sample: true }));
+const samples = (await getSeedStories()).map(({ id }) => ({ id, sample: true }));
 const likes = (...liked) => (story) => suits(story, liked);
 
 test("a favourite kind comes first, but only among stories read equally long ago", () => {
