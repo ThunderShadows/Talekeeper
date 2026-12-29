@@ -70,10 +70,12 @@ test("a story read twice counts as one finished story", () => {
 const samples = (await readdir("seed/storybooks")).sort().map((id) => ({ id, sample: true }));
 const likes = (...liked) => (story) => suits(story, liked);
 
+const firstOf = (kind) => samples.find((story) => suits(story, [kind])).id;
+
 test("a favourite kind comes first, but only among stories read equally long ago", () => {
-  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("funny")).id, "neela-siyar");
-  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("family")).id, "punyakoti");
-  assert.notEqual(todaysStory(samples, { "2026-12-26": ["neela-siyar"] }, "2026-12-27", null, likes("funny")).id, "neela-siyar");
+  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("funny")).id, firstOf("funny"));
+  assert.equal(todaysStory(samples, {}, "2026-12-27", null, likes("family")).id, firstOf("family"));
+  assert.notEqual(todaysStory(samples, { "2026-12-26": [firstOf("funny")] }, "2026-12-27", null, likes("funny")).id, firstOf("funny"));
   const family = [{ id: "nani", sample: false }, ...samples];
   assert.equal(todaysStory(family, {}, "2026-12-27", null, likes("funny")).id, "nani");
 });

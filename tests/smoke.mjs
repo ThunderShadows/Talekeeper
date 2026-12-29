@@ -156,7 +156,7 @@ checks[`all ${translations.length} sample translations open at once`] = () => Pr
   need(reply.story.title === title && reply.story.pages.length === pages.length, `${translationOf} in ${language}: wrong book`);
 }));
 // One clip per book keeps the check light on Blob's monthly limits.
-checks["sample translations have sound"] = () => Promise.all(stories.map(async ({ id }) => {
+checks["sample translations have sound"] = () => Promise.all([...new Set(translations.map(({ translationOf }) => translationOf))].map(async (id) => {
   const { language, pages } = translations.find(({ translationOf }) => translationOf === id);
   const response = await get(pages[0].audio, { headers: { Range: "bytes=0-1023" } });
   await response.body?.cancel();

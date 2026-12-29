@@ -16,12 +16,14 @@ const { otherLanguages, translationId } = await import("../lib/translate.ts");
 const { getSeedStories, getSeedTranslation } = await import("../lib/seed.ts");
 const sentences = (text) => (text.match(/[^.!?।]+[.!?।]*["'”’]*/g) ?? []).map((s) => s.trim()).filter(Boolean);
 
+/** The six picture books of 29 Dec 2026 (#248) are translated when a family first asks, so none are saved for them. */
+const ON_REQUEST = ["ajjiya-bus", "laal-chhatri", "mithu-ki-rangoli", "paani-ki-baari", "the-tailors-thread", "the-travelling-moustache"];
 /** The ones Mayura and Bulbul know. The other 12 languages are translated when a family first asks. */
 const READY = ["hi-IN", "en-IN", "bn-IN", "gu-IN", "kn-IN", "ml-IN", "mr-IN", "od-IN", "pa-IN", "ta-IN", "te-IN"];
 
 test("every sample book has a complete, reviewed translation in the 11 main languages", async () => {
   const wanted = [];
-  for (const story of await getSeedStories()) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
+  for (const story of (await getSeedStories()).filter(({ id }) => !ON_REQUEST.includes(id))) for (const language of otherLanguages(story).filter((one) => READY.includes(one))) {
     const id = translationId(story.id, language);
     const name = `${story.id} in ${language}`;
     const book = await getSeedTranslation(id);
