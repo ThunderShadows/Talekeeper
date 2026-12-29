@@ -8,6 +8,20 @@ const FILES: Record<string, () => Promise<{ default: File }>> = {
   "te-IN": () => import("../labels/te-IN.json"),
 };
 
+/** The languages Mayura doesn't know. Sarvam 105B wrote these words, and nobody who reads the languages has checked them yet. */
+const NEWER: typeof FILES = {
+  "brx-IN": () => import("../labels/brx-IN.json"),
+  "doi-IN": () => import("../labels/doi-IN.json"),
+  "kok-IN": () => import("../labels/kok-IN.json"),
+  "ks-IN": () => import("../labels/ks-IN.json"),
+  "mai-IN": () => import("../labels/mai-IN.json"),
+  "mni-IN": () => import("../labels/mni-IN.json"),
+  "sa-IN": () => import("../labels/sa-IN.json"),
+  "sat-IN": () => import("../labels/sat-IN.json"),
+  "sd-IN": () => import("../labels/sd-IN.json"),
+};
+Object.assign(FILES, NEWER);
+
 /** Languages the app's buttons and messages can be shown in. Books can be read in more. */
 export const LABELLED = ["en-IN", "hi-IN", "kn-IN", ...Object.keys(FILES)];
 
