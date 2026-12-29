@@ -213,3 +213,10 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Known limit:** No reader has checked the 12 new languages. Sarvam's docs list 10 Indian languages and English for 105B, so its check is weaker in these.
 - **Agreed by:** Sumanth: "Use Sarvam for every language it supports, not just hi/kn/en. This replaces Decision 9."
 - **Link:** [#236](https://github.com/ThunderShadows/Talekeeper/issues/236)
+
+## 26. Six new picture books, and quiet music
+- **When:** 29 Dec 2026, IST
+- **Decision:** Six original sample books join the first five. Each has five pages, two questions, and a picture for every page. A quiet tune can be turned on from the home screens. It is off by default and never plays over a story or a recording.
+- **Translations:** The first five books keep all 11 main languages ready. The new ones have at most one saved translation, and the rest are made when a family first asks. New visitors still get one of the first five.
+- **Agreed by:** Sumanth: "write more books and ask anush agent to get more illustrations also add music." And later: "check in different languages and then introduce."
+- **Link:** [#248](https://github.com/ThunderShadows/Talekeeper/issues/248), [#37](https://github.com/ThunderShadows/Talekeeper/issues/37)
