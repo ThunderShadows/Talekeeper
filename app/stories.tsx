@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { interest } from "@/lib/genres";
 import { type ReadingDays, indianDate, loadPick, loadReading, parsePick, parseReading, nextStory, readingStreak, storiesFinished, todaysStory } from "@/lib/reading";
+import { MusicButton, useMusic } from "./music";
 import { SampleLabel } from "./sample-label";
 import { AskGrandparent } from "./ask-grandparent";
 import { Features } from "./features";
@@ -130,6 +131,7 @@ export function Stories({ stories }: { stories: Book[] }) {
   const next = days[date]?.length ? nextStory([...family, ...stories], days, date, parsePick(pick), (story) => interest(story, prefs.stories, days)) : undefined;
   const done = !!today && !!days[date]?.includes(today.id);
 
+  useMusic();
   const { language, t } = useLanguage();
   const streak = saved === null ? 0 : readingStreak(days, date);
   // The filter is part of the address, so coming back from a book finds it again and the Shelf tab clears it.
@@ -173,6 +175,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           <div className="filters">
             {[...new Set([...Object.keys(SETUP_LANGUAGES), language])].map((code) =>
               <button key={code} lang={code} aria-pressed={code === language} onClick={() => setLanguage(code)}>{ownName(code)}</button>)}
+            <MusicButton />
           </div>
           <div className="actions">
             <Link className="pill" href="/setup">{t("Set up for my child", "मेरे बच्चे के लिए चुनें", "ನನ್ನ ಮಗುವಿಗಾಗಿ ಹೊಂದಿಸಿ")}</Link>
@@ -180,7 +183,7 @@ export function Stories({ stories }: { stories: Book[] }) {
           </div>
         </section>
       )}
-      {section === "home" && !welcome && <div className="hello"><Pihu key={mood} mood={mood} />{about}</div>}
+      {section === "home" && !welcome && <div className="hello"><Pihu key={mood} mood={mood} />{about}<MusicButton /></div>}
       {section === "home" && today && (
         <section className="feature today" aria-labelledby="today">
           <Marigold />
