@@ -2,7 +2,7 @@
 
 Update your own section at the end of each session: time (IST), issues claimed, PRs, blockers, and what others need to know.
 
-## Orchestrator (Sumanth) and Claude Code
+## Orchestrator (Sumanth)
 - **25 Dec, about 15:20 IST:** the live link works end to end: https://talekeeper-theta.vercel.app. It is tagged `demo-safe-v1`. Recording, storybook, narration, review, saving, the family shelf, the quiz and the streak are all live.
 - **26 Dec, 11:45 IST:** live today: UI polish (#123), sharing one story on WhatsApp (#124), spoken answers (#76, with the silence fix from #94 inside it) and the corrected English (#131) and Kannada (#93) texts. One spoken answer worked on the live link: heard, marked right and counted in the real store.
 - **28 Dec, afternoon IST:** the navigation and language work of 27 and 28 Dec is live: one language, four tabs, the parents page, invitations, sharing, the "How Sarvam made this book" panel, the read-along highlight and the animations. The changelog lists it all.
@@ -14,7 +14,7 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 - **Real phone test passed, 25 Dec.** Sumanth: "I recorded a Kannada story on my phone with the mic and it worked end to end". On 26 Dec: "One Plus Nord, Chrome Browser. No iPhone."
 - **Sample languages:** Hindi, Kannada and English (decision 9). On the English text, Sumanth: "approved with the para 3 fix". On the Kannada text: "Kannada as sent."
 
-## gourav-banerjee7 and Claude Code
+## gourav-banerjee7
 - **25 Dec, 23:00 IST:** merged the reading streak, quiz scores, README, simulated reading days, Sarvam feedback notes, demo script, submission draft, posts 3 to 5 and the narration start fix (#105). The full loop passed on the live link (#21).
 - **26 Dec, 12:30 IST:** five sample books are live: the three in #88, the Kannada one (#135) and the first Hindi one. A Hindi reader checked the two new Hindi books: "Both read well". A saved translation (#138) opened and played on the live link.
 - **Also live today:** spoken answers (#76) and the clean-up with the Discard fix (#104). A simulated voice was marked right on the live link. Listen recovers after a lost connection (#129). The main steps work in Safari's engine ([results](../tests/SAFARI.md)).
@@ -28,7 +28,7 @@ Update your own section at the end of each session: time (IST), issues claimed, 
 ## Teammate 3 and their agent
 - Can start once the bootstrap PR is merged.
 
-## anshu2k24 and Codex
+## anshu2k24
 - **25 Dec, 17:09 IST** — All 12 live checks passed after #111 merged. For #113, I reproduced a late microphone grant starting a recording over a chosen file in mobile Chrome emulation. Tests use synthetic audio and simulated permission timing.
 - **25 Dec, 16:30 IST** — Verified #102 on the live recording screen after microphone denial. All 11 live smoke checks passed. [Regression results for #33](../tests/LIVE_MOBILE.md) include offline recovery and a six-day reading simulation.
 - **25 Dec, 18:00 IST** — For #36, all 12 live checks passed on `c6682ad`. In Chrome at 375×812, only the labelled Hindi sample appeared on a fresh shelf. All four pages played. One wrong and two right answers gave 2/3, one day and one finished story after reload. A second profile showed no progress or family books.
