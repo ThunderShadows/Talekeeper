@@ -24,7 +24,7 @@ export function Features({ today }: { today: ShelfItem }) {
       about: t("They open your link and tell a story. No sign-in.", "वे आपका लिंक खोलकर कहानी सुनाते हैं। साइन इन नहीं करना पड़ता।", "ಅವರು ನಿಮ್ಮ ಲಿಂಕ್ ತೆರೆದು ಕಥೆ ಹೇಳುತ್ತಾರೆ. ಸೈನ್ ಇನ್ ಬೇಕಿಲ್ಲ.") },
     { icon: "whatsapp", to: share, title: t("Share today's story on WhatsApp", "आज की कहानी WhatsApp पर भेजें", "ಇಂದಿನ ಕಥೆಯನ್ನು WhatsApp ನಲ್ಲಿ ಕಳುಹಿಸಿ"),
       about: !today.sample ? t(W.anyoneOpens) : t("Family can open the book from your message.", "परिवार आपके संदेश से किताब खोल सकता है।", "ಕುಟುಂಬದವರು ನಿಮ್ಮ ಸಂದೇಶದಿಂದಲೇ ಪುಸ್ತಕ ತೆರೆಯಬಹುದು.") },
-    { icon: "language", to: `/read/${today.id}#languages`, title: t(W.otherLanguage),
+    { icon: "language", to: `/read/${today.id}#languages`, title: t("Read in 11 languages", "11 भाषाओं में पढ़ें", "11 ಭಾಷೆಗಳಲ್ಲಿ ಓದಿ"),
       about: t("Sarvam translates a book and reads it aloud.", "Sarvam किताब का अनुवाद करके उसे पढ़कर सुनाता है।", "Sarvam ಪುಸ್ತಕವನ್ನು ಅನುವಾದಿಸಿ ಓದಿ ಹೇಳುತ್ತದೆ.") },
     { icon: "trophy", to: `/read/${today.id}#quiz`, title: t("Answer and win stars", "जवाब दें, सितारे पाएँ", "ಉತ್ತರಿಸಿ, ನಕ್ಷತ್ರ ಗಳಿಸಿ"),
       about: t("Two questions a story, by tapping or speaking.", "हर कहानी पर दो सवाल, छूकर या बोलकर।", "ಪ್ರತಿ ಕಥೆಗೆ ಎರಡು ಪ್ರಶ್ನೆ, ಒತ್ತಿ ಅಥವಾ ಮಾತಿನಲ್ಲಿ.") },
