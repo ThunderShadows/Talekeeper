@@ -115,11 +115,13 @@ The [review drafts](seed/drafts/248/) used **0 Sarvam credits**. No Blob writes.
 
 | Stage | Planning assumption for six books | Estimated credits |
 |---|---|---:|
-| Simulated tellers | 2,715 characters at 2 per 1,000 | 5.43 |
+| Simulated tellers | 2,811 characters at 2 per 1,000 | 5.622 |
 | Saaras | Up to 90 seconds each at 0.49 per minute | 4.41 |
 | 105B | Per book, 10k input and 56k output including the optional event check | 9.00 |
 | Bulbul narration | Up to 900 characters per book | 10.80 |
 | Language correction allowance | One additional 10k input and 32k output per book | 5.40 |
-| **Total** | **Original languages only** | **35.04** |
+| **Total** | **Original languages only** | **35.232** |
 
 These are estimates. The scripts do not enforce these limits. Process one book at a time, record actual usage and pause before the projected total exceeds 40. Translations and their audio need a separate decision. Leave all existing clips untouched.
+
+If approved, first requests for translated versions would use the live key. The previous 50 narrated translations cost about 175 credits including retries (#141), about 3.5 each. At that rate, one new narrated translation per book would add about 21 credits, and all ten other voiced languages for all six books about 210. These scenarios exclude text-only languages. Even the first scenario exceeds the 40-credit allowance when combined with original production. Confirm funding and limits before enabling this path.

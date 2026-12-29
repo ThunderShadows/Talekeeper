@@ -12,9 +12,9 @@ These are the first two page proofs for Sumanth’s review. Please check the cha
 
 ### 2
 
-![Mithu runs across the courtyard, leaving four blue paw prints. Aarav looks surprised and Dadi hides a smile.](page-2.webp)
+![Mithu runs across the courtyard, leaving four turquoise paw prints. Aarav looks surprised and Dadi hides a smile.](page-2.webp)
 
-फुर्र! हमारी बिल्ली मीठू नीले रंग पर पैर रखकर भागी। आँगन में छप गए चार नन्हे पंजे। आरव बोला, “अरे, मेरी रंगोली!”
+फुर्र! हमारी बिल्ली मीठू फ़िरोज़ी रंग पर पैर रखकर भागी। आँगन में छप गए चार नन्हे पंजे। आरव बोला, “अरे, मेरी रंगोली!”
 
 *Illustrations by OpenAI image generator. Both WebP files are 1200 × 800.*
 
