@@ -34,7 +34,7 @@ The app's own words come in the same 23 languages, each in its own script, with 
 
 On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
 
-No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings. The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
+No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled "Sample story". They are not real family recordings. The cover pictures were made with OpenAI's image generator. All story text and voices are made with Sarvam.
 
 ## Sarvam products used
 
