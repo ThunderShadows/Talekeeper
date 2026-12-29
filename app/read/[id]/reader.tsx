@@ -30,6 +30,9 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
   const [failedImage, setFailedImage] = useState<string>();
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
+  /** The sound was asked for but isn't here yet. `slow` follows a moment later, so quick loads don't flicker. */
+  const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
   /** How much of the page has been read aloud, from 0 to 1, or null when it isn't being read. */
   const [heard, setHeard] = useState<number | null>(null);
   const audio = useRef<HTMLAudioElement>(null);
@@ -76,6 +79,7 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
     player.pause();
     // Changing the sound file drops the browser's own "paused" event, so the button must be reset here.
     setPlaying(false);
+    setLoading(false);
     if (next >= pages.length) return;
     if (!silent) player.src = pages[next].audio;
     // Once a child has started listening, the next page reads itself.
@@ -102,13 +106,29 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
     if (action === "#quiz" && quiz.length) setQuickQuiz(true);
   }, [waiting, quiz.length, silent]);
 
+  useEffect(() => {
+    if (!loading) return setSlow(false);
+    const timer = setTimeout(() => setSlow(true), 350);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
+  // While a page is being read, the next page's sound is fetched, so a slow connection doesn't leave a silence between them.
+  const nextSound = playing && !loading ? pages[index + 1]?.audio : undefined;
+  const ahead = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    if (!nextSound || ahead.current?.src === nextSound) return;
+    ahead.current = new Audio();
+    ahead.current.preload = "auto";
+    ahead.current.src = nextSound;
+  }, [nextSound]);
+
   const parts = heard === null ? null : sentences(pages[index]?.text ?? "", language);
   const now = parts && sentenceAt(parts, heard!);
   const readAgain = <button className="button quiet" onClick={() => goTo(0)}>{t(W.readAgain)}</button>;
   return (
     <div className="reader" inert={waiting}>
-      <audio ref={audio} src={pages[0].audio || undefined} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setHeard(null)}
-        onTimeUpdate={({ currentTarget: { currentTime, duration, ended } }) => { if (currentTime > 0 && duration > 0 && !ended) setHeard(currentTime / duration); }} onError={() => setProblem(true)} />
+      <audio ref={audio} src={pages[0].audio || undefined} preload="auto" onPlay={({ currentTarget }) => { setPlaying(true); setLoading(currentTarget.readyState < 3); }} onWaiting={() => setLoading(true)} onPlaying={() => setLoading(false)} onPause={() => { setPlaying(false); setLoading(false); }} onEnded={() => setHeard(null)}
+        onTimeUpdate={({ currentTarget: { currentTime, duration, ended } }) => { if (currentTime > 0 && duration > 0 && !ended) setHeard(currentTime / duration); }} onError={() => { setProblem(true); setLoading(false); }} />
 
       {finished ? (
         quiz.length > 0 ? <Quiz questions={quiz} language={language} answersFrom={answersFrom} samples={samples} readAgain={readAgain} /> : (
@@ -122,7 +142,6 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
                 // The first image can fail before hydration attaches onError.
                 ref={(image) => { if (image?.complete && !image.naturalWidth) setFailedImage(picture.src); }}
                 width={1200} height={800} onError={() => setFailedImage(picture.src)} />
-              <figcaption>{t(W.illustration)}</figcaption>
             </figure>
           ) : cover}
           <div className="leaf" {...handlers}>
@@ -134,8 +153,8 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
           <div className="controls">
             {index > 0 && <button className="button quiet" onClick={() => goTo(index - 1)}><Icon name="back" />{t(W.previous)}</button>}
             {silent ? <p className="listen soon">{t(W.listenSoon)}</p> : <button className="button listen" onClick={() => (playing ? audio.current?.pause() : void play())}>
-              <Icon name={playing ? "pause" : "speaker"} />
-              {t(playing ? W.pause : W.listen)}
+              {slow ? <span className="dots" aria-hidden="true"><i /><i /><i /></span> : <Icon key={String(playing)} name={playing ? "pause" : "speaker"} />}
+              {slow ? t("One moment…", "एक पल…", "ಒಂದು ಕ್ಷಣ…") : t(playing ? W.pause : W.listen)}
             </button>}
             <button className={quizNext ? "button quiet wide" : "button quiet"} onClick={() => goTo(index + 1)}>
               <Icon name={quizNext ? "quiz" : "next"} />

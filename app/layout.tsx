@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./polish.css";
 import { previewImage } from "./book-cover";
 import { scriptFonts } from "./fonts";
 import { KeepProfile } from "./keep-profile";
