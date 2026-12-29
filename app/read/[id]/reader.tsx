@@ -119,6 +119,8 @@ export function Reader({ cover, pictures, pages, language, quiz, answersFrom, sa
           {picture && failedImage !== picture.src ? (
             <figure>
               <img key={picture.src} className="book-cover page-art" src={picture.src} alt={picture.alt} lang="en"
+                // The first image can fail before hydration attaches onError.
+                ref={(image) => { if (image?.complete && !image.naturalWidth) setFailedImage(picture.src); }}
                 width={1200} height={800} onError={() => setFailedImage(picture.src)} />
               <figcaption>{t(W.illustration)}</figcaption>
             </figure>
