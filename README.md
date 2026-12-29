@@ -43,7 +43,7 @@ No one to record with you? Open a sample story from the home screen. Samples are
 | **Saaras** `saaras:v4` | Writes down the recorded story and detects its language. Hears a child's spoken quiz answer | [`lib/transcribe.ts`](lib/transcribe.ts) |
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
-| **Sarvam Translate** `sarvam-translate:v1` | Translates stories into the 12 languages Mayura doesn't know | [`lib/translate.ts`](lib/translate.ts) |
+| **Sarvam Translate** `sarvam-translate:v1` | Translates stories from or into the 12 languages Mayura doesn't know | [`lib/translate.ts`](lib/translate.ts) |
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer if Saaras fails. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
 | **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B corrects the translation and translates the quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
@@ -79,7 +79,7 @@ flowchart TB
 
 Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Saaras, or to Dictate if Saaras fails, and matches the words to an option without saving the audio.
 
-Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam Translate does the 12 languages Mayura doesn't know. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages where it has a voice. Each translation is saved, so it is only made once.
+Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam Translate takes over when the story's own language or the chosen one is among the 12 Mayura doesn't know. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages where it has a voice. Each translation is saved, so it is only made once.
 
 ## Run it on your computer
 

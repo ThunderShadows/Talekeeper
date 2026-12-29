@@ -39,7 +39,7 @@ The child gets one story to read each day. The words are on screen while the pag
 | Bulbul `bulbul:v4-flash` | Reads each page aloud, with a voice chosen for the language | Making one page at a time means a failed page can be retried without paying for the others |
 | Dictate `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer if Saaras fails | Both it and Saaras heard pure silence as "yes", so the app skips clips it detects as silent |
 | Mayura `mayura:v1` | Translates a finished story between the 11 languages it knows | It got short quiz answers wrong without the story around them, so Sarvam 105B translates the quiz. It also checks each translated page against the original |
-| Sarvam Translate `sarvam-translate:v1` | Translates stories into the other 12 languages | Whole pages made it invent things, so we send one sentence at a time, starting from the English version |
+| Sarvam Translate `sarvam-translate:v1` | Translates whenever a story is told in, or wanted in, one of the other 12 languages | Whole pages made it invent things, so we send one sentence at a time. If Mayura knows the story's language, we start from its English version, because starting from Hindi changed the meaning |
 
 Finished steps are saved and reused, so trying again after a failure doesn't pay for them a second time. More notes are in [SARVAM_FEEDBACK_NOTES.md](SARVAM_FEEDBACK_NOTES.md).
 
