@@ -1,6 +1,15 @@
 # Changelog
 
+## 29 Dec 2026
+- **Added:** the app's own words in all 23 languages, written by Sarvam 105B. Parents also see the consent text in English under these translations (#255, #259, #260).
+- **Added:** the reader can show a different picture on each page. The five sample books still use their covers (#257).
+- **Changed:** Home says "Read in another language", because it is no longer only 11 (#236).
+
 ## 28 Dec 2026
+- **Added:** pages turn with a finger, and a tapped word shows larger (#245).
+- **Added:** a live voice ribbon and storytelling prompts while recording, and a three-step guide while the book is made (#246).
+- **Added:** Pihu the paper bird on Today, and a flame that grows with the reading streak. The welcome is shorter (#244).
+- **Added:** the tab mark slides, screens come in from their side, and parents can choose fewer animations (#243).
 - **Added:** fonts for every script, and a right-to-left layout for Urdu and Kashmiri (#236).
 - **Added:** a language picker that shows each language in its own script, can be searched, and suggests the phone's own languages (#236).
 - **Changed:** Saaras v4 hears spoken quiz answers, in any of the 23 languages. Dictate is the backup (#236).

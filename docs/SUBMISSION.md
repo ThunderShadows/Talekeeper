@@ -1,6 +1,6 @@
 # Final submission write-up
 
-**Draft, true of the live site on 28 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
+**Draft, true of the live site on 29 December 2026.** The submission instructions aren't out yet. When they are, fit this to them and work through the list at the end. A person submits it, before 12 AM IST on 30 December.
 
 ## At a glance
 
@@ -28,17 +28,18 @@ The child gets one story to read each day. The words are on screen while the pag
 
 - **Read more:** there is always one story for today. Unread family stories come before unread samples. The streak rewards coming back.
 - **Remember it:** two questions come straight after the story. Each one checks an event, a detail or a feeling. A wrong answer shows the right one. A right answer earns 2 stars and a try earns 1, so trying always counts. At 6 stars, the child picks tomorrow's story.
-- **Easy for grandparents:** one button and their own voice. The home, recording, reading and parents screens are in English, Hindi or Kannada, one language at a time.
+- **Easy for grandparents:** one button and their own voice. The main screens come in English and the 22 scheduled Indian languages, one at a time, each in its own script.
 
 ## How we use Sarvam
 
 | Product | What it does | What we learned |
 |---|---|---|
-| Saaras `saaras:v4` | Writes down the story and detects the language. Longer recordings use the Batch API | It found the right language in all 8 simulated recordings, in 7 languages |
+| Saaras `saaras:v4` | Writes down the story and detects the language. It also hears spoken quiz answers. Longer recordings use the Batch API | It found the right language in all 8 simulated recordings, in 7 languages |
 | Sarvam 105B `sarvam-105b` | Turns the words into 3 to 8 short pages and a quiz | It sometimes marked the wrong quiz answer when it chose the order, so our code places the answers |
 | Bulbul `bulbul:v4-flash` | Reads each page aloud, with a voice chosen for the language | Making one page at a time means a failed page can be retried without paying for the others |
 | Dictate `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer if Saaras fails | Both it and Saaras heard pure silence as "yes", so the app skips clips it detects as silent |
-| Mayura `mayura:v1` | Translates a finished story into any of 10 other languages | It got short quiz answers wrong without the story around them, so Sarvam 105B translates the quiz. It also checks each translated page against the original |
+| Mayura `mayura:v1` | Translates a finished story between the 11 languages it knows | It got short quiz answers wrong without the story around them, so Sarvam 105B translates the quiz. It also checks each translated page against the original |
+| Sarvam Translate `sarvam-translate:v1` | Translates whenever a story is told in, or wanted in, one of the other 12 languages | Whole pages made it invent things, so we send one sentence at a time. If Mayura knows the story's language, we start from its English version, because starting from Hindi changed the meaning |
 
 Finished steps are saved and reused, so trying again after a failure doesn't pay for them a second time. More notes are in [SARVAM_FEEDBACK_NOTES.md](SARVAM_FEEDBACK_NOTES.md).
 
@@ -55,10 +56,14 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 - Sample stories are generated with Sarvam and labelled in the app. They are not real family recordings.
 - The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
 - Translations are automatic and labelled that way in the app. They may have mistakes.
+- The app's own words in 20 of the 23 languages were written by Sarvam 105B. No native speaker has checked them. Parents using one of these languages also see the consent text in English.
 - We have **not** tested with real grandparents or children, and we claim no users or reading results.
 
 ## Known limits
 
+- Stories are read aloud in 11 languages. The other 12 are text only, because Bulbul has no voice for them yet.
+- The privacy page is in English only.
+- At most 10 new translations a day are made for everyone together. Saved ones always open.
 - The streak, stars and shelf stay on one phone. Clearing the browser removes them, unless a parent has signed in with Google and saved the child's reading. The shelf is never saved online.
 - Anyone with a story's link can open it.
 - New stories are limited to 30 a day in total and 10 a day per phone. Spoken answers are limited to 400 a day.

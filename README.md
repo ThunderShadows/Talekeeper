@@ -28,9 +28,11 @@ The trailer shows a simulated recording and real app screens. Sarvam Bulbul narr
 2. **Check the book.** The app writes the story down, turns it into 3 to 8 short pages with a quiz, and reads each page aloud. The family looks it over before saving.
 3. **Read every day.** The child reads along while the page is read aloud, then answers two questions to earn stars.
 4. **Keep them all.** Saved stories go on a family shelf that can be shared on WhatsApp. Families can also send a grandparent a link that asks for a story.
-5. **Read it in another language.** Any story can be translated into one of 10 other languages, with its own narration and quiz. It is labelled as an automatic translation. The five sample books already have all 10, so they open straight away.
+5. **Read it in another language.** Any story can be read in 23 languages: English and the 22 scheduled Indian languages. Translations are made on first request, saved, and labelled as automatic. Eleven languages are read aloud. The other 12 say "Listening coming soon", because Bulbul has no voice for them yet. The five sample books are ready in the main 11.
 
-The app's menus come in English, Hindi and Kannada. On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
+The app's own words come in the same 23 languages, each in its own script, with Urdu and Kashmiri running right to left. The team wrote the English, Hindi and Kannada. Sarvam 105B wrote the rest, and no native speaker has checked them. The privacy page is in English only.
+
+On the parents page, a parent can see stories finished, stars and the streak, and set what their child likes, all without an account.
 
 No one to record with you? Open a sample story from the home screen. Samples are generated with Sarvam and labelled that way. They are not real family recordings. The cover pictures were made with OpenAI's image generator, and the reader says so. All story text and voices are made with Sarvam.
 
@@ -38,9 +40,10 @@ No one to record with you? Open a sample story from the home screen. Samples are
 
 | Model | What it does here | Where |
 |---|---|---|
-| **Saaras** `saaras:v4` | Writes down the recorded story and detects its language | [`lib/transcribe.ts`](lib/transcribe.ts) |
+| **Saaras** `saaras:v4` | Writes down the recorded story and detects its language. Hears a child's spoken quiz answer | [`lib/transcribe.ts`](lib/transcribe.ts) |
 | **Sarvam 105B** `sarvam-105b` | Turns the words into a children's storybook and writes the quiz | [`lib/storybook.ts`](lib/storybook.ts) |
 | **Bulbul** `bulbul:v4-flash` | Reads each page aloud in a storyteller's voice | [`lib/narrate.ts`](lib/narrate.ts) |
+| **Sarvam Translate** `sarvam-translate:v1` | Translates stories from or into the 12 languages Mayura doesn't know | [`lib/translate.ts`](lib/translate.ts) |
 | **Dictate** `dictate-v1-2026-11-05` | Hears a child's spoken quiz answer if Saaras fails. The app doesn't save the clip | [`lib/dictate.ts`](lib/dictate.ts) |
 | **Mayura** `mayura:v1` | Translates a finished story. Sarvam 105B corrects the translation and translates the quiz to match, and Bulbul narrates it | [`lib/translate.ts`](lib/translate.ts) |
 
@@ -76,7 +79,7 @@ flowchart TB
 
 Children can tap an answer or say it aloud. The [quiz route](app/api/stories/[id]/answer/route.ts) sends the clip to Saaras, or to Dictate if Saaras fails, and matches the words to an option without saving the audio.
 
-Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages. Each translation is saved, so it is only made once.
+Mayura [translates a finished book](lib/translate.ts) when someone picks another language. Sarvam Translate takes over when the story's own language or the chosen one is among the 12 Mayura doesn't know. Sarvam 105B checks the translation against the original, corrects it and translates the quiz. Bulbul narrates the new pages where it has a voice. Each translation is saved, so it is only made once.
 
 ## Run it on your computer
 
