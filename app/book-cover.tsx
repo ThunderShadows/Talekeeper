@@ -11,6 +11,9 @@ const samples = new Map([
   ["ajjiya-bus", { image: "ajjiya-bus", alt: "A girl steers a pretend bus of four chairs with a steel plate" }],
   ["laal-chhatri", { image: "laal-chhatri", alt: "Meera shares her red umbrella in the rain" }],
   ["paani-ki-baari", { image: "paani-ki-baari", alt: "A boy sets his paper boat sailing in a field channel" }],
+  ["paatti-vadai-kaagam", { image: "paatti-vadai-kaagam", alt: "A crow holds a vada above a grandmother frying more under a tree" }],
+  ["tuntuni-aar-raja", { image: "tuntuni-aar-raja", alt: "A tiny green bird sings to a king beside a shiny coin" }],
+  ["chal-re-bhoplya", { image: "chal-re-bhoplya", alt: "A grandmother peeps out of a big rolling pumpkin" }],
   ["punyakoti", { image: "punyakoti", alt: "Punyakoti the cow gently touches noses with her calf" }],
 ]);
 const family = { image: "family", alt: "A grandmother tells a child a story by lamplight" };

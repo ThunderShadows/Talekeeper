@@ -27,6 +27,18 @@
       "fingerprint": "1247907525935bc6"
     },
     {
+      "file": "chal-re-bhoplya.mp3",
+      "story": "chal-re-bhoplya",
+      "title": "भोपळ्यातील आजीची गोष्ट",
+      "language": "mr-IN",
+      "teller": "Grandmother",
+      "voice": "mrunal_mr_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 48,
+      "fingerprint": "281f668d671e1661"
+    },
+    {
       "file": "elephants-and-mice.mp3",
       "story": "elephants-and-mice",
       "title": "The Elephants and the Mice",
@@ -87,6 +99,18 @@
       "fingerprint": "b0e23fd82f78fe5d"
     },
     {
+      "file": "paatti-vadai-kaagam.mp3",
+      "story": "paatti-vadai-kaagam",
+      "title": "பாட்டியின் வடையும் காகமும்",
+      "language": "ta-IN",
+      "teller": "Grandmother",
+      "voice": "meenakshi_ta_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 41,
+      "fingerprint": "34288f63b08080c9"
+    },
+    {
       "file": "punyakoti.mp3",
       "story": "punyakoti",
       "title": "ಪುಣ್ಯಕೋಟಿಯ ಪ್ರಾಮಾಣಿಕತೆ",
@@ -121,6 +145,18 @@
       "pitch": -0.15,
       "seconds": 36,
       "fingerprint": "1796dc739f738e75"
+    },
+    {
+      "file": "tuntuni-aar-raja.mp3",
+      "story": "tuntuni-aar-raja",
+      "title": "ছোট টুনটুনি আর রাজা",
+      "language": "bn-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_bn_conversational",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 49,
+      "fingerprint": "e583026c104d3c14"
     }
   ]
 }

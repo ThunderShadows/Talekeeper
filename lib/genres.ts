@@ -15,6 +15,9 @@ const GENRES: Record<string, string[]> = {
   "paani-ki-baari": ["adventure", "family"],
   punyakoti: ["family", "animals"],
   "sher-aur-khargosh": ["adventure", "animals"],
+  "chal-re-bhoplya": ["funny", "adventure"],
+  "paatti-vadai-kaagam": ["animals", "funny"],
+  "tuntuni-aar-raja": ["animals", "funny"],
   "the-tailors-thread": ["animals"],
   "the-travelling-moustache": ["funny", "family"],
 };

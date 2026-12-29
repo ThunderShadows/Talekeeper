@@ -17,6 +17,9 @@ const SAMPLES: Record<string, Words> = {
   "ajjiya-bus": { "en-IN": "Grandma's Bus", "hi-IN": "दादी की बस", "kn-IN": "ಅಜ್ಜಿಯ ಬಸ್ಸು" },
   "laal-chhatri": { "en-IN": "The Red Umbrella", "hi-IN": "लाल छतरी", "kn-IN": "ಕೆಂಪು ಛತ್ರಿ" },
   "paani-ki-baari": { "en-IN": "Our Turn for Water", "hi-IN": "पानी की बारी", "kn-IN": "ನೀರಿನ ಸರದಿ" },
+  "paatti-vadai-kaagam": { "en-IN": "Grandmother's Vada", "hi-IN": "दादी का वड़ा", "kn-IN": "ಅಜ್ಜಿಯ ವಡೆ" },
+  "tuntuni-aar-raja": { "en-IN": "Little Tuntuni and the Shiny Coin", "hi-IN": "नन्ही टुनटुनी और चमकता सिक्का", "kn-IN": "ಪುಟ್ಟ ಟುನ್‌ಟುನಿ ಮತ್ತು ಹೊಳೆಯುವ ನಾಣ್ಯ" },
+  "chal-re-bhoplya": { "en-IN": "Grandma's Pumpkin", "hi-IN": "दादी का कद्दू", "kn-IN": "ಅಜ್ಜಿಯ ಕುಂಬಳಕಾಯಿ" },
 };
 
 /** A sample's title in each menu language. A family's own title is never translated here. */
