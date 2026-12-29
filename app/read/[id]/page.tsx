@@ -64,7 +64,6 @@ export default async function ReadPage(props: Props) {
         pictures={await samplePictures(story)}
         picture={<figure>
           <BookCover story={story} />
-          <figcaption><Say words={W.illustration} /></figcaption>
         </figure>}
       />
     </main>

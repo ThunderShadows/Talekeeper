@@ -1,7 +1,7 @@
 import { W } from "@/lib/words";
 import { Say } from "./say";
 
-/** The English wording comes from decision 8 and always shows. The smoke test checks it. */
+/** Shows that a book isn't a real family's story. The English always shows, and the smoke test checks it. */
 export function SampleLabel() {
-  return <p className="label"><span lang="en">Sample story generated with Sarvam</span><Say words={W.sample} /></p>;
+  return <p className="label"><span lang="en">Sample story</span><Say words={W.sample} /></p>;
 }
