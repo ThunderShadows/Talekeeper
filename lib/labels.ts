@@ -2,10 +2,17 @@
 type File = Record<string, string>;
 
 const FILES: Record<string, () => Promise<{ default: File }>> = {
+  "as-IN": () => import("../labels/as-IN.json"),
   "bn-IN": () => import("../labels/bn-IN.json"),
+  "gu-IN": () => import("../labels/gu-IN.json"),
+  "ml-IN": () => import("../labels/ml-IN.json"),
   "mr-IN": () => import("../labels/mr-IN.json"),
+  "ne-IN": () => import("../labels/ne-IN.json"),
+  "od-IN": () => import("../labels/od-IN.json"),
+  "pa-IN": () => import("../labels/pa-IN.json"),
   "ta-IN": () => import("../labels/ta-IN.json"),
   "te-IN": () => import("../labels/te-IN.json"),
+  "ur-IN": () => import("../labels/ur-IN.json"),
 };
 
 /** Languages the app's buttons and messages can be shown in. Books can be read in more. */

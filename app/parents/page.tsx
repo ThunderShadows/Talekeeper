@@ -240,6 +240,11 @@ export default function Parents() {
             <input type="checkbox" checked={ticked} onChange={(event) => setTicked(event.target.checked)} style={{ width: "1.75rem", height: "1.75rem" }} />
             {t("I'm the parent or guardian, and I agree to TaleKeeper saving my child's reading progress to tailor stories. No ads, ever.", "मैं माता-पिता या अभिभावक हूँ, और सहमत हूँ कि TaleKeeper कहानियाँ मेरे बच्चे के हिसाब से चुनने के लिए उसकी पढ़ाई की प्रगति सेव करे। विज्ञापन कभी नहीं।", "ನಾನು ಪೋಷಕ ಅಥವಾ ಪಾಲಕ. ಕಥೆಗಳನ್ನು ನನ್ನ ಮಗುವಿಗೆ ಹೊಂದಿಸಲು TaleKeeper ಅವರ ಓದಿನ ಪ್ರಗತಿಯನ್ನು ಉಳಿಸಲು ಒಪ್ಪುತ್ತೇನೆ. ಜಾಹೀರಾತುಗಳು ಎಂದಿಗೂ ಇಲ್ಲ.")}
           </label>
+          {/* No person has checked these translations, so the parent also sees the words they are agreeing to in English. */}
+          {!["en-IN", "hi-IN", "kn-IN"].includes(language) && <div lang="en" dir="ltr" style={{ fontSize: "1rem" }}>
+            <p><strong>In English:</strong> If you agree, we save a nickname, age group and preferred languages for your child, with the days and books they read, their stars and story check results. From Google we keep your email, and the name and picture on your account. We never save children&apos;s voices.</p>
+            <p>I&apos;m the parent or guardian, and I agree to TaleKeeper saving my child&apos;s reading progress to tailor stories. No ads, ever.</p>
+          </div>}
           <button className="button" disabled={!ticked || busy} onClick={() => void run((api) => api.agree(parent.uid))}>{t("I agree", "मैं सहमत हूँ", "ನಾನು ಒಪ್ಪುತ್ತೇನೆ")}</button>
           <button className="button quiet" disabled={busy} onClick={() => void run((api) => api.decline(parent), false)}>{t("No, sign me out", "नहीं, साइन आउट करें", "ಬೇಡ, ಸೈನ್ ಔಟ್ ಮಾಡಿ")}</button>
         </>}
