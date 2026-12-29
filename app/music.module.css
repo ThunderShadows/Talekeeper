@@ -1,0 +1,8 @@
+.music { display: grid; place-items: center; flex: none; width: 48px; height: 48px; margin-inline-start: auto; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  background: #fffefa; color: var(--muted); cursor: pointer; }
+.music[aria-pressed="true"] { background: #ffd15f; color: var(--ink); }
+.music:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html:not([data-lite], [data-still])) .music[aria-pressed="true"] .notes { transform-origin: 50% 100%; animation: sway 0.8s ease-in-out infinite alternate; }
+}
+@keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg) translateY(-1px); } }
