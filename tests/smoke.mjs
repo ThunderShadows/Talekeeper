@@ -17,7 +17,7 @@ const englishTitles = {
   "bandar-aur-magarmachh": "The Jamun Tree", "sher-aur-khargosh": "The Lion and the Rabbit", "neela-siyar": "The Blue Jackal",
   "elephants-and-mice": "The Kind Elephants and the Little Mice", punyakoti: "Punyakoti the Cow",
 };
-const sampleLabel = "Sample story generated with Sarvam";
+const sampleLabel = "Sample story";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 
 async function page(path) {

@@ -12,7 +12,6 @@ export default async function Home() {
   return (
     <main className="shelf">
       <Stories stories={stories} />
-      <p className="art-credit"><Say words={W.illustration} /></p>
       <p className="label"><Link className="back" href="/privacy"><Say words={W.privacy} /></Link></p>
     </main>
   );

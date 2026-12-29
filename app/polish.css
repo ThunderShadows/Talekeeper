@@ -1,0 +1,69 @@
+/* Small movements for everyday things: cards, windows, buttons and arrows. Only transform and opacity move.
+   Phones that ask for less motion, and "Fewer animations", get none of this. */
+.chip, .count { font-variant-numeric: tabular-nums; }
+.dots { display: inline-flex; gap: .22em; margin-inline-end: .5em; vertical-align: middle; }
+.dots i { width: .38em; height: .38em; border-radius: 50%; background: currentColor; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-lite], [data-still]) {
+    /* Books arrive one after another. */
+    .welcome, .grid > .cover { animation: rise .42s cubic-bezier(.2, .8, .2, 1) backwards; }
+    .grid > .cover:nth-child(2) { animation-delay: .06s; }
+    .grid > .cover:nth-child(3) { animation-delay: .12s; }
+    .grid > .cover:nth-child(4) { animation-delay: .18s; }
+    .grid > .cover:nth-child(n + 5) { animation-delay: .24s; }
+    .cover:has(a:active) { transform: scale(.975); transition-duration: .08s; }
+    .cover button[aria-pressed="true"] svg { animation: pop .38s ease-out; }
+    .filters button { transition: transform .38s cubic-bezier(.3, 1.7, .5, 1), background-color .2s, color .2s; }
+
+    /* A marigold blooms for each day read. */
+    .garland svg:has(ellipse) { animation: bloom .6s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    .garland li:nth-child(2) svg { animation-delay: .07s; }
+    .garland li:nth-child(3) svg { animation-delay: .14s; }
+    .garland li:nth-child(4) svg { animation-delay: .21s; }
+    .garland li:nth-child(5) svg { animation-delay: .28s; }
+    .garland li:nth-child(6) svg { animation-delay: .35s; }
+    .garland li:nth-child(7) svg { animation-delay: .42s; }
+
+    .badge, .turns { transition: translate .25s ease-out, scale .3s cubic-bezier(.3, 1.7, .5, 1); }
+    .features a { transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
+    .features a:active { transform: scale(.975); transition-duration: .08s; }
+    .features a:is(:hover, :focus-visible) .badge { scale: 1.1; }
+
+    /* Windows open and close, and folded parts unfold. */
+    dialog { opacity: 0; transform: translateY(10px) scale(.98);
+      transition: opacity .15s ease-in, transform .15s ease-in, overlay .15s allow-discrete, display .15s allow-discrete; }
+    dialog:not([open]) { pointer-events: none; }
+    dialog[open] { opacity: 1; transform: none; transition-duration: .26s; transition-timing-function: cubic-bezier(.2, .8, .2, 1); }
+    @starting-style { dialog[open] { opacity: 0; transform: translateY(18px) scale(.97); } }
+    dialog[open]::backdrop { animation: appear .2s ease-out; }
+    details[open] > :not(summary) { animation: rise .28s ease-out; }
+
+    /* The Listen button changes its picture softly, and shows when sound is on its way. */
+    .reading .listen svg { animation: pop .24s ease-out; }
+    .reading .page .now { animation: appear-soft .25s ease-out; }
+    .dots i { animation: dot .9s ease-in-out infinite alternate; }
+    .dots i:nth-child(2) { animation-delay: .2s; }
+    .dots i:nth-child(3) { animation-delay: .4s; }
+  }
+  @media (hover: hover) {
+    html:not([data-lite], [data-still]) {
+      .cover img { transition: transform .5s ease-out; }
+      .cover:hover img { transform: scale(1.04); }
+      a:hover > .turns { translate: 4px; }
+      a:dir(rtl):hover > .turns { translate: -4px; }
+      .back-link:hover > .turns, .bar a:hover > .turns { translate: -4px; }
+      :is(.back-link, .bar a):dir(rtl):hover > .turns { translate: 4px; }
+    }
+  }
+  /* The feature cards rise as they scroll into view, where the browser can do that by itself. */
+  @supports (animation-timeline: view()) {
+    html:not([data-lite], [data-still]) .features li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes appear-soft { from { opacity: .55; } }
+@keyframes pop { from { transform: scale(.6); opacity: .4; } 60% { transform: scale(1.18); opacity: 1; } }
+@keyframes bloom { from { transform: scale(.3) rotate(-70deg); opacity: 0; } }
+@keyframes dot { from { opacity: .25; transform: translateY(0); } to { opacity: 1; transform: translateY(-.25em); } }

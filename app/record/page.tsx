@@ -3,7 +3,6 @@ import { currentLimit } from "@/lib/limits";
 import { getSeedStories } from "@/lib/seed";
 import { storageMode } from "@/lib/storage-mode";
 import { R } from "@/lib/record-words";
-import { W } from "@/lib/words";
 import { Say } from "../say";
 import { Recorder } from "./recorder";
 import "./recording.css";
@@ -31,7 +30,6 @@ export default async function RecordPage({ searchParams }: { searchParams: Promi
     <main className={invited ? "record-page invited" : "record-page"}>
       <h1><Say words={R.title} /></h1>
       <Recorder storage={storage} limit={limit} sampleId={invited ? undefined : sample?.id} invited={invited} lang={lang} />
-      <p className="art-credit"><Say words={W.illustration} /></p>
     </main>
   );
 }
