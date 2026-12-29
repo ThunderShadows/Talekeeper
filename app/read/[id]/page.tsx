@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { ownName } from "@/lib/languages";
 import { findStory } from "@/lib/saved";
-import { getSeedStories } from "@/lib/seed";
+import { getSeedStories, samplePictures } from "@/lib/seed";
 import { madeFor } from "@/lib/setup";
 import { shelfItem } from "@/lib/shelf";
 import { wishesFor } from "@/lib/storybook";
@@ -61,6 +61,7 @@ export default async function ReadPage(props: Props) {
           {made && <p className="label"><Say words={W.madeFor} /><Say words={made} /></p>}
           {!story.sample && <KeepOnShelf story={shelfItem(story)} />}
         </>}
+        pictures={await samplePictures(story)}
         picture={<figure>
           <BookCover story={story} />
           <figcaption><Say words={W.illustration} /></figcaption>

@@ -2,7 +2,8 @@
 
 import { useParams } from "next/navigation";
 import { markRead } from "@/lib/reading";
-import { useEffect, useRef, useState } from "react";
+import type { PagePicture } from "@/lib/seed";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { sentenceAt, sentences } from "@/lib/sentences";
 import type { Story } from "@/lib/story";
 import { Icon } from "../../ui-icon";
@@ -16,9 +17,17 @@ import { useSwipe } from "./use-swipe";
 import { useWordBubble } from "./word-bubble";
 
 /** `waiting` stops anything being pressed until the right language is known. `answersFrom` is the book that spoken answers are checked against. For a translation, that isn't the book in the address. */
-export function Reader({ pages, language, quiz, answersFrom, samples, waiting }: Pick<Story, "pages" | "language" | "quiz"> & { answersFrom: string; samples: ShelfItem[]; waiting: boolean }) {
+export function Reader({ cover, pictures, pages, language, quiz, answersFrom, samples, waiting }: Pick<Story, "pages" | "language" | "quiz"> & {
+  cover: ReactNode;
+  pictures?: PagePicture[];
+  answersFrom: string;
+  samples: ShelfItem[];
+  waiting: boolean;
+}) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
+  const picture = pictures?.length === pages.length ? pictures[index] : undefined;
+  const [failedImage, setFailedImage] = useState<string>();
   const [playing, setPlaying] = useState(false);
   const [problem, setProblem] = useState(false);
   /** How much of the page has been read aloud, from 0 to 1, or null when it isn't being read. */
@@ -107,6 +116,13 @@ export function Reader({ pages, language, quiz, answersFrom, samples, waiting }:
         )
       ) : (
         <>
+          {picture && failedImage !== picture.src ? (
+            <figure>
+              <img key={picture.src} className="book-cover page-art" src={picture.src} alt={picture.alt} lang="en"
+                width={1200} height={800} onError={() => setFailedImage(picture.src)} />
+              <figcaption>{t(W.illustration)}</figcaption>
+            </figure>
+          ) : cover}
           <div className="leaf" {...handlers}>
             <div className="page-number"><progress value={index + 1} max={pages.length} aria-hidden="true" /><p className="count" aria-label={t(pageOf(index + 1, pages.length))}>{index + 1} / {pages.length}</p></div>
             <p key={index} className={`page${turn}`} lang={language} dir="auto" ref={text} tabIndex={-1} onClick={(event) => { if (!swiped.current) bubble.tap(event); }}>{parts ? parts.map((part, i) => <span key={i} className={i === now ? "now" : undefined}>{part}</span>) : pages[index].text}</p>

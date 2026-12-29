@@ -38,6 +38,8 @@
   display: block; width: 100%; max-width: none; margin: 0; aspect-ratio: 1.65;
   object-fit: cover; object-position: center top; border-radius: 1.25rem 1.25rem 0 0;
 }
+/* Keep the full scene visible even when a translation makes the facing page taller. */
+.reading figure .book-cover.page-art { aspect-ratio: 3 / 2; object-fit: contain; background: #fff5df; }
 .reading figcaption {
   position: absolute; bottom: 0; inset-inline: 0; padding: 1.25rem 0.75rem 0.4rem;
   color: white; background: linear-gradient(transparent, #23112cbe 53%, #23112cd9); font-size: 0.8125rem;
