@@ -53,8 +53,8 @@ Finished steps are saved and reused, so trying again after a failure doesn't pay
 
 ## What is simulated
 
-- The eleven sample stories are labelled "Sample story" in the app. They are not real family recordings.
-- The first five were written with Sarvam. The six new ones started from scripts drafted with another AI tool. Sarvam read all of them aloud, turned the recordings into books and narrated them, and we corrected some pages by hand. The pictures are AI-generated.
+- The fourteen sample stories are labelled "Sample story" in the app. They are not real family recordings.
+- Eight are folk tales written with Sarvam. The other six started from scripts drafted with another AI tool. Sarvam read all of them aloud, turned the recordings into books and narrated them, and we corrected some pages by hand. The pictures are AI-generated.
 - Translations are automatic and labelled that way in the app. They may have mistakes.
 - The app's own words in 20 of the 23 languages were written by Sarvam 105B. No native speaker has checked them. Parents using one of these languages also see the consent text in English.
 - We have **not** tested with real grandparents or children, and we claim no users or reading results.

@@ -45,7 +45,7 @@ The child gets one story to read each day, with the text on screen while it is r
 
 Use this wording wherever samples appear:
 
-> Sample stories are labelled in the app. They are not real family recordings. The first five were written with Sarvam. The six new ones started from scripts drafted with another AI tool. Sarvam read all of them aloud, turned the recordings into books and narrated them, and we corrected some pages by hand.
+> Sample stories are labelled in the app. They are not real family recordings. Eight are folk tales written with Sarvam. The other six started from scripts drafted with another AI tool. Sarvam read all of them aloud, turned the recordings into books and narrated them, and we corrected some pages by hand.
 
 Wherever the covers appear without the reader's own credit, add:
 

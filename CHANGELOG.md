@@ -2,6 +2,7 @@
 
 ## 29 Dec 2026
 - **Added:** six new sample books with a picture on every page (#248).
+- **Added:** three folk tales told in Tamil, Bengali and Marathi (#248).
 - **Added:** quiet music on the home screens, off by default. It never plays over a story or a recording (#37).
 - **Changed:** softer everyday movement, and "One moment…" while slow sound loads. Samples now say "Sample story" (#37).
 - **Added:** the app's own words in all 23 languages, written by Sarvam 105B. Parents also see the consent text in English under these translations (#255, #259, #260).
