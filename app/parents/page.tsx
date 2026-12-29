@@ -49,6 +49,13 @@ export default function Parents() {
   const [adding, setAdding] = useState(false);
   /** The child just added, so the page can say it worked. */
   const [added, setAdded] = useState<string>();
+  /** The form that saved them is taller than what replaces it, so without this the parent is left beside "Sign out". */
+  const savedNote = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!added || !linked) return;
+    savedNote.current?.focus({ preventScroll: true });
+    savedNote.current?.scrollIntoView({ block: "start" });
+  }, [added, linked]);
   const [name, setName] = useState("");
   const [age, setAge] = useState<string>();
   const [languages, setLanguages] = useState<SetupLanguage[]>([]);
@@ -250,7 +257,7 @@ export default function Parents() {
         </>}
 
         {parent && agreed && <>
-          {added && linked && <p role="status"><strong>✓ {t(`${added} is saved.`, `${added} की जानकारी सेव हो गई।`, `${added} ಮಾಹಿತಿ ಉಳಿದಿದೆ.`)}</strong> {t("Their reading and stars from now on are saved too.", "अब से उनकी पढ़ाई और सितारे भी सेव होंगे।", "ಇನ್ನು ಮುಂದೆ ಅವರ ಓದು ಮತ್ತು ನಕ್ಷತ್ರಗಳೂ ಉಳಿಯುತ್ತವೆ.")}</p>}
+          {added && linked && <p ref={savedNote} role="status" tabIndex={-1} style={{ scrollMarginTop: "1rem", outline: "none" }}><strong>✓ {t(`${added} is saved.`, `${added} की जानकारी सेव हो गई।`, `${added} ಮಾಹಿತಿ ಉಳಿದಿದೆ.`)}</strong> {t("Their reading and stars from now on are saved too.", "अब से उनकी पढ़ाई और सितारे भी सेव होंगे।", "ಇನ್ನು ಮುಂದೆ ಅವರ ಓದು ಮತ್ತು ನಕ್ಷತ್ರಗಳೂ ಉಳಿಯುತ್ತವೆ.")}</p>}
           {children.map((child) => (
             <section key={child.id} className={styles.confirm}>
               <strong>{child.name}</strong>
