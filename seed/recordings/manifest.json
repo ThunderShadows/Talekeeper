@@ -39,6 +39,18 @@
       "fingerprint": "0a66f69af26fdd32"
     },
     {
+      "file": "laal-chhatri.mp3",
+      "story": "laal-chhatri",
+      "title": "लाल छतरी",
+      "language": "hi-IN",
+      "teller": "Grandmother",
+      "voice": "roopa_hi_companion",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 42,
+      "fingerprint": "d32d692404c4bae9"
+    },
+    {
       "file": "mithu-ki-rangoli.mp3",
       "story": "mithu-ki-rangoli",
       "title": "मीठू की रंगोली",
