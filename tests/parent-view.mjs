@@ -7,7 +7,7 @@ const { parentView } = await import("../lib/parent-view.ts");
 const { oftenReads } = await import("../lib/genres.ts");
 const samples = ["bandar-aur-magarmachh", "elephants-and-mice", "neela-siyar", "punyakoti", "sher-aur-khargosh",
   "ajjiya-bus", "laal-chhatri", "mithu-ki-rangoli", "paani-ki-baari", "the-tailors-thread", "the-travelling-moustache",
-  "paatti-vadai-kaagam", "tuntuni-aar-raja", "chal-re-bhoplya"];
+  "paatti-vadai-kaagam", "tuntuni-aar-raja", "chal-re-bhoplya", "matladu-tabelu"];
 const answers = (measures, ...firsts) => Object.fromEntries(firsts.map((first, i) => [measures + i, { asked: [{ measures, first, best: true }] }]));
 const view = (results, days = {}) => parentView({ days, results, likes: {} });
 

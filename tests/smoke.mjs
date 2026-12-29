@@ -18,7 +18,7 @@ const englishTitles = {
   "elephants-and-mice": "The Kind Elephants and the Little Mice", punyakoti: "Punyakoti the Cow",
   "mithu-ki-rangoli": "Mithu's Rangoli", "the-travelling-moustache": "The Travelling Moustache", "the-tailors-thread": "The Tailor in the Guava Tree",
   "ajjiya-bus": "Grandma's Bus", "laal-chhatri": "The Red Umbrella", "paani-ki-baari": "Our Turn for Water",
-  "paatti-vadai-kaagam": "Grandmother's Vada", "tuntuni-aar-raja": "Little Tuntuni and the Shiny Coin", "chal-re-bhoplya": "Grandma's Pumpkin",
+  "paatti-vadai-kaagam": "Grandmother's Vada", "tuntuni-aar-raja": "Little Tuntuni and the Shiny Coin", "chal-re-bhoplya": "Grandma's Pumpkin", "matladu-tabelu": "The Talkative Tortoise",
 };
 const sampleLabel = "Sample story";
 const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");

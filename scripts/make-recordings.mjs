@@ -33,8 +33,8 @@ const SOUND = { pace: 0.85, pitch: -0.15, output_audio_codec: "mp3", output_audi
 const BYTES_PER_SECOND = 64_000 / 8;
 const CREDITS_PER_CHARACTER = 2 / 1000;
 
-// The languages whose stories are recorded. Sumanth added the last three on 29 Dec (docs/DECISIONS.md, 27).
-const CHECKED = ["hi-IN", "kn-IN", "en-IN", "ta-IN", "bn-IN", "mr-IN"];
+// The languages whose stories are recorded. Sumanth added the last four on 29 Dec (docs/DECISIONS.md, 27).
+const CHECKED = ["hi-IN", "kn-IN", "en-IN", "ta-IN", "bn-IN", "mr-IN", "te-IN"];
 
 const args = process.argv.slice(2);
 const plan = args.includes("--plan");

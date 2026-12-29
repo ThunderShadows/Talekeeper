@@ -221,10 +221,10 @@ For all three humans. Nothing counts as decided until it is here. Newest entries
 - **Agreed by:** Sumanth: "write more books and ask anush agent to get more illustrations also add music." And later: "check in different languages and then introduce."
 - **Link:** [#248](https://github.com/ThunderShadows/Talekeeper/issues/248), [#37](https://github.com/ThunderShadows/Talekeeper/issues/37)
 
-## 27. Sample stories in Tamil, Bengali and Marathi too
+## 27. Sample stories in Tamil, Telugu, Bengali and Marathi too
 - **When:** 29 Dec 2026, IST
-- **Decision:** Three folk tales written on 25 Dec join the samples. This replaces decision 9, which held them until someone who reads the language had checked them.
-- **Known limit:** No native speaker has checked these three. They were shortened, and compared with their scripts by an agent.
-- **Still held:** the Telugu story, because of the credit limit.
+- **Decision:** Four folk tales written on 25 Dec join the samples. This replaces decision 9, which held them until someone who reads the language had checked them.
+- **Known limit:** No native speaker has checked these four. They were shortened, and compared with their scripts by an agent.
+- **Cost:** Sumanth allowed up to 8 credits beyond the 40, for the Telugu story and wording fixes.
 - **Agreed by:** Sumanth: "include stories of different languages not just kan/hin/english"
 - **Link:** [#248](https://github.com/ThunderShadows/Talekeeper/issues/248)

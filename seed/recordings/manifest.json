@@ -63,6 +63,18 @@
       "fingerprint": "d32d692404c4bae9"
     },
     {
+      "file": "matladu-tabelu.mp3",
+      "story": "matladu-tabelu",
+      "title": "మాట్లాడే తాబేలు",
+      "language": "te-IN",
+      "teller": "Grandfather",
+      "voice": "venkat_te_narration",
+      "pace": 0.85,
+      "pitch": -0.15,
+      "seconds": 48,
+      "fingerprint": "8da5ef662542eb7e"
+    },
+    {
       "file": "mithu-ki-rangoli.mp3",
       "story": "mithu-ki-rangoli",
       "title": "मीठू की रंगोली",

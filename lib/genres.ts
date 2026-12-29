@@ -16,6 +16,7 @@ const GENRES: Record<string, string[]> = {
   punyakoti: ["family", "animals"],
   "sher-aur-khargosh": ["adventure", "animals"],
   "chal-re-bhoplya": ["funny", "adventure"],
+  "matladu-tabelu": ["funny", "animals"],
   "paatti-vadai-kaagam": ["animals", "funny"],
   "tuntuni-aar-raja": ["animals", "funny"],
   "the-tailors-thread": ["animals"],
