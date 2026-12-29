@@ -20,7 +20,7 @@ A phone recording of the live site, with a voice-over. A person records it.
 | 2:12–2:22 | Tap **All stories**, because **Family** hides the samples. Open a sample book, with its label clear on screen. Tap **Read in another language** and open one. Hindi, Kannada, Bengali, Gujarati, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu and English are ready for every sample. Avoid the others when filming, as a new one takes up to a minute. Then open **How Sarvam made this book** | "No story yet? Start with a Sarvam sample. Mayura and Sarvam Translate help families read in another language, and each book lists the models that made it." |
 | 2:22–2:30 | Closing card | "TaleKeeper. Family stories, told by voice and read every day." |
 
-**Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B, Bulbul, Dictate, Mayura and Sarvam Translate · Sample stories generated with Sarvam · AI-generated pictures · Read More Books
+**Closing card:** TaleKeeper · talekeeper-theta.vercel.app · Built with Saaras, Sarvam 105B, Bulbul, Dictate, Mayura and Sarvam Translate · Sample stories narrated with Sarvam · AI-generated pictures · Read More Books
 
 ## Storyboard
 
